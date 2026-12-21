@@ -82,7 +82,7 @@ public final class NewAuthGuideManager extends av implements IAuthGuideService {
     }
 
     private final void b(long j2) {
-        glide.a(this, a[3], Long.valueOf(j2));
+        f.a(this, a[3], Long.valueOf(j2));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -114,7 +114,7 @@ public final class NewAuthGuideManager extends av implements IAuthGuideService {
 
     /* JADX INFO: Access modifiers changed from: private */
     public final long f() {
-        return ((Number) ZeusTransformUtils.preCheckCast(glide.a(this, a[3]), Number.class, "com.byted.broadcast.lite")).longValue();
+        return ((Number) ZeusTransformUtils.preCheckCast(f.a(this, a[3]), Number.class, "com.byted.broadcast.lite")).longValue();
     }
 
     private final void f(int i2) {

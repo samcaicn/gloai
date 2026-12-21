@@ -371,8 +371,8 @@ public class LiveGiftListLandscapeStyleWidget extends LiveRecyclableWidget {
             RecyclerView.ViewHolder findViewHolderForAdapterPosition = this.c.findViewHolderForAdapterPosition(b);
             if (ZeusTransformUtils.instanceOf(findViewHolderForAdapterPosition, com.bytedance.android.livesdk.gift.platform.business.dialog.v2.v1style.d.class)) {
                 ((com.bytedance.android.livesdk.gift.platform.business.dialog.v2.v1style.d) ZeusTransformUtils.preCheckCast(findViewHolderForAdapterPosition, com.bytedance.android.livesdk.gift.platform.business.dialog.v2.v1style.d.class, "com.byted.broadcast.lite")).a(prop.count);
-            } else if (ZeusTransformUtils.instanceOf(findViewHolderForAdapterPosition, glide.class)) {
-                ((f) ZeusTransformUtils.preCheckCast(findViewHolderForAdapterPosition, glide.class, "com.byted.broadcast.lite")).b(prop.count);
+            } else if (ZeusTransformUtils.instanceOf(findViewHolderForAdapterPosition, f.class)) {
+                ((f) ZeusTransformUtils.preCheckCast(findViewHolderForAdapterPosition, f.class, "com.byted.broadcast.lite")).b(prop.count);
             }
         }
     }

@@ -45,7 +45,7 @@ public final class OnlineStream {
     private final native void inputFinished(long j2);
 
     public final void acceptWaveform(float[] fArr, int i2) {
-        glide.e(fArr, "samples");
+        f.e(fArr, "samples");
         acceptWaveform(this.ptr, fArr, i2);
     }
 
@@ -74,7 +74,7 @@ public final class OnlineStream {
     }
 
     public final void use(Function1<? super OnlineStream, h> function1) {
-        glide.e(function1, "block");
+        f.e(function1, "block");
         try {
             function1.invoke(this);
         } finally {

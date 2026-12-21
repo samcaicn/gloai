@@ -753,7 +753,7 @@ public class XSwiperUI extends UISimpleView<b> {
         com.lynx.react.bridge.a aVar2 = (com.lynx.react.bridge.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.lynx.react.bridge.a.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         if (aVar2.getType() == ReadableType.String) {
             String f = aVar2.f();
-            if (glide.endsWith("px") || glide.endsWith("rpx")) {
+            if (f.endsWith("px") || f.endsWith("rpx")) {
                 int a2 = (int) l.a(f, 10.0f);
                 if (a2 > 0) {
                     this.k = a2;
@@ -773,7 +773,7 @@ public class XSwiperUI extends UISimpleView<b> {
             return;
         }
         String f = aVar2.f();
-        if (glide.endsWith("px") || glide.endsWith("rpx")) {
+        if (f.endsWith("px") || f.endsWith("rpx")) {
             int a2 = (int) l.a(f, -1.0f);
             if (a2 >= 0) {
                 this.l = a2;
@@ -791,7 +791,7 @@ public class XSwiperUI extends UISimpleView<b> {
             return;
         }
         String f = aVar2.f();
-        if (glide.endsWith("px") || glide.endsWith("rpx")) {
+        if (f.endsWith("px") || f.endsWith("rpx")) {
             int a2 = (int) l.a(f, -1.0f);
             if (a2 >= 0) {
                 this.m = a2;

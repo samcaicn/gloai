@@ -9,8 +9,8 @@ import com.luxin.yichuang.R;
 import com.luxin.yichuang.bean.HomeVideoBean;
 import com.luxin.yichuang.ui.act.MainActivity;
 import com.six.common.base.BaseRecyclerAdapter;
-import glide.g_.a.b;
-import glide.g_.a.e;
+import f.g_.a.b;
+import f.g_.a.e;
 import java.util.List;
 import java.util.Random;
 

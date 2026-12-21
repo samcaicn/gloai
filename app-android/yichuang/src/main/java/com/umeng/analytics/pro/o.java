@@ -131,8 +131,8 @@ public class o {
         if (i.a(UMGlobalContext.getAppContext(a)).c() || (f = i.a(UMGlobalContext.getAppContext(a)).f()) == null) {
             return;
         }
-        String optString = glide.optString("__av");
-        String optString2 = glide.optString("__vc");
+        String optString = f.optString("__av");
+        String optString2 = f.optString("__vc");
         try {
             if (TextUtils.isEmpty(optString)) {
                 jSONObject.put(com.umeng.commonsdk.statistics.b.a("app_version"), UMUtils.getAppVersionName(a));

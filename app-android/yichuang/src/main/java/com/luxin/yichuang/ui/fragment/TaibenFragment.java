@@ -28,10 +28,10 @@ import com.six.common.net.base.BaseObjectResponse;
 import com.six.common.net.base.BaseObserver;
 import com.six.common.pop.TipPop;
 import com.six.common.view.NoDataView;
-import glide.i_.a.a.a.g.h;
-import glide.r_.a.d.p0;
-import glide.r_.a.p.p;
-import glide.w_.a.m.i;
+import f.i_.a.a.a.g.h;
+import f.r_.a.d.p0;
+import f.r_.a.p.p;
+import f.w_.a.m.i;
 import java.util.ArrayList;
 import java.util.List;
 import org.greenrobot.eventbus.ThreadMode;
@@ -57,23 +57,23 @@ public class TaibenFragment extends BaseFragment implements SwipeRefreshLayout.O
     public LiveTaibenRemovePop.a m = new c();
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class a implements glide.i_.a.a.a.g.b {
+    public class a implements f.i_.a.a.a.g.b {
 
         /* renamed from: com.luxin.yichuang.ui.fragment.TaibenFragment$a$a, reason: collision with other inner class name */
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-        public class C0118a implements glide.w_.a.i.b.a {
+        public class C0118a implements f.w_.a.i.b.a {
             public final /* synthetic */ LiveTaibenBean a;
 
             public C0118a(LiveTaibenBean liveTaibenBean) {
                 this.a = liveTaibenBean;
             }
 
-            @Override // glide.w_.a.i.b.a
+            @Override // f.w_.a.i.b.a
             public void affirm() {
                 TaibenFragment.this.G(this.a);
             }
 
-            @Override // glide.w_.a.i.b.a
+            @Override // f.w_.a.i.b.a
             public void cancel() {
             }
         }
@@ -87,7 +87,7 @@ public class TaibenFragment extends BaseFragment implements SwipeRefreshLayout.O
             switch (view.getId()) {
                 case R.id.iv_taiben_unselect /* 2131362771 */:
                     if (((LiveTaibenBean) TaibenFragment.this.i.get(i)).getStatus() == 3) {
-                        glide.w_.a.m.b.f("范例台词不能删除！");
+                        f.w_.a.m.b.f("范例台词不能删除！");
                         return;
                     } else {
                         TaibenManagerActivity.k0(TaibenFragment.this.e(), ((LiveTaibenBean) TaibenFragment.this.i.get(i)).getId());
@@ -106,7 +106,7 @@ public class TaibenFragment extends BaseFragment implements SwipeRefreshLayout.O
                     return;
                 case R.id.tv_del_tc /* 2131364685 */:
                     if (liveTaibenBean.getStatus() == 3) {
-                        glide.w_.a.m.b.f("范例台词不能删除！");
+                        f.w_.a.m.b.f("范例台词不能删除！");
                         return;
                     }
                     TipPop tipPop = new TipPop(TaibenFragment.this.e());
@@ -117,7 +117,7 @@ public class TaibenFragment extends BaseFragment implements SwipeRefreshLayout.O
                     return;
                 case R.id.tv_edt_tc /* 2131364768 */:
                     if (liveTaibenBean.getStatus() == 3) {
-                        glide.w_.a.m.b.f("范例台词不能编辑！");
+                        f.w_.a.m.b.f("范例台词不能编辑！");
                         return;
                     } else {
                         TaibenEditActivity.P(TaibenFragment.this.e(), TaibenFragment.this.g, liveTaibenBean.getType(), liveTaibenBean);
@@ -152,7 +152,7 @@ public class TaibenFragment extends BaseFragment implements SwipeRefreshLayout.O
         @Override // com.luxin.yichuang.pop.LiveTaibenRemovePop.a
         public void a() {
             if (((LiveTaibenBean) TaibenFragment.this.i.get(TaibenFragment.this.k)).getStatus() == 3) {
-                glide.w_.a.m.b.f("范例台词不能删除！");
+                f.w_.a.m.b.f("范例台词不能删除！");
             } else {
                 TaibenFragment taibenFragment = TaibenFragment.this;
                 taibenFragment.G((LiveTaibenBean) taibenFragment.i.get(TaibenFragment.this.k));
@@ -162,7 +162,7 @@ public class TaibenFragment extends BaseFragment implements SwipeRefreshLayout.O
         @Override // com.luxin.yichuang.pop.LiveTaibenRemovePop.a
         public void b() {
             if (((LiveTaibenBean) TaibenFragment.this.i.get(TaibenFragment.this.k)).getStatus() == 3) {
-                glide.w_.a.m.b.f("范例台词不能编辑！");
+                f.w_.a.m.b.f("范例台词不能编辑！");
             } else {
                 TaibenEditActivity.P(TaibenFragment.this.e(), TaibenFragment.this.g, ((LiveTaibenBean) TaibenFragment.this.i.get(TaibenFragment.this.k)).getType(), (LiveTaibenBean) TaibenFragment.this.i.get(TaibenFragment.this.k));
                 TaibenFragment.this.k = -1;
@@ -180,18 +180,18 @@ public class TaibenFragment extends BaseFragment implements SwipeRefreshLayout.O
 
         @Override // com.six.common.net.base.BaseObserver
         public void a(int i, String str) {
-            glide.w_.a.m.b.f("删除失败！");
-            glide.w_.a.m.a.c("onError:" + str);
+            f.w_.a.m.b.f("删除失败！");
+            f.w_.a.m.a.c("onError:" + str);
         }
 
         @Override // com.six.common.net.base.BaseObserver
         public void d(String str, BaseObjectResponse<Object> baseObjectResponse) {
-            glide.w_.a.m.a.c("onSuccessHaveData:" + str);
+            f.w_.a.m.a.c("onSuccessHaveData:" + str);
         }
 
         @Override // com.six.common.net.base.BaseObserver
         public void e(String str) {
-            glide.w_.a.m.a.c("onSuccessNoData:" + str);
+            f.w_.a.m.a.c("onSuccessNoData:" + str);
             TaibenFragment.this.j.getData().remove(this.d);
             TaibenFragment.this.j.notifyDataSetChanged();
             TaibenFragment.this.N(-1);
@@ -211,7 +211,7 @@ public class TaibenFragment extends BaseFragment implements SwipeRefreshLayout.O
                 return;
             }
             taibenFragment.f();
-            glide.w_.a.m.a.c("onError:" + str);
+            f.w_.a.m.a.c("onError:" + str);
             if (TaibenFragment.this.isAdded()) {
                 TaibenFragment.this.mCSwipeRefreshLayout.setRefreshing(false);
                 TaibenFragment.this.j.getLoadMoreModule().x(true);
@@ -229,7 +229,7 @@ public class TaibenFragment extends BaseFragment implements SwipeRefreshLayout.O
             TaibenFragment.this.mCSwipeRefreshLayout.setRefreshing(false);
             if (TaibenFragment.this.isAdded()) {
                 if (baseObjectResponse.getData() == null) {
-                    glide.w_.a.m.b.f("数据获取失败！");
+                    f.w_.a.m.b.f("数据获取失败！");
                     return;
                 }
                 LiveTaibenListBean data = baseObjectResponse.getData();
@@ -264,7 +264,7 @@ public class TaibenFragment extends BaseFragment implements SwipeRefreshLayout.O
                 return;
             }
             taibenFragment.f();
-            glide.w_.a.m.a.c("onError:" + str);
+            f.w_.a.m.a.c("onError:" + str);
             if (TaibenFragment.this.isAdded()) {
                 TaibenFragment.this.mCSwipeRefreshLayout.setRefreshing(false);
                 TaibenFragment.this.j.getLoadMoreModule().x(true);
@@ -282,7 +282,7 @@ public class TaibenFragment extends BaseFragment implements SwipeRefreshLayout.O
             TaibenFragment.this.mCSwipeRefreshLayout.setRefreshing(false);
             if (TaibenFragment.this.isAdded()) {
                 if (baseObjectResponse.getData() == null) {
-                    glide.w_.a.m.b.f("数据获取失败！");
+                    f.w_.a.m.b.f("数据获取失败！");
                     return;
                 }
                 LiveTaibenListBean data = baseObjectResponse.getData();
@@ -302,7 +302,7 @@ public class TaibenFragment extends BaseFragment implements SwipeRefreshLayout.O
 
         @Override // com.six.common.net.base.BaseObserver
         public void e(String str) {
-            glide.w_.a.m.a.c("onSuccessNoData");
+            f.w_.a.m.a.c("onSuccessNoData");
         }
     }
 
@@ -318,26 +318,26 @@ public class TaibenFragment extends BaseFragment implements SwipeRefreshLayout.O
         if (liveTaibenBean == null) {
             return;
         }
-        glide.w_.a.m.a.c("id:" + liveTaibenBean.getId());
+        f.w_.a.m.a.c("id:" + liveTaibenBean.getId());
         if (liveTaibenBean.getId() == i.d("taiben_recently_edit_id", 1)) {
             i.k("taiben_recently_edit_id", 1);
         }
-        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).Y0(liveTaibenBean.getId()), new d(liveTaibenBean));
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).Y0(liveTaibenBean.getId()), new d(liveTaibenBean));
     }
 
     public final void H() {
         LiveTaibenRequest liveTaibenRequest = new LiveTaibenRequest();
         liveTaibenRequest.setPageNum(this.h);
         liveTaibenRequest.setPageSize(20);
-        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).Y1(liveTaibenRequest), new e());
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).Y1(liveTaibenRequest), new e());
     }
 
     public final void I() {
         LiveTaibenRequest liveTaibenRequest = new LiveTaibenRequest();
-        liveTaibenRequest.setUserId(Integer.parseInt(glide.w_.a.b.b.i()));
+        liveTaibenRequest.setUserId(Integer.parseInt(f.w_.a.b.b.i()));
         liveTaibenRequest.setPageNum(this.h);
         liveTaibenRequest.setPageSize(20);
-        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).w(liveTaibenRequest), new f());
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).w(liveTaibenRequest), new f());
     }
 
     public final void J() {
@@ -404,7 +404,7 @@ public class TaibenFragment extends BaseFragment implements SwipeRefreshLayout.O
     public void k(Bundle bundle) {
         super.k(bundle);
         this.g = bundle.getInt("taibenType");
-        glide.w_.a.m.a.c("taibenType:" + this.g);
+        f.w_.a.m.a.c("taibenType:" + this.g);
     }
 
     @OnClick({R.id.rl_add_taiben})
@@ -412,13 +412,13 @@ public class TaibenFragment extends BaseFragment implements SwipeRefreshLayout.O
         if (view.getId() != 2131363842) {
             return;
         }
-        if (!glide.w_.a.b.b.s()) {
+        if (!f.w_.a.b.b.s()) {
             boolean z = true;
-            if (!glide.w_.a.b.b.o() ? this.i.size() >= 2 : this.i.size() >= 3) {
+            if (!f.w_.a.b.b.o() ? this.i.size() >= 2 : this.i.size() >= 3) {
                 z = false;
             }
             if (!z) {
-                glide.r_.a.g.e.f(glide.r_.a.g.e.T);
+                f.r_.a.g.e.f(f.r_.a.g.e.T);
                 return;
             }
         }

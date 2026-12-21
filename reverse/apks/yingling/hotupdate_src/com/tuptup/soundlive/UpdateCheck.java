@@ -19,8 +19,8 @@ import java.net.URL;
  */
 public final class UpdateCheck {
     private static final String TAG = "SoundLiveUpdate";
-    private static final String API = "https://kuaizhibo-update.pages.dev/api/update-android";
-    private static final String FALLBACK_URL = "https://kuaizhibo-update.pages.dev";
+    private static final String API = "https://kuai-zhibo.pages.dev/api/update-soundlive";
+    private static final String FALLBACK_URL = "https://kuai-zhibo.pages.dev/api/update-soundlive/download";
 
     /** 从 MainActivity.onCreate 调用；异步检查，有更新弹浏览器打开下载页。 */
     public static void check(final Context context) {
@@ -44,10 +44,13 @@ public final class UpdateCheck {
                         reader.close();
                         JSONObject json = new JSONObject(sb.toString());
                         if (!json.optBoolean("ok", false)) return null;
+                        // 只认属于本 App 的更新包，避免误弹快直播的更新
+                        String artifact = json.optString("artifact", "");
+                        if (!artifact.toLowerCase().contains("soundlive")) return null;
                         int latest = json.optInt("version_code", 0);
                         int cur = context.getPackageManager()
                                 .getPackageInfo(context.getPackageName(), 0).versionCode;
-                        if (latest > cur) return json.optString("artifact", "新版");
+                        if (latest > cur) return artifact;
                         return null;
                     } catch (Exception e) {
                         Log.w(TAG, "check failed: " + e.getMessage());

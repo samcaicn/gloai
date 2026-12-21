@@ -10,8 +10,8 @@ import com.luxin.yichuang.R;
 import com.luxin.yichuang.app.MyApp;
 import com.luxin.yichuang.bean.ControlCustomizeBean;
 import com.six.common.base.BaseRecyclerAdapter;
-import glide.r_.a.p.e0;
-import glide.r_.a.p.t;
+import f.r_.a.p.e0;
+import f.r_.a.p.t;
 import java.util.List;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
@@ -36,7 +36,7 @@ public class CustomizeFunAdapter extends BaseRecyclerAdapter<ControlCustomizeBea
 
         @Override // android.view.View.OnTouchListener
         public boolean onTouch(View view, MotionEvent motionEvent) {
-            glide.w_.a.m.a.c("onTouch:" + motionEvent.getAction());
+            f.w_.a.m.a.c("onTouch:" + motionEvent.getAction());
             int action = motionEvent.getAction();
             boolean z = true;
             if (action != 0) {

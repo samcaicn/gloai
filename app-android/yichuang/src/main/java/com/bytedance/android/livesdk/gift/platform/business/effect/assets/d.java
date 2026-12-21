@@ -14,6 +14,6 @@ public class d {
         if (!map.containsKey(str) || map.get(str) == null) {
             map.put(str, new c(str));
         }
-        return (f) ZeusTransformUtils.preCheckCast(map.get(str), glide.class, "com.byted.broadcast.lite");
+        return (f) ZeusTransformUtils.preCheckCast(map.get(str), f.class, "com.byted.broadcast.lite");
     }
 }

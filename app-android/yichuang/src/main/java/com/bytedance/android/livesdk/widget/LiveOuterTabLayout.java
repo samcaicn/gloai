@@ -244,7 +244,7 @@ public class LiveOuterTabLayout extends HorizontalScrollView {
     }
 
     public f b() {
-        f fVar = (f) ZeusTransformUtils.preCheckCast(w.acquire(), glide.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+        f fVar = (f) ZeusTransformUtils.preCheckCast(w.acquire(), f.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         return fVar == null ? new f() : fVar;
     }
 
@@ -260,7 +260,7 @@ public class LiveOuterTabLayout extends HorizontalScrollView {
         if (i2 < 0 || i2 >= getTabCount()) {
             return null;
         }
-        return (f) ZeusTransformUtils.preCheckCast(this.x.get(i2), glide.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+        return (f) ZeusTransformUtils.preCheckCast(this.x.get(i2), f.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
     }
 
     public int getSelectedTabPosition() {
@@ -277,7 +277,7 @@ public class LiveOuterTabLayout extends HorizontalScrollView {
         }
         Iterator<f> it = this.x.iterator();
         while (it.hasNext()) {
-            f fVar = (f) ZeusTransformUtils.preCheckCast(it.next(), glide.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+            f fVar = (f) ZeusTransformUtils.preCheckCast(it.next(), f.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
             it.remove();
             fVar.h();
             b(fVar);
@@ -543,7 +543,7 @@ public class LiveOuterTabLayout extends HorizontalScrollView {
     private void e() {
         int size = this.x.size();
         for (int i2 = 0; i2 < size; i2++) {
-            ((f) ZeusTransformUtils.preCheckCast(this.x.get(i2), glide.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).g();
+            ((f) ZeusTransformUtils.preCheckCast(this.x.get(i2), f.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).g();
         }
     }
 
@@ -573,7 +573,7 @@ public class LiveOuterTabLayout extends HorizontalScrollView {
             if (i2 >= size) {
                 return;
             } else {
-                ((f) ZeusTransformUtils.preCheckCast(this.x.get(i2), glide.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).b(i2);
+                ((f) ZeusTransformUtils.preCheckCast(this.x.get(i2), f.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).b(i2);
             }
         }
     }
@@ -902,7 +902,7 @@ public class LiveOuterTabLayout extends HorizontalScrollView {
         int i2 = 0;
         while (true) {
             if (i2 < size) {
-                f fVar = (f) ZeusTransformUtils.preCheckCast(this.x.get(i2), glide.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+                f fVar = (f) ZeusTransformUtils.preCheckCast(this.x.get(i2), f.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
                 if (fVar != null && fVar.b() != null && !TextUtils.isEmpty(fVar.d())) {
                     z = true;
                     break;
@@ -1514,7 +1514,7 @@ public class LiveOuterTabLayout extends HorizontalScrollView {
         }
 
         void a() {
-            setTab((f) ZeusTransformUtils.preCheckCast((Object) null, glide.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
+            setTab((f) ZeusTransformUtils.preCheckCast((Object) null, f.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
             setSelected(false);
         }
 

@@ -275,31 +275,31 @@ public class f extends FrameLayout implements ILivePreviewLayoutWrapper {
         this.u.addView(this.t.self(), new FrameLayout.LayoutParams(-1, -2));
         this.t.setEmptyListener(new CallbackWrapper() { // from class: com.bytedance.android.livesdk.preview.-$$Lambda$f$QTLSjHGZlgIBrgHWRj0KUdBthAM
             public final void invoke(Object obj) {
-                glide.this.b((Boolean) obj);
+                f.this.b((Boolean) obj);
             }
         });
         this.t.setErrorListener(new CallbackWrapper() { // from class: com.bytedance.android.livesdk.preview.-$$Lambda$f$t3HbNfYMEW40vG_OukWWM8mzkAc
             public final void invoke(Object obj) {
-                glide.this.a((Boolean) obj);
+                f.this.a((Boolean) obj);
             }
         });
         this.t.setRoomCountListener(new CallbackWrapper() { // from class: com.bytedance.android.livesdk.preview.-$$Lambda$f$muvbW6GrpROYVkm8SWEqNWTs52M
             public final void invoke(Object obj) {
-                glide.this.a((Integer) obj);
+                f.this.a((Integer) obj);
             }
         });
         this.e.setOnTouchListener(new View.OnTouchListener() { // from class: com.bytedance.android.livesdk.preview.-$$Lambda$f$Yo_tU4BiHF9u_wmkfeKy3VvdCCY
             @Override // android.view.View.OnTouchListener
             public final boolean onTouch(View view, MotionEvent motionEvent) {
                 boolean a2;
-                a2 = glide.this.a(view, motionEvent);
+                a2 = f.this.a(view, motionEvent);
                 return a2;
             }
         });
         this.v.setOnClickListener(new View.OnClickListener() { // from class: com.bytedance.android.livesdk.preview.-$$Lambda$f$2gMy2gAxF4TXCRHhW2hdXp8gPXQ
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                glide.this.a(view);
+                f.this.a(view);
             }
         });
     }
@@ -377,7 +377,7 @@ public class f extends FrameLayout implements ILivePreviewLayoutWrapper {
         duration.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: com.bytedance.android.livesdk.preview.-$$Lambda$f$ZR3fWzU-SZwTI42c6dZKJ5hX9cA
             @Override // android.animation.ValueAnimator.AnimatorUpdateListener
             public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                glide.this.b(valueAnimator);
+                f.this.b(valueAnimator);
             }
         });
         this.u.setVisibility(0);
@@ -386,8 +386,8 @@ public class f extends FrameLayout implements ILivePreviewLayoutWrapper {
             @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
             public void onAnimationEnd(Animator animator) {
                 super.onAnimationEnd(animator);
-                glide.this.v.setVisibility(8);
-                glide.this.d(true);
+                f.this.v.setVisibility(8);
+                f.this.d(true);
             }
         }).start();
     }
@@ -408,7 +408,7 @@ public class f extends FrameLayout implements ILivePreviewLayoutWrapper {
         duration.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: com.bytedance.android.livesdk.preview.-$$Lambda$f$S4ju8ATb1EO9WYGZBi0hKYGPaLg
             @Override // android.animation.ValueAnimator.AnimatorUpdateListener
             public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                glide.this.a(valueAnimator);
+                f.this.a(valueAnimator);
             }
         });
         this.y.start();
@@ -416,13 +416,13 @@ public class f extends FrameLayout implements ILivePreviewLayoutWrapper {
             @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
             public void onAnimationStart(Animator animator) {
                 super.onAnimationStart(animator);
-                glide.this.v.setVisibility(0);
+                f.this.v.setVisibility(0);
             }
 
             @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
             public void onAnimationEnd(Animator animator) {
                 super.onAnimationEnd(animator);
-                glide.this.e.setInterceptTouchEvent(false);
+                f.this.e.setInterceptTouchEvent(false);
             }
         }).start();
     }
@@ -552,7 +552,7 @@ public class f extends FrameLayout implements ILivePreviewLayoutWrapper {
                     }
 
                     public void a() {
-                        glide.this.j();
+                        f.this.j();
                         com.bytedance.android.livesdk.log.h.a().a("end", new s(), Room.class);
                     }
                 });
@@ -598,7 +598,7 @@ public class f extends FrameLayout implements ILivePreviewLayoutWrapper {
             livePreviewCoverView.setExtra(this.a.A.getRoomArgs(i));
             livePreviewCoverView.setOnDislikeCallback(new EmptyCallbackWrapper() { // from class: com.bytedance.android.livesdk.preview.-$$Lambda$f$3$pKleIR3jqV2ZdxlmPaqOVOIbGsQ
                 public final void invoke() {
-                    glide.AnonymousClass3.this.b();
+                    f.AnonymousClass3.this.b();
                 }
             });
             livePreviewCoverView.setInPreviewLayout(true);
@@ -634,7 +634,7 @@ public class f extends FrameLayout implements ILivePreviewLayoutWrapper {
         this.f.setEnabled(false);
         this.f.setOnRefreshListener(new b.b() { // from class: com.bytedance.android.livesdk.preview.-$$Lambda$f$O4-5NQNJhKmfPEDCQqazm8EQTSo
             public final void onRefresh() {
-                glide.this.m();
+                f.this.m();
             }
         });
     }
@@ -676,30 +676,30 @@ public class f extends FrameLayout implements ILivePreviewLayoutWrapper {
                 }
 
                 public void a(Integer num) {
-                    glide.this.f.setRefreshing(false);
+                    f.this.f.setRefreshing(false);
                     if (num.intValue() == 0) {
                         au.a(ZeusTransformUtils.mapRes(R.string.ttlive_no_more_live, "string", "ttlive_no_more_live"));
                     }
-                    if (glide.this.d != null && glide.this.A != null && glide.this.A.size() > 0) {
-                        glide.this.d.a(0, false);
+                    if (f.this.d != null && f.this.A != null && f.this.A.size() > 0) {
+                        f.this.d.a(0, false);
                     }
-                    if (glide.this.q != null) {
+                    if (f.this.q != null) {
                         Log.d("LivePreviewLayout", "tryPullToRefresh: mOnRefreshListener call onSuccess");
-                        glide.this.q.onSuccess();
+                        f.this.q.onSuccess();
                     }
                 }
 
                 @Override // com.bytedance.android.livesdkapi.feed.IPullable.IPullCallback
                 public void onError(Throwable th) {
-                    glide.this.f.setRefreshing(false);
+                    f.this.f.setRefreshing(false);
                     if (ZeusTransformUtils.instanceOf(th, IOException.class)) {
                         au.a(ZeusTransformUtils.mapRes(R.string.ttlive_pull_failed_by_network, "string", "ttlive_pull_failed_by_network"));
                     } else {
                         au.a(ZeusTransformUtils.mapRes(R.string.ttlive_pull_failed_by_server, "string", "ttlive_pull_failed_by_server"));
                     }
-                    if (glide.this.q != null) {
+                    if (f.this.q != null) {
                         Log.d("LivePreviewLayout", "tryPullToRefresh: mOnRefreshListener: onError:" + th.getMessage());
-                        glide.this.q.onError(th.getMessage());
+                        f.this.q.onError(th.getMessage());
                     }
                 }
             });
@@ -746,7 +746,7 @@ public class f extends FrameLayout implements ILivePreviewLayoutWrapper {
         }
 
         public a() {
-            this.e = glide.this.z;
+            this.e = f.this.z;
         }
 
         private void a(ILivePreviewCoverView iLivePreviewCoverView) {
@@ -754,11 +754,11 @@ public class f extends FrameLayout implements ILivePreviewLayoutWrapper {
         }
 
         private boolean a(int i, float f, boolean z) {
-            if (!glide.this.p) {
+            if (!f.this.p) {
                 return false;
             }
-            int count = glide.this.m.getCount();
-            if (i < 0 || i >= count || glide.this.a(i) == null || this.g.get(i)) {
+            int count = f.this.m.getCount();
+            if (i < 0 || i >= count || f.this.a(i) == null || this.g.get(i)) {
                 return false;
             }
             return z ? f > 0.05f : f < 0.95f;
@@ -769,20 +769,20 @@ public class f extends FrameLayout implements ILivePreviewLayoutWrapper {
         }
 
         private void a(int i, boolean z) {
-            if (glide.this.m == null) {
+            if (f.this.m == null) {
                 return;
             }
-            int count = glide.this.m.getCount();
-            if (i < 0 || i >= count || glide.this.a(i) == null || this.g.get(i)) {
+            int count = f.this.m.getCount();
+            if (i < 0 || i >= count || f.this.a(i) == null || this.g.get(i)) {
                 return;
             }
             this.g.put(i, true);
-            glide.this.a(i, z);
+            f.this.a(i, z);
         }
 
         public void onPageScrolled(int i, float f, int i2) {
-            if (glide.this.B != null && ZeusTransformUtils.instanceOf(glide.this.B.a(), ViewPager.OnPageChangeListener.class)) {
-                ((ViewPager.OnPageChangeListener) ZeusTransformUtils.preCheckCast(glide.this.B.a(), ViewPager.OnPageChangeListener.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).onPageScrolled(i, f, i2);
+            if (f.this.B != null && ZeusTransformUtils.instanceOf(f.this.B.a(), ViewPager.OnPageChangeListener.class)) {
+                ((ViewPager.OnPageChangeListener) ZeusTransformUtils.preCheckCast(f.this.B.a(), ViewPager.OnPageChangeListener.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).onPageScrolled(i, f, i2);
             }
             ILivePreviewCoverView iLivePreviewCoverView = this.d;
             if (iLivePreviewCoverView != null && i2 > 0) {
@@ -791,7 +791,7 @@ public class f extends FrameLayout implements ILivePreviewLayoutWrapper {
                 }
                 this.d.cancelAutoEnterGuide(true);
             }
-            int currentItem = glide.this.d.getCurrentItem();
+            int currentItem = f.this.d.getCurrentItem();
             this.g.put(currentItem, true);
             if (i == currentItem) {
                 int i3 = i + 1;
@@ -804,7 +804,7 @@ public class f extends FrameLayout implements ILivePreviewLayoutWrapper {
             if (i != this.c || f >= 1.0E-10f) {
                 return;
             }
-            a(i, glide.this.a(i));
+            a(i, f.this.a(i));
         }
 
         private void a(int i, ILivePreviewCoverView iLivePreviewCoverView) {
@@ -817,22 +817,22 @@ public class f extends FrameLayout implements ILivePreviewLayoutWrapper {
                 iLivePreviewCoverView2.release();
             }
             if (!ZeusTransformUtils.instanceOf(iLivePreviewCoverView3, LivePreviewCoverView.class) || !((LivePreviewCoverView) ZeusTransformUtils.preCheckCast(iLivePreviewCoverView3, LivePreviewCoverView.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).c()) {
-                glide.this.a(i, true);
+                f.this.a(i, true);
             } else {
                 iLivePreviewCoverView3.onShow();
             }
             this.d = iLivePreviewCoverView3;
             this.c = -1;
-            glide.this.j();
+            f.this.j();
         }
 
         public void onPageSelected(int i) {
-            glide.this.f.setEnabled(i == 0 && glide.this.k);
+            f.this.f.setEnabled(i == 0 && f.this.k);
             this.f = this.e < i;
             this.e = i;
             this.c = i;
             if (this.b == 0) {
-                a(i, glide.this.a(i));
+                a(i, f.this.a(i));
             }
         }
 
@@ -844,9 +844,9 @@ public class f extends FrameLayout implements ILivePreviewLayoutWrapper {
         }
 
         private void a() {
-            glide.this.m.a(glide.this.getCurrentPreviewCoverView());
+            f.this.m.a(f.this.getCurrentPreviewCoverView());
             this.g.clear();
-            this.g.put(glide.this.d.getCurrentItem(), true);
+            this.g.put(f.this.d.getCurrentItem(), true);
         }
     }
 

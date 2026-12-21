@@ -28,10 +28,10 @@ import com.luxin.yichuang.template.db.entity.DownloadedSceneEntity;
 import com.six.common.base.BaseActivity;
 import com.six.common.net.base.BaseObjectResponse;
 import com.six.common.net.base.BaseObserver;
-import glide.r_.a.d.s0;
-import glide.r_.a.p.a0;
-import glide.w_.a.f.h_.l;
-import glide.w_.a.f.h_.m;
+import f.r_.a.d.s0;
+import f.r_.a.p.a0;
+import f.w_.a.f.h_.l;
+import f.w_.a.f.h_.m;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
@@ -92,7 +92,7 @@ public class AddBgMaterialSearchActivity extends BaseActivity {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class c implements glide.i_.a.a.a.g.b {
+    public class c implements f.i_.a.a.a.g.b {
         public c() {
         }
 
@@ -103,7 +103,7 @@ public class AddBgMaterialSearchActivity extends BaseActivity {
             boolean z = false;
             boolean z2 = true;
             if (id == 2131362668) {
-                if (!glide.w_.a.b.b.n()) {
+                if (!f.w_.a.b.b.n()) {
                     var r8 = AddBgMaterialSearchActivity.this;
                     r8.l();
                     LoginActivity.i0(r8, 3);
@@ -111,21 +111,21 @@ public class AddBgMaterialSearchActivity extends BaseActivity {
                 }
                 MaterialHotListBean.HotListBean hotListBean = (MaterialHotListBean.HotListBean) AddBgMaterialSearchActivity.this.h.getData().get(i);
                 int vip = hotListBean.getVip();
-                if (vip != 1 ? vip != 2 ? vip != 3 ? vip != 4 ? vip != 5 ? vip != 6 || glide.w_.a.b.b.w() : glide.w_.a.b.b.t() : glide.w_.a.b.b.x() : glide.w_.a.b.b.y() : glide.w_.a.b.b.A() : glide.w_.a.b.b.s()) {
+                if (vip != 1 ? vip != 2 ? vip != 3 ? vip != 4 ? vip != 5 ? vip != 6 || f.w_.a.b.b.w() : f.w_.a.b.b.t() : f.w_.a.b.b.x() : f.w_.a.b.b.y() : f.w_.a.b.b.A() : f.w_.a.b.b.s()) {
                     z = true;
                 }
                 if (z) {
                     AddBgMaterialSearchActivity.this.U(hotListBean, true);
                     return;
                 } else {
-                    glide.r_.a.g.e.j(vip);
+                    f.r_.a.g.e.j(vip);
                     return;
                 }
             }
             if (id != 2131362795) {
                 return;
             }
-            if (!glide.w_.a.b.b.n()) {
+            if (!f.w_.a.b.b.n()) {
                 var r82 = AddBgMaterialSearchActivity.this;
                 r82.l();
                 LoginActivity.i0(r82, 3);
@@ -133,52 +133,52 @@ public class AddBgMaterialSearchActivity extends BaseActivity {
             }
             MaterialHotListBean.HotListBean hotListBean2 = (MaterialHotListBean.HotListBean) AddBgMaterialSearchActivity.this.h.getData().get(i);
             int vip2 = hotListBean2.getVip();
-            if (vip2 != 1 ? !(vip2 != 2 ? vip2 != 3 ? vip2 != 4 ? vip2 != 5 ? vip2 != 6 || glide.w_.a.b.b.w() : glide.w_.a.b.b.t() : glide.w_.a.b.b.x() : glide.w_.a.b.b.y() : glide.w_.a.b.b.A()) : !glide.w_.a.b.b.s()) {
+            if (vip2 != 1 ? !(vip2 != 2 ? vip2 != 3 ? vip2 != 4 ? vip2 != 5 ? vip2 != 6 || f.w_.a.b.b.w() : f.w_.a.b.b.t() : f.w_.a.b.b.x() : f.w_.a.b.b.y() : f.w_.a.b.b.A()) : !f.w_.a.b.b.s()) {
                 z2 = false;
             }
             if (z2) {
                 AddBgMaterialSearchActivity.this.U(hotListBean2, false);
             } else {
-                glide.r_.a.g.e.j(vip2);
+                f.r_.a.g.e.j(vip2);
             }
         }
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class d implements glide.i_.a.a.a.g.b {
+    public class d implements f.i_.a.a.a.g.b {
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-        public class a implements glide.r_.a.f.b {
+        public class a implements f.r_.a.f.b {
             public final /* synthetic */ ForegroundBean.ForesDTO a;
 
             public a(ForegroundBean.ForesDTO foresDTO) {
                 this.a = foresDTO;
             }
 
-            @Override // glide.r_.a.f.b
+            @Override // f.r_.a.f.b
             public void a(boolean z) {
                 if (z) {
                     AddBgMaterialSearchActivity.this.V(this.a, true);
                 } else {
-                    glide.r_.a.g.e.j(0);
+                    f.r_.a.g.e.j(0);
                 }
             }
         }
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-        public class b implements glide.r_.a.f.b {
+        public class b implements f.r_.a.f.b {
             public final /* synthetic */ ForegroundBean.ForesDTO a;
 
             public b(ForegroundBean.ForesDTO foresDTO) {
                 this.a = foresDTO;
             }
 
-            @Override // glide.r_.a.f.b
+            @Override // f.r_.a.f.b
             public void a(boolean z) {
                 if (z) {
                     AddBgMaterialSearchActivity.this.V(this.a, false);
                 } else {
-                    glide.r_.a.g.e.j(0);
+                    f.r_.a.g.e.j(0);
                 }
             }
         }
@@ -192,13 +192,13 @@ public class AddBgMaterialSearchActivity extends BaseActivity {
             ForegroundBean.ForesDTO foresDTO = (ForegroundBean.ForesDTO) AddBgMaterialSearchActivity.this.l.get(i);
             int id = view.getId();
             if (id == 2131362668) {
-                if (!glide.w_.a.b.b.n()) {
+                if (!f.w_.a.b.b.n()) {
                     var r3 = AddBgMaterialSearchActivity.this;
                     r3.l();
                     LoginActivity.i0(r3, 3);
                     return;
                 } else if (foresDTO.getVip() == 1) {
-                    glide.r_.a.h.c.b(new a(foresDTO));
+                    f.r_.a.h.c.b(new a(foresDTO));
                     return;
                 } else {
                     AddBgMaterialSearchActivity.this.V(foresDTO, true);
@@ -208,12 +208,12 @@ public class AddBgMaterialSearchActivity extends BaseActivity {
             if (id != 2131362795) {
                 return;
             }
-            if (!glide.w_.a.b.b.n()) {
+            if (!f.w_.a.b.b.n()) {
                 var r32 = AddBgMaterialSearchActivity.this;
                 r32.l();
                 LoginActivity.i0(r32, 3);
             } else if (foresDTO.getVip() == 1) {
-                glide.r_.a.h.c.b(new b(foresDTO));
+                f.r_.a.h.c.b(new b(foresDTO));
             } else {
                 AddBgMaterialSearchActivity.this.V(foresDTO, false);
             }
@@ -239,7 +239,7 @@ public class AddBgMaterialSearchActivity extends BaseActivity {
                 int indexOf = AddBgMaterialSearchActivity.this.h.getData().indexOf(e.this.a);
                 if (indexOf != -1 && indexOf != AddBgMaterialSearchActivity.this.h.getDownloadPosition()) {
                     AddBgMaterialSearchActivity.this.h.setDownloadPosition(indexOf);
-                    glide.w_.a.m.a.a("index:" + indexOf);
+                    f.w_.a.m.a.a("index:" + indexOf);
                 }
                 AddBgMaterialSearchActivity.this.h.setRingProgress(this.a);
             }
@@ -257,8 +257,8 @@ public class AddBgMaterialSearchActivity extends BaseActivity {
                 if (new File(e.this.c).exists()) {
                     q.a.a.c.c().l(new s0());
                     AddBgMaterialSearchActivity.this.h.notifyDataSetChanged();
-                    if (glide.r_.a.n.c.g(e.this.a.getVideoUrl()) != null) {
-                        glide.r_.a.d.b bVar = new glide.r_.a.d.b();
+                    if (f.r_.a.n.c.g(e.this.a.getVideoUrl()) != null) {
+                        f.r_.a.d.b bVar = new f.r_.a.d.b();
                         bVar.b(1);
                         q.a.a.c.c().l(bVar);
                     }
@@ -296,12 +296,12 @@ public class AddBgMaterialSearchActivity extends BaseActivity {
             if (AddBgMaterialSearchActivity.this.recyclerView == null) {
                 return;
             }
-            glide.w_.a.m.e.A(this.b, this.c);
+            f.w_.a.m.e.A(this.b, this.c);
             AddBgMaterialSearchActivity.this.m().post(new b());
         }
 
         /* JADX WARN: Type inference failed for: r3v2, types: [android.content.Context, com.six.common.base.BaseActivity, com.luxin.yichuang.ui.act.AddBgMaterialSearchActivity] */
-        @Override // glide.w_.a.f.h_.l
+        @Override // f.w_.a.f.h_.l
         public void onError(Throwable th) {
             super.onError(th);
             AddBgMaterialSearchActivity addBgMaterialSearchActivity = AddBgMaterialSearchActivity.this;
@@ -309,17 +309,17 @@ public class AddBgMaterialSearchActivity extends BaseActivity {
                 return;
             }
             addBgMaterialSearchActivity.m().post(new c());
-            glide.t_.a.f.b("onFail:" + th);
+            f.t_.a.f.b("onFail:" + th);
             var r3 = AddBgMaterialSearchActivity.this;
             r3.l();
             if (a0.a(r3)) {
                 return;
             }
-            glide.w_.a.m.b.f("加载失败！请在网络通畅的情况下重试。");
+            f.w_.a.m.b.f("加载失败！请在网络通畅的情况下重试。");
         }
 
-        @Override // glide.w_.a.f.h_.l
-        public void onNext(glide.w_.a.f.h_.e eVar) {
+        @Override // f.w_.a.f.h_.l
+        public void onNext(f.w_.a.f.h_.e eVar) {
             super.onNext(eVar);
             if (AddBgMaterialSearchActivity.this.recyclerView == null || eVar.c() <= 0) {
                 return;
@@ -344,10 +344,10 @@ public class AddBgMaterialSearchActivity extends BaseActivity {
 
             @Override // java.lang.Runnable
             public void run() {
-                int indexOf = AddBgMaterialSearchActivity.this.k.getData().indexOf(glide.this.a);
+                int indexOf = AddBgMaterialSearchActivity.this.k.getData().indexOf(f.this.a);
                 if (indexOf != -1 && indexOf != AddBgMaterialSearchActivity.this.k.getDownloadPosition()) {
                     AddBgMaterialSearchActivity.this.k.setDownloadPosition(indexOf);
-                    glide.w_.a.m.a.a("index:" + indexOf);
+                    f.w_.a.m.a.a("index:" + indexOf);
                 }
                 AddBgMaterialSearchActivity.this.k.setRingProgress(this.a);
             }
@@ -362,19 +362,19 @@ public class AddBgMaterialSearchActivity extends BaseActivity {
             @Override // java.lang.Runnable
             public void run() {
                 AddBgMaterialSearchActivity.this.k.setDownloadPosition(-1);
-                if (new File(glide.this.c).exists()) {
+                if (new File(f.this.c).exists()) {
                     q.a.a.c.c().l(new s0());
-                    if (glide.r_.a.n.c.g(glide.this.a.getFore_url()) != null) {
-                        glide.r_.a.d.b bVar = new glide.r_.a.d.b();
+                    if (f.r_.a.n.c.g(f.this.a.getFore_url()) != null) {
+                        f.r_.a.d.b bVar = new f.r_.a.d.b();
                         bVar.b(1);
                         q.a.a.c.c().l(bVar);
                     }
                     var r0 = AddBgMaterialSearchActivity.this;
                     r0.l();
-                    String fore_url = glide.this.a.getFore_url();
-                    f fVar = glide.this;
+                    String fore_url = f.this.a.getFore_url();
+                    f fVar = f.this;
                     ForegroundPreviewActivity.F(r0, fore_url, fVar.c, fVar.a.getName());
-                    if (AddBgMaterialSearchActivity.this.m == null || !AddBgMaterialSearchActivity.this.m.equals(glide.this.a)) {
+                    if (AddBgMaterialSearchActivity.this.m == null || !AddBgMaterialSearchActivity.this.m.equals(f.this.a)) {
                         return;
                     }
                     AddBgMaterialSearchActivity.this.m = null;
@@ -389,7 +389,7 @@ public class AddBgMaterialSearchActivity extends BaseActivity {
 
             @Override // java.lang.Runnable
             public void run() {
-                if (AddBgMaterialSearchActivity.this.m.equals(glide.this.a)) {
+                if (AddBgMaterialSearchActivity.this.m.equals(f.this.a)) {
                     AddBgMaterialSearchActivity.this.m = null;
                 }
                 AddBgMaterialSearchActivity.this.k.setDownloadPosition(-1);
@@ -406,12 +406,12 @@ public class AddBgMaterialSearchActivity extends BaseActivity {
             if (AddBgMaterialSearchActivity.this.recyclerView == null) {
                 return;
             }
-            glide.w_.a.m.e.A(this.b, this.c);
+            f.w_.a.m.e.A(this.b, this.c);
             AddBgMaterialSearchActivity.this.m().post(new b());
         }
 
         /* JADX WARN: Type inference failed for: r3v2, types: [android.content.Context, com.six.common.base.BaseActivity, com.luxin.yichuang.ui.act.AddBgMaterialSearchActivity] */
-        @Override // glide.w_.a.f.h_.l
+        @Override // f.w_.a.f.h_.l
         public void onError(Throwable th) {
             super.onError(th);
             AddBgMaterialSearchActivity addBgMaterialSearchActivity = AddBgMaterialSearchActivity.this;
@@ -419,17 +419,17 @@ public class AddBgMaterialSearchActivity extends BaseActivity {
                 return;
             }
             addBgMaterialSearchActivity.m().post(new c());
-            glide.t_.a.f.b("onFail:" + th);
+            f.t_.a.f.b("onFail:" + th);
             var r3 = AddBgMaterialSearchActivity.this;
             r3.l();
             if (a0.a(r3)) {
                 return;
             }
-            glide.w_.a.m.b.f("加载失败！请在网络通畅的情况下重试。");
+            f.w_.a.m.b.f("加载失败！请在网络通畅的情况下重试。");
         }
 
-        @Override // glide.w_.a.f.h_.l
-        public void onNext(glide.w_.a.f.h_.e eVar) {
+        @Override // f.w_.a.f.h_.l
+        public void onNext(f.w_.a.f.h_.e eVar) {
             super.onNext(eVar);
             if (AddBgMaterialSearchActivity.this.recyclerView == null || eVar.c() <= 0) {
                 return;
@@ -445,7 +445,7 @@ public class AddBgMaterialSearchActivity extends BaseActivity {
 
         @Override // com.six.common.net.base.BaseObserver
         public void a(int i, String str) {
-            glide.w_.a.m.a.c("onError" + str);
+            f.w_.a.m.a.c("onError" + str);
         }
 
         @Override // com.six.common.net.base.BaseObserver
@@ -502,22 +502,22 @@ public class AddBgMaterialSearchActivity extends BaseActivity {
         materialSearchRequest.setName(str);
         int i = this.g;
         if (i == 1) {
-            if (glide.w_.a.b.c.i().h(LmZbActivity.class) != null) {
+            if (f.w_.a.b.c.i().h(LmZbActivity.class) != null) {
                 materialSearchRequest.setLiveType(1);
             }
-            glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).l0(materialSearchRequest), new g());
+            f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).l0(materialSearchRequest), new g());
         } else if (i == 2) {
             CommonRequest commonRequest = new CommonRequest();
             commonRequest.setPageSize(1000);
             commonRequest.setPageNum(1);
             commonRequest.setName(str);
             commonRequest.setFore_type_id(-2);
-            glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).v2(commonRequest).f(k()), new h());
+            f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).v2(commonRequest).f(k()), new h());
         }
     }
 
     public final void S(MaterialHotListBean.HotListBean hotListBean) {
-        glide.r_.a.n.g.f.b().c(new DownloadedSceneEntity(null, hotListBean.getId(), hotListBean.getName(), hotListBean.getPicUrl(), hotListBean.getPicUrlTwo(), hotListBean.getVideoUrl(), hotListBean.getVip(), hotListBean.getIsHot(), hotListBean.getTips(), hotListBean.getSketchUrl(), hotListBean.getFileSize(), hotListBean.getType(), hotListBean.getRemark(), hotListBean.getForePic(), hotListBean.getMaterialTypeId(), hotListBean.getLiveType(), hotListBean.getBgBeanJson()));
+        f.r_.a.n.g.f.b().c(new DownloadedSceneEntity(null, hotListBean.getId(), hotListBean.getName(), hotListBean.getPicUrl(), hotListBean.getPicUrlTwo(), hotListBean.getVideoUrl(), hotListBean.getVip(), hotListBean.getIsHot(), hotListBean.getTips(), hotListBean.getSketchUrl(), hotListBean.getFileSize(), hotListBean.getType(), hotListBean.getRemark(), hotListBean.getForePic(), hotListBean.getMaterialTypeId(), hotListBean.getLiveType(), hotListBean.getBgBeanJson()));
     }
 
     public final void T() {
@@ -527,10 +527,10 @@ public class AddBgMaterialSearchActivity extends BaseActivity {
 
     /* JADX WARN: Multi-variable type inference failed */
     public final void U(MaterialHotListBean.HotListBean hotListBean, boolean z) {
-        boolean d2 = glide.r_.a.n.g.f.b().d(hotListBean);
+        boolean d2 = f.r_.a.n.g.f.b().d(hotListBean);
         String str = hotListBean.getName() + "." + hotListBean.getVideoUrl().split("\\.")[r1.length - 1];
         StringBuilder sb = new StringBuilder();
-        String str2 = glide.w_.a.b.a.f415f;
+        String str2 = f.w_.a.b.a.f415f;
         sb.append(str2);
         String str3 = File.separator;
         sb.append(str3);
@@ -561,16 +561,16 @@ public class AddBgMaterialSearchActivity extends BaseActivity {
                 return;
             }
         }
-        AddBgBean g2 = glide.r_.a.n.c.g(hotListBean.getVideoUrl());
+        AddBgBean g2 = f.r_.a.n.c.g(hotListBean.getVideoUrl());
         if (g2 == null) {
-            g2 = glide.r_.a.n.c.g(sb2);
+            g2 = f.r_.a.n.c.g(sb2);
         }
-        int i = glide.r_.a.n.c.a;
+        int i = f.r_.a.n.c.a;
         if (i == 3 || i == 4) {
-            glide.r_.a.n.c.l.clear();
+            f.r_.a.n.c.l.clear();
         }
         if (g2 != null) {
-            glide.r_.a.n.c.l.remove(g2);
+            f.r_.a.n.c.l.remove(g2);
         } else {
             AddBgBean addBgBean = new AddBgBean();
             if (!TextUtils.isEmpty(hotListBean.getBgBeanJson())) {
@@ -581,11 +581,11 @@ public class AddBgMaterialSearchActivity extends BaseActivity {
             addBgBean.setBgOrQgName(hotListBean.getName());
             addBgBean.setAddBgOrQgDownloadPath(hotListBean.getVideoUrl());
             addBgBean.setHotListBean(hotListBean);
-            if (!glide.r_.a.n.c.a(addBgBean)) {
+            if (!f.r_.a.n.c.a(addBgBean)) {
                 return;
             }
         }
-        q.a.a.c.c().l(new glide.r_.a.d.b());
+        q.a.a.c.c().l(new f.r_.a.d.b());
         this.h.notifyDataSetChanged();
     }
 
@@ -594,7 +594,7 @@ public class AddBgMaterialSearchActivity extends BaseActivity {
         String[] split = foresDTO.getFore_url().split("\\.");
         String str = foresDTO.getName() + "." + split[split.length - 1];
         StringBuilder sb = new StringBuilder();
-        String str2 = glide.w_.a.b.a.f415f;
+        String str2 = f.w_.a.b.a.f415f;
         sb.append(str2);
         String str3 = File.separator;
         sb.append(str3);
@@ -606,22 +606,22 @@ public class AddBgMaterialSearchActivity extends BaseActivity {
         File file = new File(sb2);
         boolean z2 = file.exists() && file.length() > 0;
         if (!z) {
-            AddBgBean g2 = glide.r_.a.n.c.g(foresDTO.getFore_url());
+            AddBgBean g2 = f.r_.a.n.c.g(foresDTO.getFore_url());
             if (g2 == null) {
-                g2 = glide.r_.a.n.c.g(sb2);
+                g2 = f.r_.a.n.c.g(sb2);
             }
             if (g2 != null) {
-                glide.r_.a.n.c.l.remove(g2);
+                f.r_.a.n.c.l.remove(g2);
             } else {
                 AddBgBean addBgBean = new AddBgBean();
                 addBgBean.setAddBgOrQgLocalPath(sb2);
                 addBgBean.setBgOrQgName(foresDTO.getName());
                 addBgBean.setAddBgOrQgDownloadPath(foresDTO.getFore_url());
-                if (!glide.r_.a.n.c.a(addBgBean)) {
+                if (!f.r_.a.n.c.a(addBgBean)) {
                     return;
                 }
             }
-            q.a.a.c.c().l(new glide.r_.a.d.b());
+            q.a.a.c.c().l(new f.r_.a.d.b());
             this.k.notifyDataSetChanged();
             return;
         }
@@ -647,14 +647,14 @@ public class AddBgMaterialSearchActivity extends BaseActivity {
 
     public final void X(String str, String str2, ForegroundBean.ForesDTO foresDTO) {
         File file = new File(str);
-        glide.w_.a.m.c.e(str);
+        f.w_.a.m.c.e(str);
         m.j().s(file);
         m.j().r(foresDTO.getFore_url(), new f(foresDTO, str, str2));
     }
 
     public final void Y(String str, String str2, MaterialHotListBean.HotListBean hotListBean) {
         File file = new File(str);
-        glide.w_.a.m.c.e(str);
+        f.w_.a.m.c.e(str);
         m.j().s(file);
         m.j().r(hotListBean.getVideoUrl(), new e(hotListBean, str, str2));
     }

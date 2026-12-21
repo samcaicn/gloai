@@ -48,7 +48,7 @@ public final class ImagePipelineConfigLazySet {
     private final LazySet A = com.facebook.imagepipeline.utils.c.a((Function0) ZeusTransformUtils.preCheckCast(o.a, Function0.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
     private final LazySet B = com.facebook.imagepipeline.utils.c.a((Function0) ZeusTransformUtils.preCheckCast(p.a, Function0.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
     private final LazySet C = com.facebook.imagepipeline.utils.c.a((Function0) ZeusTransformUtils.preCheckCast(g.a, Function0.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
-    private final LazySet D = com.facebook.imagepipeline.utils.c.a((Function0) ZeusTransformUtils.preCheckCast(glide.a, Function0.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
+    private final LazySet D = com.facebook.imagepipeline.utils.c.a((Function0) ZeusTransformUtils.preCheckCast(f.a, Function0.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
 
     /* compiled from: ImagePipelineConfigLazySet.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\b\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u0004\u0018\u00010\u0001H\n¢\u0006\u0002\b\u0002"}, d2 = {"<anonymous>", "Landroid/content/Context;", "invoke"}, k = 3, mv = {1, 1, 15})

@@ -17,8 +17,8 @@ import com.bumptech.glide.load.DecodeFormat;
 import com.luxin.yichuang.R;
 import com.luxin.yichuang.view.VideoPlayView2;
 import com.six.common.base.BaseActivity;
-import glide.g_.a.n.h.h;
-import glide.w_.a.m.e;
+import f.g_.a.n.h.h;
+import f.w_.a.m.e;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
 public class PreviewSceneActivity extends BaseActivity {
@@ -98,7 +98,7 @@ public class PreviewSceneActivity extends BaseActivity {
         }
 
         /* renamed from: h, reason: merged with bridge method [inline-methods] */
-        public void b(@NonNull Drawable drawable, @Nullable glide.g_.a.n.i.b<? super Drawable> bVar) {
+        public void b(@NonNull Drawable drawable, @Nullable f.g_.a.n.i.b<? super Drawable> bVar) {
             PreviewSceneActivity.this.ivMaterialDetails.setImageDrawable(drawable);
             PreviewSceneActivity.this.J(1000);
             PreviewSceneActivity.this.flMaterialImg.setVisibility(0);
@@ -107,7 +107,7 @@ public class PreviewSceneActivity extends BaseActivity {
             }
             PreviewSceneActivity previewSceneActivity = PreviewSceneActivity.this;
             previewSceneActivity.l();
-            glide.g_.a.b.w(previewSceneActivity).t(PreviewSceneActivity.this.h).Y(Integer.MIN_VALUE, Integer.MIN_VALUE).A0(PreviewSceneActivity.this.ivMaterialForeground);
+            f.g_.a.b.w(previewSceneActivity).t(PreviewSceneActivity.this.h).Y(Integer.MIN_VALUE, Integer.MIN_VALUE).A0(PreviewSceneActivity.this.ivMaterialForeground);
         }
     }
 
@@ -202,7 +202,7 @@ public class PreviewSceneActivity extends BaseActivity {
             this.videoPlayView.setOnMediaPlayerInitCallBack(new c());
         } else {
             l();
-            glide.g_.a.b.w(this).t(this.g).Y(Integer.MIN_VALUE, Integer.MIN_VALUE).k(DecodeFormat.PREFER_RGB_565).x0(new d());
+            f.g_.a.b.w(this).t(this.g).Y(Integer.MIN_VALUE, Integer.MIN_VALUE).k(DecodeFormat.PREFER_RGB_565).x0(new d());
         }
         if (TextUtils.isEmpty(this.h)) {
             return;

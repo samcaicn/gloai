@@ -138,7 +138,7 @@ public enum HtmlTreeBuilderState {
                 }
                 if (i == 3) {
                     Token.h f = token.f();
-                    String K = glide.K();
+                    String K = f.K();
                     if (K.equals("html")) {
                         return HtmlTreeBuilderState.InBody.process(token, bVar);
                     }
@@ -271,7 +271,7 @@ public enum HtmlTreeBuilderState {
             }
             if (token.o()) {
                 Token.h f = token.f();
-                String K = glide.K();
+                String K = f.K();
                 if (K.equals("html")) {
                     return bVar.D0(token, HtmlTreeBuilderState.InBody);
                 }
@@ -706,7 +706,7 @@ public enum HtmlTreeBuilderState {
             Element L;
             k K;
             Token.h f = token.f();
-            String K2 = glide.K();
+            String K2 = f.K();
             K2.hashCode();
             char c = 65535;
             switch (K2.hashCode()) {
@@ -1102,7 +1102,7 @@ public enum HtmlTreeBuilderState {
                     return true;
                 case 5:
                     bVar.Y(f);
-                    if (!glide.G()) {
+                    if (!f.G()) {
                         ((q.b.e.i) bVar).c.x(TokeniserState.Rcdata);
                         bVar.r0();
                         bVar.C(false);
@@ -1113,7 +1113,7 @@ public enum HtmlTreeBuilderState {
                     bVar.I0();
                     bVar.Y(f);
                     bVar.C(false);
-                    if (!glide.m) {
+                    if (!f.m) {
                         HtmlTreeBuilderState V0 = bVar.V0();
                         if (!V0.equals(HtmlTreeBuilderState.InTable) && !V0.equals(HtmlTreeBuilderState.InCaption) && !V0.equals(HtmlTreeBuilderState.InTableBody) && !V0.equals(HtmlTreeBuilderState.InRow) && !V0.equals(HtmlTreeBuilderState.InCell)) {
                             bVar.X0(HtmlTreeBuilderState.InSelect);
@@ -1263,8 +1263,8 @@ public enum HtmlTreeBuilderState {
                         return false;
                     }
                     bVar.C(false);
-                    if (glide.F() && (L = bVar.L("body")) != null) {
-                        Iterator it = glide.n_.iterator();
+                    if (f.F() && (L = bVar.L("body")) != null) {
+                        Iterator it = f.n_.iterator();
                         while (it.hasNext()) {
                             q.b.d.d dVar = (q.b.d.d) it.next();
                             if (!L.z(dVar.c())) {
@@ -1290,8 +1290,8 @@ public enum HtmlTreeBuilderState {
                     }
                     if (bVar.O().size() > 0) {
                         Element element4 = (Element) bVar.O().get(0);
-                        if (glide.F()) {
-                            Iterator it2 = glide.n_.iterator();
+                        if (f.F()) {
+                            Iterator it2 = f.n_.iterator();
                             while (it2.hasNext()) {
                                 q.b.d.d dVar2 = (q.b.d.d) it2.next();
                                 if (!element4.z(dVar2.c())) {
@@ -1320,7 +1320,7 @@ public enum HtmlTreeBuilderState {
                     return true;
                 case '0':
                     if (bVar.L("svg") == null) {
-                        glide.I("img");
+                        f.I("img");
                         return bVar.k(f);
                     }
                     bVar.Y(f);
@@ -1352,18 +1352,18 @@ public enum HtmlTreeBuilderState {
                         return false;
                     }
                     bVar.m("form");
-                    if (glide.E("action") && (K = bVar.K()) != null && glide.E("action")) {
-                        K.j().x("action", glide.n_.m("action"));
+                    if (f.E("action") && (K = bVar.K()) != null && f.E("action")) {
+                        K.j().x("action", f.n_.m("action"));
                     }
                     bVar.m("hr");
                     bVar.m("label");
-                    String m = glide.E("prompt") ? glide.n_.m("prompt") : "This is a searchable index. Enter search keywords: ";
+                    String m = f.E("prompt") ? f.n_.m("prompt") : "This is a searchable index. Enter search keywords: ";
                     Token.c cVar = new Token.c();
                     cVar.v(m);
                     bVar.k(cVar);
                     e eVar = new e();
-                    if (glide.F()) {
-                        Iterator it3 = glide.n_.iterator();
+                    if (f.F()) {
+                        Iterator it3 = f.n_.iterator();
                         while (it3.hasNext()) {
                             q.b.d.d dVar3 = (q.b.d.d) it3.next();
                             if (!c.d(dVar3.c(), b.n)) {
@@ -1381,7 +1381,7 @@ public enum HtmlTreeBuilderState {
                     HtmlTreeBuilderState.b(f, bVar);
                     return true;
                 default:
-                    if (!glide.j(K2)) {
+                    if (!f.j(K2)) {
                         bVar.Y(f);
                     } else if (c.d(K2, b.h)) {
                         if (bVar.P("p")) {
@@ -1503,7 +1503,7 @@ public enum HtmlTreeBuilderState {
             }
             if (token.o()) {
                 Token.h f = token.f();
-                String K = glide.K();
+                String K = f.K();
                 if (K.equals("caption")) {
                     bVar.x();
                     bVar.h0();
@@ -1545,7 +1545,7 @@ public enum HtmlTreeBuilderState {
                             return bVar.D0(token, HtmlTreeBuilderState.InHead);
                         }
                         if (K.equals("input")) {
-                            if (glide.F() && glide.n_.m("type").equalsIgnoreCase("hidden")) {
+                            if (f.F() && f.n_.m("type").equalsIgnoreCase("hidden")) {
                                 bVar.e0(f);
                             } else {
                                 return anythingElse(token, bVar);
@@ -1826,7 +1826,7 @@ public enum HtmlTreeBuilderState {
             int i = a.a[token.a.ordinal()];
             if (i == 3) {
                 Token.h f = token.f();
-                String K = glide.K();
+                String K = f.K();
                 if (K.equals("tr")) {
                     bVar.w();
                     bVar.Y(f);
@@ -1883,7 +1883,7 @@ public enum HtmlTreeBuilderState {
         public boolean process(Token token, q.b.e.b bVar) {
             if (token.o()) {
                 Token.h f = token.f();
-                String K = glide.K();
+                String K = f.K();
                 if (c.d(K, b.w)) {
                     bVar.y();
                     bVar.Y(f);
@@ -2004,7 +2004,7 @@ public enum HtmlTreeBuilderState {
                     return false;
                 case 3:
                     Token.h f = token.f();
-                    String K = glide.K();
+                    String K = f.K();
                     if (K.equals("html")) {
                         return bVar.D0(f, HtmlTreeBuilderState.InBody);
                     }
@@ -2267,7 +2267,7 @@ public enum HtmlTreeBuilderState {
                 }
                 if (token.o()) {
                     Token.h f = token.f();
-                    String K = glide.K();
+                    String K = f.K();
                     K.hashCode();
                     char c = 65535;
                     switch (K.hashCode()) {

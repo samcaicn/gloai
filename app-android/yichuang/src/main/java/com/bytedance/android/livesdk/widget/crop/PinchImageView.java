@@ -163,7 +163,7 @@ public class PinchImageView extends AppCompatImageView {
         this.j++;
         Iterator<f> it = list2.iterator();
         while (it.hasNext()) {
-            ((f) ZeusTransformUtils.preCheckCast(it.next(), glide.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).a(this);
+            ((f) ZeusTransformUtils.preCheckCast(it.next(), f.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).a(this);
         }
         int i = this.j - 1;
         this.j = i;

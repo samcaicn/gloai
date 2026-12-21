@@ -14,17 +14,17 @@ import com.scwang.smart.refresh.header.material.CircleImageView;
 import com.scwang.smart.refresh.header.material.R;
 import com.scwang.smart.refresh.layout.constant.RefreshState;
 import com.scwang.smart.refresh.layout.simple.SimpleComponent;
-import glide.u_.a.a.b.a.d;
-import glide.u_.a.a.b.a.e;
-import glide.u_.a.a.b.a.f;
-import glide.u_.a.a.b.b.b;
+import f.u_.a.a.b.a.d;
+import f.u_.a.a.b.a.e;
+import f.u_.a.a.b.a.f;
+import f.u_.a.a.b.b.b;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_16_035.dex */
 public class MaterialHeader extends SimpleComponent implements d {
     public boolean d;
     public int e;
     public ImageView f;
-    public glide.u_.a.a.a.a.a g;
+    public f.u_.a.a.a.a.a g;
     public int h;
     public int i;
     public Path j;
@@ -191,8 +191,8 @@ public class MaterialHeader extends SimpleComponent implements d {
         this.m = false;
         this.n = true;
         this.b = b.h;
-        setMinimumHeight(glide.u_.a.a.b.e.b.c(100.0f));
-        glide.u_.a.a.a.a.a aVar = new glide.u_.a.a.a.a.a(this);
+        setMinimumHeight(f.u_.a.a.b.e.b.c(100.0f));
+        f.u_.a.a.a.a.a aVar = new f.u_.a.a.a.a.a(this);
         this.g = aVar;
         aVar.e(new int[]{-16737844, -48060, -10053376, -5609780, -30720});
         CircleImageView circleImageView = new CircleImageView(context, -328966);

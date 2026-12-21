@@ -41,7 +41,7 @@ public class a extends RecyclerView.ViewHolder {
                 a.this.a(aVar, view);
             }
         });
-        glide.a(this.itemView, aVar.c());
+        f.a(this.itemView, aVar.c());
     }
 
     /* JADX INFO: Access modifiers changed from: private */

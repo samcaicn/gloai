@@ -49,7 +49,7 @@ import android.view.accessibility.AccessibilityEvent;
 import android.widget.Toolbar;
 import androidx.annotation.Keep;
 import com.volcengine.zeus.PluginContext;
-import glide.a0.a.a0.a;
+import f.a0.a.a0.a;
 import java.io.FileDescriptor;
 import java.io.PrintWriter;
 import java.util.List;
@@ -850,7 +850,7 @@ public abstract class GenerateActivityWrapper extends Activity implements a {
         this.mOriginActivity.setVrModeEnabled(z, componentName);
     }
 
-    @Override // glide.a0.a.a0.a
+    @Override // f.a0.a.a0.a
     public void setWrapperActivityTheme(int i2) {
         try {
             super.setTheme(i2);

@@ -82,7 +82,7 @@ public final class OpenFeedFragment extends BaseOpenFeedFragment implements IFee
     private RecyclerView.OnScrollListener p;
     private HashMap s;
     private final kotlin.g c = kotlin.h.a((Function0) ZeusTransformUtils.preCheckCast(m.a, Function0.class, "com.byted.broadcast.lite"));
-    private final kotlin.g f = kotlin.h.a((Function0) ZeusTransformUtils.preCheckCast(glide.a, Function0.class, "com.byted.broadcast.lite"));
+    private final kotlin.g f = kotlin.h.a((Function0) ZeusTransformUtils.preCheckCast(f.a, Function0.class, "com.byted.broadcast.lite"));
     private final kotlin.g j = kotlin.h.a((Function0) ZeusTransformUtils.preCheckCast(new e(), Function0.class, "com.byted.broadcast.lite"));
     private final kotlin.g k = kotlin.h.a((Function0) ZeusTransformUtils.preCheckCast(new h(), Function0.class, "com.byted.broadcast.lite"));
     private final kotlin.g l = kotlin.h.a((Function0) ZeusTransformUtils.preCheckCast(new s(), Function0.class, "com.byted.broadcast.lite"));

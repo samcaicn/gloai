@@ -9,9 +9,9 @@ import android.util.Log;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.VisibleForTesting;
-import glide.g_.a.b;
-import glide.g_.a.f;
-import glide.g_.a.k.l;
+import f.g_.a.b;
+import f.g_.a.f;
+import f.g_.a.k.l;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
@@ -19,7 +19,7 @@ import java.util.Set;
 @Deprecated
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_15_035.dex */
 public class RequestManagerFragment extends Fragment {
-    public final glide.g_.a.k.a a;
+    public final f.g_.a.k.a a;
     public final l b;
     public final Set<RequestManagerFragment> c;
 
@@ -55,7 +55,7 @@ public class RequestManagerFragment extends Fragment {
     }
 
     public RequestManagerFragment() {
-        this(new glide.g_.a.k.a());
+        this(new f.g_.a.k.a());
     }
 
     public final void a(RequestManagerFragment requestManagerFragment) {
@@ -81,7 +81,7 @@ public class RequestManagerFragment extends Fragment {
     }
 
     @NonNull
-    public glide.g_.a.k.a c() {
+    public f.g_.a.k.a c() {
         return this.a;
     }
 
@@ -195,7 +195,7 @@ public class RequestManagerFragment extends Fragment {
 
     @SuppressLint({"ValidFragment"})
     @VisibleForTesting
-    public RequestManagerFragment(@NonNull glide.g_.a.k.a aVar) {
+    public RequestManagerFragment(@NonNull f.g_.a.k.a aVar) {
         this.b = new a();
         this.c = new HashSet();
         this.a = aVar;

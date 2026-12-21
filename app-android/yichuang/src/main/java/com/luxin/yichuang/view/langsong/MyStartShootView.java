@@ -44,9 +44,9 @@ public class MyStartShootView extends View {
 
         @Override // java.lang.Runnable
         public void run() {
-            glide.t_.a.f.b("getWidth:" + MyStartShootView.this.getWidth());
-            glide.t_.a.f.b("getHeight:" + MyStartShootView.this.getHeight());
-            glide.t_.a.f.b("dip100:" + glide.w_.a.m.c.i(100.0f));
+            f.t_.a.f.b("getWidth:" + MyStartShootView.this.getWidth());
+            f.t_.a.f.b("getHeight:" + MyStartShootView.this.getHeight());
+            f.t_.a.f.b("dip100:" + f.w_.a.m.c.i(100.0f));
         }
     }
 
@@ -58,7 +58,7 @@ public class MyStartShootView extends View {
         @Override // android.animation.ValueAnimator.AnimatorUpdateListener
         public void onAnimationUpdate(ValueAnimator valueAnimator) {
             MyStartShootView.this.i = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-            glide.t_.a.f.b("start_cirWidth:" + MyStartShootView.this.i);
+            f.t_.a.f.b("start_cirWidth:" + MyStartShootView.this.i);
             MyStartShootView.this.invalidate();
         }
     }
@@ -86,7 +86,7 @@ public class MyStartShootView extends View {
         @Override // android.animation.ValueAnimator.AnimatorUpdateListener
         public void onAnimationUpdate(ValueAnimator valueAnimator) {
             MyStartShootView.this.i = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-            glide.t_.a.f.b("stop_cirWidth:" + MyStartShootView.this.i);
+            f.t_.a.f.b("stop_cirWidth:" + MyStartShootView.this.i);
             MyStartShootView.this.invalidate();
         }
     }
@@ -128,12 +128,12 @@ public class MyStartShootView extends View {
         this.k = "拍15秒";
         this.n = 50;
         this.o = 30;
-        this.h = glide.w_.a.m.c.i(6.0f);
+        this.h = f.w_.a.m.c.i(6.0f);
         Paint paint = new Paint();
         this.b = paint;
         paint.setAntiAlias(true);
         paint.setStrokeWidth(this.h);
-        this.i = glide.w_.a.m.c.i(50.0f);
+        this.i = f.w_.a.m.c.i(50.0f);
         post(new a());
     }
 
@@ -207,7 +207,7 @@ public class MyStartShootView extends View {
     }
 
     public void f() {
-        this.i = glide.w_.a.m.c.i(this.n);
+        this.i = f.w_.a.m.c.i(this.n);
         invalidate();
     }
 
@@ -286,7 +286,7 @@ public class MyStartShootView extends View {
 
     public void j() {
         if (this.m == null) {
-            this.m = ValueAnimator.ofInt(glide.w_.a.m.c.i(this.n), glide.w_.a.m.c.i(this.o));
+            this.m = ValueAnimator.ofInt(f.w_.a.m.c.i(this.n), f.w_.a.m.c.i(this.o));
         }
         this.m.setDuration(300L);
         this.m.setRepeatMode(2);
@@ -308,7 +308,7 @@ public class MyStartShootView extends View {
     public void l() {
         invalidate();
         if (this.m == null) {
-            this.m = ValueAnimator.ofInt(glide.w_.a.m.c.i(this.o), glide.w_.a.m.c.i(this.n));
+            this.m = ValueAnimator.ofInt(f.w_.a.m.c.i(this.o), f.w_.a.m.c.i(this.n));
         }
         this.m.setDuration(300L);
         this.m.setRepeatMode(2);
@@ -326,7 +326,7 @@ public class MyStartShootView extends View {
     @Override // android.view.View
     public void onDraw(Canvas canvas) {
         super.onDraw(canvas);
-        glide.t_.a.f.b("onDraw");
+        f.t_.a.f.b("onDraw");
         if (this.e == null) {
             int i = this.h;
             this.e = new RectF(i / 2.0f, i / 2.0f, this.f242f - (i / 2.0f), this.g - (i / 2.0f));
@@ -349,8 +349,8 @@ public class MyStartShootView extends View {
             return;
         }
         this.b.setStyle(Paint.Style.FILL);
-        float i2 = glide.w_.a.m.c.i(this.n / 1.7f) / 2.0f;
-        float i3 = glide.w_.a.m.c.i(5.0f);
+        float i2 = f.w_.a.m.c.i(this.n / 1.7f) / 2.0f;
+        float i3 = f.w_.a.m.c.i(5.0f);
         this.b.setColor(getResources().getColor(R.color.bg_FF1D3D));
         int i4 = this.c;
         int i5 = this.d;
@@ -360,11 +360,11 @@ public class MyStartShootView extends View {
     @Override // android.view.View
     public void onLayout(boolean z, int i, int i2, int i3, int i4) {
         super.onLayout(z, i, i2, i3, i4);
-        glide.t_.a.f.b("onLayout");
+        f.t_.a.f.b("onLayout");
         this.f242f = getMeasuredWidth();
         this.g = getMeasuredHeight();
-        glide.t_.a.f.b("viewWidth:" + this.f242f);
-        glide.t_.a.f.b("viewHeight:" + this.g);
+        f.t_.a.f.b("viewWidth:" + this.f242f);
+        f.t_.a.f.b("viewHeight:" + this.g);
         this.c = this.f242f / 2;
         this.d = this.g / 2;
         if (this.e == null) {

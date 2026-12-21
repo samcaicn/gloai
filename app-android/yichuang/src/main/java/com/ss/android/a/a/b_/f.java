@@ -20,7 +20,7 @@ public class f implements Cloneable {
     }
 
     public Object clone() throws CloneNotSupportedException {
-        f fVar = (f) ZeusTransformUtils.preCheckCast(super.clone(), glide.class, "com.byted.broadcast.lite");
+        f fVar = (f) ZeusTransformUtils.preCheckCast(super.clone(), f.class, "com.byted.broadcast.lite");
         fVar.a = new ArrayList(this.a);
         return fVar;
     }

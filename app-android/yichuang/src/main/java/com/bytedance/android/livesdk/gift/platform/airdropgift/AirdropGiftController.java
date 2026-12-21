@@ -313,7 +313,7 @@ public final class AirdropGiftController implements Observer<com.bytedance.ies.s
         l.c(format, "java.lang.String.format(format, *args)");
         Context context = (Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(aVar.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite");
         l.b(context, "iView.context");
-        glide.a aVar3 = new glide.a(context);
+        f.a aVar3 = new f.a(context);
         String a3 = an.a(ZeusTransformUtils.mapRes(R.string.ttlive_text_cancel, "string", "ttlive_text_cancel"));
         l.b(a3, "ResUtil.getString(R.string.ttlive_text_cancel)");
         aVar3.b(a3, (DialogInterface.OnClickListener) ZeusTransformUtils.preCheckCast(g.a, DialogInterface.OnClickListener.class, "com.byted.broadcast.lite"));

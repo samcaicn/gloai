@@ -17,9 +17,9 @@ import com.six.common.app.CommonApp;
 import com.six.common.bean.UserBean;
 import com.six.common.net.base.BaseObjectResponse;
 import com.six.common.net.base.BaseObserver;
-import glide.w_.a.f.f_;
-import glide.w_.a.m.b;
-import glide.w_.a.m.c;
+import f.w_.a.f.f_;
+import f.w_.a.m.b;
+import f.w_.a.m.c;
 import razerdp.basepopup.BasePopupWindow;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
@@ -74,7 +74,7 @@ public class TdScFreeGetPop extends BasePopupWindow {
         T(true);
         SpannableString spannableString = new SpannableString("使用前请先阅读并了解《团队素材服务协议》");
         spannableString.setSpan(new ForegroundColorSpan(c.p(R.color.color_467AF1)), 10, 20, 17);
-        spannableString.setSpan(new glide.w_.a.k.a(i(), "团队素材服务协议", "http://api.ycxj.top/upload/qingquanxieyi.html"), 10, 20, 17);
+        spannableString.setSpan(new f.w_.a.k.a(i(), "团队素材服务协议", "http://api.ycxj.top/upload/qingquanxieyi.html"), 10, 20, 17);
         this.tvXy.setHighlightColor(CommonApp.e().getResources().getColor(2131099961));
         this.tvXy.setMovementMethod(LinkMovementMethod.getInstance());
         this.tvXy.setText(spannableString);
@@ -90,12 +90,12 @@ public class TdScFreeGetPop extends BasePopupWindow {
     }
 
     public final void e0() {
-        glide.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).e(), new a());
+        f.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).e(), new a());
     }
 
     public final void f0() {
         String str;
-        UserBean j = glide.w_.a.b.b.j();
+        UserBean j = f.w_.a.b.b.j();
         if (j.getVipStatus() == 1) {
             str = j.getVipType2() == 4 ? "金牌会员" : (j.getVipId() == 138 || j.getVipId() == 141) ? "SVIP终身会员" : (j.getVipId() == 139 || j.getVipId() == 142) ? "SVIP年卡会员" : "SVIP月卡会员";
         } else {

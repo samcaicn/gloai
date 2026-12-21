@@ -56,7 +56,7 @@ public final class a {
                 if (!a2) {
                     vLogConfig.setMaxDirSize((int) (vLogConfig.getMaxDirSize() * vLogConfig.getSubProcessMaxDirSizeRatio()));
                 }
-                glide.a(new a.b((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(vLogConfig.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite")).a("default").a(vLogConfig.getLevel() - 2).a(f745b).b(vLogConfig.getLogDirPath()).b(vLogConfig.getPerSize()).c(z ? (vLogConfig.getMaxDirSize() / 3) << 1 : vLogConfig.getMaxDirSize()).d(vLogConfig.getLogFileExpDays()).c(vLogConfig.getBufferDirPath()).e(a2 ? 65536 : 32768).f(a2 ? 196608 : 65536).a(a.d.f762a).a(a.g.f771a).a(a.e.f766b).a(vLogConfig.isCompress() ? a.c.f760b : a.c.f759a).a(vLogConfig.isEncrypt() ? a.f.f769b : a.f.f768a).a(vLogConfig.isEncrypt() ? a.EnumC0047a.f754b : a.EnumC0047a.f753a).d(vLogConfig.getPubKey()).a());
+                f.a(new a.b((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(vLogConfig.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite")).a("default").a(vLogConfig.getLevel() - 2).a(f745b).b(vLogConfig.getLogDirPath()).b(vLogConfig.getPerSize()).c(z ? (vLogConfig.getMaxDirSize() / 3) << 1 : vLogConfig.getMaxDirSize()).d(vLogConfig.getLogFileExpDays()).c(vLogConfig.getBufferDirPath()).e(a2 ? 65536 : 32768).f(a2 ? 196608 : 65536).a(a.d.f762a).a(a.g.f771a).a(a.e.f766b).a(vLogConfig.isCompress() ? a.c.f760b : a.c.f759a).a(vLogConfig.isEncrypt() ? a.f.f769b : a.f.f768a).a(vLogConfig.isEncrypt() ? a.EnumC0047a.f754b : a.EnumC0047a.f753a).d(vLogConfig.getPubKey()).a());
                 if (isOffloadMainThreadWrite && a2) {
                     HandlerThread handlerThread = new HandlerThread("volc_log_delegate");
                     g = handlerThread;
@@ -92,7 +92,7 @@ public final class a {
             if (aVar != null && a2) {
                 aVar.a(str, str2);
             } else {
-                glide.a(str, str2);
+                f.a(str, str2);
             }
         }
     }
@@ -108,7 +108,7 @@ public final class a {
             if (aVar != null && a2) {
                 aVar.b(str, str2);
             } else {
-                glide.b(str, str2);
+                f.b(str, str2);
             }
         }
     }
@@ -124,7 +124,7 @@ public final class a {
             if (aVar != null && a2) {
                 aVar.c(str, str2);
             } else {
-                glide.c(str, str2);
+                f.c(str, str2);
             }
         }
     }
@@ -140,7 +140,7 @@ public final class a {
             if (aVar != null && a2) {
                 aVar.d(str, str2);
             } else {
-                glide.d(str, str2);
+                f.d(str, str2);
             }
         }
     }
@@ -156,7 +156,7 @@ public final class a {
             if (aVar != null && a2) {
                 aVar.e(str, str2);
             } else {
-                glide.e(str, str2);
+                f.e(str, str2);
             }
         }
     }
@@ -166,12 +166,12 @@ public final class a {
         if (handler != null) {
             handler.sendEmptyMessage(2);
         }
-        glide.b();
+        f.b();
         com.apm.insight.log.a_.a aVar = e;
         if (aVar != null) {
             aVar.b();
         }
-        Iterator<com.apm.insight.log.a_.a> it = glide.values().iterator();
+        Iterator<com.apm.insight.log.a_.a> it = f.values().iterator();
         while (it.hasNext()) {
             ((com.apm.insight.log.a_.a) ZeusTransformUtils.preCheckCast(it.next(), com.apm.insight.log.a_.a.class, "com.byted.broadcast.lite")).b();
         }
@@ -180,7 +180,7 @@ public final class a {
     public static void a(int i2) {
         f744a = i2;
         int i3 = i2 - 2;
-        glide.a(i3);
+        f.a(i3);
         com.apm.insight.log.a_.a aVar = e;
         if (aVar != null) {
             aVar.b(i3);
@@ -188,11 +188,11 @@ public final class a {
     }
 
     public static HashMap<String, String> b() {
-        return glide.c();
+        return f.c();
     }
 
     public static void c() {
-        glide.a();
+        f.a();
         com.apm.insight.log.a_.a aVar = e;
         if (aVar != null) {
             aVar.a();
@@ -205,7 +205,7 @@ public final class a {
     }
 
     public static void d() {
-        glide.a();
+        f.a();
         com.apm.insight.log.a_.a aVar = e;
         if (aVar != null) {
             aVar.a();
@@ -304,7 +304,7 @@ public final class a {
     }
 
     public static b a(String str) {
-        com.apm.insight.log.a_.a aVar = (com.apm.insight.log.a_.a) ZeusTransformUtils.preCheckCast(glide.get(str), com.apm.insight.log.a_.a.class, "com.byted.broadcast.lite");
+        com.apm.insight.log.a_.a aVar = (com.apm.insight.log.a_.a) ZeusTransformUtils.preCheckCast(f.get(str), com.apm.insight.log.a_.a.class, "com.byted.broadcast.lite");
         if (aVar == null) {
             return null;
         }
@@ -329,7 +329,7 @@ public final class a {
         if (a2 == null) {
             return null;
         }
-        glide.put(str, a2);
+        f.put(str, a2);
         return new b(a2);
     }
 
@@ -444,7 +444,7 @@ public final class a {
         } else {
             str = "";
         }
-        glide.a(i2, c0046a.f748b, str, c0046a.g, c0046a.h);
+        f.a(i2, c0046a.f748b, str, c0046a.g, c0046a.h);
         c0046a.b();
     }
 }

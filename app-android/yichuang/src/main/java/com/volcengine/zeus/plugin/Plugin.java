@@ -15,13 +15,13 @@ import com.volcengine.zeus.Zeus;
 import com.volcengine.zeus.ZeusApplication;
 import com.volcengine.zeus.log.ZeusLogger;
 import com.volcengine.zeus.wrapper.PluginApplicationWrapper;
-import glide.a0.a.g;
-import glide.a0.a.h;
-import glide.a0.a.q;
-import glide.a0.a.z.e;
-import glide.a0.a.z.j;
-import glide.a0.a.z.n;
-import glide.a0.a.z.o;
+import f.a0.a.g;
+import f.a0.a.h;
+import f.a0.a.q;
+import f.a0.a.z.e;
+import f.a0.a.z.j;
+import f.a0.a.z.n;
+import f.a0.a.z.o;
 import java.io.File;
 import java.io.FileFilter;
 import java.io.FileOutputStream;
@@ -285,7 +285,7 @@ public class Plugin {
     }
 
     private int modifyResIfNeed(int i2) {
-        String a2 = glide.a0.a.z.d.a(Zeus.getAppApplication());
+        String a2 = f.a0.a.z.d.a(Zeus.getAppApplication());
         if (!TextUtils.isEmpty(a2) && TextUtils.equals(o.b().i(this.mPkgName), a2)) {
             return i2;
         }
@@ -294,7 +294,7 @@ public class Plugin {
             return 0;
         }
         ZeusLogger.d(ZeusLogger.TAG_INIT, "modifyRes by init. " + this.mPkgName + " " + i2);
-        int a3 = new glide.a0.a.w.a.c().a(new File(h.d.g(this.mPkgName, i2)), true, new StringBuilder());
+        int a3 = new f.a0.a.w.a.c().a(new File(h.d.g(this.mPkgName, i2)), true, new StringBuilder());
         if (a3 == 100 || a3 == 200) {
             return i2;
         }
@@ -324,7 +324,7 @@ public class Plugin {
     private void updateInstallStateFromMainProcess() {
         g b2;
         try {
-            if (h.e.c(Zeus.getAppApplication()) || this.mLifeCycle >= 2 || (b2 = glide.a0.a.x.a.b()) == null || !b2.a(this.mPkgName)) {
+            if (h.e.c(Zeus.getAppApplication()) || this.mLifeCycle >= 2 || (b2 = f.a0.a.x.a.b()) == null || !b2.a(this.mPkgName)) {
                 return;
             }
             updateToInstalled(b2.b(this.mPkgName));
@@ -427,7 +427,7 @@ public class Plugin {
                 ZeusLogger.i(ZeusLogger.TAG_INIT, "ZeusSpUtils setHostAbiUpdated HOST_ABI=" + string + " --> " + Zeus.getHostAbi());
                 o b5 = o.b();
                 String str4 = this.mPkgName;
-                String a2 = glide.a0.a.z.d.a(Zeus.getAppApplication());
+                String a2 = f.a0.a.z.d.a(Zeus.getAppApplication());
                 String i3 = b5.i(str4);
                 if (!TextUtils.equals(i3, a2)) {
                     SharedPreferences.Editor edit3 = b5.f76474a.edit();
@@ -457,7 +457,7 @@ public class Plugin {
         this.response = str;
     }
 
-    public boolean install(File file, glide.a0.a.m$b.e eVar) {
+    public boolean install(File file, f.a0.a.m$b.e eVar) {
         boolean z = false;
         try {
             ZeusLogger.i(ZeusLogger.TAG_INSTALL, "Plugin install from local file " + ((Object) file) + ", " + Thread.currentThread().getName());

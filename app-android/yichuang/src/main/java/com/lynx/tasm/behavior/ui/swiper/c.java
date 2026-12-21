@@ -483,16 +483,16 @@ public class c extends ViewGroup {
                 if (e()) {
                     i6 = getPaddingLeft();
                     measuredHeight = i3;
-                    i4 = glide.getMeasuredWidth() + i6;
+                    i4 = f.getMeasuredWidth() + i6;
                     i5 = i2;
                 } else {
                     int paddingTop = getPaddingTop();
                     i4 = i3;
-                    measuredHeight = glide.getMeasuredHeight() + paddingTop;
+                    measuredHeight = f.getMeasuredHeight() + paddingTop;
                     i5 = paddingTop;
                     i6 = i2;
                 }
-                glide.layout(i6, i5, i4, measuredHeight);
+                f.layout(i6, i5, i4, measuredHeight);
                 m();
                 if (q()) {
                     if (i2 > s) {

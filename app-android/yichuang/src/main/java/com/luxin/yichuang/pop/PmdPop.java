@@ -102,17 +102,17 @@ public class PmdPop extends BasePopupWindow implements SeekBar.OnSeekBarChangeLi
     public String v;
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class a implements glide.i_.a.a.a.g.d {
+    public class a implements f.i_.a.a.a.g.d {
         public a() {
         }
 
         public void onItemClick(@NonNull BaseQuickAdapter<?, ?> baseQuickAdapter, @NonNull View view, int i) {
-            if (!glide.w_.a.b.b.A()) {
+            if (!f.w_.a.b.b.A()) {
                 PmdPop.this.C0();
                 return;
             }
             if (PmdPop.this.s.isMarqueeBgAlpha()) {
-                glide.w_.a.m.b.f("请先关闭背景透明");
+                f.w_.a.m.b.f("请先关闭背景透明");
                 return;
             }
             PmdPop.this.p.a = i;
@@ -126,12 +126,12 @@ public class PmdPop extends BasePopupWindow implements SeekBar.OnSeekBarChangeLi
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class b implements glide.i_.a.a.a.g.d {
+    public class b implements f.i_.a.a.a.g.d {
         public b() {
         }
 
         public void onItemClick(@NonNull BaseQuickAdapter<?, ?> baseQuickAdapter, @NonNull View view, int i) {
-            if (!glide.w_.a.b.b.A()) {
+            if (!f.w_.a.b.b.A()) {
                 PmdPop.this.C0();
                 return;
             }
@@ -182,7 +182,7 @@ public class PmdPop extends BasePopupWindow implements SeekBar.OnSeekBarChangeLi
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class e implements glide.i_.a.a.a.g.b {
+    public class e implements f.i_.a.a.a.g.b {
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
         public class a implements View.OnClickListener {
@@ -197,11 +197,11 @@ public class PmdPop extends BasePopupWindow implements SeekBar.OnSeekBarChangeLi
             @Override // android.view.View.OnClickListener
             public void onClick(View view) {
                 if (TextUtils.isEmpty(this.a.a())) {
-                    glide.w_.a.m.b.f("模板名字不能为空");
+                    f.w_.a.m.b.f("模板名字不能为空");
                     return;
                 }
                 if (this.a.a().length() > 15) {
-                    glide.w_.a.m.b.f("模板名字不能超过15个字");
+                    f.w_.a.m.b.f("模板名字不能超过15个字");
                     return;
                 }
                 if (this.a.a().equals(((MarqueeTemplateBean) PmdPop.this.l.get(this.b)).getTemplateName())) {
@@ -209,28 +209,28 @@ public class PmdPop extends BasePopupWindow implements SeekBar.OnSeekBarChangeLi
                     return;
                 }
                 if (PmdPop.this.s0(this.a.a())) {
-                    glide.w_.a.m.b.f("该模板名称已存在");
+                    f.w_.a.m.b.f("该模板名称已存在");
                     return;
                 }
                 ((MarqueeTemplateBean) PmdPop.this.l.get(this.b)).setTemplateName(this.a.a());
                 PmdPop.this.n.notifyItemChanged(this.b);
                 this.a.dismiss();
-                glide.w_.a.m.b.f("改名成功");
-                PmdPop.this.s.setMarqueeTemplateContentJson(glide.w_.a.m.f.a(PmdPop.this.l), true);
+                f.w_.a.m.b.f("改名成功");
+                PmdPop.this.s.setMarqueeTemplateContentJson(f.w_.a.m.f.a(PmdPop.this.l), true);
                 PmdPop.this.A0();
                 PmdPop.this.u0();
             }
         }
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-        public class b implements glide.w_.a.i.b.a {
+        public class b implements f.w_.a.i.b.a {
             public final /* synthetic */ int a;
 
             public b(int i) {
                 this.a = i;
             }
 
-            @Override // glide.w_.a.i.b.a
+            @Override // f.w_.a.i.b.a
             public void affirm() {
                 boolean isSel = ((MarqueeTemplateBean) PmdPop.this.l.get(this.a)).isSel();
                 PmdPop.this.l.remove(this.a);
@@ -240,28 +240,28 @@ public class PmdPop extends BasePopupWindow implements SeekBar.OnSeekBarChangeLi
                     pmdPop.z0((MarqueeTemplateBean) pmdPop.l.get(0));
                 }
                 PmdPop.this.n.notifyDataSetChanged();
-                glide.w_.a.m.b.f("模板删除成功");
-                PmdPop.this.s.setMarqueeTemplateContentJson(glide.w_.a.m.f.a(PmdPop.this.l), true);
+                f.w_.a.m.b.f("模板删除成功");
+                PmdPop.this.s.setMarqueeTemplateContentJson(f.w_.a.m.f.a(PmdPop.this.l), true);
                 PmdPop.this.A0();
                 PmdPop.this.u0();
                 PmdPop.this.r.f();
             }
 
-            @Override // glide.w_.a.i.b.a
+            @Override // f.w_.a.i.b.a
             public void cancel() {
                 PmdPop.this.r.f();
             }
         }
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-        public class c implements glide.w_.a.i.b.a {
+        public class c implements f.w_.a.i.b.a {
             public final /* synthetic */ int a;
 
             public c(int i) {
                 this.a = i;
             }
 
-            @Override // glide.w_.a.i.b.a
+            @Override // f.w_.a.i.b.a
             public void affirm() {
                 boolean isSel = ((MarqueeTemplateBean) PmdPop.this.l.get(this.a)).isSel();
                 PmdPop.this.l.remove(this.a);
@@ -271,14 +271,14 @@ public class PmdPop extends BasePopupWindow implements SeekBar.OnSeekBarChangeLi
                     pmdPop.z0((MarqueeTemplateBean) pmdPop.l.get(0));
                 }
                 PmdPop.this.n.notifyDataSetChanged();
-                glide.w_.a.m.b.f("模板删除成功");
-                PmdPop.this.s.setMarqueeTemplateContentJson(glide.w_.a.m.f.a(PmdPop.this.l), true);
+                f.w_.a.m.b.f("模板删除成功");
+                PmdPop.this.s.setMarqueeTemplateContentJson(f.w_.a.m.f.a(PmdPop.this.l), true);
                 PmdPop.this.A0();
                 PmdPop.this.u0();
                 PmdPop.this.r.f();
             }
 
-            @Override // glide.w_.a.i.b.a
+            @Override // f.w_.a.i.b.a
             public void cancel() {
                 PmdPop.this.r.f();
             }
@@ -298,7 +298,7 @@ public class PmdPop extends BasePopupWindow implements SeekBar.OnSeekBarChangeLi
             public void onClick(View view) {
                 String a = this.a.a();
                 if (TextUtils.isEmpty(a)) {
-                    glide.w_.a.m.b.f("内容不能为空");
+                    f.w_.a.m.b.f("内容不能为空");
                     return;
                 }
                 List<String> marqueeTextList = ((MarqueeTemplateBean) PmdPop.this.l.get(this.b)).getMarqueeTextList();
@@ -306,9 +306,9 @@ public class PmdPop extends BasePopupWindow implements SeekBar.OnSeekBarChangeLi
                 RecyclerView viewByPosition = PmdPop.this.n.getViewByPosition(this.b, R.id.rv_template);
                 viewByPosition.getAdapter().notifyDataSetChanged();
                 viewByPosition.smoothScrollToPosition(marqueeTextList.size() - 1);
-                glide.w_.a.m.b.f("内容添加成功");
+                f.w_.a.m.b.f("内容添加成功");
                 this.a.dismiss();
-                PmdPop.this.s.setMarqueeTemplateContentJson(glide.w_.a.m.f.a(PmdPop.this.l), true);
+                PmdPop.this.s.setMarqueeTemplateContentJson(f.w_.a.m.f.a(PmdPop.this.l), true);
                 if (((MarqueeTemplateBean) PmdPop.this.l.get(this.b)).isSel()) {
                     PmdPop.this.A0();
                 }
@@ -319,7 +319,7 @@ public class PmdPop extends BasePopupWindow implements SeekBar.OnSeekBarChangeLi
         }
 
         public void a(@NonNull BaseQuickAdapter baseQuickAdapter, @NonNull View view, int i) {
-            if (!glide.w_.a.b.b.A()) {
+            if (!f.w_.a.b.b.A()) {
                 PmdPop.this.C0();
                 return;
             }
@@ -339,13 +339,13 @@ public class PmdPop extends BasePopupWindow implements SeekBar.OnSeekBarChangeLi
                     PmdPop pmdPop = PmdPop.this;
                     pmdPop.z0((MarqueeTemplateBean) pmdPop.l.get(i));
                     PmdPop.this.n.notifyDataSetChanged();
-                    PmdPop.this.s.setMarqueeTemplateContentJson(glide.w_.a.m.f.a(PmdPop.this.l), true);
+                    PmdPop.this.s.setMarqueeTemplateContentJson(f.w_.a.m.f.a(PmdPop.this.l), true);
                     PmdPop.this.u0();
                     PmdPop.this.A0();
                     return;
                 case R.id.tv_btn_add_content /* 2131364408 */:
                     if (((MarqueeTemplateBean) PmdPop.this.l.get(i)).getMarqueeTextList().size() >= 7) {
-                        glide.w_.a.m.b.f("一个模板最多添加7条内容");
+                        f.w_.a.m.b.f("一个模板最多添加7条内容");
                         return;
                     }
                     InputMarqueeDialog inputMarqueeDialog = new InputMarqueeDialog(PmdPop.this.k);
@@ -355,7 +355,7 @@ public class PmdPop extends BasePopupWindow implements SeekBar.OnSeekBarChangeLi
                     return;
                 case R.id.tv_btn_delete /* 2131364450 */:
                     if (PmdPop.this.l.size() <= 1) {
-                        glide.w_.a.m.b.f("请至少保留一个模板");
+                        f.w_.a.m.b.f("请至少保留一个模板");
                         return;
                     }
                     if (PmdPop.this.r == null) {
@@ -373,7 +373,7 @@ public class PmdPop extends BasePopupWindow implements SeekBar.OnSeekBarChangeLi
                     PmdPop.this.r.a0();
                     return;
                 case R.id.tv_btn_marquee_setting /* 2131364480 */:
-                    if (glide.w_.a.b.b.A()) {
+                    if (f.w_.a.b.b.A()) {
                         PmdPop.this.B0(true);
                         return;
                     } else {
@@ -402,14 +402,14 @@ public class PmdPop extends BasePopupWindow implements SeekBar.OnSeekBarChangeLi
 
         @Override // com.luxin.yichuang.adapter.MarqueeTemplateAdapter.c
         public void a() {
-            PmdPop.this.s.setMarqueeTemplateContentJson(glide.w_.a.m.f.a(PmdPop.this.l), true);
+            PmdPop.this.s.setMarqueeTemplateContentJson(f.w_.a.m.f.a(PmdPop.this.l), true);
             PmdPop.this.A0();
             PmdPop.this.u0();
         }
 
         @Override // com.luxin.yichuang.adapter.MarqueeTemplateAdapter.c
         public void b() {
-            PmdPop.this.s.setMarqueeTemplateContentJson(glide.w_.a.m.f.a(PmdPop.this.l), true);
+            PmdPop.this.s.setMarqueeTemplateContentJson(f.w_.a.m.f.a(PmdPop.this.l), true);
             PmdPop.this.A0();
         }
     }
@@ -434,7 +434,7 @@ public class PmdPop extends BasePopupWindow implements SeekBar.OnSeekBarChangeLi
                 PmdPop.this.m.setMarqueeBgColor(PmdPop.this.s.getMarqueeBgColor());
                 PmdPop.this.m.setMarqueeBgAlphaNum(PmdPop.this.s.getMarqueeBgAlphaNum());
             }
-            PmdPop.this.s.setMarqueeTemplateContentJson(glide.w_.a.m.f.a(PmdPop.this.l), true);
+            PmdPop.this.s.setMarqueeTemplateContentJson(f.w_.a.m.f.a(PmdPop.this.l), true);
             PmdPop pmdPop2 = PmdPop.this;
             pmdPop2.y0(pmdPop2.s);
             PmdPop.this.A0();
@@ -558,7 +558,7 @@ public class PmdPop extends BasePopupWindow implements SeekBar.OnSeekBarChangeLi
     }
 
     public void C0() {
-        glide.r_.a.g.e.l();
+        f.r_.a.g.e.l();
     }
 
     public void D0(String str) {
@@ -570,7 +570,7 @@ public class PmdPop extends BasePopupWindow implements SeekBar.OnSeekBarChangeLi
                 this.l.get(i).setSel(false);
             }
         }
-        this.s.setMarqueeTemplateContentJson(glide.w_.a.m.f.a(this.l), true);
+        this.s.setMarqueeTemplateContentJson(f.w_.a.m.f.a(this.l), true);
         this.n.notifyDataSetChanged();
         A0();
         u0();
@@ -589,7 +589,7 @@ public class PmdPop extends BasePopupWindow implements SeekBar.OnSeekBarChangeLi
         if (zbSettingConfig == null || (list = this.l) == null) {
             return;
         }
-        zbSettingConfig.setMarqueeTemplateContentJson(glide.w_.a.m.f.a(list), true);
+        zbSettingConfig.setMarqueeTemplateContentJson(f.w_.a.m.f.a(list), true);
     }
 
     @Override // android.widget.CompoundButton.OnCheckedChangeListener
@@ -608,7 +608,7 @@ public class PmdPop extends BasePopupWindow implements SeekBar.OnSeekBarChangeLi
             if (id != 2131364187) {
                 return;
             }
-            if (glide.w_.a.b.b.A()) {
+            if (f.w_.a.b.b.A()) {
                 this.s.setMarqueeIsOpen(z);
                 v0(this.s.isMarqueeIsOpen() ? 252 : 253);
                 A0();
@@ -627,7 +627,7 @@ public class PmdPop extends BasePopupWindow implements SeekBar.OnSeekBarChangeLi
     public void onClick(View view) {
         switch (view.getId()) {
             case R.id.ll_btn_add_marquee_template /* 2131362989 */:
-                if (!glide.w_.a.b.b.A()) {
+                if (!f.w_.a.b.b.A()) {
                     C0();
                     return;
                 }
@@ -649,9 +649,9 @@ public class PmdPop extends BasePopupWindow implements SeekBar.OnSeekBarChangeLi
                 marqueeTemplateBean.setMarqueeBgAlphaNum(this.s.getMarqueeBgAlphaNum());
                 this.l.add(marqueeTemplateBean);
                 this.n.notifyDataSetChanged();
-                glide.w_.a.m.b.f("模板添加成功!");
+                f.w_.a.m.b.f("模板添加成功!");
                 this.rvMarqueeTemplate.smoothScrollToPosition(this.l.size() - 1);
-                this.s.setMarqueeTemplateContentJson(glide.w_.a.m.f.a(this.l), true);
+                this.s.setMarqueeTemplateContentJson(f.w_.a.m.f.a(this.l), true);
                 u0();
                 return;
             case R.id.ll_marquee_init /* 2131363231 */:
@@ -664,7 +664,7 @@ public class PmdPop extends BasePopupWindow implements SeekBar.OnSeekBarChangeLi
                 f();
                 return;
             case R.id.tv_help /* 2131364870 */:
-                glide.r_.a.h.c.a(glide.r_.a.h.c.g);
+                f.r_.a.h.c.a(f.r_.a.h.c.g);
                 return;
             case R.id.tv_init /* 2131364894 */:
                 h hVar = this.t;
@@ -687,12 +687,12 @@ public class PmdPop extends BasePopupWindow implements SeekBar.OnSeekBarChangeLi
             switch (seekBar.getId()) {
                 case R.id.seek_bar_bg_alpha /* 2131364094 */:
                     if (this.s.isMarqueeBgAlpha()) {
-                        glide.w_.a.m.b.f("请先关闭背景透明");
+                        f.w_.a.m.b.f("请先关闭背景透明");
                         this.seekBarBgAlpha.setProgress(this.s.getMarqueeBgAlphaNum() - 50);
                         return;
                     }
-                    if (!glide.w_.a.b.b.A()) {
-                        glide.r_.a.g.e.l();
+                    if (!f.w_.a.b.b.A()) {
+                        f.r_.a.g.e.l();
                         this.seekBarBgAlpha.setProgress(this.s.getMarqueeBgAlphaNum() - 50);
                         return;
                     }
@@ -708,8 +708,8 @@ public class PmdPop extends BasePopupWindow implements SeekBar.OnSeekBarChangeLi
                     A0();
                     return;
                 case R.id.seek_bar_text_size /* 2131364104 */:
-                    if (!glide.w_.a.b.b.A()) {
-                        glide.r_.a.g.e.l();
+                    if (!f.w_.a.b.b.A()) {
+                        f.r_.a.g.e.l();
                         this.seekBarBgAlpha.setProgress(this.s.getMarqueeTextSizeNum() - 14);
                         return;
                     }
@@ -723,8 +723,8 @@ public class PmdPop extends BasePopupWindow implements SeekBar.OnSeekBarChangeLi
                     A0();
                     return;
                 case R.id.seek_bar_text_speed /* 2131364105 */:
-                    if (!glide.w_.a.b.b.A()) {
-                        glide.r_.a.g.e.l();
+                    if (!f.w_.a.b.b.A()) {
+                        f.r_.a.g.e.l();
                         this.seekBarBgAlpha.setProgress(this.s.getTextSpeedNum() - 30);
                         return;
                     }
@@ -790,7 +790,7 @@ public class PmdPop extends BasePopupWindow implements SeekBar.OnSeekBarChangeLi
     public void t0() {
         List list;
         String marqueeTemplateContentJson = this.s.getMarqueeTemplateContentJson();
-        if (TextUtils.isEmpty(marqueeTemplateContentJson) || (list = (List) glide.w_.a.m.f.c().fromJson(marqueeTemplateContentJson, new d(this).getType())) == null || list.size() <= 0) {
+        if (TextUtils.isEmpty(marqueeTemplateContentJson) || (list = (List) f.w_.a.m.f.c().fromJson(marqueeTemplateContentJson, new d(this).getType())) == null || list.size() <= 0) {
             return;
         }
         this.l.clear();

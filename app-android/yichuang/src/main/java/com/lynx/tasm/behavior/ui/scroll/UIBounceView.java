@@ -32,15 +32,15 @@ public class UIBounceView extends UISimpleView<com.lynx.tasm.behavior.ui.view.a>
         com.lynx.react.bridge.a aVar2 = (com.lynx.react.bridge.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.lynx.react.bridge.a.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         if (aVar2.getType() == ReadableType.String) {
             String f = aVar2.f();
-            if (glide.equals("right")) {
+            if (f.equals("right")) {
                 this.a = 0;
                 return;
             }
-            if (glide.equals("left")) {
+            if (f.equals("left")) {
                 this.a = 1;
-            } else if (glide.equals("top")) {
+            } else if (f.equals("top")) {
                 this.a = 2;
-            } else if (glide.equals("bottom")) {
+            } else if (f.equals("bottom")) {
                 this.a = 3;
             }
         }

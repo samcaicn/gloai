@@ -70,7 +70,7 @@ public class d implements com.bytedance.framwork.core.b.e.b {
             linkedList = new LinkedList(this.b);
             this.b.clear();
         }
-        if (glide.a(linkedList)) {
+        if (f.a(linkedList)) {
             return true;
         }
         try {

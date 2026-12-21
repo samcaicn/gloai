@@ -88,10 +88,10 @@ import com.six.common.net.base.BaseObjectResponse;
 import com.six.common.net.base.BaseObserver;
 import com.six.common.pop.TipPop;
 import com.six.common.view.NoDataView;
-import glide.r_.a.d.n0;
-import glide.r_.a.d.y0;
-import glide.r_.a.p.f0;
-import glide.w_.a.m.k;
+import f.r_.a.d.n0;
+import f.r_.a.d.y0;
+import f.r_.a.p.f0;
+import f.w_.a.m.k;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -116,7 +116,7 @@ public class HomePageFragment extends BaseFragment {
 
     @BindView(R.id.fl_video_title)
     public FrameLayout flVideoTitle;
-    public glide.w_.a.g.c g;
+    public f.w_.a.g.c g;
     public String h;
 
     @BindView(R.id.iv_open_guide)
@@ -252,7 +252,7 @@ public class HomePageFragment extends BaseFragment {
     public int y;
     public int z;
     public final List<BannerBean> i = new ArrayList();
-    public final List<glide.r_.a.q.u.a> j = new ArrayList();
+    public final List<f.r_.a.q.u.a> j = new ArrayList();
     public int k = -1;
     public int o = 1;
     public int p = 20;
@@ -262,12 +262,12 @@ public class HomePageFragment extends BaseFragment {
     public int A = 200;
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class a implements glide.u_.a.a.b.c.e {
+    public class a implements f.u_.a.a.b.c.e {
         public a() {
         }
 
-        @Override // glide.u_.a.a.b.c.e
-        public void c(glide.u_.a.a.b.a.f fVar) {
+        @Override // f.u_.a.a.b.c.e
+        public void c(f.u_.a.a.b.a.f fVar) {
             if (HomePageFragment.this.q) {
                 HomePageFragment.this.T0();
             }
@@ -278,16 +278,16 @@ public class HomePageFragment extends BaseFragment {
     public class a0 implements k.g {
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-        public class a implements glide.w_.a.i.b.a {
+        public class a implements f.w_.a.i.b.a {
             public a() {
             }
 
-            @Override // glide.w_.a.i.b.a
+            @Override // f.w_.a.i.b.a
             public void affirm() {
                 ((MainActivity) HomePageFragment.this.e()).z1();
             }
 
-            @Override // glide.w_.a.i.b.a
+            @Override // f.w_.a.i.b.a
             public void cancel() {
                 HomePageFragment.this.S0();
             }
@@ -296,7 +296,7 @@ public class HomePageFragment extends BaseFragment {
         public a0() {
         }
 
-        @Override // glide.w_.a.m.k.g
+        @Override // f.w_.a.m.k.g
         public void a(VersionBean versionBean) {
             if (versionBean == null) {
                 HomePageFragment.this.S0();
@@ -312,13 +312,13 @@ public class HomePageFragment extends BaseFragment {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class b implements glide.u_.a.a.b.c.g {
+    public class b implements f.u_.a.a.b.c.g {
         public b() {
         }
 
-        @Override // glide.u_.a.a.b.c.g
-        public void a(@NonNull glide.u_.a.a.b.a.f fVar) {
-            glide.w_.a.m.a.a("onRefresh");
+        @Override // f.u_.a.a.b.c.g
+        public void a(@NonNull f.u_.a.a.b.a.f fVar) {
+            f.w_.a.m.a.a("onRefresh");
             HomePageFragment.this.o = 1;
             HomePageFragment.this.n.removeAllFooterView();
             HomePageFragment.this.smartRefreshLayout.z(true);
@@ -331,11 +331,11 @@ public class HomePageFragment extends BaseFragment {
         public final /* synthetic */ ControllerService a;
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-        public class a extends glide.w_.a.g.e {
+        public class a extends f.w_.a.g.e {
             public a() {
             }
 
-            @Override // glide.w_.a.g.d
+            @Override // f.w_.a.g.d
             public void c() {
                 if (HomePageFragment.this.e() != null) {
                     Intent intent = new Intent((Context) HomePageFragment.this.e(), (Class<?>) CaptureActivity.class);
@@ -346,13 +346,13 @@ public class HomePageFragment extends BaseFragment {
         }
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-        public class b extends glide.w_.a.g.e {
+        public class b extends f.w_.a.g.e {
             public b() {
             }
 
-            @Override // glide.w_.a.g.d
+            @Override // f.w_.a.g.d
             public void c() {
-                TemplateEntity w = glide.r_.a.n.g.s.i().w();
+                TemplateEntity w = f.r_.a.n.g.s.i().w();
                 if (w != null) {
                     boolean z = w.getIsShootScene() && TextUtils.equals("魔拍专用主题", w.getTemplateName());
                     if (w.getIsShootScene() && TextUtils.equals("魔拍专用场景组", w.getTemplateName())) {
@@ -360,12 +360,12 @@ public class HomePageFragment extends BaseFragment {
                     }
                     if (z) {
                         w.setTemplateIsSel(false);
-                        glide.r_.a.n.g.s.i().H(w);
-                        List<TemplateEntity> m = glide.r_.a.n.g.s.i().m();
+                        f.r_.a.n.g.s.i().H(w);
+                        List<TemplateEntity> m = f.r_.a.n.g.s.i().m();
                         if (m.size() > 0) {
                             TemplateEntity templateEntity = m.get(0);
                             templateEntity.setTemplateIsSel(true);
-                            glide.r_.a.n.g.s.i().H(templateEntity);
+                            f.r_.a.n.g.s.i().H(templateEntity);
                         }
                     }
                 }
@@ -379,10 +379,10 @@ public class HomePageFragment extends BaseFragment {
 
         @Override // com.luxin.yichuang.pop.ControllerConnectPop.d
         public void a() {
-            if (glide.w_.a.m.c.F().booleanValue()) {
+            if (f.w_.a.m.c.F().booleanValue()) {
                 return;
             }
-            if (glide.w_.a.b.b.n()) {
+            if (f.w_.a.b.b.n()) {
                 HomePageFragment.this.g.b(new b(), "android.permission.WRITE_EXTERNAL_STORAGE", "android.permission.READ_EXTERNAL_STORAGE", "android.permission.RECORD_AUDIO", "android.permission.CAMERA");
             } else {
                 LoginActivity.i0(HomePageFragment.this.e(), 3);
@@ -392,14 +392,14 @@ public class HomePageFragment extends BaseFragment {
         @Override // com.luxin.yichuang.pop.ControllerConnectPop.d
         public void b(String str, int i) {
             if (i != 0) {
-                if (glide.w_.a.b.c.i().b(CameraActivity.class)) {
+                if (f.w_.a.b.c.i().b(CameraActivity.class)) {
                     CameraActivity.y1(HomePageFragment.this.e());
                     return;
                 }
-                glide.w_.a.m.i.m("live_ip", str);
-                CameraActivity cameraActivity = (CameraActivity) glide.w_.a.b.c.i().h(CameraActivity.class);
+                f.w_.a.m.i.m("live_ip", str);
+                CameraActivity cameraActivity = (CameraActivity) f.w_.a.b.c.i().h(CameraActivity.class);
                 if (cameraActivity == null) {
-                    CameraActivity.z1(glide.w_.a.b.c.i().j(), str);
+                    CameraActivity.z1(f.w_.a.b.c.i().j(), str);
                     return;
                 } else {
                     cameraActivity.s1();
@@ -408,12 +408,12 @@ public class HomePageFragment extends BaseFragment {
             }
             ControllerService controllerService = this.a;
             if (controllerService != null && controllerService.v() == 2 && this.a.x() == 3) {
-                glide.r_.a.p.n.W().O0();
+                f.r_.a.p.n.W().O0();
                 return;
             }
-            glide.r_.a.m.d.e().p(2);
-            glide.w_.a.m.i.m("live_ip", str);
-            glide.r_.a.m.d.e().m(HomePageFragment.this.e());
+            f.r_.a.m.d.e().p(2);
+            f.w_.a.m.i.m("live_ip", str);
+            f.r_.a.m.d.e().m(HomePageFragment.this.e());
             MyApp.q().n();
         }
 
@@ -424,7 +424,7 @@ public class HomePageFragment extends BaseFragment {
                 if (s.x() == 1) {
                     s.t();
                 } else if (s.x() == 3) {
-                    glide.w_.a.m.b.f("您已连接遥控器，请断开连接后再试。");
+                    f.w_.a.m.b.f("您已连接遥控器，请断开连接后再试。");
                     return;
                 }
             }
@@ -433,12 +433,12 @@ public class HomePageFragment extends BaseFragment {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class c implements glide.i_.a.a.a.g.b {
+    public class c implements f.i_.a.a.a.g.b {
         public c() {
         }
 
         public void a(@NonNull BaseQuickAdapter baseQuickAdapter, @NonNull View view, int i) {
-            if (!glide.w_.a.b.b.n()) {
+            if (!f.w_.a.b.b.n()) {
                 LoginActivity.i0(HomePageFragment.this.e(), 3);
                 return;
             }
@@ -456,7 +456,7 @@ public class HomePageFragment extends BaseFragment {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class c0 implements glide.w_.a.i.b.a {
+    public class c0 implements f.w_.a.i.b.a {
         public final /* synthetic */ String a;
         public final /* synthetic */ String b;
 
@@ -465,18 +465,18 @@ public class HomePageFragment extends BaseFragment {
             this.b = str2;
         }
 
-        @Override // glide.w_.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void affirm() {
             HomePageFragment.this.X0(this.a, this.b);
         }
 
-        @Override // glide.w_.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void cancel() {
         }
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class d implements glide.i_.a.a.a.g.b {
+    public class d implements f.i_.a.a.a.g.b {
         public d() {
         }
 
@@ -488,7 +488,7 @@ public class HomePageFragment extends BaseFragment {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class d0 implements glide.o_.a.a {
+    public class d0 implements f.o_.a.a {
         public final /* synthetic */ String a;
         public final /* synthetic */ String b;
 
@@ -497,20 +497,20 @@ public class HomePageFragment extends BaseFragment {
             this.b = str2;
         }
 
-        @Override // glide.o_.a.a
+        @Override // f.o_.a.a
         public void a(List<String> list, boolean z) {
-            glide.w_.a.m.a.c("never:" + z);
-            glide.w_.a.m.b.f("请先开启悬浮窗权限");
+            f.w_.a.m.a.c("never:" + z);
+            f.w_.a.m.b.f("请先开启悬浮窗权限");
             if (z) {
-                glide.o_.a.e.e(HomePageFragment.this.e(), list);
+                f.o_.a.e.e(HomePageFragment.this.e(), list);
             }
         }
 
-        @Override // glide.o_.a.a
+        @Override // f.o_.a.a
         public void b(List<String> list, boolean z) {
             if (z) {
-                glide.r_.a.p.r.s().P();
-                glide.r_.a.p.p.m().v(Integer.parseInt(this.a), Integer.parseInt(this.b));
+                f.r_.a.p.r.s().P();
+                f.r_.a.p.p.m().v(Integer.parseInt(this.a), Integer.parseInt(this.b));
             }
         }
     }
@@ -639,12 +639,12 @@ public class HomePageFragment extends BaseFragment {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class f0 implements glide.i_.a.a.a.g.d {
+    public class f0 implements f.i_.a.a.a.g.d {
         public f0() {
         }
 
         public void onItemClick(@NonNull BaseQuickAdapter<?, ?> baseQuickAdapter, @NonNull View view, int i) {
-            if (!glide.w_.a.b.b.n()) {
+            if (!f.w_.a.b.b.n()) {
                 LoginActivity.i0(HomePageFragment.this.e(), 3);
             } else if (i == 0) {
                 MyFragmentActivity.H(HomePageFragment.this.e(), 7);
@@ -708,12 +708,12 @@ public class HomePageFragment extends BaseFragment {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class g0 implements glide.i_.a.a.a.g.d {
+    public class g0 implements f.i_.a.a.a.g.d {
         public g0() {
         }
 
         public void onItemClick(@NonNull BaseQuickAdapter<?, ?> baseQuickAdapter, @NonNull View view, int i) {
-            if (glide.w_.a.b.b.n()) {
+            if (f.w_.a.b.b.n()) {
                 UseCjDetailsActivity.e0(HomePageFragment.this.e(), ((UseCjBean) HomePageFragment.this.l.getItem(i)).getId());
             } else {
                 LoginActivity.i0(HomePageFragment.this.e(), 3);
@@ -782,10 +782,10 @@ public class HomePageFragment extends BaseFragment {
         @Override // com.luxin.yichuang.view.imgvideobanner.MyImgVideoBannerView.d
         public void a(int i) {
             BannerBean bannerBean;
-            if (glide.w_.a.b.b.m()) {
+            if (f.w_.a.b.b.m()) {
                 return;
             }
-            glide.w_.a.m.a.c("position" + i);
+            f.w_.a.m.a.c("position" + i);
             if (HomePageFragment.this.i.size() > 0 && (bannerBean = (BannerBean) HomePageFragment.this.i.get(i)) != null) {
                 switch (bannerBean.getTo_type()) {
                     case 1:
@@ -796,7 +796,7 @@ public class HomePageFragment extends BaseFragment {
                         }
                         return;
                     case 2:
-                        if (glide.w_.a.b.b.n()) {
+                        if (f.w_.a.b.b.n()) {
                             VipActivity.W0(HomePageFragment.this.e());
                             return;
                         } else {
@@ -807,7 +807,7 @@ public class HomePageFragment extends BaseFragment {
                     default:
                         return;
                     case 4:
-                        if (glide.w_.a.b.b.n()) {
+                        if (f.w_.a.b.b.n()) {
                             WebViewActivity.d0(HomePageFragment.this.e(), "推广赚钱中心", "http://go.ycxj.top/yc/h5/index.html#/pages/index/index", true);
                             return;
                         } else {
@@ -903,9 +903,9 @@ public class HomePageFragment extends BaseFragment {
             HomePageFragment.this.mAppBarLayout.setScrBl(f2);
             HomePageFragment.this.mAppBarLayout.setVerticalOffset(abs);
             HomePageFragment.this.mAppBarLayout.setAllVerticalOffset(totalScrollRange);
-            glide.w_.a.m.a.b("aaat", "bl:" + f2);
-            glide.w_.a.m.a.b("aaat", "Offset:" + abs);
-            glide.w_.a.m.a.b("aaat", "allOffset:" + totalScrollRange);
+            f.w_.a.m.a.b("aaat", "bl:" + f2);
+            f.w_.a.m.a.b("aaat", "Offset:" + abs);
+            f.w_.a.m.a.b("aaat", "allOffset:" + totalScrollRange);
             double d = (double) f2;
             if (d == 1.0d) {
                 HomePageFragment.this.viewTgTitleBg.setVisibility(0);
@@ -974,12 +974,12 @@ public class HomePageFragment extends BaseFragment {
                 StringBuilder sb = new StringBuilder();
                 sb.append("response.getData().size():");
                 sb.append(baseObjectResponse.getData().size());
-                glide.w_.a.m.a.b("aaat", sb.toString());
+                f.w_.a.m.a.b("aaat", sb.toString());
                 HomePageFragment.this.r = true;
                 HomePageFragment.this.Q0();
             }
             HomePageFragment.this.K0();
-            glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).E().f(HomePageFragment.this.b()), new a());
+            f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).E().f(HomePageFragment.this.b()), new a());
         }
 
         @Override // com.six.common.net.base.BaseObserver
@@ -994,11 +994,11 @@ public class HomePageFragment extends BaseFragment {
 
         @Override // com.luxin.yichuang.view.MyAppBarLayout.a
         public void a(boolean z) {
-            glide.w_.a.m.a.b("aaau", "isOpen:" + z);
+            f.w_.a.m.a.b("aaau", "isOpen:" + z);
             if (HomePageFragment.this.rvVideo.getVisibility() == 0) {
-                if (HomePageFragment.this.llZdTop.getHeight() != HomePageFragment.this.llHomePage.getHeight() - glide.w_.a.m.c.i(12.0f)) {
-                    HomePageFragment.this.llZdTop.getLayoutParams().height = HomePageFragment.this.llHomePage.getHeight() - glide.w_.a.m.c.i(12.0f);
-                    glide.w_.a.m.a.b("aaat", "lHomePage.getHeight():" + HomePageFragment.this.llHomePage.getHeight());
+                if (HomePageFragment.this.llZdTop.getHeight() != HomePageFragment.this.llHomePage.getHeight() - f.w_.a.m.c.i(12.0f)) {
+                    HomePageFragment.this.llZdTop.getLayoutParams().height = HomePageFragment.this.llHomePage.getHeight() - f.w_.a.m.c.i(12.0f);
+                    f.w_.a.m.a.b("aaat", "lHomePage.getHeight():" + HomePageFragment.this.llHomePage.getHeight());
                     HomePageFragment.this.llZdTop.requestLayout();
                 }
             } else {
@@ -1030,12 +1030,12 @@ public class HomePageFragment extends BaseFragment {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class k implements glide.i_.a.a.a.g.d {
+    public class k implements f.i_.a.a.a.g.d {
         public k() {
         }
 
         public void onItemClick(@NonNull BaseQuickAdapter<?, ?> baseQuickAdapter, @NonNull View view, int i) {
-            if (!glide.w_.a.b.b.n()) {
+            if (!f.w_.a.b.b.n()) {
                 LoginActivity.i0(HomePageFragment.this.e(), 3);
                 return;
             }
@@ -1070,8 +1070,8 @@ public class HomePageFragment extends BaseFragment {
 
         @Override // com.six.common.net.base.BaseObserver
         public void d(String str, BaseObjectResponse<DaiLiShanInfo> baseObjectResponse) {
-            glide.w_.a.m.a.b("aaac", "请求完成_时间：" + (System.currentTimeMillis() - this.d));
-            glide.r_.a.n.d.t = baseObjectResponse.getData().getId() == 2;
+            f.w_.a.m.a.b("aaac", "请求完成_时间：" + (System.currentTimeMillis() - this.d));
+            f.r_.a.n.d.t = baseObjectResponse.getData().getId() == 2;
             HomePageFragment homePageFragment = HomePageFragment.this;
             if (homePageFragment.tvAllVideo == null) {
                 return;
@@ -1103,11 +1103,11 @@ public class HomePageFragment extends BaseFragment {
                 return;
             }
             if (recyclerView.getVisibility() == 0) {
-                HomePageFragment.this.llZdTop.getLayoutParams().height = HomePageFragment.this.llHomePage.getHeight() - glide.w_.a.m.c.i(12.0f);
+                HomePageFragment.this.llZdTop.getLayoutParams().height = HomePageFragment.this.llHomePage.getHeight() - f.w_.a.m.c.i(12.0f);
             } else {
                 HomePageFragment.this.llZdTop.getLayoutParams().height = HomePageFragment.this.llHomePage.getHeight();
             }
-            glide.w_.a.m.a.b("aaat", "lHomePage.getHeight():" + HomePageFragment.this.llHomePage.getHeight());
+            f.w_.a.m.a.b("aaat", "lHomePage.getHeight():" + HomePageFragment.this.llHomePage.getHeight());
             HomePageFragment.this.llTg.setVisibility(0);
         }
     }
@@ -1216,7 +1216,7 @@ public class HomePageFragment extends BaseFragment {
 
         @Override // com.six.common.net.base.BaseObserver
         public void a(int i, String str) {
-            glide.w_.a.m.a.c("getBannerData:" + str);
+            f.w_.a.m.a.c("getBannerData:" + str);
         }
 
         @Override // com.six.common.net.base.BaseObserver
@@ -1229,7 +1229,7 @@ public class HomePageFragment extends BaseFragment {
             if (HomePageFragment.this.i.size() > 0) {
                 HomePageFragment.this.j.clear();
                 for (BannerBean bannerBean : HomePageFragment.this.i) {
-                    HomePageFragment.this.j.add(new glide.r_.a.q.u.a(bannerBean.getUrl(), "", bannerBean.getType(), bannerBean.getTime(), System.currentTimeMillis(), -1L));
+                    HomePageFragment.this.j.add(new f.r_.a.q.u.a(bannerBean.getUrl(), "", bannerBean.getType(), bannerBean.getTime(), System.currentTimeMillis(), -1L));
                 }
                 HomePageFragment homePageFragment = HomePageFragment.this;
                 homePageFragment.banner.setData(homePageFragment.j);
@@ -1258,7 +1258,7 @@ public class HomePageFragment extends BaseFragment {
                 return;
             }
             String value123 = baseObjectResponse.getData().getValue123();
-            glide.w_.a.m.a.b("getConfigNew", "是否开启_投稿推荐：" + value123);
+            f.w_.a.m.a.b("getConfigNew", "是否开启_投稿推荐：" + value123);
             HomePageFragment.this.U0(TextUtils.equals("1", value123));
         }
 
@@ -1284,8 +1284,8 @@ public class HomePageFragment extends BaseFragment {
                 return;
             }
             String value123 = baseObjectResponse.getData().getValue123();
-            glide.w_.a.m.a.b("getConfigNew", "审核账号_内容：" + value123);
-            if (glide.w_.a.b.b.n() && !TextUtils.isEmpty(value123) && value123.contains(glide.w_.a.b.b.g())) {
+            f.w_.a.m.a.b("getConfigNew", "审核账号_内容：" + value123);
+            if (f.w_.a.b.b.n() && !TextUtils.isEmpty(value123) && value123.contains(f.w_.a.b.b.g())) {
                 MainActivity.S = true;
                 HomePageFragment.this.tvPsp.setText("投稿审核");
             }
@@ -1315,7 +1315,7 @@ public class HomePageFragment extends BaseFragment {
             @Override // com.six.common.net.base.BaseObserver
             public void d(String str, BaseObjectResponse<String> baseObjectResponse) {
                 String data = baseObjectResponse.getData();
-                glide.w_.a.m.a.b("aaae", "消息文案：" + data);
+                f.w_.a.m.a.b("aaae", "消息文案：" + data);
                 View view = HomePageFragment.this.viewNoticeRed;
                 if (view == null) {
                     return;
@@ -1364,7 +1364,7 @@ public class HomePageFragment extends BaseFragment {
         @Override // com.six.common.net.base.BaseObserver
         public void d(String str, BaseObjectResponse<PtVipBean> baseObjectResponse) {
             String value123 = baseObjectResponse.getData().getValue123();
-            glide.w_.a.m.a.b("getConfigNew", "消息是否打开_内容：" + value123);
+            f.w_.a.m.a.b("getConfigNew", "消息是否打开_内容：" + value123);
             if (TextUtils.isEmpty(value123)) {
                 HomePageFragment.this.K0();
                 return;
@@ -1377,7 +1377,7 @@ public class HomePageFragment extends BaseFragment {
             if (split.length >= 2) {
                 HomePageFragment.this.h = split[1];
             }
-            glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).b2().f(HomePageFragment.this.b()), new a());
+            f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).b2().f(HomePageFragment.this.b()), new a());
         }
 
         @Override // com.six.common.net.base.BaseObserver
@@ -1397,10 +1397,10 @@ public class HomePageFragment extends BaseFragment {
         @Override // com.six.common.net.base.BaseObserver
         public void d(String str, BaseObjectResponse<ThemeBgNumBean> baseObjectResponse) {
             try {
-                glide.w_.a.b.b.j = Integer.parseInt(baseObjectResponse.getData().getTopic());
-                glide.w_.a.b.b.k = Integer.parseInt(baseObjectResponse.getData().getBeijing());
-                glide.w_.a.m.a.b("aaae", "场景组限制：" + glide.w_.a.b.b.j);
-                glide.w_.a.m.a.b("aaae", "背景限制：" + glide.w_.a.b.b.k);
+                f.w_.a.b.b.j = Integer.parseInt(baseObjectResponse.getData().getTopic());
+                f.w_.a.b.b.k = Integer.parseInt(baseObjectResponse.getData().getBeijing());
+                f.w_.a.m.a.b("aaae", "场景组限制：" + f.w_.a.b.b.j);
+                f.w_.a.m.a.b("aaae", "背景限制：" + f.w_.a.b.b.k);
             } catch (Exception e) {
                 e.printStackTrace();
             }
@@ -1418,7 +1418,7 @@ public class HomePageFragment extends BaseFragment {
 
         @Override // com.six.common.net.base.BaseObserver
         public void a(int i, String str) {
-            glide.w_.a.m.a.c("onError：" + str);
+            f.w_.a.m.a.c("onError：" + str);
         }
 
         @Override // com.six.common.net.base.BaseObserver
@@ -1441,7 +1441,7 @@ public class HomePageFragment extends BaseFragment {
 
         @Override // com.luxin.yichuang.adapter.HomeVideoAdapter.a
         public void a() {
-            if (glide.w_.a.b.b.n()) {
+            if (f.w_.a.b.b.n()) {
                 HomeVideoAllActivity.L(HomePageFragment.this.e(), HomePageFragment.this.tvVideoTitle.getText().toString());
             } else {
                 LoginActivity.i0(HomePageFragment.this.e(), 3);
@@ -1450,7 +1450,7 @@ public class HomePageFragment extends BaseFragment {
 
         @Override // com.luxin.yichuang.adapter.HomeVideoAdapter.a
         public void onItemClick(int i) {
-            if (!glide.w_.a.b.b.n()) {
+            if (!f.w_.a.b.b.n()) {
                 LoginActivity.i0(HomePageFragment.this.e(), 3);
                 return;
             }
@@ -1466,49 +1466,49 @@ public class HomePageFragment extends BaseFragment {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class w implements glide.w_.a.i.b.a {
+    public class w implements f.w_.a.i.b.a {
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
         public class a implements f0.d {
             public a(w wVar) {
             }
 
-            @Override // glide.r_.a.p.f0.d
+            @Override // f.r_.a.p.f0.d
             public void a() {
-                glide.r_.a.p.o.s().I();
+                f.r_.a.p.o.s().I();
             }
         }
 
         public w() {
         }
 
-        @Override // glide.w_.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void affirm() {
         }
 
-        @Override // glide.w_.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void cancel() {
-            if (glide.r_.a.p.o.s().x()) {
+            if (f.r_.a.p.o.s().x()) {
                 return;
             }
-            glide.r_.a.p.f0 c = glide.r_.a.p.f0.c();
+            f.r_.a.p.f0 c = f.r_.a.p.f0.c();
             c.e(new a(this));
             c.h(HomePageFragment.this.e());
         }
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class x implements glide.w_.a.i.b.a {
+    public class x implements f.w_.a.i.b.a {
         public x() {
         }
 
-        @Override // glide.w_.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void affirm() {
             HomePageFragment.this.ivOpenGuide.setVisibility(8);
-            glide.r_.a.r.a.a().g();
+            f.r_.a.r.a.a().g();
         }
 
-        @Override // glide.w_.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void cancel() {
         }
     }
@@ -1521,15 +1521,15 @@ public class HomePageFragment extends BaseFragment {
 
             /* renamed from: com.luxin.yichuang.ui.fragment.HomePageFragment$y$a$a, reason: collision with other inner class name */
             /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-            public class C0099a implements glide.w_.a.i.b.a {
+            public class C0099a implements f.w_.a.i.b.a {
                 public C0099a(a aVar) {
                 }
 
-                @Override // glide.w_.a.i.b.a
+                @Override // f.w_.a.i.b.a
                 public void affirm() {
                 }
 
-                @Override // glide.w_.a.i.b.a
+                @Override // f.w_.a.i.b.a
                 public void cancel() {
                 }
             }
@@ -1539,14 +1539,14 @@ public class HomePageFragment extends BaseFragment {
 
             @Override // com.six.common.net.base.BaseObserver
             public void a(int i, String str) {
-                glide.w_.a.m.b.f(str);
+                f.w_.a.m.b.f(str);
             }
 
             @Override // com.six.common.net.base.BaseObserver
             public void d(String str, BaseObjectResponse<InvitationInfoBean> baseObjectResponse) {
                 InvitationInfoBean data = baseObjectResponse.getData();
                 if (data == null) {
-                    glide.w_.a.m.b.f("查看失败");
+                    f.w_.a.m.b.f("查看失败");
                     return;
                 }
                 TipPop tipPop = new TipPop(HomePageFragment.this.e());
@@ -1574,7 +1574,7 @@ public class HomePageFragment extends BaseFragment {
         @Override // com.six.common.net.base.BaseObserver
         public void d(String str, BaseObjectResponse<PtVipBean> baseObjectResponse) {
             String value123 = baseObjectResponse.getData().getValue123();
-            glide.w_.a.m.a.b("getConfigNew", "我的团队长是否跳转H5_内容：" + value123);
+            f.w_.a.m.a.b("getConfigNew", "我的团队长是否跳转H5_内容：" + value123);
             boolean z = false;
             if (!TextUtils.isEmpty(value123)) {
                 String[] split = value123.split(",");
@@ -1589,7 +1589,7 @@ public class HomePageFragment extends BaseFragment {
             if (z) {
                 return;
             }
-            glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.w_.a.f.e_.a().b(glide.r_.a.h.d.a_.class)).k1().f(HomePageFragment.this.b()), new a());
+            f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.w_.a.f.e_.a().b(f.r_.a.h.d.a_.class)).k1().f(HomePageFragment.this.b()), new a());
         }
 
         @Override // com.six.common.net.base.BaseObserver
@@ -1601,16 +1601,16 @@ public class HomePageFragment extends BaseFragment {
     public class z implements InvitationCodeFillPop.c {
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-        public class a implements glide.w_.a.i.b.a {
+        public class a implements f.w_.a.i.b.a {
             public a(z zVar) {
             }
 
-            @Override // glide.w_.a.i.b.a
+            @Override // f.w_.a.i.b.a
             public void affirm() {
-                q.a.a.c.c().l(new glide.w_.a.d.e(1));
+                q.a.a.c.c().l(new f.w_.a.d.e(1));
             }
 
-            @Override // glide.w_.a.i.b.a
+            @Override // f.w_.a.i.b.a
             public void cancel() {
             }
         }
@@ -1622,7 +1622,7 @@ public class HomePageFragment extends BaseFragment {
         public void a(InvitationInfoBean invitationInfoBean) {
             if (TextUtils.isEmpty(invitationInfoBean.getStr())) {
                 new YqPtVipTipPop(HomePageFragment.this.e()).a0();
-                q.a.a.c.c().l(new glide.w_.a.d.e(1));
+                q.a.a.c.c().l(new f.w_.a.d.e(1));
                 return;
             }
             TipPop tipPop = new TipPop(HomePageFragment.this.e());
@@ -1654,7 +1654,7 @@ public class HomePageFragment extends BaseFragment {
         TgScRequest tgScRequest = new TgScRequest();
         tgScRequest.setPageNum(this.o);
         tgScRequest.setPageSize(this.p);
-        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).k0(tgScRequest).f(b()), new h());
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).k0(tgScRequest).f(b()), new h());
     }
 
     public final void G0() {
@@ -1662,14 +1662,14 @@ public class HomePageFragment extends BaseFragment {
         tgScRequest.setPageNum(this.o);
         tgScRequest.setPageSize(this.p);
         tgScRequest.setType(1);
-        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).C1(tgScRequest).f(b()), new i());
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).C1(tgScRequest).f(b()), new i());
     }
 
     public final void H0() {
         TgScRequest tgScRequest = new TgScRequest();
         tgScRequest.setPageNum(this.o);
         tgScRequest.setPageSize(this.p);
-        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).v0(tgScRequest).f(b()), new g());
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).v0(tgScRequest).f(b()), new g());
     }
 
     public void I0() {
@@ -1683,8 +1683,8 @@ public class HomePageFragment extends BaseFragment {
             TgHomeBean next = it.next();
             if (next.getTgScMainBeanList() == null) {
                 z2 = false;
-                glide.w_.a.m.a.b("aatt", "gHomeBean.getTgScMainBeanList() == null_getTgTypeName:" + next.getTgTypeName());
-                glide.w_.a.m.a.b("aatt", "gHomeBean.getTgScMainBeanList() == null_getTgType:" + next.getTgType());
+                f.w_.a.m.a.b("aatt", "gHomeBean.getTgScMainBeanList() == null_getTgTypeName:" + next.getTgTypeName());
+                f.w_.a.m.a.b("aatt", "gHomeBean.getTgScMainBeanList() == null_getTgType:" + next.getTgType());
                 break;
             }
         }
@@ -1695,10 +1695,10 @@ public class HomePageFragment extends BaseFragment {
     }
 
     public final void J0() {
-        if (glide.w_.a.m.i.a("close_sy_tc_banner")) {
+        if (f.w_.a.m.i.a("close_sy_tc_banner")) {
             return;
         }
-        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).I2().f(b()), new p());
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).I2().f(b()), new p());
     }
 
     public final synchronized void K0() {
@@ -1714,16 +1714,16 @@ public class HomePageFragment extends BaseFragment {
     }
 
     public final void L0() {
-        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).H1().f(b()), new j());
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).H1().f(b()), new j());
     }
 
     public final void M0() {
-        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.w_.a.f.e_.a().b(glide.r_.a.h.d.a_.class)).W1(), new u(this));
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.w_.a.f.e_.a().b(f.r_.a.h.d.a_.class)).W1(), new u(this));
     }
 
     public final void N0() {
         this.llUseCj.setVisibility(8);
-        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).S1().f(b()), new n());
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).S1().f(b()), new n());
     }
 
     public void O0(String str, String str2) {
@@ -1749,12 +1749,12 @@ public class HomePageFragment extends BaseFragment {
     }
 
     public synchronized void Q0() {
-        if (glide.w_.a.b.b.n()) {
+        if (f.w_.a.b.b.n()) {
             if (this.r) {
                 if (MainActivity.V) {
                     if (MainActivity.W) {
                         if (!MainActivity.U) {
-                            glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).l2().f(a()), new m());
+                            f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).l2().f(a()), new m());
                         }
                     }
                 }
@@ -1763,11 +1763,11 @@ public class HomePageFragment extends BaseFragment {
     }
 
     public final void S0() {
-        if (!glide.w_.a.m.c.L(e())) {
-            glide.w_.a.m.b.g("请先连接WIFI");
+        if (!f.w_.a.m.c.L(e())) {
+            f.w_.a.m.b.g("请先连接WIFI");
             return;
         }
-        ControllerService g2 = glide.r_.a.m.d.e().g();
+        ControllerService g2 = f.r_.a.m.d.e().g();
         ControllerConnectPop controllerConnectPop = new ControllerConnectPop(e());
         controllerConnectPop.j0(new b0(g2));
         controllerConnectPop.a0();
@@ -1778,7 +1778,7 @@ public class HomePageFragment extends BaseFragment {
         TgScRequest tgScRequest = new TgScRequest();
         tgScRequest.setPageNum(this.o);
         tgScRequest.setPageSize(this.p);
-        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).h0(tgScRequest).f(b()), new e());
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).h0(tgScRequest).f(b()), new e());
     }
 
     public final void U0(boolean z2) {
@@ -1786,13 +1786,13 @@ public class HomePageFragment extends BaseFragment {
         TgScRequest tgScRequest = new TgScRequest();
         tgScRequest.setPageNum(this.o);
         tgScRequest.setPageSize(this.p);
-        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).h0(tgScRequest).f(b()), new f(z2));
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).h0(tgScRequest).f(b()), new f(z2));
     }
 
     public void V0() {
         CommonRequest commonRequest = new CommonRequest();
-        commonRequest.setVipType2(glide.w_.a.b.b.j().getVipType2());
-        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).a0(commonRequest), new t(this));
+        commonRequest.setVipType2(f.w_.a.b.b.j().getVipType2());
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).a0(commonRequest), new t(this));
     }
 
     public final void W0(int i2) {
@@ -1814,7 +1814,7 @@ public class HomePageFragment extends BaseFragment {
     }
 
     public final void X0(String str, String str2) {
-        glide.o_.a.e g2 = glide.o_.a.e.g(e());
+        f.o_.a.e g2 = f.o_.a.e.g(e());
         e();
         g2.c("android.permission.SYSTEM_ALERT_WINDOW");
         g2.d(new d0(str, str2));
@@ -1835,12 +1835,12 @@ public class HomePageFragment extends BaseFragment {
         this.llVideoAndHelp.setVisibility(8);
         PtVipBean ptVipBean = new PtVipBean();
         ptVipBean.setKey123("shouye_jiaocheng");
-        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).h1(ptVipBean).f(a()), new o(false));
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).h1(ptVipBean).f(a()), new o(false));
     }
 
     @Override // com.six.common.base.BaseFragment
     public void h(View view) {
-        this.llGn.getLayoutParams().width = glide.w_.a.m.c.y() + glide.w_.a.m.c.i(30.0f);
+        this.llGn.getLayoutParams().width = f.w_.a.m.c.y() + f.w_.a.m.c.i(30.0f);
         W0(0);
         this.llNotice.setVisibility(8);
         this.myHorizontalScrollView.setCoordinatorLayout(this.coordinatorLayout);
@@ -1871,7 +1871,7 @@ public class HomePageFragment extends BaseFragment {
         this.g = mainActivity.S0();
         this.tvZbYyRed.setVisibility(8);
         this.tvZbYyRed2.setVisibility(8);
-        this.j.add(new glide.r_.a.q.u.a(Integer.valueOf(R.drawable.img_home_page_top), "", 1, 3000L));
+        this.j.add(new f.r_.a.q.u.a(Integer.valueOf(R.drawable.img_home_page_top), "", 1, 3000L));
         this.banner.setShowPlaceholder(true);
         this.banner.setBannerItemClickListener(new h0(mainActivity));
         this.banner.setData(this.j);
@@ -1882,19 +1882,19 @@ public class HomePageFragment extends BaseFragment {
         this.mAppBarLayout.setLinearLayout(this.llHomePage);
         this.mAppBarLayout.addOnOffsetChangedListener(new i0());
         this.mAppBarLayout.setOnOpenOrCloseCallback(new j0());
-        if (glide.w_.a.b.b.m()) {
-            glide.w_.a.b.b.C();
+        if (f.w_.a.b.b.m()) {
+            f.w_.a.b.b.C();
         }
         this.llZbPx.setVisibility(0);
         this.llZbPx2.setVisibility(0);
         long currentTimeMillis = System.currentTimeMillis();
-        glide.w_.a.m.a.b("aaac", "开始请求：");
-        glide.r_.a.n.d.t = false;
+        f.w_.a.m.a.b("aaac", "开始请求：");
+        f.r_.a.n.d.t = false;
         this.tvPxBtnTxt.setText("培训预约");
         this.tvPxBtnTxt2.setText("培训预约");
-        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).f(), new k0(currentTimeMillis));
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).f(), new k0(currentTimeMillis));
         BallPulseFooter ballPulseFooter = new BallPulseFooter(e());
-        ballPulseFooter.t(glide.u_.a.a.b.b.b.e);
+        ballPulseFooter.t(f.u_.a.a.b.b.b.e);
         ballPulseFooter.s(getResources().getColor(R.color.bg_DDF0FF));
         ballPulseFooter.r(getResources().getColor(R.color.bg_DDF0FF));
         ballPulseFooter.setBackgroundResource(R.color.bg_F8FCFF);
@@ -1942,30 +1942,30 @@ public class HomePageFragment extends BaseFragment {
 
     public void onActivityResult(int i2, int i3, @Nullable Intent intent) {
         super.onActivityResult(i2, i3, intent);
-        glide.w_.a.m.a.c("onActivityResult0");
+        f.w_.a.m.a.c("onActivityResult0");
         if (i2 != this.A || intent == null) {
             return;
         }
         String string = intent.getExtras().getString("qr_scan_result");
         if (string.contains("易创相机遥控器")) {
-            glide.r_.a.i.a.g = 2;
+            f.r_.a.i.a.g = 2;
         } else if (string.contains("易创相机控制器")) {
-            glide.r_.a.i.a.g = 1;
+            f.r_.a.i.a.g = 1;
         }
         if (string.contains("djw")) {
             String[] split = string.split(";");
             if (split[1].contains("Ip")) {
                 String substring = split[1].substring(split[1].indexOf(":") + 1, split[1].length());
-                glide.w_.a.m.i.m("live_ip", substring);
+                f.w_.a.m.i.m("live_ip", substring);
                 CameraActivity.z1(e(), substring);
                 return;
             }
             return;
         }
         if (!string.contains("Ip")) {
-            ControllerService g2 = glide.r_.a.m.d.e().g();
+            ControllerService g2 = f.r_.a.m.d.e().g();
             if (g2 != null && g2.v() == 2 && g2.x() == 3) {
-                glide.w_.a.m.b.f("您已连接遥控器");
+                f.w_.a.m.b.f("您已连接遥控器");
                 return;
             }
             String[] split2 = string.split(";");
@@ -1973,18 +1973,18 @@ public class HomePageFragment extends BaseFragment {
                 String substring2 = split2[0].substring(split2[0].indexOf(":") + 1, split2[0].length());
                 String substring3 = split2[1].substring(split2[1].indexOf(":") + 1, split2[1].length());
                 String substring4 = split2[2].substring(split2[2].indexOf(":") + 1, split2[2].length());
-                glide.w_.a.b.b.J(substring2);
+                f.w_.a.b.b.J(substring2);
                 O0(substring3, substring4);
                 return;
             }
             return;
         }
-        if (glide.r_.a.p.r.s().C()) {
-            glide.r_.a.p.r.s().I();
+        if (f.r_.a.p.r.s().C()) {
+            f.r_.a.p.r.s().I();
         }
-        ControllerService g3 = glide.r_.a.m.d.e().g();
+        ControllerService g3 = f.r_.a.m.d.e().g();
         if (g3 != null && g3.v() == 2 && g3.x() == 3) {
-            glide.w_.a.m.b.f("您已连接遥控器提词");
+            f.w_.a.m.b.f("您已连接遥控器提词");
             return;
         }
         String[] split3 = string.split(";");
@@ -1992,12 +1992,12 @@ public class HomePageFragment extends BaseFragment {
             String substring5 = split3[0].substring(split3[0].indexOf(":") + 1, split3[0].length());
             String substring6 = split3[2].substring(split3[2].indexOf(":") + 1, split3[2].length());
             String substring7 = split3[3].substring(split3[3].indexOf(":") + 1, split3[3].length());
-            glide.w_.a.b.b.J(substring5);
-            glide.r_.a.p.p.m().v(Integer.parseInt(substring6), Integer.parseInt(substring7));
+            f.w_.a.b.b.J(substring5);
+            f.r_.a.p.p.m().v(Integer.parseInt(substring6), Integer.parseInt(substring7));
         }
         if (split3[1].contains("Ip")) {
-            glide.w_.a.m.i.m("live_ip", split3[1].substring(split3[1].indexOf(":") + 1, split3[1].length()));
-            glide.r_.a.m.d e2 = glide.r_.a.m.d.e();
+            f.w_.a.m.i.m("live_ip", split3[1].substring(split3[1].indexOf(":") + 1, split3[1].length()));
+            f.r_.a.m.d e2 = f.r_.a.m.d.e();
             e2.m((MyActivity) e());
             e2.p(2);
             e2.o(false);
@@ -2011,7 +2011,7 @@ public class HomePageFragment extends BaseFragment {
     @Override // com.six.common.base.BaseFragment, com.trello.rxlifecycle2.components.support.RxFragment
     public void onDestroy() {
         super.onDestroy();
-        glide.w_.a.m.a.b("aaat", "HomePageFragment2_onDestroy");
+        f.w_.a.m.a.b("aaat", "HomePageFragment2_onDestroy");
     }
 
     @Override // com.trello.rxlifecycle2.components.support.RxFragment
@@ -2021,19 +2021,19 @@ public class HomePageFragment extends BaseFragment {
         if (!this.x) {
             PtVipBean ptVipBean = new PtVipBean();
             ptVipBean.setKey123("tougao_tuijian_show");
-            glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).h1(ptVipBean).f(a()), new q(false));
+            f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).h1(ptVipBean).f(a()), new q(false));
         }
-        if (!TextUtils.isEmpty(glide.w_.a.b.b.j().getUpUserId())) {
+        if (!TextUtils.isEmpty(f.w_.a.b.b.j().getUpUserId())) {
             this.tvZbpxTitle.setText("我的老师");
         }
         this.ivOpenGuide.setVisibility(8);
-        if (glide.r_.a.r.a.a().b()) {
+        if (f.r_.a.r.a.a().b()) {
             this.ivOpenGuide.setVisibility(0);
         }
         int i2 = this.z + 1;
         this.z = i2;
         if (i2 > 1) {
-            glide.w_.a.m.a.b("aaat", "首页onResumeCunt:" + this.z);
+            f.w_.a.m.a.b("aaat", "首页onResumeCunt:" + this.z);
             MainActivity mainActivity = (MainActivity) e();
             if (mainActivity != null) {
                 mainActivity.Z0();
@@ -2043,16 +2043,16 @@ public class HomePageFragment extends BaseFragment {
         MainActivity.S = false;
         PtVipBean ptVipBean2 = new PtVipBean();
         ptVipBean2.setKey123("shenhe_account");
-        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).h1(ptVipBean2).f(a()), new r(false));
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).h1(ptVipBean2).f(a()), new r(false));
         this.t = false;
-        if (glide.w_.a.b.b.m()) {
+        if (f.w_.a.b.b.m()) {
             K0();
         } else {
             PtVipBean ptVipBean3 = new PtVipBean();
             ptVipBean3.setKey123("xx_kg");
-            glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).h1(ptVipBean3), new s());
+            f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).h1(ptVipBean3), new s());
         }
-        if (glide.w_.a.b.b.n()) {
+        if (f.w_.a.b.b.n()) {
             V0();
         }
         q.a.a.c.c().l(new y0());
@@ -2060,7 +2060,7 @@ public class HomePageFragment extends BaseFragment {
 
     @OnClick({R.id.rl_btn_start_sb, R.id.tab_home_page, R.id.tab_td_sc, R.id.tab_sc, R.id.tab_sc_qsy, R.id.rl_btn_video_shooting, R.id.ll_zb_px, R.id.ll_btn_qr_scan, R.id.ll_notice, R.id.fl_ai_tc, R.id.ll_yqm, R.id.iv_open_guide, R.id.iv_hb_cj, R.id.tv_all_video, R.id.tv_sq_tg, R.id.ll_top_psp, R.id.ll_top_kzb, R.id.ll_btn_qr_scan2, R.id.ll_zb_px2, R.id.fl_tg_title, R.id.ll_pm_bj})
     public void onViewClicked(View view) {
-        if (glide.w_.a.m.c.F().booleanValue()) {
+        if (f.w_.a.m.c.F().booleanValue()) {
             return;
         }
         switch (view.getId()) {
@@ -2076,7 +2076,7 @@ public class HomePageFragment extends BaseFragment {
             case R.id.rl_btn_start_sb /* 2131363850 */:
             case R.id.rl_btn_video_shooting /* 2131363851 */:
             case R.id.tab_sc_qsy /* 2131364221 */:
-                if (!glide.w_.a.b.b.n()) {
+                if (!f.w_.a.b.b.n()) {
                     LoginActivity.i0(e(), 3);
                     return;
                 }
@@ -2104,7 +2104,7 @@ public class HomePageFragment extends BaseFragment {
                 return;
             case R.id.ll_btn_qr_scan /* 2131363034 */:
             case R.id.ll_btn_qr_scan2 /* 2131363035 */:
-                new glide.w_.a.m.k(e()).g(new a0(), false);
+                new f.w_.a.m.k(e()).g(new a0(), false);
                 return;
             case R.id.ll_notice /* 2131363266 */:
                 if (TextUtils.isEmpty(this.h) || !this.h.startsWith("htt")) {
@@ -2113,8 +2113,8 @@ public class HomePageFragment extends BaseFragment {
                 WebViewActivity.d0(e(), "我接收的通知", this.h, true);
                 return;
             case R.id.ll_pm_bj /* 2131363315 */:
-                if (!glide.w_.a.b.b.t()) {
-                    glide.r_.a.g.e.f(glide.r_.a.g.e.U);
+                if (!f.w_.a.b.b.t()) {
+                    f.r_.a.g.e.f(f.r_.a.g.e.U);
                     return;
                 }
                 PmBjHelpTipPop pmBjHelpTipPop = new PmBjHelpTipPop(e());
@@ -2129,7 +2129,7 @@ public class HomePageFragment extends BaseFragment {
                 ShootSelSceneActivity.M(e(), 2);
                 return;
             case R.id.ll_yqm /* 2131363539 */:
-                if (TextUtils.isEmpty(glide.w_.a.b.b.j().getUpUserId())) {
+                if (TextUtils.isEmpty(f.w_.a.b.b.j().getUpUserId())) {
                     InvitationCodeFillPop invitationCodeFillPop = new InvitationCodeFillPop(e());
                     invitationCodeFillPop.g0(new z());
                     invitationCodeFillPop.a0();
@@ -2137,7 +2137,7 @@ public class HomePageFragment extends BaseFragment {
                 } else {
                     PtVipBean ptVipBean = new PtVipBean();
                     ptVipBean.setKey123("wdtdz_tz_kg_yc");
-                    glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).h1(ptVipBean), new y());
+                    f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).h1(ptVipBean), new y());
                     return;
                 }
             case R.id.ll_zb_px /* 2131363549 */:
@@ -2153,7 +2153,7 @@ public class HomePageFragment extends BaseFragment {
                     }
                 }
                 if (homeVideoBean == null) {
-                    glide.w_.a.m.b.f("暂无培训~");
+                    f.w_.a.m.b.f("暂无培训~");
                     return;
                 } else {
                     if (e() instanceof MainActivity) {
@@ -2189,7 +2189,7 @@ public class HomePageFragment extends BaseFragment {
                 }
                 return;
             case R.id.tv_all_video /* 2131364313 */:
-                if (glide.w_.a.b.b.n()) {
+                if (f.w_.a.b.b.n()) {
                     HomeVideoAllActivity.K(e(), this.tvVideoTitle.getText().toString());
                     return;
                 } else {
@@ -2206,18 +2206,18 @@ public class HomePageFragment extends BaseFragment {
 
     @q.a.a.l(threadMode = ThreadMode.MAIN)
     public void syTcBannerEvent(n0 n0Var) {
-        if (!glide.w_.a.m.i.a("close_sy_tc_banner")) {
+        if (!f.w_.a.m.i.a("close_sy_tc_banner")) {
             J0();
             return;
         }
-        glide.r_.a.q.u.a aVar = new glide.r_.a.q.u.a(Integer.valueOf(R.drawable.img_home_page_top), "", 1, 3000L);
+        f.r_.a.q.u.a aVar = new f.r_.a.q.u.a(Integer.valueOf(R.drawable.img_home_page_top), "", 1, 3000L);
         this.j.clear();
         this.j.add(aVar);
         this.banner.setData(this.j);
     }
 
     @q.a.a.l(threadMode = ThreadMode.MAIN)
-    public void tabChange(glide.r_.a.d.p pVar) {
+    public void tabChange(f.r_.a.d.p pVar) {
         pVar.a().equals("tab_change");
     }
 }

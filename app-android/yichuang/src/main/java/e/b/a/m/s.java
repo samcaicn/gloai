@@ -1,11 +1,11 @@
 package e.b.a.m;
 
-import glide.d_.a.e;
+import f.d_.a.e;
 
 /* compiled from: UriConstants.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_11_035.dex */
 public class s {
-    public static final glide.d_.a.e a;
+    public static final f.d_.a.e a;
 
     static {
         e.a aVar = new e.a();

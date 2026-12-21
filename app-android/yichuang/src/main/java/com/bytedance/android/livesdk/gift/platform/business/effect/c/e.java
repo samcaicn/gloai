@@ -33,7 +33,7 @@ public class e {
             jSONObject.put("message_id", j);
             jSONObject.put("gift_id", j2);
             jSONObject.put("effect_id", j3);
-            glide.a("ttlive_video_gift_show_link_all", 0, jSONObject);
+            f.a("ttlive_video_gift_show_link_all", 0, jSONObject);
         } catch (Exception unused) {
         }
     }

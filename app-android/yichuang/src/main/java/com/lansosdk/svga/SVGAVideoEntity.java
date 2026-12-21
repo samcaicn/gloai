@@ -11,9 +11,9 @@ import com.lansosdk.svga.proto.MovieEntity;
 import com.lansosdk.svga.proto.MovieParams;
 import com.lansosdk.svga.proto.SpriteEntity;
 import com.meicam.sdk.NvsStreamingContext;
-import glide.q_.b.c;
-import glide.q_.b.d;
-import glide.q_.b.h.g;
+import f.q_.b.c;
+import f.q_.b.d;
+import f.q_.b.h.g;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
@@ -82,12 +82,12 @@ public final class SVGAVideoEntity {
 
         @Override // android.media.SoundPool.OnLoadCompleteListener
         public final void onLoadComplete(SoundPool soundPool, int i, int i2) {
-            glide.q_.b.j.f.c_.a.e("SVGAParser", "pool_complete");
+            f.q_.b.j.f.c_.a.e("SVGAParser", "pool_complete");
             Ref.IntRef intRef = this.a;
             int i3 = intRef.element + 1;
             intRef.element = i3;
             List<AudioEntity> list = this.b.audios;
-            glide.b(list, "entity.audios");
+            f.b(list, "entity.audios");
             if (i3 >= list.size()) {
                 this.c.invoke();
             }
@@ -95,8 +95,8 @@ public final class SVGAVideoEntity {
     }
 
     public SVGAVideoEntity(JSONObject jSONObject, File file, int i, int i2) {
-        glide.f(jSONObject, "json");
-        glide.f(file, "cacheDir");
+        f.f(jSONObject, "json");
+        f.f(file, "cacheDir");
         this.a = "SVGAVideoEntity";
         this.b = true;
         this.d = new c(0.0d, 0.0d, 0.0d, 0.0d);
@@ -126,21 +126,21 @@ public final class SVGAVideoEntity {
         if (aVar != null) {
             return aVar;
         }
-        glide.n("mCallback");
+        f.n("mCallback");
         throw null;
     }
 
     public final Bitmap b(String str) {
-        return glide.q_.b.f.d_.a.a(str, this.m, this.l);
+        return f.q_.b.f.d_.a.a(str, this.m, this.l);
     }
 
     public final Bitmap c(byte[] bArr, String str) {
-        Bitmap a2 = glide.q_.b.f.b_.a.a(bArr, this.m, this.l);
+        Bitmap a2 = f.q_.b.f.b_.a.a(bArr, this.m, this.l);
         return a2 != null ? a2 : b(str);
     }
 
-    public final glide.q_.b.h.a d(AudioEntity audioEntity, HashMap<String, File> hashMap) {
-        glide.q_.b.h.a aVar = new glide.q_.b.h.a(audioEntity);
+    public final f.q_.b.h.a d(AudioEntity audioEntity, HashMap<String, File> hashMap) {
+        f.q_.b.h.a aVar = new f.q_.b.h.a(audioEntity);
         Integer num = audioEntity.startTime;
         double intValue = num != null ? num.intValue() : 0;
         Integer num2 = audioEntity.totalTime;
@@ -161,7 +161,7 @@ public final class SVGAVideoEntity {
                 aVar2.invoke();
                 return aVar;
             }
-            glide.n("mCallback");
+            f.n("mCallback");
             throw null;
         }
         File file = hashMap.get(audioEntity.audioKey);
@@ -184,7 +184,7 @@ public final class SVGAVideoEntity {
                     if (soundPool2 != null) {
                         Integer a2 = aVar.a();
                         if (a2 == null) {
-                            glide.k();
+                            f.k();
                             throw null;
                         }
                         soundPool2.play(a2.intValue(), 1.0f, 1.0f, 1, 0, 1.0f);
@@ -232,14 +232,14 @@ public final class SVGAVideoEntity {
                 Map.Entry entry = (Map.Entry) it.next();
                 String str = (String) entry.getKey();
                 byte[] byteArray = ((ByteString) entry.getValue()).toByteArray();
-                glide.b(byteArray, "byteArray");
+                f.b(byteArray, "byteArray");
                 if (byteArray.length >= 4) {
                     List l = l.i.f.l(byteArray, new l.n.c(0, 3));
                     if (((Number) l.get(0)).byteValue() == 73 && ((Number) l.get(1)).byteValue() == 68 && ((Number) l.get(2)).byteValue() == 51) {
-                        glide.b(str, "imageKey");
+                        f.b(str, "imageKey");
                         hashMap.put(str, byteArray);
                     } else if (((Number) l.get(0)).byteValue() == -1 && ((Number) l.get(1)).byteValue() == -5 && ((Number) l.get(2)).byteValue() == -108) {
-                        glide.b(str, "imageKey");
+                        f.b(str, "imageKey");
                         hashMap.put(str, byteArray);
                     }
                 }
@@ -261,16 +261,16 @@ public final class SVGAVideoEntity {
             if (Build.VERSION.SDK_INT >= 21) {
                 SoundPool.Builder audioAttributes = new SoundPool.Builder().setAudioAttributes(new AudioAttributes.Builder().setUsage(1).build());
                 List<AudioEntity> list = movieEntity.audios;
-                glide.b(list, "entity.audios");
+                f.b(list, "entity.audios");
                 soundPool = audioAttributes.setMaxStreams(e.b(12, list.size())).build();
             } else {
                 List<AudioEntity> list2 = movieEntity.audios;
-                glide.b(list2, "entity.audios");
+                f.b(list2, "entity.audios");
                 soundPool = new SoundPool(e.b(12, list2.size()), 3, 0);
             }
             return soundPool;
         } catch (Exception e) {
-            glide.q_.b.j.f.c_.a.d(this.a, e);
+            f.q_.b.j.f.c_.a.d(this.a, e);
             return null;
         }
     }
@@ -309,19 +309,19 @@ public final class SVGAVideoEntity {
         while (it.hasNext()) {
             Map.Entry entry = (Map.Entry) it.next();
             byte[] byteArray = ((ByteString) entry.getValue()).toByteArray();
-            glide.b(byteArray, "byteArray");
+            f.b(byteArray, "byteArray");
             if (byteArray.length >= 4) {
                 List l = l.i.f.l(byteArray, new l.n.c(0, 3));
                 if (((Number) l.get(0)).byteValue() != 73 || ((Number) l.get(1)).byteValue() != 68 || ((Number) l.get(2)).byteValue() != 51) {
                     String utf8 = ((ByteString) entry.getValue()).utf8();
-                    glide.b(utf8, "entry.value.utf8()");
+                    f.b(utf8, "entry.value.utf8()");
                     Object key = entry.getKey();
-                    glide.b(key, "entry.key");
+                    f.b(key, "entry.key");
                     Bitmap c = c(byteArray, h(utf8, (String) key));
                     if (c != null) {
                         AbstractMap abstractMap = this.j;
                         Object key2 = entry.getKey();
-                        glide.b(key2, "entry.key");
+                        f.b(key2, "entry.key");
                         abstractMap.put(key2, c);
                     }
                 }
@@ -333,11 +333,11 @@ public final class SVGAVideoEntity {
         JSONObject optJSONObject = jSONObject.optJSONObject("images");
         if (optJSONObject != null) {
             Iterator<String> keys = optJSONObject.keys();
-            glide.b(keys, "imgJson.keys()");
+            f.b(keys, "imgJson.keys()");
             while (keys.hasNext()) {
                 String next = keys.next();
                 String obj = optJSONObject.get(next).toString();
-                glide.b(next, "imgKey");
+                f.b(next, "imgKey");
                 String h = h(obj, next);
                 if (h.length() == 0) {
                     return;
@@ -352,7 +352,7 @@ public final class SVGAVideoEntity {
     }
 
     public final void r(l.m.a.a<h> aVar, SVGAParser.d dVar) {
-        glide.f(aVar, "callback");
+        f.f(aVar, "callback");
         this.o = aVar;
         this.n = dVar;
         MovieEntity movieEntity = this.c;
@@ -361,7 +361,7 @@ public final class SVGAVideoEntity {
                 aVar.invoke();
                 return;
             } else {
-                glide.n("mCallback");
+                f.n("mCallback");
                 throw null;
             }
         }
@@ -382,7 +382,7 @@ public final class SVGAVideoEntity {
                 }
             });
         } else {
-            glide.k();
+            f.k();
             throw null;
         }
     }
@@ -393,7 +393,7 @@ public final class SVGAVideoEntity {
         if (list != null) {
             d = new ArrayList<>(j.h(list, 10));
             for (SpriteEntity spriteEntity : list) {
-                glide.b(spriteEntity, "it");
+                f.b(spriteEntity, "it");
                 d.add(new g(spriteEntity));
             }
         } else {
@@ -429,7 +429,7 @@ public final class SVGAVideoEntity {
             List<AudioEntity> list2 = movieEntity.audios;
             ArrayList arrayList = new ArrayList(j.h(list2, 10));
             for (AudioEntity audioEntity : list2) {
-                glide.b(audioEntity, "audio");
+                f.b(audioEntity, "audio");
                 arrayList.add(d(audioEntity, f2));
             }
             return;
@@ -463,7 +463,7 @@ public final class SVGAVideoEntity {
             return;
         }
         this.h = i(movieEntity);
-        glide.q_.b.j.f.c_.a.e("SVGAParser", "pool_start");
+        f.q_.b.j.f.c_.a.e("SVGAParser", "pool_start");
         SoundPool soundPool = this.h;
         if (soundPool != null) {
             soundPool.setOnLoadCompleteListener(new b(intRef, movieEntity, aVar));
@@ -471,8 +471,8 @@ public final class SVGAVideoEntity {
     }
 
     public SVGAVideoEntity(MovieEntity movieEntity, File file, int i, int i2) {
-        glide.f(movieEntity, "entity");
-        glide.f(file, "cacheDir");
+        f.f(movieEntity, "entity");
+        f.f(file, "cacheDir");
         this.a = "SVGAVideoEntity";
         this.b = true;
         this.d = new c(0.0d, 0.0d, 0.0d, 0.0d);

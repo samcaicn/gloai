@@ -22,7 +22,7 @@ public class f {
     public static long o;
     public static b p;
     public final e.b.a.e.b a;
-    public final glide.d_.a.a b;
+    public final f.d_.a.a b;
 
     /* renamed from: c, reason: collision with root package name */
     public j f283c;
@@ -52,7 +52,7 @@ public class f {
 
     public f(e.b.a.e.b bVar) {
         this.a = bVar;
-        this.b = glide.d_.a.a.i(bVar.f279f.a());
+        this.b = f.d_.a.a.i(bVar.f279f.a());
     }
 
     public static boolean g(e.b.a.l.b bVar) {
@@ -141,8 +141,8 @@ public class f {
             hVar.p = 0;
             arrayList.add(hVar);
         }
-        if (glide.d_.a.a.f839f <= 0) {
-            glide.d_.a.a.f839f = 6;
+        if (f.d_.a.a.f839f <= 0) {
+            f.d_.a.a.f839f = 6;
         }
         StringBuilder b3 = e.a.a.a.a_.b("startSession, ");
         b3.append(this.i ? "fg" : "bg");
@@ -154,7 +154,7 @@ public class f {
 
     public Map<String, String> c() {
         try {
-            return glide.d_.a.a.i(this.a.f276c.e()).k();
+            return f.d_.a.a.i(this.a.f276c.e()).k();
         } catch (Throwable unused) {
             return null;
         }

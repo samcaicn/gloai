@@ -46,10 +46,10 @@ import com.six.common.bean.UserBean;
 import com.six.common.net.base.BaseObjectResponse;
 import com.six.common.net.base.BaseObserver;
 import com.six.common.view.NoDataView;
-import glide.r_.a.d.s0;
-import glide.r_.a.n.g.s;
-import glide.r_.a.n.g.t;
-import glide.r_.a.p.z;
+import f.r_.a.d.s0;
+import f.r_.a.n.g.s;
+import f.r_.a.n.g.t;
+import f.r_.a.p.z;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
@@ -136,7 +136,7 @@ public class MaterialTdScFragment extends BaseFragment {
         @Override // com.luxin.yichuang.view.MyLL2.a
         public void a() {
             int selectedTabPosition;
-            glide.w_.a.m.a.b("aaat", "向左滑");
+            f.w_.a.m.a.b("aaat", "向左滑");
             if (MaterialTdScFragment.this.tabLayoutDls.getTabAt(0) != null && (selectedTabPosition = MaterialTdScFragment.this.tabLayoutDls.getSelectedTabPosition()) < 4) {
                 int i = selectedTabPosition + 1;
                 if (MaterialTdScFragment.this.tabLayoutDls.getTabAt(i) != null) {
@@ -192,7 +192,7 @@ public class MaterialTdScFragment extends BaseFragment {
 
         @Override // com.six.common.net.base.BaseObserver
         public void a(int i, String str) {
-            glide.w_.a.m.a.c("onError" + str);
+            f.w_.a.m.a.c("onError" + str);
             MaterialTdScFragment.this.f();
         }
 
@@ -211,7 +211,7 @@ public class MaterialTdScFragment extends BaseFragment {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class d extends glide.w_.a.g.e {
+    public class d extends f.w_.a.g.e {
         public final /* synthetic */ LiveThemeBean a;
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
@@ -253,7 +253,7 @@ public class MaterialTdScFragment extends BaseFragment {
             this.a = liveThemeBean;
         }
 
-        @Override // glide.w_.a.g.d
+        @Override // f.w_.a.g.d
         public void c() {
             DownloadThemeScenePop downloadThemeScenePop = new DownloadThemeScenePop(MaterialTdScFragment.this.e());
             downloadThemeScenePop.z0(this.a);
@@ -273,13 +273,13 @@ public class MaterialTdScFragment extends BaseFragment {
         @Override // java.util.TimerTask, java.lang.Runnable
         public void run() {
             int d = this.a.h().d();
-            glide.w_.a.m.a.b("aaae", "场景组解压中_进度：" + d);
+            f.w_.a.m.a.b("aaae", "场景组解压中_进度：" + d);
             MaterialTdScFragment.this.n("场景组解压中，当前进度：" + d + "%");
         }
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class f implements glide.r_.a.f.b {
+    public class f implements f.r_.a.f.b {
         public final /* synthetic */ LiveThemeBean a;
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
@@ -290,12 +290,12 @@ public class MaterialTdScFragment extends BaseFragment {
                 this.a = templateEntity;
             }
 
-            @Override // glide.r_.a.p.z.f
+            @Override // f.r_.a.p.z.f
             public void a(HashMap<Object, String> hashMap) {
                 MaterialTdScFragment.this.i.notifyDataSetChanged();
                 s.i().H(this.a);
-                glide.w_.a.m.b.f("已将该场景组添加到我的场景组");
-                MaterialThemeActivity.U0(MaterialTdScFragment.this.e(), glide.this.a);
+                f.w_.a.m.b.f("已将该场景组添加到我的场景组");
+                MaterialThemeActivity.U0(MaterialTdScFragment.this.e(), f.this.a);
             }
         }
 
@@ -303,10 +303,10 @@ public class MaterialTdScFragment extends BaseFragment {
             this.a = liveThemeBean;
         }
 
-        @Override // glide.r_.a.f.b
+        @Override // f.r_.a.f.b
         public void a(boolean z) {
-            glide.t_.a.f.f("testupdate").d("下载完场景组json为" + this.a.getThemejson(), new Object[0]);
-            TemplateEntity f2 = new glide.r_.a.n.a().f(this.a, false);
+            f.t_.a.f.f("testupdate").d("下载完场景组json为" + this.a.getThemejson(), new Object[0]);
+            TemplateEntity f2 = new f.r_.a.n.a().f(this.a, false);
             z.i(f2, new a(f2));
         }
     }
@@ -334,26 +334,26 @@ public class MaterialTdScFragment extends BaseFragment {
             this.b = liveThemeBean;
         }
 
-        @Override // glide.r_.a.p.z.f
+        @Override // f.r_.a.p.z.f
         public void a(HashMap<Object, String> hashMap) {
             s.i().H(this.a);
-            glide.w_.a.m.b.f("已将该场景组添加到我的场景组");
+            f.w_.a.m.b.f("已将该场景组添加到我的场景组");
             MaterialTdScFragment.this.c().post(new a());
         }
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class h implements glide.i_.a.a.a.g.d {
+    public class h implements f.i_.a.a.a.g.d {
         public h() {
         }
 
         public void onItemClick(@NonNull BaseQuickAdapter<?, ?> baseQuickAdapter, @NonNull View view, int i) {
-            if (!glide.w_.a.b.b.n()) {
+            if (!f.w_.a.b.b.n()) {
                 LoginActivity.i0(MaterialTdScFragment.this.e(), 3);
                 return;
             }
             int userId = ((TdzInfoBean) MaterialTdScFragment.this.g.getItem(i)).getUserId();
-            if (TextUtils.equals(glide.w_.a.b.b.i(), String.valueOf(userId))) {
+            if (TextUtils.equals(f.w_.a.b.b.i(), String.valueOf(userId))) {
                 CloudDiskActivity.e0(MaterialTdScFragment.this.e());
             } else {
                 TdzTdScActivity.z0(MaterialTdScFragment.this.e(), userId);
@@ -369,7 +369,7 @@ public class MaterialTdScFragment extends BaseFragment {
         @Override // android.text.TextWatcher
         public void afterTextChanged(Editable editable) {
             if (editable.length() == 0) {
-                glide.w_.a.m.a.b("aaat", "s.length() == 0");
+                f.w_.a.m.a.b("aaat", "s.length() == 0");
                 MaterialTdScFragment.this.f0("", true);
                 if (MaterialTdScFragment.this.i != null) {
                     MaterialTdScFragment.this.k0();
@@ -401,12 +401,12 @@ public class MaterialTdScFragment extends BaseFragment {
                 if (!TextUtils.isEmpty(obj)) {
                     MaterialTdScFragment.this.k0();
                 } else {
-                    glide.w_.a.m.b.f("请输入主题名称");
+                    f.w_.a.m.b.f("请输入主题名称");
                 }
             } else if (!TextUtils.isEmpty(obj)) {
                 MaterialTdScFragment.this.f0(obj, true);
             } else {
-                glide.w_.a.m.b.f("请输入老师名称或者邀请码");
+                f.w_.a.m.b.f("请输入老师名称或者邀请码");
             }
             return true;
         }
@@ -467,38 +467,38 @@ public class MaterialTdScFragment extends BaseFragment {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class m implements glide.i_.a.a.a.g.d {
+    public class m implements f.i_.a.a.a.g.d {
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-        public class a extends glide.w_.a.g.e {
+        public class a extends f.w_.a.g.e {
             public final /* synthetic */ int a;
 
             public a(int i) {
                 this.a = i;
             }
 
-            @Override // glide.w_.a.g.d
+            @Override // f.w_.a.g.d
             public void c() {
                 LiveThemeBean liveThemeBean = (LiveThemeBean) MaterialTdScFragment.this.i.getData().get(this.a);
                 boolean z = true;
-                if (liveThemeBean.getAuth() == 1 && liveThemeBean.getId() > 100000 && !glide.w_.a.b.b.v() && !glide.w_.a.b.b.g) {
-                    glide.r_.a.g.e.f(glide.r_.a.g.e.O);
+                if (liveThemeBean.getAuth() == 1 && liveThemeBean.getId() > 100000 && !f.w_.a.b.b.v() && !f.w_.a.b.b.g) {
+                    f.r_.a.g.e.f(f.r_.a.g.e.O);
                     return;
                 }
                 YpNoEquityTipPop ypNoEquityTipPop = new YpNoEquityTipPop(MaterialTdScFragment.this.e());
                 int auth = liveThemeBean.getAuth();
                 if (auth == 5) {
-                    z = glide.w_.a.b.b.t();
+                    z = f.w_.a.b.b.t();
                     ypNoEquityTipPop.f0("金牌会员专属素材下载");
                     ypNoEquityTipPop.e0("此场景组是老师的专属素材，仅开放给金牌会员下载");
                 } else if (auth == 3) {
-                    if (!glide.w_.a.b.b.t() && !glide.w_.a.b.b.B() && !glide.w_.a.b.b.u()) {
+                    if (!f.w_.a.b.b.t() && !f.w_.a.b.b.B() && !f.w_.a.b.b.u()) {
                         z = false;
                     }
                     ypNoEquityTipPop.f0("高级会员专属素材下载");
                     ypNoEquityTipPop.e0("此场景组是老师的专属素材，仅开放给SVIP终身、SVIP年卡、金牌会员下载");
                 } else if (auth == 2) {
-                    if (!glide.w_.a.b.b.t() && !glide.w_.a.b.b.s() && !glide.w_.a.b.b.o()) {
+                    if (!f.w_.a.b.b.t() && !f.w_.a.b.b.s() && !f.w_.a.b.b.o()) {
                         z = false;
                     }
                     ypNoEquityTipPop.f0("普遍VIP专属素材下载");
@@ -516,10 +516,10 @@ public class MaterialTdScFragment extends BaseFragment {
         }
 
         public void onItemClick(@NonNull BaseQuickAdapter<?, ?> baseQuickAdapter, @NonNull View view, int i) {
-            if (!glide.w_.a.b.b.n()) {
+            if (!f.w_.a.b.b.n()) {
                 LoginActivity.i0(MaterialTdScFragment.this.e(), 3);
             } else {
-                new glide.w_.a.g.c(MaterialTdScFragment.this.e()).b(new a(i), "android.permission.WRITE_EXTERNAL_STORAGE", "android.permission.READ_EXTERNAL_STORAGE");
+                new f.w_.a.g.c(MaterialTdScFragment.this.e()).b(new a(i), "android.permission.WRITE_EXTERNAL_STORAGE", "android.permission.READ_EXTERNAL_STORAGE");
             }
         }
     }
@@ -532,7 +532,7 @@ public class MaterialTdScFragment extends BaseFragment {
         @Override // com.six.common.net.base.BaseObserver
         public void a(int i, String str) {
             MaterialTdScFragment.this.tvShowNameInfo.setVisibility(0);
-            if (glide.w_.a.b.b.n()) {
+            if (f.w_.a.b.b.n()) {
                 MaterialTdScFragment.this.tvShowNameInfo.setText("未开通团队素材");
                 if (MaterialTdScFragment.this.p == null) {
                     FragmentTransaction beginTransaction = MaterialTdScFragment.this.getChildFragmentManager().beginTransaction();
@@ -582,7 +582,7 @@ public class MaterialTdScFragment extends BaseFragment {
 
         @Override // com.six.common.net.base.BaseObserver
         public void a(int i, String str) {
-            glide.w_.a.m.b.f(str);
+            f.w_.a.m.b.f(str);
         }
 
         @Override // com.six.common.net.base.BaseObserver
@@ -646,10 +646,10 @@ public class MaterialTdScFragment extends BaseFragment {
     }
 
     public final void c0(LiveThemeBean liveThemeBean) {
-        if (glide.r_.a.n.c.t(liveThemeBean)) {
+        if (f.r_.a.n.c.t(liveThemeBean)) {
             MaterialThemeActivity.U0(e(), liveThemeBean);
         } else {
-            new glide.w_.a.g.c(e()).b(new d(liveThemeBean), "android.permission.WRITE_EXTERNAL_STORAGE", "android.permission.READ_EXTERNAL_STORAGE");
+            new f.w_.a.g.c(e()).b(new d(liveThemeBean), "android.permission.WRITE_EXTERNAL_STORAGE", "android.permission.READ_EXTERNAL_STORAGE");
         }
     }
 
@@ -659,7 +659,7 @@ public class MaterialTdScFragment extends BaseFragment {
     }
 
     public final void d0() {
-        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).A(), new p());
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).A(), new p());
     }
 
     public String e0(String str) {
@@ -669,7 +669,7 @@ public class MaterialTdScFragment extends BaseFragment {
     public final void f0(String str, boolean z) {
         if (TextUtils.isEmpty(str)) {
             this.rvTdz.setVisibility(8);
-            if (glide.w_.a.b.b.n()) {
+            if (f.w_.a.b.b.n()) {
                 if (this.m != null) {
                     m0();
                     return;
@@ -694,12 +694,12 @@ public class MaterialTdScFragment extends BaseFragment {
             tdScRequest.setFlot(2);
         }
         tdScRequest.setStr(str);
-        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).R0(tdScRequest), new o());
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).R0(tdScRequest), new o());
     }
 
     @Override // com.six.common.base.BaseFragment
     public void g() {
-        this.n = !TextUtils.isEmpty(glide.w_.a.b.b.j().getUpUserId());
+        this.n = !TextUtils.isEmpty(f.w_.a.b.b.j().getUpUserId());
     }
 
     public final void g0() {
@@ -762,7 +762,7 @@ public class MaterialTdScFragment extends BaseFragment {
     }
 
     public final void i0() {
-        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).a(), new l());
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).a(), new l());
     }
 
     public final void k0() {
@@ -773,14 +773,14 @@ public class MaterialTdScFragment extends BaseFragment {
         String obj = this.editSearchTdz.getText().toString();
         if (!TextUtils.isEmpty(obj)) {
             this.tabLayoutDls.setVisibility(8);
-            ((LinearLayout.LayoutParams) this.rvDlsZt.getLayoutParams()).topMargin = glide.w_.a.m.c.i(8.0f);
+            ((LinearLayout.LayoutParams) this.rvDlsZt.getLayoutParams()).topMargin = f.w_.a.m.c.i(8.0f);
             for (LiveThemeBean liveThemeBean : this.j) {
                 if (liveThemeBean.getName().contains(obj)) {
                     arrayList.add(liveThemeBean);
                 }
             }
         } else {
-            ((LinearLayout.LayoutParams) this.rvDlsZt.getLayoutParams()).topMargin = glide.w_.a.m.c.i(0.0f);
+            ((LinearLayout.LayoutParams) this.rvDlsZt.getLayoutParams()).topMargin = f.w_.a.m.c.i(0.0f);
             this.tabLayoutDls.setVisibility(0);
             int i2 = this.l;
             if (i2 == 0) {
@@ -815,11 +815,11 @@ public class MaterialTdScFragment extends BaseFragment {
     }
 
     public final void l0() {
-        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).t0(), new n());
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).t0(), new n());
     }
 
     @q.a.a.l(threadMode = ThreadMode.MAIN)
-    public void lqOrBuyTdOkEvent(glide.r_.a.d.z zVar) {
+    public void lqOrBuyTdOkEvent(f.r_.a.d.z zVar) {
         TdScMeFragment tdScMeFragment;
         if (zVar.a() == 0) {
             if (this.p != null) {
@@ -863,9 +863,9 @@ public class MaterialTdScFragment extends BaseFragment {
                 this.flInfo.setVisibility(4);
                 this.editSearchTdz.setHint("输入老师邀请码/昵称搜索");
                 this.k = false;
-                this.tvSelTdSc.setTextColor(glide.w_.a.m.c.p(2131099969));
+                this.tvSelTdSc.setTextColor(f.w_.a.m.c.p(2131099969));
                 this.tvSelTdSc.setBackgroundResource(R.drawable.shape_dff_r8);
-                this.tvSelYunYinSc.setTextColor(glide.w_.a.m.c.p(2131099817));
+                this.tvSelYunYinSc.setTextColor(f.w_.a.m.c.p(2131099817));
                 this.tvSelYunYinSc.setBackgroundResource(0);
                 this.myLL2.setVisibility(8);
                 if (this.q == null) {
@@ -881,23 +881,23 @@ public class MaterialTdScFragment extends BaseFragment {
             return;
         }
         this.tvManageTd.setVisibility(8);
-        glide.g_.a.e i3 = glide.g_.a.b.w(e()).i().Z(R.drawable.icon_default_user_head).i(R.drawable.icon_default_user_head);
+        f.g_.a.e i3 = f.g_.a.b.w(e()).i().Z(R.drawable.icon_default_user_head).i(R.drawable.icon_default_user_head);
         i3.G0(this.m.getLogo());
         i3.A0(this.ivTdzTx);
         this.tvShowName.setText(this.m.getName());
         this.tvShowNameInfo.setVisibility(0);
         this.tvShowNameInfo.setText(this.m.getName() + "学员专属素材");
         this.tvSelYunYinSc.setText(this.m.getName() + "素材");
-        glide.w_.a.m.a.b("aaat", "daiLiShanInfo.getName():" + this.m.getName());
+        f.w_.a.m.a.b("aaat", "daiLiShanInfo.getName():" + this.m.getName());
         this.flInfo.setVisibility(0);
         this.myLL2.setVisibility(0);
         this.llTip.setVisibility(8);
         this.flAddFragmentUp.setVisibility(8);
         this.editSearchTdz.setHint("输入主题名称进行搜索");
         this.k = true;
-        this.tvSelTdSc.setTextColor(glide.w_.a.m.c.p(2131099817));
+        this.tvSelTdSc.setTextColor(f.w_.a.m.c.p(2131099817));
         this.tvSelTdSc.setBackgroundResource(0);
-        this.tvSelYunYinSc.setTextColor(glide.w_.a.m.c.p(2131099969));
+        this.tvSelYunYinSc.setTextColor(f.w_.a.m.c.p(2131099969));
         this.tvSelYunYinSc.setBackgroundResource(R.drawable.shape_dff_r8);
         d0();
     }
@@ -920,7 +920,7 @@ public class MaterialTdScFragment extends BaseFragment {
             m();
             TdzZtRequest tdzZtRequest = new TdzZtRequest();
             tdzZtRequest.setId(liveThemeBean.getId());
-            glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).j(tdzZtRequest).f(b()), new c());
+            f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).j(tdzZtRequest).f(b()), new c());
             return;
         }
         c0(liveThemeBean2);
@@ -928,8 +928,8 @@ public class MaterialTdScFragment extends BaseFragment {
 
     public final void o0(boolean z) {
         this.flInfo.setVisibility(4);
-        UserBean j2 = glide.w_.a.b.b.j();
-        glide.g_.a.e i2 = glide.g_.a.b.w(e()).i().Z(R.drawable.icon_default_user_head).i(R.drawable.icon_default_user_head);
+        UserBean j2 = f.w_.a.b.b.j();
+        f.g_.a.e i2 = f.g_.a.b.w(e()).i().Z(R.drawable.icon_default_user_head).i(R.drawable.icon_default_user_head);
         i2.G0(j2.getHeadImage());
         i2.A0(this.ivTdzTx);
         if (!TextUtils.isEmpty(j2.getName())) {
@@ -964,17 +964,17 @@ public class MaterialTdScFragment extends BaseFragment {
         this.k = false;
         int i3 = this.s;
         if (i3 == 3) {
-            this.tvSelTdSc.setTextColor(glide.w_.a.m.c.p(2131099817));
+            this.tvSelTdSc.setTextColor(f.w_.a.m.c.p(2131099817));
             this.tvSelTdSc.setBackgroundResource(0);
-            this.tvSelYunYinSc.setTextColor(glide.w_.a.m.c.p(2131099969));
+            this.tvSelYunYinSc.setTextColor(f.w_.a.m.c.p(2131099969));
             this.tvSelYunYinSc.setBackgroundResource(R.drawable.shape_dff_r8);
             this.llTip.setVisibility(8);
             this.flAddFragmentUp.setVisibility(8);
             this.flAddFragmentMe.setVisibility(0);
         } else if (i3 == 2) {
-            this.tvSelTdSc.setTextColor(glide.w_.a.m.c.p(2131099969));
+            this.tvSelTdSc.setTextColor(f.w_.a.m.c.p(2131099969));
             this.tvSelTdSc.setBackgroundResource(R.drawable.shape_dff_r8);
-            this.tvSelYunYinSc.setTextColor(glide.w_.a.m.c.p(2131099817));
+            this.tvSelYunYinSc.setTextColor(f.w_.a.m.c.p(2131099817));
             this.tvSelYunYinSc.setBackgroundResource(0);
             if (this.q == null) {
                 this.llTip.setVisibility(0);
@@ -1008,7 +1008,7 @@ public class MaterialTdScFragment extends BaseFragment {
 
     @OnClick({R.id.fl_info, R.id.tv_sel_td_sc, R.id.tv_sel_yun_yin_sc, R.id.tv_search_tdz})
     public void onClick(View view) {
-        if (view.getId() == 2131362199 && !glide.w_.a.b.b.n()) {
+        if (view.getId() == 2131362199 && !f.w_.a.b.b.n()) {
             LoginActivity.i0(e(), 3);
             return;
         }
@@ -1025,7 +1025,7 @@ public class MaterialTdScFragment extends BaseFragment {
                 String obj = this.editSearchTdz.getText().toString();
                 if (this.k) {
                     if (TextUtils.isEmpty(obj)) {
-                        glide.w_.a.m.b.f("请输入主题名称");
+                        f.w_.a.m.b.f("请输入主题名称");
                         return;
                     } else {
                         k0();
@@ -1033,7 +1033,7 @@ public class MaterialTdScFragment extends BaseFragment {
                     }
                 }
                 if (TextUtils.isEmpty(obj)) {
-                    glide.w_.a.m.b.f("请输入老师名称或者邀请码");
+                    f.w_.a.m.b.f("请输入老师名称或者邀请码");
                     return;
                 } else {
                     f0(obj, true);
@@ -1071,13 +1071,13 @@ public class MaterialTdScFragment extends BaseFragment {
         if (this.t) {
             return;
         }
-        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).p0(), new k());
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).p0(), new k());
     }
 
     public final void p0(String str, String str2, LiveThemeBean liveThemeBean) {
         n.a.a.a.c cVar;
         Timer timer;
-        if (glide.w_.a.m.e.q(str)) {
+        if (f.w_.a.m.e.q(str)) {
             l(200);
             n("场景组解压中，当前进度：0%");
             Timer timer2 = null;
@@ -1095,22 +1095,22 @@ public class MaterialTdScFragment extends BaseFragment {
                 if (this.rvDlsZt == null) {
                     return;
                 }
-                glide.w_.a.m.b.f("场景组解压完成");
+                f.w_.a.m.b.f("场景组解压完成");
                 f();
-                glide.w_.a.m.e.e(str);
+                f.w_.a.m.e.e(str);
                 if (t.a().d(liveThemeBean.getId()) == null) {
                     ThemeEntity themeEntity = new ThemeEntity();
                     themeEntity.setThemeId(liveThemeBean.getId());
                     themeEntity.setThemeName(liveThemeBean.getName());
-                    themeEntity.setThemeBeanJson(glide.w_.a.m.f.a(liveThemeBean));
+                    themeEntity.setThemeBeanJson(f.w_.a.m.f.a(liveThemeBean));
                     t.a().b(themeEntity);
                 }
-                if (s.i().e() >= glide.w_.a.b.b.j) {
-                    glide.r_.a.h.c.b(new f(liveThemeBean));
+                if (s.i().e() >= f.w_.a.b.b.j) {
+                    f.r_.a.h.c.b(new f(liveThemeBean));
                     return;
                 }
-                glide.t_.a.f.f("testupdate").d("下载完场景组json为" + liveThemeBean.getThemejson(), new Object[0]);
-                TemplateEntity f2 = new glide.r_.a.n.a().f(liveThemeBean, false);
+                f.t_.a.f.f("testupdate").d("下载完场景组json为" + liveThemeBean.getThemejson(), new Object[0]);
+                TemplateEntity f2 = new f.r_.a.n.a().f(liveThemeBean, false);
                 z.i(f2, new g(f2, liveThemeBean));
             } catch (Exception e3) {
                 e = e3;
@@ -1122,9 +1122,9 @@ public class MaterialTdScFragment extends BaseFragment {
                 if (timer2 != null) {
                     timer2.cancel();
                 }
-                glide.w_.a.m.b.f("场景组解压失败！");
+                f.w_.a.m.b.f("场景组解压失败！");
                 f();
-                glide.w_.a.m.e.e(str2);
+                f.w_.a.m.e.e(str2);
             }
         }
     }

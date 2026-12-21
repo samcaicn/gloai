@@ -36,10 +36,10 @@ import com.luxin.yichuang.service.ControllerService;
 import com.luxin.yichuang.template.db.entity.BgBean;
 import com.luxin.yichuang.template.db.entity.PendantCustomEntity;
 import com.noober.background.BuildConfig;
-import glide.r_.a.d.j;
-import glide.r_.a.d.w;
-import glide.r_.a.p.d0;
-import glide.r_.a.p.e0;
+import f.r_.a.d.j;
+import f.r_.a.d.w;
+import f.r_.a.p.d0;
+import f.r_.a.p.e0;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Iterator;
@@ -179,7 +179,7 @@ public class ControllerLocusRxSetView extends FrameLayout implements View.OnTouc
                 return;
             }
             int i2 = height / 2;
-            glide.w_.a.m.a.b("aaae", "centerPosition:" + ControllerLocusRxSetView.this.k);
+            f.w_.a.m.a.b("aaae", "centerPosition:" + ControllerLocusRxSetView.this.k);
             if (this.a.findViewByPosition(ControllerLocusRxSetView.this.k) != null) {
                 float bottom = r0.getBottom() - (r0.getHeight() / 2.0f);
                 float f2 = i2;
@@ -189,9 +189,9 @@ public class ControllerLocusRxSetView extends FrameLayout implements View.OnTouc
                 } else {
                     recyclerView.scrollBy(0, -abs);
                 }
-                glide.w_.a.m.a.b("aaae", "centerY:" + i2);
-                glide.w_.a.m.a.b("aaae", "childCenterY:" + bottom);
-                glide.w_.a.m.a.b("aaae", "distance:" + abs);
+                f.w_.a.m.a.b("aaae", "centerY:" + i2);
+                f.w_.a.m.a.b("aaae", "childCenterY:" + bottom);
+                f.w_.a.m.a.b("aaae", "distance:" + abs);
             }
         }
 
@@ -204,12 +204,12 @@ public class ControllerLocusRxSetView extends FrameLayout implements View.OnTouc
             int i3 = height / 2;
             int findFirstVisibleItemPosition = this.a.findFirstVisibleItemPosition();
             int findLastVisibleItemPosition = this.a.findLastVisibleItemPosition();
-            glide.w_.a.m.a.b("aaac", "firstItemPosition:" + findFirstVisibleItemPosition);
-            glide.w_.a.m.a.b("aaac", "lastItemPosition:" + findLastVisibleItemPosition);
+            f.w_.a.m.a.b("aaac", "firstItemPosition:" + findFirstVisibleItemPosition);
+            f.w_.a.m.a.b("aaac", "lastItemPosition:" + findLastVisibleItemPosition);
             int i4 = (findLastVisibleItemPosition - findFirstVisibleItemPosition) + 1;
-            glide.w_.a.m.a.b("aaac", "childCount:" + i4);
+            f.w_.a.m.a.b("aaac", "childCount:" + i4);
             ControllerLocusRxSetView.this.k = (i4 / 2) + findFirstVisibleItemPosition;
-            glide.w_.a.m.a.b("aaac", "centerPosition:" + ControllerLocusRxSetView.this.k);
+            f.w_.a.m.a.b("aaac", "centerPosition:" + ControllerLocusRxSetView.this.k);
             for (int i5 = 0; i5 < i4; i5++) {
                 View findViewByPosition = this.a.findViewByPosition(findFirstVisibleItemPosition + i5);
                 if (findViewByPosition != null) {
@@ -234,7 +234,7 @@ public class ControllerLocusRxSetView extends FrameLayout implements View.OnTouc
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class c implements glide.i_.a.a.a.g.b {
+    public class c implements f.i_.a.a.a.g.b {
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
         public class a implements Runnable {
@@ -495,7 +495,7 @@ public class ControllerLocusRxSetView extends FrameLayout implements View.OnTouc
                 }
                 float parseFloat = Float.parseFloat(obj);
                 if (parseFloat > 30.0f) {
-                    glide.w_.a.m.b.f("最多输入30秒");
+                    f.w_.a.m.b.f("最多输入30秒");
                     return;
                 }
                 int i2 = this.e;
@@ -629,7 +629,7 @@ public class ControllerLocusRxSetView extends FrameLayout implements View.OnTouc
         String str4 = ",selPosition:";
         String str5 = "aatt";
         if (d2 == 15 && !TextUtils.isEmpty(c2)) {
-            BgBean bgBean2 = (BgBean) glide.w_.a.m.f.c().fromJson(c2, BgBean.class);
+            BgBean bgBean2 = (BgBean) f.w_.a.m.f.c().fromJson(c2, BgBean.class);
             String selTier = bgBean2.getSelTier();
             controllerLocusRxSetView.j = selTier;
             String str6 = "P";
@@ -649,14 +649,14 @@ public class ControllerLocusRxSetView extends FrameLayout implements View.OnTouc
             }
             controllerLocusRxSetView.h.clear();
             List<String> d3 = d0.d(locusBgTier);
-            glide.w_.a.m.a.b("aaae", "轨迹动画层级tierRelation:" + locusBgTier);
+            f.w_.a.m.a.b("aaae", "轨迹动画层级tierRelation:" + locusBgTier);
             ArrayList arrayList5 = new ArrayList();
             ArrayList arrayList6 = new ArrayList();
             ArrayList arrayList7 = new ArrayList();
             ArrayList arrayList8 = new ArrayList();
             ArrayList arrayList9 = new ArrayList();
             ArrayList arrayList10 = new ArrayList();
-            Gson c3 = glide.w_.a.m.f.c();
+            Gson c3 = f.w_.a.m.f.c();
             Iterator<String> it2 = d3.iterator();
             while (it2.hasNext()) {
                 String next = it2.next();
@@ -680,7 +680,7 @@ public class ControllerLocusRxSetView extends FrameLayout implements View.OnTouc
                             if (next2.isSel()) {
                                 pendantTierBean.setLocusAnimBeanList(next2.getLocusAnimBeanList());
                                 arrayList2 = arrayList5;
-                                pendantTierBean.setShowPendantCustomEntity((PendantCustomEntity) glide.w_.a.m.f.c().fromJson(c3.toJson(next2), PendantCustomEntity.class));
+                                pendantTierBean.setShowPendantCustomEntity((PendantCustomEntity) f.w_.a.m.f.c().fromJson(c3.toJson(next2), PendantCustomEntity.class));
                             }
                         }
                         arrayList2 = arrayList5;
@@ -692,28 +692,28 @@ public class ControllerLocusRxSetView extends FrameLayout implements View.OnTouc
                         arrayList6.add(next2);
                         if (next2.isSel()) {
                             pendantTierBean.setLocusAnimBeanList(next2.getLocusAnimBeanList());
-                            pendantTierBean.setShowPendantCustomEntity((PendantCustomEntity) glide.w_.a.m.f.c().fromJson(c3.toJson(next2), PendantCustomEntity.class));
+                            pendantTierBean.setShowPendantCustomEntity((PendantCustomEntity) f.w_.a.m.f.c().fromJson(c3.toJson(next2), PendantCustomEntity.class));
                         }
                     }
                     if (TextUtils.equals("C", next) && TextUtils.equals("C", next2.getTier())) {
                         arrayList7.add(next2);
                         if (next2.isSel()) {
                             pendantTierBean.setLocusAnimBeanList(next2.getLocusAnimBeanList());
-                            pendantTierBean.setShowPendantCustomEntity((PendantCustomEntity) glide.w_.a.m.f.c().fromJson(c3.toJson(next2), PendantCustomEntity.class));
+                            pendantTierBean.setShowPendantCustomEntity((PendantCustomEntity) f.w_.a.m.f.c().fromJson(c3.toJson(next2), PendantCustomEntity.class));
                         }
                     }
                     if (TextUtils.equals("U", next) && TextUtils.equals("U", next2.getTier())) {
                         arrayList8.add(next2);
                         if (next2.isSel()) {
                             pendantTierBean.setLocusAnimBeanList(next2.getLocusAnimBeanList());
-                            pendantTierBean.setShowPendantCustomEntity((PendantCustomEntity) glide.w_.a.m.f.c().fromJson(c3.toJson(next2), PendantCustomEntity.class));
+                            pendantTierBean.setShowPendantCustomEntity((PendantCustomEntity) f.w_.a.m.f.c().fromJson(c3.toJson(next2), PendantCustomEntity.class));
                         }
                     }
                     if (TextUtils.equals("V", next) && TextUtils.equals("V", next2.getTier())) {
                         arrayList9.add(next2);
                         if (next2.isSel()) {
                             pendantTierBean.setLocusAnimBeanList(next2.getLocusAnimBeanList());
-                            pendantTierBean.setShowPendantCustomEntity((PendantCustomEntity) glide.w_.a.m.f.c().fromJson(c3.toJson(next2), PendantCustomEntity.class));
+                            pendantTierBean.setShowPendantCustomEntity((PendantCustomEntity) f.w_.a.m.f.c().fromJson(c3.toJson(next2), PendantCustomEntity.class));
                         }
                     }
                     if (TextUtils.equals("W", next) && TextUtils.equals("W", next2.getTier())) {
@@ -721,7 +721,7 @@ public class ControllerLocusRxSetView extends FrameLayout implements View.OnTouc
                         arrayList4.add(next2);
                         if (next2.isSel()) {
                             pendantTierBean.setLocusAnimBeanList(next2.getLocusAnimBeanList());
-                            pendantTierBean.setShowPendantCustomEntity((PendantCustomEntity) glide.w_.a.m.f.c().fromJson(c3.toJson(next2), PendantCustomEntity.class));
+                            pendantTierBean.setShowPendantCustomEntity((PendantCustomEntity) f.w_.a.m.f.c().fromJson(c3.toJson(next2), PendantCustomEntity.class));
                         }
                     } else {
                         arrayList4 = arrayList3;
@@ -812,7 +812,7 @@ public class ControllerLocusRxSetView extends FrameLayout implements View.OnTouc
                 controllerLocusRxSetView.g = i;
                 controllerLocusRxSetView.rvLocus.scrollToPosition(i);
             }
-            glide.w_.a.m.a.b(str8, "直播端发送人像轨迹数据到控制器,层级：" + controllerLocusRxSetView.j + str7 + controllerLocusRxSetView.g);
+            f.w_.a.m.a.b(str8, "直播端发送人像轨迹数据到控制器,层级：" + controllerLocusRxSetView.j + str7 + controllerLocusRxSetView.g);
             return;
         }
         if (d2 == 16 && !TextUtils.isEmpty(c2)) {
@@ -829,7 +829,7 @@ public class ControllerLocusRxSetView extends FrameLayout implements View.OnTouc
             }
             controllerLocusRxSetView.c.notifyDataSetChanged();
             controllerLocusRxSetView.rvLocus.scrollToPosition(g);
-            glide.w_.a.m.a.b("aatt", "直播端发送轨迹列表状态,层级：" + controllerLocusRxSetView.j + ",selPosition:" + controllerLocusRxSetView.g);
+            f.w_.a.m.a.b("aatt", "直播端发送轨迹列表状态,层级：" + controllerLocusRxSetView.j + ",selPosition:" + controllerLocusRxSetView.g);
             return;
         }
         switch (wVar.a()) {

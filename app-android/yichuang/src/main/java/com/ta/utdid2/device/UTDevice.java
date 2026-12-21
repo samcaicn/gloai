@@ -7,12 +7,12 @@ import com.ta.utdid2.a.a.f;
 public class UTDevice {
     private static String a(Context context) {
         a b = b.b(context);
-        return (b == null || glide.isEmpty(b.getUtdid())) ? "ffffffffffffffffffffffff" : b.getUtdid();
+        return (b == null || f.isEmpty(b.getUtdid())) ? "ffffffffffffffffffffffff" : b.getUtdid();
     }
 
     private static String b(Context context) {
         String d = c.a(context).d();
-        return (d == null || glide.isEmpty(d)) ? "ffffffffffffffffffffffff" : d;
+        return (d == null || f.isEmpty(d)) ? "ffffffffffffffffffffffff" : d;
     }
 
     @Deprecated

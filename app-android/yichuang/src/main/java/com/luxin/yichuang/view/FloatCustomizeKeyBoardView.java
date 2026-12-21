@@ -21,9 +21,9 @@ import com.luxin.yichuang.bean.ControlCustomizeBean;
 import com.luxin.yichuang.ui.act.MainActivity;
 import com.luxin.yichuang.view.FloatCustomizeKeyBoardView;
 import com.six.common.app.CommonApp;
-import glide.r_.a.d.j;
-import glide.r_.a.p.q;
-import glide.w_.a.m.i;
+import f.r_.a.d.j;
+import f.r_.a.p.q;
+import f.w_.a.m.i;
 import java.util.ArrayList;
 import java.util.List;
 import org.greenrobot.eventbus.ThreadMode;
@@ -189,7 +189,7 @@ public class FloatCustomizeKeyBoardView extends FrameLayout {
         this.recyclerView.setLayoutManager(new GridLayoutManager(CommonApp.e(), 4));
         this.e.l(new a());
         this.e.addChildClickViewIds(new int[]{R.id.iv_customize_close, R.id.iv_customize_add});
-        this.e.setOnItemChildClickListener(new glide.i_.a.a.a.g.b() { // from class: glide.r_.a.q.j
+        this.e.setOnItemChildClickListener(new f.i_.a.a.a.g.b() { // from class: f.r_.a.q.j
             public final void a(BaseQuickAdapter baseQuickAdapter, View view, int i) {
                 FloatCustomizeKeyBoardView.this.i(baseQuickAdapter, view, i);
             }
@@ -198,7 +198,7 @@ public class FloatCustomizeKeyBoardView extends FrameLayout {
     }
 
     @l(threadMode = ThreadMode.MAIN)
-    public void floatCustomizeKeyboadEvent(glide.r_.a.d.q qVar) {
+    public void floatCustomizeKeyboadEvent(f.r_.a.d.q qVar) {
         int b2 = qVar.b();
         if (b2 == 0) {
             this.e.m(true);
@@ -244,7 +244,7 @@ public class FloatCustomizeKeyBoardView extends FrameLayout {
     }
 
     public final void j(int i) {
-        if ((i == 104 || i == 105 || i == 111 || i == 102 || i == 103) && !glide.w_.a.b.b.a && !glide.w_.a.b.b.b && !glide.w_.a.b.b.f416f) {
+        if ((i == 104 || i == 105 || i == 111 || i == 102 || i == 103) && !f.w_.a.b.b.a && !f.w_.a.b.b.b && !f.w_.a.b.b.f416f) {
             q.a.a.c.c().l(new j("多图层限时体验已到期！请先在直播端开通SVIP！"));
             return;
         }
@@ -255,7 +255,7 @@ public class FloatCustomizeKeyBoardView extends FrameLayout {
             }
             this.h = System.currentTimeMillis();
         }
-        glide.r_.a.m.d.e().l(i);
+        f.r_.a.m.d.e().l(i);
     }
 
     @Override // android.view.ViewGroup, android.view.View
@@ -278,7 +278,7 @@ public class FloatCustomizeKeyBoardView extends FrameLayout {
     }
 
     public FloatCustomizeKeyBoardView(int i) {
-        super(glide.w_.a.b.c.i().h(MainActivity.class));
+        super(f.w_.a.b.c.i().h(MainActivity.class));
         this.c = new ArrayList();
         this.d = new Gson();
         this.f177f = -1;

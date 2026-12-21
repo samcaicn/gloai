@@ -6,13 +6,13 @@ import android.text.TextUtils;
 import androidx.annotation.Keep;
 import androidx.annotation.NonNull;
 import cn.sharesdk.onekeyshare.BuildConfig;
-import glide.d_.b.c.f;
-import glide.d_.b.c.g;
-import glide.d_.b.d;
-import glide.d_.b.o.b;
-import glide.d_.b.u.n;
-import glide.d_.b.u.t;
-import glide.d_.b.u.w;
+import f.d_.b.c.f;
+import f.d_.b.c.g;
+import f.d_.b.d;
+import f.d_.b.o.b;
+import f.d_.b.u.n;
+import f.d_.b.u.t;
+import f.d_.b.u.w;
 import java.io.File;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_11_035.dex */
@@ -252,7 +252,7 @@ public class NativeImpl {
                 a2 = b.a();
                 b.d("apminsightb");
             }
-            doStart(Build.VERSION.SDK_INT, a2, str, glide.d_.b.n.w(), glide.d_.b.n.C());
+            doStart(Build.VERSION.SDK_INT, a2, str, f.d_.b.n.w(), f.d_.b.n.C());
         }
         return h;
     }
@@ -311,8 +311,8 @@ public class NativeImpl {
     public static void p() {
         if (a) {
             try {
-                String w = glide.d_.b.n.w();
-                File E = n.E(glide.d_.b.n.x());
+                String w = f.d_.b.n.w();
+                File E = n.E(f.d_.b.n.x());
                 E.mkdirs();
                 doSetAlogConfigPath(E.getPath() + "/native_" + w + ".atmp");
             } catch (Throwable unused) {
@@ -342,9 +342,9 @@ public class NativeImpl {
     private static void reportEventForAnrMonitor() {
         try {
             System.currentTimeMillis();
-            glide.d_.b.n.A();
-            glide.c(true);
-            glide.d_.b.c.d.f();
+            f.d_.b.n.A();
+            f.c(true);
+            f.d_.b.c.d.f();
             g.h();
         } catch (Throwable unused) {
         }

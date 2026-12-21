@@ -12,7 +12,7 @@ import com.luxin.yichuang.R;
 import com.luxin.yichuang.view.VideoPlayView2;
 import com.six.common.base.BaseRecyclerAdapter;
 import com.six.common.photos.PhotoBean;
-import glide.g_.a.n.h.h;
+import f.g_.a.n.h.h;
 import java.util.List;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
@@ -58,7 +58,7 @@ public class PreviewAdapter extends BaseRecyclerAdapter<PhotoBean> {
         }
 
         /* renamed from: h, reason: merged with bridge method [inline-methods] */
-        public void b(@NonNull Bitmap bitmap, @Nullable glide.g_.a.n.i.b<? super Bitmap> bVar) {
+        public void b(@NonNull Bitmap bitmap, @Nullable f.g_.a.n.i.b<? super Bitmap> bVar) {
             this.d.setImageBitmap(bitmap);
         }
     }
@@ -87,15 +87,15 @@ public class PreviewAdapter extends BaseRecyclerAdapter<PhotoBean> {
 
     /* renamed from: b, reason: merged with bridge method [inline-methods] */
     public void convert(BaseViewHolder baseViewHolder, PhotoBean photoBean) {
-        glide.w_.a.m.a.b("aaa", "holder.getAdapterPosition():" + baseViewHolder.getAdapterPosition());
+        f.w_.a.m.a.b("aaa", "holder.getAdapterPosition():" + baseViewHolder.getAdapterPosition());
         ImageView imageView = (ImageView) baseViewHolder.getView(R.id.iv_img);
         FrameLayout frameLayout = (FrameLayout) baseViewHolder.getView(R.id.fl_videoPlayView);
         imageView.setVisibility(8);
         frameLayout.setVisibility(8);
-        if (!glide.w_.a.m.e.v(photoBean.b)) {
+        if (!f.w_.a.m.e.v(photoBean.b)) {
             imageView.setVisibility(0);
-            glide.g_.a.n.e Y = new glide.g_.a.n.e().Y(Integer.MIN_VALUE, Integer.MIN_VALUE);
-            glide.g_.a.e i = glide.g_.a.b.u(getContext()).i();
+            f.g_.a.n.e Y = new f.g_.a.n.e().Y(Integer.MIN_VALUE, Integer.MIN_VALUE);
+            f.g_.a.e i = f.g_.a.b.u(getContext()).i();
             i.G0(photoBean.b);
             i.q0(Y).x0(new c(this, imageView));
             imageView.setOnClickListener(new d());

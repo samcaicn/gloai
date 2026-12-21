@@ -34,7 +34,7 @@ public class MaterialVipTgYetBuyFragment extends BaseFragment {
         public void onTabSelected(TabLayout.Tab tab) {
             if (MaterialVipTgYetBuyFragment.this.tabLayout.isEnabled()) {
                 View customView = tab.getCustomView();
-                glide.w_.a.m.a.b("aaae", "selTabPosition:" + tab.getPosition());
+                f.w_.a.m.a.b("aaae", "selTabPosition:" + tab.getPosition());
                 if (customView == null) {
                     tab.setCustomView(R.layout.tab_text_layout);
                 }

@@ -105,7 +105,7 @@ public class c {
         }
         hashMap.put("gift_column_location", (((i2 - 1) % 4) + 1) + "");
         hashMap.put("gift_row_location", i3 + "");
-        GiftPage h = glide.h();
+        GiftPage h = f.h();
         if (h != null) {
             hashMap.put("tab_name", GiftPage.convertPageTypeToChinese(h.pageType));
         }

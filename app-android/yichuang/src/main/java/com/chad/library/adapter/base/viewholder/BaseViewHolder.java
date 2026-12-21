@@ -27,7 +27,7 @@ public class BaseViewHolder extends RecyclerView.ViewHolder {
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public BaseViewHolder(View view) {
         super(view);
-        glide.f(view, FrequencyCapFilters.VIEW_EVENTS_FIELD_NAME);
+        f.f(view, FrequencyCapFilters.VIEW_EVENTS_FIELD_NAME);
         this.views = new SparseArray<>();
     }
 
@@ -113,7 +113,7 @@ public class BaseViewHolder extends RecyclerView.ViewHolder {
     public BaseViewHolder setTextColorRes(@IdRes int i2, @ColorRes int i3) {
         TextView textView = (TextView) getView(i2);
         View view = this.itemView;
-        glide.b(view, "itemView");
+        f.b(view, "itemView");
         textView.setTextColor(view.getResources().getColor(i3));
         return this;
     }

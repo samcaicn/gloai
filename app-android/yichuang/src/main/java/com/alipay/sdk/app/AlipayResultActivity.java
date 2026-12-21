@@ -36,13 +36,13 @@ public class AlipayResultActivity extends Activity {
     public void onCreate(Bundle bundle) {
         super.onCreate(bundle);
         try {
-            glide.c_.b.a.k.a.c("biz", "BSPReturned", "");
+            f.c_.b.a.k.a.c("biz", "BSPReturned", "");
             Intent intent = getIntent();
             try {
                 String stringExtra = intent.getStringExtra("session");
                 Bundle bundleExtra = intent.getBundleExtra("result");
                 String stringExtra2 = intent.getStringExtra("scene");
-                glide.c_.b.a.k.a.c("biz", "BSPSession", stringExtra);
+                f.c_.b.a.k.a.c("biz", "BSPSession", stringExtra);
                 if (TextUtils.equals("mqpSchemePay", stringExtra2)) {
                     a(stringExtra, bundleExtra);
                     return;
@@ -52,7 +52,7 @@ public class AlipayResultActivity extends Activity {
                         JSONObject jSONObject = new JSONObject(new String(Base64.decode(intent.getData().getQuery(), 2), "UTF-8"));
                         JSONObject jSONObject2 = jSONObject.getJSONObject("result");
                         stringExtra = jSONObject.getString("session");
-                        glide.c_.b.a.k.a.c("biz", "BSPUriSession", stringExtra);
+                        f.c_.b.a.k.a.c("biz", "BSPUriSession", stringExtra);
                         Bundle bundle2 = new Bundle();
                         try {
                             Iterator<String> keys = jSONObject2.keys();
@@ -64,11 +64,11 @@ public class AlipayResultActivity extends Activity {
                         } catch (Throwable th) {
                             th = th;
                             bundleExtra = bundle2;
-                            glide.c_.b.a.k.a.d("biz", "BSPResEx", th);
-                            glide.c_.b.a.k.a.d("biz", "ParseSchemeQueryError", th);
+                            f.c_.b.a.k.a.d("biz", "BSPResEx", th);
+                            f.c_.b.a.k.a.d("biz", "ParseSchemeQueryError", th);
                             if (TextUtils.isEmpty(stringExtra)) {
                             }
-                            glide.c_.b.a.k.a.g(this, "");
+                            f.c_.b.a.k.a.g(this, "");
                             finish();
                             return;
                         }
@@ -77,22 +77,22 @@ public class AlipayResultActivity extends Activity {
                     }
                 }
                 if (!TextUtils.isEmpty(stringExtra) || bundleExtra == null) {
-                    glide.c_.b.a.k.a.g(this, "");
+                    f.c_.b.a.k.a.g(this, "");
                     finish();
                     return;
                 }
                 try {
                     a(stringExtra, bundleExtra);
-                    glide.c_.b.a.k.a.g(this, "");
+                    f.c_.b.a.k.a.g(this, "");
                     finish();
                 } catch (Throwable th3) {
-                    glide.c_.b.a.k.a.g(this, "");
+                    f.c_.b.a.k.a.g(this, "");
                     finish();
                     throw th3;
                 }
             } catch (Throwable th4) {
-                glide.c_.b.a.k.a.d("biz", "BSPSerError", th4);
-                glide.c_.b.a.k.a.d("biz", "ParseBundleSerializableError", th4);
+                f.c_.b.a.k.a.d("biz", "BSPSerError", th4);
+                f.c_.b.a.k.a.d("biz", "ParseBundleSerializableError", th4);
                 finish();
             }
         } catch (Throwable unused) {

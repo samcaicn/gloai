@@ -31,13 +31,13 @@ import com.luxin.yichuang.ui.fragment.PendantControlFragment;
 import com.luxin.yichuang.ui.fragment.PendantCustomFragment;
 import com.luxin.yichuang.view.langsong.LSOSegmentLiveTest;
 import com.six.common.base.BaseActivity;
-import glide.a_.c_.m1;
-import glide.r_.a.d.i0;
-import glide.r_.a.d.j0;
-import glide.r_.a.d.w0;
-import glide.r_.a.n.g.s;
-import glide.r_.a.p.g0;
-import glide.r_.a.p.x;
+import f.a_.c_.m1;
+import f.r_.a.d.i0;
+import f.r_.a.d.j0;
+import f.r_.a.d.w0;
+import f.r_.a.n.g.s;
+import f.r_.a.p.g0;
+import f.r_.a.p.x;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -96,7 +96,7 @@ public class PendantView extends RelativeLayout {
             PendantView.this.L(templateEntity, true);
             if (PendantView.this.k != null) {
                 PendantView.this.k.a(PendantView.this.g, 0);
-                glide.w_.a.m.a.b("aatt", "我的挂件内，选择了某个挂件关联:刷新场景组");
+                f.w_.a.m.a.b("aatt", "我的挂件内，选择了某个挂件关联:刷新场景组");
             }
         }
 
@@ -137,7 +137,7 @@ public class PendantView extends RelativeLayout {
             PendantView.this.L(templateEntity, false);
             if (PendantView.this.k != null) {
                 PendantView.this.k.a(PendantView.this.g, 4);
-                glide.w_.a.m.a.b("aatt", "保存了声音开关大小的时候刷新到activity");
+                f.w_.a.m.a.b("aatt", "保存了声音开关大小的时候刷新到activity");
             }
         }
 
@@ -150,7 +150,7 @@ public class PendantView extends RelativeLayout {
             PendantView.this.m.n1(templateEntity, bgBean);
             if (PendantView.this.k != null) {
                 PendantView.this.k.a(PendantView.this.g, 3);
-                glide.w_.a.m.a.b("aatt", "我的挂件fragment里，将关联挂件数据同步到挂件列表的时候，有数据不同步的情况更新数据:刷新场景组");
+                f.w_.a.m.a.b("aatt", "我的挂件fragment里，将关联挂件数据同步到挂件列表的时候，有数据不同步的情况更新数据:刷新场景组");
             }
         }
     }
@@ -239,7 +239,7 @@ public class PendantView extends RelativeLayout {
             public a() {
             }
 
-            @Override // glide.r_.a.n.g.s.n
+            @Override // f.r_.a.n.g.s.n
             public void a(TemplateEntity templateEntity, BgBean bgBean) {
                 if (templateEntity == null || bgBean == null) {
                     return;
@@ -252,7 +252,7 @@ public class PendantView extends RelativeLayout {
                 pendantView.L(pendantView.g, true);
                 if (PendantView.this.k != null) {
                     PendantView.this.k.a(PendantView.this.g, 0);
-                    glide.w_.a.m.a.b("aatt", "演播场景组，添加了关联挂件:刷新场景组");
+                    f.w_.a.m.a.b("aatt", "演播场景组，添加了关联挂件:刷新场景组");
                 }
             }
         }
@@ -416,7 +416,7 @@ public class PendantView extends RelativeLayout {
 
     public void K(PendantCustomEntity pendantCustomEntity) {
         TemplateEntity B = s.i().B(this.g.getId());
-        List list = (List) glide.w_.a.m.f.c().fromJson(B.getBgBeanJson(), new h(this).getType());
+        List list = (List) f.w_.a.m.f.c().fromJson(B.getBgBeanJson(), new h(this).getType());
         int size = list.size();
         int i2 = this.h;
         if (size <= i2) {
@@ -429,14 +429,14 @@ public class PendantView extends RelativeLayout {
                 relevancePendantBean.setPendantWidth(pendantCustomEntity.getPendantWidth());
                 relevancePendantBean.setPendantHeight(pendantCustomEntity.getPendantHeight());
                 relevancePendantBean.setPendantRotation(pendantCustomEntity.getPendantRotation());
-                B.setBgBeanJson(glide.w_.a.m.f.a(list));
+                B.setBgBeanJson(f.w_.a.m.f.a(list));
                 s.i().H(B);
                 this.g = B;
                 I(B, this.h);
                 j jVar = this.k;
                 if (jVar != null) {
                     jVar.a(this.g, 1);
-                    glide.w_.a.m.a.b("aatt", "挂件位置变化:刷新场景组");
+                    f.w_.a.m.a.b("aatt", "挂件位置变化:刷新场景组");
                     return;
                 }
                 return;
@@ -464,7 +464,7 @@ public class PendantView extends RelativeLayout {
     }
 
     public void N(TemplateEntity templateEntity, int i2) {
-        glide.w_.a.m.a.b("aatt", "refreshTemplate:刷新场景组");
+        f.w_.a.m.a.b("aatt", "refreshTemplate:刷新场景组");
         this.g = templateEntity;
         j jVar = this.k;
         if (jVar != null) {
@@ -522,7 +522,7 @@ public class PendantView extends RelativeLayout {
     }
 
     public void l(TemplateEntity templateEntity) {
-        glide.w_.a.m.a.b("aatt", "addRelevanceSuccess:刷新场景组");
+        f.w_.a.m.a.b("aatt", "addRelevanceSuccess:刷新场景组");
         this.g = templateEntity;
         j jVar = this.k;
         if (jVar != null) {
@@ -555,16 +555,16 @@ public class PendantView extends RelativeLayout {
                 if (relevancePendantBean.getId() == Long.parseLong(T)) {
                     float I = m1Var.I();
                     float H = m1Var.H();
-                    float min = Math.min(glide.w_.a.m.c.y() / I, glide.w_.a.m.c.x() / H);
-                    m1Var.k0(glide.w_.a.m.c.y() / 2.0f, glide.w_.a.m.c.x() / 2.0f);
+                    float min = Math.min(f.w_.a.m.c.y() / I, f.w_.a.m.c.x() / H);
+                    m1Var.k0(f.w_.a.m.c.y() / 2.0f, f.w_.a.m.c.x() / 2.0f);
                     float f2 = I * min;
                     float f3 = H * min;
                     m1Var.D0(f2, f3);
                     m1Var.B0(0.0f);
                     relevancePendantBean.setPendantWidth(f2);
                     relevancePendantBean.setPendantHeight(f3);
-                    relevancePendantBean.setCenterPositionX(glide.w_.a.m.c.y() / 2.0f);
-                    relevancePendantBean.setCenterPositionY(glide.w_.a.m.c.x() / 2.0f);
+                    relevancePendantBean.setCenterPositionX(f.w_.a.m.c.y() / 2.0f);
+                    relevancePendantBean.setCenterPositionY(f.w_.a.m.c.x() / 2.0f);
                     relevancePendantBean.setPendantRotation(0.0f);
                     return;
                 }
@@ -587,7 +587,7 @@ public class PendantView extends RelativeLayout {
         if (id == 2131364615) {
             r();
         } else if (id == 2131364870) {
-            glide.r_.a.h.c.a(glide.r_.a.h.c.d);
+            f.r_.a.h.c.a(f.r_.a.h.c.d);
         } else {
             if (id != 2131365148) {
                 return;
@@ -621,10 +621,10 @@ public class PendantView extends RelativeLayout {
                         relevancePendantBean.setCenterPositionX(f3);
                         relevancePendantBean.setCenterPositionY(f4);
                         relevancePendantBean.setPendantRotation(f5);
-                        if (glide.r_.a.g.a.a || glide.r_.a.g.a.c <= 0.0f) {
+                        if (f.r_.a.g.a.a || f.r_.a.g.a.c <= 0.0f) {
                             return;
                         }
-                        List<Float> b2 = glide.r_.a.g.a.b(glide.w_.a.m.c.y(), glide.r_.a.g.a.b, glide.r_.a.g.a.c, glide.r_.a.g.a.d, relevancePendantBean.getCenterPositionX(), relevancePendantBean.getCenterPositionY());
+                        List<Float> b2 = f.r_.a.g.a.b(f.w_.a.m.c.y(), f.r_.a.g.a.b, f.r_.a.g.a.c, f.r_.a.g.a.d, relevancePendantBean.getCenterPositionX(), relevancePendantBean.getCenterPositionY());
                         relevancePendantBean.setPendantWidth(relevancePendantBean.getPendantWidth() * b2.get(0).floatValue());
                         relevancePendantBean.setPendantHeight(relevancePendantBean.getPendantHeight() * b2.get(0).floatValue());
                         relevancePendantBean.setCenterPositionX(b2.get(1).floatValue());
@@ -645,20 +645,20 @@ public class PendantView extends RelativeLayout {
                         float I = m1Var.I();
                         float H = m1Var.H();
                         float w = this.e.getBackGroundLayer().w() / I;
-                        m1Var.k0(glide.w_.a.m.c.y() / 2.0f, glide.r_.a.g.a.b / 2.0f);
+                        m1Var.k0(f.w_.a.m.c.y() / 2.0f, f.r_.a.g.a.b / 2.0f);
                         float f2 = I * w;
                         float f3 = H * w;
                         m1Var.D0(f2, f3);
                         m1Var.B0(0.0f);
                         relevancePendantBean.setPendantWidth(f2);
                         relevancePendantBean.setPendantHeight(f3);
-                        relevancePendantBean.setCenterPositionX(glide.w_.a.m.c.y() / 2.0f);
-                        relevancePendantBean.setCenterPositionY(glide.r_.a.g.a.b / 2.0f);
+                        relevancePendantBean.setCenterPositionX(f.w_.a.m.c.y() / 2.0f);
+                        relevancePendantBean.setCenterPositionY(f.r_.a.g.a.b / 2.0f);
                         relevancePendantBean.setPendantRotation(0.0f);
-                        if (glide.r_.a.g.a.a || glide.r_.a.g.a.c <= 0.0f) {
+                        if (f.r_.a.g.a.a || f.r_.a.g.a.c <= 0.0f) {
                             return;
                         }
-                        List<Float> b2 = glide.r_.a.g.a.b(glide.w_.a.m.c.y(), glide.r_.a.g.a.b, glide.r_.a.g.a.c, glide.r_.a.g.a.d, relevancePendantBean.getCenterPositionX(), relevancePendantBean.getCenterPositionY());
+                        List<Float> b2 = f.r_.a.g.a.b(f.w_.a.m.c.y(), f.r_.a.g.a.b, f.r_.a.g.a.c, f.r_.a.g.a.d, relevancePendantBean.getCenterPositionX(), relevancePendantBean.getCenterPositionY());
                         relevancePendantBean.setPendantWidth(relevancePendantBean.getPendantWidth() * b2.get(0).floatValue());
                         relevancePendantBean.setPendantHeight(relevancePendantBean.getPendantHeight() * b2.get(0).floatValue());
                         relevancePendantBean.setCenterPositionX(b2.get(1).floatValue());
@@ -716,7 +716,7 @@ public class PendantView extends RelativeLayout {
         j jVar = this.k;
         if (jVar != null) {
             jVar.a(this.g, 0);
-            glide.w_.a.m.a.b("aatt", "在编辑模式里修改了关联挂件的情况下重新设置数据:刷新场景组");
+            f.w_.a.m.a.b("aatt", "在编辑模式里修改了关联挂件的情况下重新设置数据:刷新场景组");
         }
     }
 
@@ -741,7 +741,7 @@ public class PendantView extends RelativeLayout {
         this.i = z;
         PendantControlFragment pendantControlFragment = this.c;
         if (pendantControlFragment != null) {
-            if (glide.r_.a.n.d.g) {
+            if (f.r_.a.n.d.g) {
                 pendantControlFragment.x(templateEntity, i2, true);
             } else {
                 pendantControlFragment.G(templateEntity, i2, z);
@@ -753,7 +753,7 @@ public class PendantView extends RelativeLayout {
         }
     }
 
-    public void setSelStickersCallback(glide.r_.a.f.c cVar) {
+    public void setSelStickersCallback(f.r_.a.f.c cVar) {
         this.d.k1(cVar);
     }
 
@@ -788,7 +788,7 @@ public class PendantView extends RelativeLayout {
     }
 
     public void u(TemplateEntity templateEntity) {
-        glide.w_.a.m.a.b("aatt", "locusAnimDataChange:刷新场景组");
+        f.w_.a.m.a.b("aatt", "locusAnimDataChange:刷新场景组");
         this.g = templateEntity;
         j jVar = this.k;
         if (jVar != null) {

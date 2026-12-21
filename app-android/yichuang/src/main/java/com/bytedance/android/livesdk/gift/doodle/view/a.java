@@ -138,12 +138,12 @@ public class a extends FrameLayout implements View.OnClickListener, e {
     }
 
     public void setUserEventListener(f fVar) {
-        this.f = (f) ZeusTransformUtils.wrapperContextForParams(fVar, glide.class, "com.byted.broadcast.lite");
+        this.f = (f) ZeusTransformUtils.wrapperContextForParams(fVar, f.class, "com.byted.broadcast.lite");
     }
 
     public void a(af afVar) {
         User f = afVar.f();
-        if (f != null && glide.getId().equals(((IUserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IUserService.class), IUserService.class, "com.byted.broadcast.lite")).user().b())) {
+        if (f != null && f.getId().equals(((IUserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IUserService.class), IUserService.class, "com.byted.broadcast.lite")).user().b())) {
             afVar.j = true;
         }
         if (this.l) {

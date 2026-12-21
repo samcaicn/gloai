@@ -72,7 +72,7 @@ public final class c extends g.b implements i {
     private void a(int i, int i2, int i3, com.bytedance.sdk.component.a.b.e eVar, p pVar) throws IOException {
         com.bytedance.sdk.component.a.b.e eVar2 = (com.bytedance.sdk.component.a.b.e) ZeusTransformUtils.wrapperContextForParams(eVar, com.bytedance.sdk.component.a.b.e.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         y f = f();
-        s a = glide.a();
+        s a = f.a();
         for (int i4 = 0; i4 < 21; i4++) {
             a(i, i2, eVar2, pVar);
             f = a(i2, i3, f, a);

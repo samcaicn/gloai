@@ -20,8 +20,8 @@ import com.luxin.yichuang.service.ControllerService;
 import com.meicam.sdk.NvsStreamingContext;
 import com.six.common.app.CommonApp;
 import com.six.common.pop.TipPop;
-import glide.r_.a.m.d;
-import glide.w_.a.g.e;
+import f.r_.a.m.d;
+import f.w_.a.g.e;
 import razerdp.basepopup.BasePopupWindow;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
@@ -41,23 +41,23 @@ public class RemoteControlPop extends BasePopupWindow implements d.InterfaceC019
         public a() {
         }
 
-        @Override // glide.w_.a.g.d
+        @Override // f.w_.a.g.d
         public void c() {
             RemoteControlPop.this.g0(true);
         }
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class b implements glide.w_.a.i.b.a {
+    public class b implements f.w_.a.i.b.a {
         public b() {
         }
 
-        @Override // glide.w_.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void affirm() {
             RemoteControlPop.this.i().startActivityForResult(new Intent("android.settings.LOCATION_SOURCE_SETTINGS"), 201);
         }
 
-        @Override // glide.w_.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void cancel() {
         }
     }
@@ -89,7 +89,7 @@ public class RemoteControlPop extends BasePopupWindow implements d.InterfaceC019
         }
     }
 
-    @Override // glide.r_.a.m.d.InterfaceC0193d
+    @Override // f.r_.a.m.d.InterfaceC0193d
     public void a(int i) {
         ControllerService s;
         c cVar = this.m;
@@ -139,14 +139,14 @@ public class RemoteControlPop extends BasePopupWindow implements d.InterfaceC019
         if (TextUtils.isEmpty(ssid) || "<unknown ssid>".equalsIgnoreCase(ssid)) {
             this.tvWifiSsid.setText("WIFI名称：点击刷新获取");
             if (z) {
-                glide.w_.a.m.b.f("刷新失败");
+                f.w_.a.m.b.f("刷新失败");
                 return;
             }
             return;
         }
         this.tvWifiSsid.setText("WIFI名称：" + ssid.replace("\"", ""));
         if (z) {
-            glide.w_.a.m.b.f("刷新成功");
+            f.w_.a.m.b.f("刷新成功");
         }
     }
 
@@ -188,7 +188,7 @@ public class RemoteControlPop extends BasePopupWindow implements d.InterfaceC019
         if (Build.VERSION.SDK_INT < 28) {
             g0(true);
         } else if (f0()) {
-            new glide.w_.a.g.c(i()).b(new a(), "android.permission.ACCESS_FINE_LOCATION");
+            new f.w_.a.g.c(i()).b(new a(), "android.permission.ACCESS_FINE_LOCATION");
         } else {
             j0();
         }

@@ -197,7 +197,7 @@ public class h {
                 this.f299e.add(new u(this.b));
                 this.f299e.add(new i(this.b, this));
                 this.f299e.add(new n(this.b));
-                if (glide.d_.a.a.s()) {
+                if (f.d_.a.a.s()) {
                     this.f299e.add(new o(this.b, this.f297c));
                 }
                 this.f299e.add(new e(this.f297c));
@@ -265,7 +265,7 @@ public class h {
             }
         }
         if (this.a) {
-            e.b.a.m.b.c(a()).b(glide.d_.a.a.i(this.f297c.e()).f(), this.f298d.optString("install_id", BuildConfig.FLAVOR), k());
+            e.b.a.m.b.c(a()).b(f.d_.a.a.i(this.f297c.e()).f(), this.f298d.optString("install_id", BuildConfig.FLAVOR), k());
         }
         return this.a;
     }

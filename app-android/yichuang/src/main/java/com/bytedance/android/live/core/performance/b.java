@@ -98,7 +98,7 @@ public class b {
             while (it.hasNext()) {
                 final String str2 = (String) ZeusTransformUtils.preCheckCast(it.next(), String.class, "com.byted.broadcast.lite");
                 if (str2.contains(str)) {
-                    glide.post(new Runnable() { // from class: com.bytedance.android.live.core.performance.-$$Lambda$b$PTw_0xw2C6yyjBlZU0goCzAi6to
+                    f.post(new Runnable() { // from class: com.bytedance.android.live.core.performance.-$$Lambda$b$PTw_0xw2C6yyjBlZU0goCzAi6to
                         @Override // java.lang.Runnable
                         public final void run() {
                             b.this.b(str2, hashMap);
@@ -281,7 +281,7 @@ public class b {
         if (hashMap != null) {
             c.a(a2, "extra", GsonHelper.get().toJson(hashMap));
         }
-        glide.b(c.a(str), 0, a2);
+        f.b(c.a(str), 0, a2);
         Logger.d("PerformanceMonitor", "monitor:" + a2.toString());
     }
 

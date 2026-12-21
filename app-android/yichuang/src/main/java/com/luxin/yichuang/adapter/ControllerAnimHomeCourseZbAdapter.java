@@ -19,10 +19,10 @@ import com.luxin.yichuang.service.ControllerService;
 import com.luxin.yichuang.template.db.entity.PendantCustomEntity;
 import com.six.common.base.BaseRecyclerAdapter;
 import com.six.common.view.NiceImageView;
-import glide.i_.a.a.a.g.d;
-import glide.r_.a.d.j;
-import glide.r_.a.p.d0;
-import glide.r_.a.p.e0;
+import f.i_.a.a.a.g.d;
+import f.r_.a.d.j;
+import f.r_.a.p.d0;
+import f.r_.a.p.e0;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -128,7 +128,7 @@ public class ControllerAnimHomeCourseZbAdapter extends BaseRecyclerAdapter<Penda
         if (usePendantCustomEntity != null && usePendantCustomEntity.isSel()) {
             linearLayout.setVisibility(0);
             appCompatImageView.setVisibility(0);
-            glide.g_.a.b.u(getContext()).t(usePendantCustomEntity.getThumbnailUrl()).A0(appCompatImageView);
+            f.g_.a.b.u(getContext()).t(usePendantCustomEntity.getThumbnailUrl()).A0(appCompatImageView);
             textView3.setText(usePendantCustomEntity.getPendantName());
             ArrayList arrayList2 = new ArrayList(Arrays.asList("alpha", "small_to_bigger", "big_to_smaller", "left_to_right", "right_to_left", "top_to_bottom", "bottom_to_top"));
             if (this.c && TextUtils.equals("A", usePendantCustomEntity.getTier())) {

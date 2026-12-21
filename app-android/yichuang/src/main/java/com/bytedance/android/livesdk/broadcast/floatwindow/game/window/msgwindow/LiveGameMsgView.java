@@ -362,7 +362,7 @@ public final class LiveGameMsgView extends LinearLayout implements Observer<com.
         MessageType messageType;
         com.ss.ugc.live.b.a.a_.b bVar2 = (com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a_.b.class, "com.byted.broadcast.lite");
         if (ZeusTransformUtils.instanceOf(bVar2, i.class) && (messageType = ((i) ZeusTransformUtils.preCheckCast(bVar2, i.class, "com.byted.broadcast.lite")).getMessageType()) != null) {
-            int i = glide.a[messageType.ordinal()];
+            int i = f.a[messageType.ordinal()];
             if (i == 1) {
                 if (ZeusTransformUtils.instanceOf(bVar2, bk.class)) {
                     setDiggCount(((bk) ZeusTransformUtils.preCheckCast(bVar2, bk.class, "com.byted.broadcast.lite")).d);

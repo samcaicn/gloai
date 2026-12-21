@@ -76,12 +76,12 @@ public final class BarrageList implements List<AbsBarrage>, KMutableList {
 
     @Override // java.util.List, java.util.Collection
     public Object[] toArray() {
-        return glide.a(this);
+        return f.a(this);
     }
 
     @Override // java.util.List, java.util.Collection
     public <T> T[] toArray(T[] tArr) {
-        return (T[]) glide.a(this, tArr);
+        return (T[]) f.a(this, tArr);
     }
 
     public BarrageList(b bVar, List<AbsBarrage> list) {

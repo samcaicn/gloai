@@ -30,7 +30,7 @@ public class h {
                 @Override // com.lynx.b.g
                 public f a() {
                     try {
-                        return (f) ZeusTransformUtils.preCheckCast(forName.newInstance(), glide.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+                        return (f) ZeusTransformUtils.preCheckCast(forName.newInstance(), f.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
                     } catch (Exception e) {
                         throw new RuntimeException("instance lynx ImageLoader failed", e);
                     }

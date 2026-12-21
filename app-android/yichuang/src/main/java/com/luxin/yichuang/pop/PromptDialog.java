@@ -27,8 +27,8 @@ import com.luxin.yichuang.template.db.entity.BgBean;
 import com.luxin.yichuang.template.db.entity.TemplateEntity;
 import com.six.common.app.CommonApp;
 import com.six.common.pop.TipPop;
-import glide.r_.a.d.p;
-import glide.r_.a.n.g.s;
+import f.r_.a.d.p;
+import f.r_.a.n.g.s;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
 public class PromptDialog extends Dialog {
@@ -92,7 +92,7 @@ public class PromptDialog extends Dialog {
                 editText.setText(editText.getText().toString().substring(0, 5000));
                 EditText editText2 = PromptDialog.this.etText;
                 editText2.setSelection(editText2.getText().toString().length());
-                glide.w_.a.m.b.f("最多只能输入5000字");
+                f.w_.a.m.b.f("最多只能输入5000字");
             }
         }
 
@@ -117,16 +117,16 @@ public class PromptDialog extends Dialog {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class d implements glide.w_.a.i.b.a {
+    public class d implements f.w_.a.i.b.a {
         public d() {
         }
 
-        @Override // glide.w_.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void affirm() {
             PromptDialog.this.dismiss();
         }
 
-        @Override // glide.w_.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void cancel() {
             PromptDialog.this.show();
         }
@@ -165,7 +165,7 @@ public class PromptDialog extends Dialog {
         this.etText.setOnEditorActionListener(new c(this));
         e(this.c);
         this.tvTy.setVisibility(0);
-        if (glide.w_.a.b.b.x()) {
+        if (f.w_.a.b.b.x()) {
             this.tvTy.setVisibility(8);
         }
     }
@@ -183,7 +183,7 @@ public class PromptDialog extends Dialog {
 
     @Override // android.app.Dialog, android.content.DialogInterface
     public void dismiss() {
-        glide.r_.a.n.d.r = false;
+        f.r_.a.n.d.r = false;
         super.dismiss();
     }
 
@@ -231,10 +231,10 @@ public class PromptDialog extends Dialog {
                     return;
                 }
             case R.id.tv_btn_paste /* 2131364490 */:
-                String str2 = this.etText.getText().toString() + glide.w_.a.m.c.o(getContext());
+                String str2 = this.etText.getText().toString() + f.w_.a.m.c.o(getContext());
                 if (str2.length() > 5000) {
                     this.etText.setText(str2.substring(0, 5000));
-                    glide.w_.a.m.b.f("最多只能输入5000字");
+                    f.w_.a.m.b.f("最多只能输入5000字");
                 } else {
                     this.etText.setText(str2);
                 }
@@ -251,7 +251,7 @@ public class PromptDialog extends Dialog {
                 } else if (F != null) {
                     eVar.a(F);
                 }
-                glide.w_.a.m.b.f("场景提词保存成功!");
+                f.w_.a.m.b.f("场景提词保存成功!");
                 dismiss();
                 c('c' + new Gson().toJson(s.i().m()));
                 return;
@@ -276,14 +276,14 @@ public class PromptDialog extends Dialog {
         setCancelable(false);
         Window window = getWindow();
         WindowManager.LayoutParams attributes = window.getAttributes();
-        attributes.width = glide.w_.a.m.c.y() - glide.w_.a.m.c.i(60.0f);
+        attributes.width = f.w_.a.m.c.y() - f.w_.a.m.c.i(60.0f);
         window.setAttributes(attributes);
         b();
     }
 
     @Override // android.app.Dialog
     public void show() {
-        glide.r_.a.n.d.r = true;
+        f.r_.a.n.d.r = true;
         super.show();
     }
 }

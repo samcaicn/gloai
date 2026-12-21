@@ -58,10 +58,10 @@ public final class CropRegionZoomImpl implements ZoomControl.ZoomImpl {
         if (f == null) {
             return 1.0f;
         }
-        if (glide.floatValue() < getMinZoom()) {
+        if (f.floatValue() < getMinZoom()) {
             return getMinZoom();
         }
-        return glide.floatValue();
+        return f.floatValue();
     }
 
     @Override // androidx.camera.camera2.internal.ZoomControl.ZoomImpl

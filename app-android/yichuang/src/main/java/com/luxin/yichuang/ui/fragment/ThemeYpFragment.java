@@ -49,8 +49,8 @@ import com.six.common.net.base.BaseObserver;
 import com.six.common.photos.PhotoBean;
 import com.six.common.pop.TipPop;
 import com.six.common.view.NoDataView;
-import glide.r_.a.d.s0;
-import glide.r_.a.p.z;
+import f.r_.a.d.s0;
+import f.r_.a.p.z;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
@@ -139,7 +139,7 @@ public class ThemeYpFragment extends BaseFragment {
     public final List<LiveThemeBean> B = new ArrayList();
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class a extends glide.w_.a.g.e {
+    public class a extends f.w_.a.g.e {
         public final /* synthetic */ LiveThemeBean a;
 
         /* renamed from: com.luxin.yichuang.ui.fragment.ThemeYpFragment$a$a, reason: collision with other inner class name */
@@ -182,7 +182,7 @@ public class ThemeYpFragment extends BaseFragment {
             this.a = liveThemeBean;
         }
 
-        @Override // glide.w_.a.g.d
+        @Override // f.w_.a.g.d
         public void c() {
             DownloadThemeScenePop downloadThemeScenePop = new DownloadThemeScenePop(ThemeYpFragment.this.e());
             downloadThemeScenePop.z0(this.a);
@@ -266,7 +266,7 @@ public class ThemeYpFragment extends BaseFragment {
                 arrayList.add(sellerNameDTO);
             }
             arrayList.addAll(baseObjectResponse.getData().getSellerName());
-            glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).p1().f(ThemeYpFragment.this.b()), new a(arrayList));
+            f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).p1().f(ThemeYpFragment.this.b()), new a(arrayList));
         }
 
         @Override // com.six.common.net.base.BaseObserver
@@ -288,7 +288,7 @@ public class ThemeYpFragment extends BaseFragment {
                 ThemeYpFragment themeYpFragment = ThemeYpFragment.this;
                 if (themeYpFragment.rvTdzFc != null && (lineCount = themeYpFragment.tvTdzInfoSq.getLineCount()) > 0) {
                     int ellipsisCount = ThemeYpFragment.this.tvTdzInfoSq.getLayout().getEllipsisCount(lineCount - 1);
-                    glide.w_.a.m.a.b("aaat", "ellipsisCount:" + ellipsisCount);
+                    f.w_.a.m.a.b("aaat", "ellipsisCount:" + ellipsisCount);
                     if (ellipsisCount > 0) {
                         ThemeYpFragment.this.ivZkSq.setVisibility(0);
                     }
@@ -301,7 +301,7 @@ public class ThemeYpFragment extends BaseFragment {
 
         @Override // com.six.common.net.base.BaseObserver
         public void a(int i, String str) {
-            glide.w_.a.m.b.f(str);
+            f.w_.a.m.b.f(str);
         }
 
         @Override // com.six.common.net.base.BaseObserver
@@ -318,7 +318,7 @@ public class ThemeYpFragment extends BaseFragment {
                         arrayList2.add(filesDTO);
                     }
                 }
-                glide.w_.a.h.b.e(arrayList);
+                f.w_.a.h.b.e(arrayList);
                 if (arrayList2.size() > 0) {
                     ThemeYpFragment.this.tvTdzFcTitle.setVisibility(0);
                     ThemeYpFragment.this.rvTdzFc.setVisibility(0);
@@ -326,7 +326,7 @@ public class ThemeYpFragment extends BaseFragment {
                 }
             }
             TdzInfoBean data = baseObjectResponse.getData();
-            glide.g_.a.b.w(ThemeYpFragment.this.e()).t(data.getTouXiang()).Z(R.drawable.icon_default_user_head).i(R.drawable.icon_default_user_head).A0(ThemeYpFragment.this.ivTdzTx);
+            f.g_.a.b.w(ThemeYpFragment.this.e()).t(data.getTouXiang()).Z(R.drawable.icon_default_user_head).i(R.drawable.icon_default_user_head).A0(ThemeYpFragment.this.ivTdzTx);
             if (data.getPayState() > 0) {
                 ThemeYpFragment.this.tvYetBuy.setVisibility(0);
             }
@@ -356,7 +356,7 @@ public class ThemeYpFragment extends BaseFragment {
 
         @Override // com.six.common.net.base.BaseObserver
         public void a(int i, String str) {
-            glide.w_.a.m.b.f(str);
+            f.w_.a.m.b.f(str);
         }
 
         @Override // com.six.common.net.base.BaseObserver
@@ -394,7 +394,7 @@ public class ThemeYpFragment extends BaseFragment {
 
         @Override // com.six.common.net.base.BaseObserver
         public void a(int i, String str) {
-            glide.w_.a.m.a.c("onError" + str);
+            f.w_.a.m.a.c("onError" + str);
         }
 
         @Override // com.six.common.net.base.BaseObserver
@@ -459,19 +459,19 @@ public class ThemeYpFragment extends BaseFragment {
         @Override // java.util.TimerTask, java.lang.Runnable
         public void run() {
             int d = this.a.h().d();
-            glide.w_.a.m.a.b("aaae", "场景组解压中_进度：" + d);
+            f.w_.a.m.a.b("aaae", "场景组解压中_进度：" + d);
             ThemeYpFragment.this.n("场景组解压中，当前进度：" + d + "%");
         }
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class j implements glide.r_.a.f.b {
+    public class j implements f.r_.a.f.b {
         public final /* synthetic */ LiveThemeBean a;
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
         public class a implements z.f {
             public final /* synthetic */ TemplateEntity a;
-            public final /* synthetic */ glide.r_.a.n.a b;
+            public final /* synthetic */ f.r_.a.n.a b;
 
             /* renamed from: com.luxin.yichuang.ui.fragment.ThemeYpFragment$j$a$a, reason: collision with other inner class name */
             /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
@@ -479,16 +479,16 @@ public class ThemeYpFragment extends BaseFragment {
 
                 /* renamed from: com.luxin.yichuang.ui.fragment.ThemeYpFragment$j$a$a$a, reason: collision with other inner class name */
                 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-                public class C0128a implements glide.w_.a.i.b.a {
+                public class C0128a implements f.w_.a.i.b.a {
                     public C0128a() {
                     }
 
-                    @Override // glide.w_.a.i.b.a
+                    @Override // f.w_.a.i.b.a
                     public void affirm() {
                         MaterialThemeActivity.U0(ThemeYpFragment.this.e(), j.this.a);
                     }
 
-                    @Override // glide.w_.a.i.b.a
+                    @Override // f.w_.a.i.b.a
                     public void cancel() {
                     }
                 }
@@ -500,14 +500,14 @@ public class ThemeYpFragment extends BaseFragment {
                 public void run() {
                     String m = a.this.b.m();
                     if (TextUtils.isEmpty(m)) {
-                        glide.w_.a.m.b.f("已将该场景组添加到我的场景组");
+                        f.w_.a.m.b.f("已将该场景组添加到我的场景组");
                         MaterialThemeActivity.U0(ThemeYpFragment.this.e(), j.this.a);
                         return;
                     }
                     TipPop tipPop = new TipPop(ThemeYpFragment.this.e());
                     String str = "此场景组名称本地已存在，将改名为：" + m;
                     int indexOf = str.indexOf(m);
-                    ForegroundColorSpan foregroundColorSpan = new ForegroundColorSpan(glide.w_.a.m.c.p(2131099732));
+                    ForegroundColorSpan foregroundColorSpan = new ForegroundColorSpan(f.w_.a.m.c.p(2131099732));
                     SpannableString spannableString = new SpannableString(str);
                     spannableString.setSpan(foregroundColorSpan, indexOf, m.length() + indexOf, 17);
                     tipPop.l0(spannableString);
@@ -519,14 +519,14 @@ public class ThemeYpFragment extends BaseFragment {
                 }
             }
 
-            public a(TemplateEntity templateEntity, glide.r_.a.n.a aVar) {
+            public a(TemplateEntity templateEntity, f.r_.a.n.a aVar) {
                 this.a = templateEntity;
                 this.b = aVar;
             }
 
-            @Override // glide.r_.a.p.z.f
+            @Override // f.r_.a.p.z.f
             public void a(HashMap<Object, String> hashMap) {
-                glide.r_.a.n.g.s.i().H(this.a);
+                f.r_.a.n.g.s.i().H(this.a);
                 ThemeYpFragment.this.c().post(new RunnableC0127a());
             }
         }
@@ -535,10 +535,10 @@ public class ThemeYpFragment extends BaseFragment {
             this.a = liveThemeBean;
         }
 
-        @Override // glide.r_.a.f.b
+        @Override // f.r_.a.f.b
         public void a(boolean z) {
-            glide.t_.a.f.f("testupdate").d("下载完场景组json为" + this.a.getThemejson(), new Object[0]);
-            glide.r_.a.n.a aVar = new glide.r_.a.n.a();
+            f.t_.a.f.f("testupdate").d("下载完场景组json为" + this.a.getThemejson(), new Object[0]);
+            f.r_.a.n.a aVar = new f.r_.a.n.a();
             TemplateEntity f2 = aVar.f(this.a, false);
             z.i(f2, new a(f2, aVar));
         }
@@ -552,7 +552,7 @@ public class ThemeYpFragment extends BaseFragment {
         @Override // com.luxin.yichuang.view.MyLL.a
         public void a() {
             int selectedTabPosition;
-            glide.w_.a.m.a.b("aaat", "向左滑");
+            f.w_.a.m.a.b("aaat", "向左滑");
             if (ThemeYpFragment.this.tabLayout.getTabAt(0) != null && (selectedTabPosition = ThemeYpFragment.this.tabLayout.getSelectedTabPosition()) < 4) {
                 int i = selectedTabPosition + 1;
                 if (ThemeYpFragment.this.tabLayout.getTabAt(i) != null) {
@@ -576,7 +576,7 @@ public class ThemeYpFragment extends BaseFragment {
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
     public class l implements z.f {
         public final /* synthetic */ TemplateEntity a;
-        public final /* synthetic */ glide.r_.a.n.a b;
+        public final /* synthetic */ f.r_.a.n.a b;
         public final /* synthetic */ LiveThemeBean c;
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
@@ -584,16 +584,16 @@ public class ThemeYpFragment extends BaseFragment {
 
             /* renamed from: com.luxin.yichuang.ui.fragment.ThemeYpFragment$l$a$a, reason: collision with other inner class name */
             /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-            public class C0129a implements glide.w_.a.i.b.a {
+            public class C0129a implements f.w_.a.i.b.a {
                 public C0129a() {
                 }
 
-                @Override // glide.w_.a.i.b.a
+                @Override // f.w_.a.i.b.a
                 public void affirm() {
                     MaterialThemeActivity.U0(ThemeYpFragment.this.e(), l.this.c);
                 }
 
-                @Override // glide.w_.a.i.b.a
+                @Override // f.w_.a.i.b.a
                 public void cancel() {
                 }
             }
@@ -605,14 +605,14 @@ public class ThemeYpFragment extends BaseFragment {
             public void run() {
                 String m = l.this.b.m();
                 if (TextUtils.isEmpty(m)) {
-                    glide.w_.a.m.b.f("已将该场景组添加到我的场景组");
+                    f.w_.a.m.b.f("已将该场景组添加到我的场景组");
                     MaterialThemeActivity.U0(ThemeYpFragment.this.e(), l.this.c);
                     return;
                 }
                 TipPop tipPop = new TipPop(ThemeYpFragment.this.e());
                 String str = "此场景组名称本地已存在，将改名为：" + m;
                 int indexOf = str.indexOf(m);
-                ForegroundColorSpan foregroundColorSpan = new ForegroundColorSpan(glide.w_.a.m.c.p(2131099732));
+                ForegroundColorSpan foregroundColorSpan = new ForegroundColorSpan(f.w_.a.m.c.p(2131099732));
                 SpannableString spannableString = new SpannableString(str);
                 spannableString.setSpan(foregroundColorSpan, indexOf, m.length() + indexOf, 17);
                 tipPop.l0(spannableString);
@@ -624,42 +624,42 @@ public class ThemeYpFragment extends BaseFragment {
             }
         }
 
-        public l(TemplateEntity templateEntity, glide.r_.a.n.a aVar, LiveThemeBean liveThemeBean) {
+        public l(TemplateEntity templateEntity, f.r_.a.n.a aVar, LiveThemeBean liveThemeBean) {
             this.a = templateEntity;
             this.b = aVar;
             this.c = liveThemeBean;
         }
 
-        @Override // glide.r_.a.p.z.f
+        @Override // f.r_.a.p.z.f
         public void a(HashMap<Object, String> hashMap) {
-            glide.r_.a.n.g.s.i().H(this.a);
+            f.r_.a.n.g.s.i().H(this.a);
             ThemeYpFragment.this.c().post(new a());
         }
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class m implements glide.u_.a.a.b.c.e {
+    public class m implements f.u_.a.a.b.c.e {
         public m(ThemeYpFragment themeYpFragment) {
         }
 
-        @Override // glide.u_.a.a.b.c.e
-        public void c(glide.u_.a.a.b.a.f fVar) {
+        @Override // f.u_.a.a.b.c.e
+        public void c(f.u_.a.a.b.a.f fVar) {
         }
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class n implements glide.u_.a.a.b.c.g {
+    public class n implements f.u_.a.a.b.c.g {
         public n(ThemeYpFragment themeYpFragment) {
         }
 
-        @Override // glide.u_.a.a.b.c.g
-        public void a(@NonNull glide.u_.a.a.b.a.f fVar) {
-            glide.w_.a.m.a.a("onRefresh");
+        @Override // f.u_.a.a.b.c.g
+        public void a(@NonNull f.u_.a.a.b.a.f fVar) {
+            f.w_.a.m.a.a("onRefresh");
         }
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class o implements glide.i_.a.a.a.g.d {
+    public class o implements f.i_.a.a.a.g.d {
         public o() {
         }
 
@@ -681,7 +681,7 @@ public class ThemeYpFragment extends BaseFragment {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class p implements glide.i_.a.a.a.g.d {
+    public class p implements f.i_.a.a.a.g.d {
         public p() {
         }
 
@@ -691,7 +691,7 @@ public class ThemeYpFragment extends BaseFragment {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class q implements glide.i_.a.a.a.g.d {
+    public class q implements f.i_.a.a.a.g.d {
         public q() {
         }
 
@@ -770,7 +770,7 @@ public class ThemeYpFragment extends BaseFragment {
 
         @Override // com.six.common.net.base.BaseObserver
         public void a(int i, String str) {
-            glide.w_.a.m.a.c("onError" + str);
+            f.w_.a.m.a.c("onError" + str);
             ThemeYpFragment.this.f();
         }
 
@@ -821,17 +821,17 @@ public class ThemeYpFragment extends BaseFragment {
         m();
         TdzZtRequest tdzZtRequest = new TdzZtRequest();
         tdzZtRequest.setId(liveThemeBean.getId());
-        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).j(tdzZtRequest).f(b()), new t());
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).j(tdzZtRequest).f(b()), new t());
     }
 
     public final void B0() {
-        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).s2(), new b());
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).s2(), new b());
     }
 
     public final void C0(String str, String str2, LiveThemeBean liveThemeBean) {
         n.a.a.a.c cVar;
         Timer timer;
-        if (glide.w_.a.m.e.q(str)) {
+        if (f.w_.a.m.e.q(str)) {
             l(200);
             n("场景组解压中，当前进度：0%");
             Timer timer2 = null;
@@ -849,22 +849,22 @@ public class ThemeYpFragment extends BaseFragment {
                 if (this.ivLoading == null) {
                     return;
                 }
-                glide.w_.a.m.b.f("场景组解压完成");
+                f.w_.a.m.b.f("场景组解压完成");
                 f();
-                glide.w_.a.m.e.e(str);
-                if (glide.r_.a.n.g.t.a().d(liveThemeBean.getId()) == null) {
+                f.w_.a.m.e.e(str);
+                if (f.r_.a.n.g.t.a().d(liveThemeBean.getId()) == null) {
                     ThemeEntity themeEntity = new ThemeEntity();
                     themeEntity.setThemeId(liveThemeBean.getId());
                     themeEntity.setThemeName(liveThemeBean.getName());
-                    themeEntity.setThemeBeanJson(glide.w_.a.m.f.a(liveThemeBean));
-                    glide.r_.a.n.g.t.a().b(themeEntity);
+                    themeEntity.setThemeBeanJson(f.w_.a.m.f.a(liveThemeBean));
+                    f.r_.a.n.g.t.a().b(themeEntity);
                 }
-                if (glide.r_.a.n.g.s.i().e() >= glide.w_.a.b.b.j) {
-                    glide.r_.a.h.c.b(new j(liveThemeBean));
+                if (f.r_.a.n.g.s.i().e() >= f.w_.a.b.b.j) {
+                    f.r_.a.h.c.b(new j(liveThemeBean));
                     return;
                 }
-                glide.t_.a.f.f("testupdate").d("下载完场景组json为" + liveThemeBean.getThemejson(), new Object[0]);
-                glide.r_.a.n.a aVar = new glide.r_.a.n.a();
+                f.t_.a.f.f("testupdate").d("下载完场景组json为" + liveThemeBean.getThemejson(), new Object[0]);
+                f.r_.a.n.a aVar = new f.r_.a.n.a();
                 TemplateEntity f2 = aVar.f(liveThemeBean, false);
                 z.i(f2, new l(f2, aVar, liveThemeBean));
             } catch (Exception e3) {
@@ -877,15 +877,15 @@ public class ThemeYpFragment extends BaseFragment {
                 if (timer2 != null) {
                     timer2.cancel();
                 }
-                glide.w_.a.m.b.f("场景组解压失败！");
+                f.w_.a.m.b.f("场景组解压失败！");
                 f();
-                glide.w_.a.m.e.e(str2);
+                f.w_.a.m.e.e(str2);
             }
         }
     }
 
     public final void D0() {
-        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).j1(), new c());
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).j1(), new c());
     }
 
     public final void E0(int i2) {
@@ -904,7 +904,7 @@ public class ThemeYpFragment extends BaseFragment {
         this.rvTdzFc.setVisibility(8);
         TdScRequest tdScRequest = new TdScRequest();
         tdScRequest.setUserId(String.valueOf(i2));
-        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).X(tdScRequest), new d());
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).X(tdScRequest), new d());
     }
 
     @Override // com.six.common.base.BaseFragment
@@ -926,7 +926,7 @@ public class ThemeYpFragment extends BaseFragment {
             }
             this.myLL.setOnLeftOrRightSlideCallback(new k());
             BallPulseFooter ballPulseFooter = new BallPulseFooter(e());
-            ballPulseFooter.t(glide.u_.a.a.b.b.b.e);
+            ballPulseFooter.t(f.u_.a.a.b.b.b.e);
             ballPulseFooter.s(getResources().getColor(R.color.bg_DDF0FF));
             ballPulseFooter.r(getResources().getColor(R.color.bg_DDF0FF));
             ballPulseFooter.setBackgroundResource(R.color.bg_F8FCFF);
@@ -951,7 +951,7 @@ public class ThemeYpFragment extends BaseFragment {
             liveThemeAdapter.setOnItemClickListener(new q());
             this.rvZt.setAdapter(this.g);
         }
-        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).g2().f(b()), new r());
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).g2().f(b()), new r());
     }
 
     @Override // com.six.common.base.BaseFragment
@@ -1026,14 +1026,14 @@ public class ThemeYpFragment extends BaseFragment {
     @Override // com.six.common.base.BaseFragment, com.trello.rxlifecycle2.components.support.RxFragment
     public void onDestroy() {
         super.onDestroy();
-        glide.w_.a.m.a.a("onDestroy");
+        f.w_.a.m.a.a("onDestroy");
         this.h = false;
     }
 
     @Override // com.trello.rxlifecycle2.components.support.RxFragment
     public void onDestroyView() {
         super.onDestroyView();
-        glide.w_.a.m.a.a("onDestroyView");
+        f.w_.a.m.a.a("onDestroyView");
         this.i = true;
         View view = this.f307f;
         if (view == null || view.getParent() == null) {
@@ -1045,7 +1045,7 @@ public class ThemeYpFragment extends BaseFragment {
     @Override // com.trello.rxlifecycle2.components.support.RxFragment
     public void onResume() {
         super.onResume();
-        glide.w_.a.m.a.b("aaxx", "onResume");
+        f.w_.a.m.a.b("aaxx", "onResume");
         if (this.y) {
             B0();
         } else {
@@ -1060,17 +1060,17 @@ public class ThemeYpFragment extends BaseFragment {
         if (!TextUtils.isEmpty(this.z)) {
             liveThemeBean.setUserName(this.z);
         }
-        if (glide.r_.a.n.c.t(liveThemeBean)) {
+        if (f.r_.a.n.c.t(liveThemeBean)) {
             MaterialThemeActivity.U0(e(), liveThemeBean);
         } else {
-            new glide.w_.a.g.c(e()).b(new a(liveThemeBean), "android.permission.WRITE_EXTERNAL_STORAGE", "android.permission.READ_EXTERNAL_STORAGE");
+            new f.w_.a.g.c(e()).b(new a(liveThemeBean), "android.permission.WRITE_EXTERNAL_STORAGE", "android.permission.READ_EXTERNAL_STORAGE");
         }
     }
 
     public final void q0(int i2) {
         TdzZtRequest tdzZtRequest = new TdzZtRequest();
         tdzZtRequest.setUserId(i2);
-        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).H(tdzZtRequest).f(b()), new f());
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).H(tdzZtRequest).f(b()), new f());
     }
 
     public final void r0() {
@@ -1163,9 +1163,9 @@ public class ThemeYpFragment extends BaseFragment {
     public final void w0(int i2) {
         this.q = i2;
         TdScRequest tdScRequest = new TdScRequest();
-        tdScRequest.setPayUserId(Integer.parseInt(glide.w_.a.b.b.i()));
+        tdScRequest.setPayUserId(Integer.parseInt(f.w_.a.b.b.i()));
         tdScRequest.setSellerUserId(i2);
-        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).u(tdScRequest), new e(i2));
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).u(tdScRequest), new e(i2));
     }
 
     public final void x0(List<TdScBuyTdzBean.SellerNameDTO> list) {
@@ -1240,7 +1240,7 @@ public class ThemeYpFragment extends BaseFragment {
         StringBuilder sb = new StringBuilder();
         sb.append("setTab:");
         sb.append(tabAt == null);
-        glide.w_.a.m.a.b("aaat", sb.toString());
+        f.w_.a.m.a.b("aaat", sb.toString());
         if (tabAt != null) {
             c().post(new g(tabAt));
         }

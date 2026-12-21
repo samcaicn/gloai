@@ -103,7 +103,7 @@ public final class SaveDraftServiceImpl implements SaveDraftService {
     }
 
     private final User a(f fVar) {
-        f fVar2 = (f) ZeusTransformUtils.wrapperContextForParams(fVar, glide.class, "com.byted.broadcast.lite");
+        f fVar2 = (f) ZeusTransformUtils.wrapperContextForParams(fVar, f.class, "com.byted.broadcast.lite");
         User user = new User();
         h a = fVar2.a();
         l.b(a, "user.currentUser");

@@ -44,7 +44,7 @@ public final class PushStreamHelper {
             } catch (Throwable th) {
                 JSONObject jSONObject = new JSONObject();
                 jSONObject.put("library", str);
-                glide.b("ttlive_broadcast_so_load_error", 0, jSONObject);
+                f.b("ttlive_broadcast_so_load_error", 0, jSONObject);
                 th.printStackTrace();
                 return false;
             }

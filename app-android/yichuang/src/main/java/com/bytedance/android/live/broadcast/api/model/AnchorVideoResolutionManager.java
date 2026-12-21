@@ -89,7 +89,7 @@ public final class AnchorVideoResolutionManager {
         Object value = cVar2.getValue();
         Map map = (Map) ZeusTransformUtils.preCheckCast(value, Map.class, "com.byted.broadcast.lite");
         kotlin.jvm.internal.l.AnchorVideoResolutionManager(map, "it");
-        map.put(glide.name(), str);
+        map.put(f.name(), str);
         cVar.setValue(value);
         Iterator it = ((Iterable) ZeusTransformUtils.preCheckCast(f2341c, Iterable.class, "com.byted.broadcast.lite")).iterator();
         while (true) {

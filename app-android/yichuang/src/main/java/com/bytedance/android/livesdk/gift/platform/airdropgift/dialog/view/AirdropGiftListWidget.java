@@ -166,7 +166,7 @@ public final class AirdropGiftListWidget extends LiveRecyclableWidget {
         int a2 = cVar.a();
         if (a2 == 1) {
             GiftPage f = cVar.f();
-            int i = f != null ? glide.pageType : this.f;
+            int i = f != null ? f.pageType : this.f;
             a(i, (List<? extends com.bytedance.android.livesdk.gift.platform.business.dialog.ui.a.b<?>>) cVar.e());
             if (i != this.l) {
                 this.j = 0L;

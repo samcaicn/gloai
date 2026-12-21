@@ -265,7 +265,7 @@ public final class SwitchCameraManager implements ISwitchCameraManager, com.ss.u
         int i = z ? 1 : 2;
         LinkCameraApi linkCameraApi = (LinkCameraApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(LinkCameraApi.class), LinkCameraApi.class, "com.byted.broadcast.lite");
         Room room = this.e;
-        this.b.add(linkCameraApi.updateLinkTypeApply(room != null ? room.getId() : 0L, str, i, false).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe((Consumer) ZeusTransformUtils.preCheckCast(glide.a, Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(g.a, Consumer.class, "com.byted.broadcast.lite")));
+        this.b.add(linkCameraApi.updateLinkTypeApply(room != null ? room.getId() : 0L, str, i, false).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe((Consumer) ZeusTransformUtils.preCheckCast(f.a, Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(g.a, Consumer.class, "com.byted.broadcast.lite")));
     }
 
     public void a(String str, int i) {
@@ -311,10 +311,10 @@ public final class SwitchCameraManager implements ISwitchCameraManager, com.ss.u
                         com.bytedance.android.live.linkpk.d h = com.bytedance.android.live.linkpk.d.h();
                         l.b(h, "LinkInRoomDataHolder.inst()");
                         if (com.bytedance.android.livesdk.config.link.b.a(z, h.j()) || !(roomContext == null || (r3 = roomContext.r()) == null || (iVideoTalkRoomSubScene3 = (IVideoTalkRoomSubScene) ZeusTransformUtils.preCheckCast(r3.c(), IVideoTalkRoomSubScene.class, "com.byted.broadcast.lite")) == null || (a4 = iVideoTalkRoomSubScene3.a()) == null || a4.getA() != 12)) {
-                            glide.a d2 = new glide.a(this.i).d(an.a(ZeusTransformUtils.mapRes(R.string.ttlive_interact_anchor_invite_camera, "string", "ttlive_interact_anchor_invite_camera")));
+                            f.a d2 = new f.a(this.i).d(an.a(ZeusTransformUtils.mapRes(R.string.ttlive_interact_anchor_invite_camera, "string", "ttlive_interact_anchor_invite_camera")));
                             String a5 = an.a(ZeusTransformUtils.mapRes(R.string.ttlive_live_interact_refuse, "string", "ttlive_live_interact_refuse"));
                             l.b(a5, "ResUtil.getString(R.stri…ive_live_interact_refuse)");
-                            glide.a a6 = d2.a(a5, (DialogInterface.OnClickListener) ZeusTransformUtils.preCheckCast(new a(dVar, this, bVar2, roomContext), DialogInterface.OnClickListener.class, "com.byted.broadcast.lite"));
+                            f.a a6 = d2.a(a5, (DialogInterface.OnClickListener) ZeusTransformUtils.preCheckCast(new a(dVar, this, bVar2, roomContext), DialogInterface.OnClickListener.class, "com.byted.broadcast.lite"));
                             String a7 = an.a(ZeusTransformUtils.mapRes(R.string.ttlive_interact_open_camera, "string", "ttlive_interact_open_camera"));
                             l.b(a7, "ResUtil.getString(R.stri…ive_interact_open_camera)");
                             this.d = (Dialog) ZeusTransformUtils.preCheckCast(a6.b(a7, (DialogInterface.OnClickListener) ZeusTransformUtils.preCheckCast(new b(dVar, this, bVar2, roomContext), DialogInterface.OnClickListener.class, "com.byted.broadcast.lite")).f(), Dialog.class, "com.byted.broadcast.lite");

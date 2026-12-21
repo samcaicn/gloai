@@ -67,8 +67,8 @@ import com.six.common.view.NoScrollViewPager;
 import com.tencent.mm.opensdk.modelbiz.WXOpenCustomerServiceChat;
 import com.tencent.mm.opensdk.openapi.IWXAPI;
 import com.tencent.mm.opensdk.openapi.WXAPIFactory;
-import glide.r_.a.d.s0;
-import glide.r_.a.p.z;
+import f.r_.a.d.s0;
+import f.r_.a.p.z;
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -109,10 +109,10 @@ public class MainActivity extends MyActivity {
     public long R;
     public String[] i;
     public int[] j;
-    public glide.w_.a.m.k k;
-    public glide.w_.a.g.c l;
+    public f.w_.a.m.k k;
+    public f.w_.a.g.c l;
     public MeFragment m;
-    public glide.r_.a.p.f n;
+    public f.r_.a.p.f n;
     public TipPop o;
     public List<Fragment> p;
     public UseHelpFragment q;
@@ -149,7 +149,7 @@ public class MainActivity extends MyActivity {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class a0 extends glide.w_.a.g.e {
+    public class a0 extends f.w_.a.g.e {
         public final /* synthetic */ boolean a;
 
         public a0(boolean z) {
@@ -158,9 +158,9 @@ public class MainActivity extends MyActivity {
 
         /* JADX WARN: Type inference failed for: r0v3, types: [android.content.Context, com.six.common.base.BaseActivity, com.luxin.yichuang.ui.act.MainActivity] */
         /* JADX WARN: Type inference failed for: r0v4, types: [android.content.Context, com.six.common.base.BaseActivity, com.luxin.yichuang.ui.act.MainActivity] */
-        @Override // glide.w_.a.g.d
+        @Override // f.w_.a.g.d
         public void c() {
-            TemplateEntity w = glide.r_.a.n.g.s.i().w();
+            TemplateEntity w = f.r_.a.n.g.s.i().w();
             if (w != null) {
                 boolean z = w.getIsShootScene() && TextUtils.equals("魔拍专用主题", w.getTemplateName());
                 if (w.getIsShootScene() && TextUtils.equals("魔拍专用场景组", w.getTemplateName())) {
@@ -168,12 +168,12 @@ public class MainActivity extends MyActivity {
                 }
                 if (z) {
                     w.setTemplateIsSel(false);
-                    glide.r_.a.n.g.s.i().H(w);
-                    List<TemplateEntity> m = glide.r_.a.n.g.s.i().m();
+                    f.r_.a.n.g.s.i().H(w);
+                    List<TemplateEntity> m = f.r_.a.n.g.s.i().m();
                     if (m.size() > 0) {
                         TemplateEntity templateEntity = m.get(0);
                         templateEntity.setTemplateIsSel(true);
-                        glide.r_.a.n.g.s.i().H(templateEntity);
+                        f.r_.a.n.g.s.i().H(templateEntity);
                     }
                 }
             }
@@ -206,9 +206,9 @@ public class MainActivity extends MyActivity {
             }
             var r0 = MainActivity.this;
             r0.l();
-            String b = glide.w_.a.m.g.b(r0);
-            glide.w_.a.m.a.b("aaat", "onResume_strMsg:" + b);
-            if (TextUtils.isEmpty(b) || TextUtils.equals(glide.w_.a.b.a.d, b)) {
+            String b = f.w_.a.m.g.b(r0);
+            f.w_.a.m.a.b("aaat", "onResume_strMsg:" + b);
+            if (TextUtils.isEmpty(b) || TextUtils.equals(f.w_.a.b.a.d, b)) {
                 return;
             }
             if (b.contains("#yichuang_shop#")) {
@@ -264,18 +264,18 @@ public class MainActivity extends MyActivity {
             KeFuConfigInfoBean data = baseObjectResponse.getData();
             var r5 = MainActivity.this;
             r5.l();
-            IWXAPI createWXAPI = WXAPIFactory.createWXAPI((Context) r5, glide.w_.a.b.a.k);
+            IWXAPI createWXAPI = WXAPIFactory.createWXAPI((Context) r5, f.w_.a.b.a.k);
             if (!createWXAPI.isWXAppInstalled()) {
-                glide.w_.a.m.b.f("请先安装微信!");
+                f.w_.a.m.b.f("请先安装微信!");
                 return;
             }
             if (createWXAPI.getWXAppSupportAPI() < 671090490) {
-                glide.w_.a.m.b.f("您的微信版本过低,请更新微信版本");
+                f.w_.a.m.b.f("您的微信版本过低,请更新微信版本");
                 return;
             }
             WXOpenCustomerServiceChat.Req req = new WXOpenCustomerServiceChat.Req();
-            req.corpId = glide.w_.a.b.a.t;
-            glide.w_.a.m.a.b("aaae", " keFuConfigInfoBean.getUrl():" + data.getUrl());
+            req.corpId = f.w_.a.b.a.t;
+            f.w_.a.m.a.b("aaae", " keFuConfigInfoBean.getUrl():" + data.getUrl());
             req.url = data.getUrl();
             createWXAPI.sendReq(req);
         }
@@ -296,7 +296,7 @@ public class MainActivity extends MyActivity {
 
         @Override // com.six.common.net.base.BaseObserver
         public void d(String str, BaseObjectResponse<List<GameInfoBean>> baseObjectResponse) {
-            glide.r_.a.g.b.b(baseObjectResponse.getData());
+            f.r_.a.g.b.b(baseObjectResponse.getData());
         }
 
         @Override // com.six.common.net.base.BaseObserver
@@ -392,8 +392,8 @@ public class MainActivity extends MyActivity {
                         MainActivity.this.A = Integer.parseInt(ptVipBean.getValue123());
                     }
                 }
-                glide.w_.a.m.a.b("getConfigNew", "弹窗间隔：" + MainActivity.this.z);
-                glide.w_.a.m.a.b("getConfigNew", "注册间隔：" + MainActivity.this.A);
+                f.w_.a.m.a.b("getConfigNew", "弹窗间隔：" + MainActivity.this.z);
+                f.w_.a.m.a.b("getConfigNew", "注册间隔：" + MainActivity.this.A);
             } catch (Exception e) {
                 e.printStackTrace();
             }
@@ -406,7 +406,7 @@ public class MainActivity extends MyActivity {
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
     public class e implements Runnable {
-        public final /* synthetic */ glide.w_.a.d.e a;
+        public final /* synthetic */ f.w_.a.d.e a;
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
         public class a extends BaseObserver<BaseObjectResponse<UserOneBean>> {
@@ -427,9 +427,9 @@ public class MainActivity extends MyActivity {
                 }
                 mainActivity.x = false;
                 UserBean data = baseObjectResponse.getData().getData();
-                glide.w_.a.m.a.c("user:" + data.toString());
-                glide.w_.a.m.a.c("update:" + (glide.w_.a.b.b.j().equals(data) ^ true));
-                glide.w_.a.b.b.N(data);
+                f.w_.a.m.a.c("user:" + data.toString());
+                f.w_.a.m.a.c("update:" + (f.w_.a.b.b.j().equals(data) ^ true));
+                f.w_.a.b.b.N(data);
                 e eVar = e.this;
                 MainActivity.this.a0(eVar.a);
             }
@@ -441,7 +441,7 @@ public class MainActivity extends MyActivity {
             }
         }
 
-        public e(glide.w_.a.d.e eVar) {
+        public e(f.w_.a.d.e eVar) {
             this.a = eVar;
         }
 
@@ -450,7 +450,7 @@ public class MainActivity extends MyActivity {
             if (MainActivity.this.tabLayout == null) {
                 return;
             }
-            glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.w_.a.f.e_.a().b(glide.r_.a.h.d.a_.class)).i2().f(MainActivity.this.j()), new a());
+            f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.w_.a.f.e_.a().b(f.r_.a.h.d.a_.class)).i2().f(MainActivity.this.j()), new a());
         }
     }
 
@@ -467,11 +467,11 @@ public class MainActivity extends MyActivity {
         @Override // com.six.common.net.base.BaseObserver
         public void d(String str, BaseObjectResponse<Integer> baseObjectResponse) {
             if (baseObjectResponse.getData().intValue() == 1) {
-                glide.w_.a.b.b.l = true;
+                f.w_.a.b.b.l = true;
             } else {
-                glide.w_.a.b.b.l = false;
+                f.w_.a.b.b.l = false;
             }
-            glide.w_.a.m.a.b("aatt", "当前是否使用相芯_AppConfigManager.isUseXx：" + glide.w_.a.b.b.l);
+            f.w_.a.m.a.b("aatt", "当前是否使用相芯_AppConfigManager.isUseXx：" + f.w_.a.b.b.l);
         }
 
         @Override // com.six.common.net.base.BaseObserver
@@ -487,17 +487,17 @@ public class MainActivity extends MyActivity {
 
             /* renamed from: com.luxin.yichuang.ui.act.MainActivity$f$a$a, reason: collision with other inner class name */
             /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-            public class C0051a implements glide.w_.a.i.b.a {
+            public class C0051a implements f.w_.a.i.b.a {
                 public C0051a(a aVar) {
                 }
 
-                @Override // glide.w_.a.i.b.a
+                @Override // f.w_.a.i.b.a
                 public void affirm() {
-                    glide.w_.a.m.a.b("aaat", "会弹邀请码填写成功的弹窗，关闭弹窗的时候请求是否弹名数家弹窗：");
-                    q.a.a.c.c().l(new glide.w_.a.d.e(1));
+                    f.w_.a.m.a.b("aaat", "会弹邀请码填写成功的弹窗，关闭弹窗的时候请求是否弹名数家弹窗：");
+                    q.a.a.c.c().l(new f.w_.a.d.e(1));
                 }
 
-                @Override // glide.w_.a.i.b.a
+                @Override // f.w_.a.i.b.a
                 public void cancel() {
                 }
             }
@@ -510,12 +510,12 @@ public class MainActivity extends MyActivity {
             @Override // com.luxin.yichuang.pop.InvitationCodeFillPop.c
             public void a(InvitationInfoBean invitationInfoBean) {
                 if (invitationInfoBean == null) {
-                    glide.w_.a.m.b.f("操作成功");
-                    q.a.a.c.c().l(new glide.w_.a.d.e(1));
+                    f.w_.a.m.b.f("操作成功");
+                    q.a.a.c.c().l(new f.w_.a.d.e(1));
                     return;
                 }
                 if (TextUtils.isEmpty(invitationInfoBean.getStr())) {
-                    q.a.a.c.c().l(new glide.w_.a.d.e(1));
+                    q.a.a.c.c().l(new f.w_.a.d.e(1));
                     var r0 = MainActivity.this;
                     r0.l();
                     new YqPtVipTipPop(r0).a0();
@@ -546,22 +546,22 @@ public class MainActivity extends MyActivity {
         @Override // com.six.common.net.base.BaseObserver
         public void d(String str, BaseObjectResponse<Boolean> baseObjectResponse) {
             boolean booleanValue = baseObjectResponse.getData().booleanValue();
-            glide.w_.a.m.a.b("aaat", "是需要弹邀请码的窗口：" + baseObjectResponse.getData());
+            f.w_.a.m.a.b("aaat", "是需要弹邀请码的窗口：" + baseObjectResponse.getData());
             boolean z = true;
-            if (booleanValue && TextUtils.isEmpty(glide.w_.a.b.b.j().getUpUserId()) && !glide.w_.a.m.i.b("is_show_invitation_code_fill_pop", false)) {
+            if (booleanValue && TextUtils.isEmpty(f.w_.a.b.b.j().getUpUserId()) && !f.w_.a.m.i.b("is_show_invitation_code_fill_pop", false)) {
                 var r2 = MainActivity.this;
                 r2.l();
                 InvitationCodeFillPop invitationCodeFillPop = new InvitationCodeFillPop(r2);
                 invitationCodeFillPop.g0(new a());
                 invitationCodeFillPop.a0();
-                glide.w_.a.m.i.j("is_show_invitation_code_fill_pop", true);
+                f.w_.a.m.i.j("is_show_invitation_code_fill_pop", true);
             } else {
                 z = false;
             }
             if (z) {
                 return;
             }
-            glide.w_.a.m.a.b("aaat", "不显示邀请码弹窗，直接请求名数家弹窗");
+            f.w_.a.m.a.b("aaat", "不显示邀请码弹窗，直接请求名数家弹窗");
             MainActivity.this.u1();
         }
 
@@ -594,16 +594,16 @@ public class MainActivity extends MyActivity {
     public class g extends BaseObserver<BaseObjectResponse<UserOneBean>> {
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-        public class a implements glide.w_.a.i.b.a {
+        public class a implements f.w_.a.i.b.a {
             public a(g gVar) {
             }
 
-            @Override // glide.w_.a.i.b.a
+            @Override // f.w_.a.i.b.a
             public void affirm() {
-                glide.w_.a.b.b.L(0);
+                f.w_.a.b.b.L(0);
             }
 
-            @Override // glide.w_.a.i.b.a
+            @Override // f.w_.a.i.b.a
             public void cancel() {
             }
         }
@@ -630,7 +630,7 @@ public class MainActivity extends MyActivity {
                 var r8 = MainActivity.this;
                 r8.l();
                 new YqPtVipTipPop(r8).a0();
-                glide.w_.a.b.b.L(0);
+                f.w_.a.b.b.L(0);
                 return;
             }
             String str2 = "您购买的易创相机会员已帮您激活成功了！\n您的登录手机号是：" + phone + "\n会员有效期：" + U0 + "\n易创相机的账号不会与您的手机绑定，你可以在其他手机上登录使用易创相机。";
@@ -695,16 +695,16 @@ public class MainActivity extends MyActivity {
             boolean z5 = baseObjectResponse.getData().getVipType2() == 6;
             boolean z6 = baseObjectResponse.getData().getIsTimeOut() == 0;
             boolean z7 = baseObjectResponse.getData().getTiYanOut() == 0;
-            glide.w_.a.b.b.a = z;
-            glide.w_.a.b.b.b = z2;
-            glide.w_.a.b.b.c = z4;
-            glide.w_.a.b.b.d = z5;
-            glide.w_.a.b.b.e = z3;
-            glide.w_.a.b.b.f416f = z6;
-            glide.w_.a.b.b.g = z7;
-            glide.w_.a.b.b.h = baseObjectResponse.getData().getDaoruTimeOutTy();
-            glide.w_.a.b.b.i = baseObjectResponse.getData().getDaoruTimeOutPt();
-            glide.w_.a.m.a.b("aaat", "直播端请求，是否超级会员：" + z + "，是否特供会员：" + z4 + "，是否特惠会员：" + z2 + "，是否特邀会员：" + z3 + "，是否在体验期：" + z6);
+            f.w_.a.b.b.a = z;
+            f.w_.a.b.b.b = z2;
+            f.w_.a.b.b.c = z4;
+            f.w_.a.b.b.d = z5;
+            f.w_.a.b.b.e = z3;
+            f.w_.a.b.b.f416f = z6;
+            f.w_.a.b.b.g = z7;
+            f.w_.a.b.b.h = baseObjectResponse.getData().getDaoruTimeOutTy();
+            f.w_.a.b.b.i = baseObjectResponse.getData().getDaoruTimeOutPt();
+            f.w_.a.m.a.b("aaat", "直播端请求，是否超级会员：" + z + "，是否特供会员：" + z4 + "，是否特惠会员：" + z2 + "，是否特邀会员：" + z3 + "，是否在体验期：" + z6);
         }
 
         @Override // com.six.common.net.base.BaseObserver
@@ -713,16 +713,16 @@ public class MainActivity extends MyActivity {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class h implements glide.w_.a.i.b.a {
+    public class h implements f.w_.a.i.b.a {
         public h() {
         }
 
-        @Override // glide.w_.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void affirm() {
             MainActivity.this.E1(true);
         }
 
-        @Override // glide.w_.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void cancel() {
             ControllerService s = MyApp.q().s();
             if (s != null) {
@@ -742,7 +742,7 @@ public class MainActivity extends MyActivity {
 
         @Override // com.six.common.net.base.BaseObserver
         public void d(String str, BaseObjectResponse<List<VipFunctionBean>> baseObjectResponse) {
-            glide.r_.a.g.e.a(baseObjectResponse.getData());
+            f.r_.a.g.e.a(baseObjectResponse.getData());
         }
 
         @Override // com.six.common.net.base.BaseObserver
@@ -772,12 +772,12 @@ public class MainActivity extends MyActivity {
 
         @Override // com.six.common.net.base.BaseObserver
         public void d(String str, BaseObjectResponse<GameFileBean> baseObjectResponse) {
-            glide.r_.a.g.b.a(baseObjectResponse.getData());
+            f.r_.a.g.b.a(baseObjectResponse.getData());
             MainActivity.this.E = baseObjectResponse.getData();
-            if (glide.w_.a.m.i.d("game_file_ver", 0) < MainActivity.this.E.getVersion()) {
-                glide.w_.a.m.a.b("aaat", "游戏文件版本比服务器的低，开始清理原有数据，加载新的数据：");
-                glide.r_.a.n.g.h.b().a();
-                glide.r_.a.n.g.j.b().a();
+            if (f.w_.a.m.i.d("game_file_ver", 0) < MainActivity.this.E.getVersion()) {
+                f.w_.a.m.a.b("aaat", "游戏文件版本比服务器的低，开始清理原有数据，加载新的数据：");
+                f.r_.a.n.g.h.b().a();
+                f.r_.a.n.g.j.b().a();
             }
             MainActivity.this.I = 0;
             MainActivity.this.g1();
@@ -807,36 +807,36 @@ public class MainActivity extends MyActivity {
                     this.a = bgBean;
                 }
 
-                @Override // glide.r_.a.p.z.g
+                @Override // f.r_.a.p.z.g
                 public void a(String str) {
-                    glide.w_.a.m.a.f("aaat", "当前背景处理剩余" + a.this.b[0]);
+                    f.w_.a.m.a.f("aaat", "当前背景处理剩余" + a.this.b[0]);
                     int[] iArr = a.this.b;
                     iArr[0] = iArr[0] + (-1);
                     if (iArr[0] == 0) {
-                        glide.w_.a.m.a.f("aaat", "背景全部处理完成");
+                        f.w_.a.m.a.f("aaat", "背景全部处理完成");
                     }
                 }
 
-                @Override // glide.r_.a.p.z.g
+                @Override // f.r_.a.p.z.g
                 public void onSuccess(String str) {
-                    glide.w_.a.m.a.f("aaat", "当前背景处理剩余" + a.this.b[0]);
+                    f.w_.a.m.a.f("aaat", "当前背景处理剩余" + a.this.b[0]);
                     this.a.setBgThumbnailUrl(str);
                     a aVar = a.this;
                     int[] iArr = aVar.b;
                     iArr[0] = iArr[0] - 1;
                     if (iArr[0] == 0) {
                         k kVar = k.this;
-                        kVar.d.setBgBeanJson(glide.w_.a.m.f.a(kVar.e));
+                        kVar.d.setBgBeanJson(f.w_.a.m.f.a(kVar.e));
                         if (TextUtils.isEmpty(k.this.d.getTemplateThumbnailUrl())) {
                             k kVar2 = k.this;
                             kVar2.d.setTemplateThumbnailUrl(((BgBean) kVar2.e.get(0)).getBgThumbnailUrl());
                         }
-                        glide.w_.a.m.a.f("aaat", "背景数据库更新了");
-                        glide.r_.a.n.g.s.i().H(k.this.d);
-                        glide.w_.a.m.a.f("aaat", "背景全部处理完成");
+                        f.w_.a.m.a.f("aaat", "背景数据库更新了");
+                        f.r_.a.n.g.s.i().H(k.this.d);
+                        f.w_.a.m.a.f("aaat", "背景全部处理完成");
                         ControllerService s = MyApp.q().s();
                         if (s != null && s.v() == 1 && s.x() == 3) {
-                            s.D("Z05" + glide.w_.a.m.f.a(k.this.d));
+                            s.D("Z05" + f.w_.a.m.f.a(k.this.d));
                         }
                     }
                 }
@@ -850,11 +850,11 @@ public class MainActivity extends MyActivity {
             /* JADX WARN: Type inference failed for: r2v1, types: [android.content.Context, com.six.common.base.BaseActivity, com.luxin.yichuang.ui.act.MainActivity] */
             @Override // java.lang.Thread, java.lang.Runnable
             public void run() {
-                glide.w_.a.m.a.b("aaat", "Thread_run:");
+                f.w_.a.m.a.b("aaat", "Thread_run:");
                 for (BgBean bgBean : this.a) {
                     var r2 = MainActivity.this;
                     r2.l();
-                    glide.r_.a.p.z.b(r2, bgBean.getBgPath(), new C0052a(bgBean));
+                    f.r_.a.p.z.b(r2, bgBean.getBgPath(), new C0052a(bgBean));
                 }
             }
         }
@@ -866,13 +866,13 @@ public class MainActivity extends MyActivity {
 
         @Override // com.six.common.net.base.BaseObserver
         public void a(int i, String str) {
-            glide.w_.a.m.a.b("aaat", "checkFile——onError:");
+            f.w_.a.m.a.b("aaat", "checkFile——onError:");
         }
 
         @Override // com.six.common.net.base.BaseObserver
         public void d(String str, BaseObjectResponse<List<String>> baseObjectResponse) {
             List<String> data = baseObjectResponse.getData();
-            glide.w_.a.m.a.b("aaat", "不存在的缩略图数量:" + data.size());
+            f.w_.a.m.a.b("aaat", "不存在的缩略图数量:" + data.size());
             if (data.size() > 0) {
                 ArrayList arrayList = new ArrayList();
                 for (String str2 : data) {
@@ -888,7 +888,7 @@ public class MainActivity extends MyActivity {
                         }
                     }
                 }
-                glide.w_.a.m.a.b("aaat", "needRefreshBgList.size():" + arrayList.size());
+                f.w_.a.m.a.b("aaat", "needRefreshBgList.size():" + arrayList.size());
                 int[] iArr = {0};
                 iArr[0] = arrayList.size();
                 new a(arrayList, iArr).start();
@@ -897,7 +897,7 @@ public class MainActivity extends MyActivity {
 
         @Override // com.six.common.net.base.BaseObserver
         public void e(String str) {
-            glide.w_.a.m.a.b("aaat", "checkFile——onSuccessNoData:");
+            f.w_.a.m.a.b("aaat", "checkFile——onSuccessNoData:");
         }
     }
 
@@ -933,26 +933,26 @@ public class MainActivity extends MyActivity {
                         this.d = str2;
                     }
 
-                    @Override // glide.r_.a.p.z.g
+                    @Override // f.r_.a.p.z.g
                     public void a(String str) {
-                        glide.w_.a.m.a.b("aaau", "msg:" + str);
+                        f.w_.a.m.a.b("aaau", "msg:" + str);
                         int[] iArr = this.a;
                         iArr[0] = iArr[0] + (-1);
-                        glide.w_.a.m.a.f("testhehe", "当前挂件处理剩余" + this.a[0]);
+                        f.w_.a.m.a.f("testhehe", "当前挂件处理剩余" + this.a[0]);
                         this.b.put(this.c, this.d);
                         if (this.a[0] == 0) {
-                            glide.w_.a.m.a.f("aaau", "挂件全部处理完成");
+                            f.w_.a.m.a.f("aaau", "挂件全部处理完成");
                             MainActivity.this.X0(this.b);
                         }
                     }
 
-                    @Override // glide.r_.a.p.z.g
+                    @Override // f.r_.a.p.z.g
                     public void onSuccess(String str) {
                         this.a[0] = r0[0] - 1;
-                        glide.w_.a.m.a.f("testhehe", "当前挂件处理剩余" + this.a[0]);
+                        f.w_.a.m.a.f("testhehe", "当前挂件处理剩余" + this.a[0]);
                         this.b.put(this.c, str);
                         if (this.a[0] == 0) {
-                            glide.w_.a.m.a.f("aaau", "挂件全部处理完成");
+                            f.w_.a.m.a.f("aaau", "挂件全部处理完成");
                             MainActivity.this.X0(this.b);
                         }
                     }
@@ -963,7 +963,7 @@ public class MainActivity extends MyActivity {
 
                 @Override // java.lang.Thread, java.lang.Runnable
                 public void run() {
-                    glide.w_.a.m.a.b("aaau", "gjNoThumbnailUrlList.size():" + MainActivity.this.L.size());
+                    f.w_.a.m.a.b("aaau", "gjNoThumbnailUrlList.size():" + MainActivity.this.L.size());
                     for (String str : MainActivity.this.L) {
                         for (PathAndThumbnail pathAndThumbnail : b.this.a) {
                             String path = pathAndThumbnail.getPath();
@@ -973,18 +973,18 @@ public class MainActivity extends MyActivity {
                             }
                         }
                     }
-                    glide.w_.a.m.a.b("aaau", "needUploadPathAndSltMap.size():" + b.this.b.size());
+                    f.w_.a.m.a.b("aaau", "needUploadPathAndSltMap.size():" + b.this.b.size());
                     int[] iArr = {0};
                     iArr[0] = b.this.b.size();
                     if (b.this.b.size() == 0) {
-                        glide.r_.a.p.z.a = false;
+                        f.r_.a.p.z.a = false;
                         MainActivity.this.q1("刷新成功");
                         return;
                     }
                     LinkedHashMap linkedHashMap = new LinkedHashMap();
                     for (Map.Entry entry : b.this.b.entrySet()) {
                         String str2 = (String) entry.getKey();
-                        glide.r_.a.p.z.b(MainActivity.this, str2, new C0053a(iArr, linkedHashMap, str2, (String) entry.getValue()));
+                        f.r_.a.p.z.b(MainActivity.this, str2, new C0053a(iArr, linkedHashMap, str2, (String) entry.getValue()));
                     }
                 }
             }
@@ -1005,17 +1005,17 @@ public class MainActivity extends MyActivity {
 
         @Override // java.lang.Thread, java.lang.Runnable
         public void run() {
-            if (glide.r_.a.p.z.a) {
+            if (f.r_.a.p.z.a) {
                 return;
             }
-            glide.r_.a.p.z.a = true;
-            glide.w_.a.m.a.b("aaau", "gj:");
+            f.r_.a.p.z.a = true;
+            f.w_.a.m.a.b("aaau", "gj:");
             ArrayList arrayList = new ArrayList();
             LinkedHashMap linkedHashMap = new LinkedHashMap();
             ArrayList arrayList2 = new ArrayList();
-            Iterator<TemplateEntity> it = glide.r_.a.n.g.s.i().m().iterator();
+            Iterator<TemplateEntity> it = f.r_.a.n.g.s.i().m().iterator();
             while (it.hasNext()) {
-                Iterator it2 = ((List) glide.w_.a.m.f.c().fromJson(it.next().getBgBeanJson(), new a(this).getType())).iterator();
+                Iterator it2 = ((List) f.w_.a.m.f.c().fromJson(it.next().getBgBeanJson(), new a(this).getType())).iterator();
                 while (it2.hasNext()) {
                     for (BgBean.RelevancePendantBean relevancePendantBean : ((BgBean) it2.next()).getRelevancePendantBeanList()) {
                         String pendantBgPath = relevancePendantBean.getPendantBgPath();
@@ -1031,7 +1031,7 @@ public class MainActivity extends MyActivity {
                     }
                 }
             }
-            for (PendantCustomEntity pendantCustomEntity : glide.r_.a.n.g.n.c().f()) {
+            for (PendantCustomEntity pendantCustomEntity : f.r_.a.n.g.n.c().f()) {
                 String pendantBgPath2 = pendantCustomEntity.getPendantBgPath();
                 String thumbnailUrl2 = pendantCustomEntity.getThumbnailUrl();
                 if (!TextUtils.isEmpty(thumbnailUrl2)) {
@@ -1046,14 +1046,14 @@ public class MainActivity extends MyActivity {
                 }
             }
             int size = arrayList.size();
-            glide.w_.a.m.a.b("aaau", "sltSize:" + size);
-            glide.w_.a.m.a.b("aaau", "pathAndThumbnails.size():" + arrayList2.size());
+            f.w_.a.m.a.b("aaau", "sltSize:" + size);
+            f.w_.a.m.a.b("aaau", "pathAndThumbnails.size():" + arrayList2.size());
             ArrayList arrayList3 = new ArrayList();
             if (size > 100) {
                 int i = size / 100;
                 int i2 = size % 100;
-                glide.w_.a.m.a.b("aaau", "multiple:" + i);
-                glide.w_.a.m.a.b("aaau", "remainder:" + i2);
+                f.w_.a.m.a.b("aaau", "multiple:" + i);
+                f.w_.a.m.a.b("aaau", "remainder:" + i2);
                 for (int i3 = 0; i3 < i; i3++) {
                     int i4 = i3 * 100;
                     arrayList3.add(new ArrayList(arrayList.subList(i4, i4 + 100)));
@@ -1087,7 +1087,7 @@ public class MainActivity extends MyActivity {
 
         @Override // com.six.common.net.base.BaseObserver
         public void a(int i, String str) {
-            glide.w_.a.m.a.b("aaau", "checkFile——onError:");
+            f.w_.a.m.a.b("aaau", "checkFile——onError:");
             this.d.remove(0);
             MainActivity.this.M0(this.d, this.e);
         }
@@ -1095,19 +1095,19 @@ public class MainActivity extends MyActivity {
         @Override // com.six.common.net.base.BaseObserver
         public void d(String str, BaseObjectResponse<List<String>> baseObjectResponse) {
             List<String> data = baseObjectResponse.getData();
-            glide.w_.a.m.a.b("aaau", "不存在的缩略图数量:" + data.size());
-            glide.w_.a.m.a.b("aaau", "sltUrlListAll.size():" + this.d.size());
+            f.w_.a.m.a.b("aaau", "不存在的缩略图数量:" + data.size());
+            f.w_.a.m.a.b("aaau", "sltUrlListAll.size():" + this.d.size());
             if (data.size() > 0) {
                 MainActivity.this.L.addAll(data);
             }
-            glide.w_.a.m.a.b("aaau", "onSuccessHaveData_gjNoThumbnailUrlList.size():" + MainActivity.this.L.size());
+            f.w_.a.m.a.b("aaau", "onSuccessHaveData_gjNoThumbnailUrlList.size():" + MainActivity.this.L.size());
             this.d.remove(0);
             MainActivity.this.M0(this.d, this.e);
         }
 
         @Override // com.six.common.net.base.BaseObserver
         public void e(String str) {
-            glide.w_.a.m.a.b("aaau", "checkFile——onSuccessNoData:");
+            f.w_.a.m.a.b("aaau", "checkFile——onSuccessNoData:");
             this.d.remove(0);
             MainActivity.this.M0(this.d, this.e);
         }
@@ -1150,36 +1150,36 @@ public class MainActivity extends MyActivity {
                 this.g = iArr3;
             }
 
-            @Override // glide.r_.a.p.z.g
+            @Override // f.r_.a.p.z.g
             public void a(String str) {
-                glide.w_.a.m.a.b("aaat", this.a.getBgName() + "上传失败：" + str);
+                f.w_.a.m.a.b("aaat", this.a.getBgName() + "上传失败：" + str);
                 StringBuilder sb = new StringBuilder();
                 sb.append("当前背景处理剩余");
                 sb.append(this.b[0]);
-                glide.w_.a.m.a.f("testhehe", sb.toString());
+                f.w_.a.m.a.f("testhehe", sb.toString());
                 int[] iArr = this.b;
                 iArr[0] = iArr[0] - 1;
                 if (iArr[0] == 0) {
-                    glide.w_.a.m.a.f("testhehe", "背景全部处理完成");
+                    f.w_.a.m.a.f("testhehe", "背景全部处理完成");
                 }
                 MainActivity.this.I1(this.e, this.f112f[0], this.b[0], this.g[0]);
             }
 
-            @Override // glide.r_.a.p.z.g
+            @Override // f.r_.a.p.z.g
             public void onSuccess(String str) {
-                glide.w_.a.m.a.b("aaat", this.a.getBgName() + "上传成功：" + str);
+                f.w_.a.m.a.b("aaat", this.a.getBgName() + "上传成功：" + str);
                 StringBuilder sb = new StringBuilder();
                 sb.append("当前背景处理剩余");
                 sb.append(this.b[0]);
-                glide.w_.a.m.a.f("testhehe", sb.toString());
+                f.w_.a.m.a.f("testhehe", sb.toString());
                 this.a.setBgThumbnailUrl(str);
-                this.c.setBgBeanJson(glide.w_.a.m.f.a(this.d));
-                glide.w_.a.m.a.f("testhehe", "背景数据库更新了");
-                glide.r_.a.n.g.s.i().H(this.c);
+                this.c.setBgBeanJson(f.w_.a.m.f.a(this.d));
+                f.w_.a.m.a.f("testhehe", "背景数据库更新了");
+                f.r_.a.n.g.s.i().H(this.c);
                 int[] iArr = this.b;
                 iArr[0] = iArr[0] - 1;
                 if (iArr[0] == 0) {
-                    glide.w_.a.m.a.f("testhehe", "背景全部处理完成");
+                    f.w_.a.m.a.f("testhehe", "背景全部处理完成");
                 }
                 MainActivity.this.I1(this.e, this.f112f[0], this.b[0], this.g[0]);
             }
@@ -1207,26 +1207,26 @@ public class MainActivity extends MyActivity {
                 this.g = iArr3;
             }
 
-            @Override // glide.r_.a.p.z.g
+            @Override // f.r_.a.p.z.g
             public void a(String str) {
                 int[] iArr = this.d;
                 iArr[0] = iArr[0] - 1;
                 if (iArr[0] == 0) {
-                    glide.w_.a.m.a.f("testhehe", "前景全部处理完成");
+                    f.w_.a.m.a.f("testhehe", "前景全部处理完成");
                 }
                 MainActivity.this.I1(this.e, this.f113f[0], this.g[0], this.d[0]);
             }
 
-            @Override // glide.r_.a.p.z.g
+            @Override // f.r_.a.p.z.g
             public void onSuccess(String str) {
                 this.a.setForegroundThumbnailUrl(str);
-                this.b.setBgBeanJson(glide.w_.a.m.f.a(this.c));
-                glide.w_.a.m.a.f("testhehe", "前景数据库更新了");
-                glide.r_.a.n.g.s.i().H(this.b);
+                this.b.setBgBeanJson(f.w_.a.m.f.a(this.c));
+                f.w_.a.m.a.f("testhehe", "前景数据库更新了");
+                f.r_.a.n.g.s.i().H(this.b);
                 int[] iArr = this.d;
                 iArr[0] = iArr[0] - 1;
                 if (iArr[0] == 0) {
-                    glide.w_.a.m.a.f("testhehe", "前景全部处理完成");
+                    f.w_.a.m.a.f("testhehe", "前景全部处理完成");
                 }
                 MainActivity.this.I1(this.e, this.f113f[0], this.g[0], this.d[0]);
             }
@@ -1245,17 +1245,17 @@ public class MainActivity extends MyActivity {
             List<TemplateEntity> list2;
             o oVar = this;
             int i = 1;
-            glide.r_.a.p.z.a = true;
-            glide.w_.a.m.a.f("testhaha", "压缩上传开始");
+            f.r_.a.p.z.a = true;
+            f.w_.a.m.a.f("testhaha", "压缩上传开始");
             char c2 = 0;
             int[] iArr2 = {0};
             int[] iArr3 = {0};
             int[] iArr4 = {0};
-            List<TemplateEntity> m = glide.r_.a.n.g.s.i().m();
+            List<TemplateEntity> m = f.r_.a.n.g.s.i().m();
             iArr2[0] = m.size();
             Iterator<TemplateEntity> it2 = m.iterator();
             while (it2.hasNext()) {
-                List list3 = (List) glide.w_.a.m.f.c().fromJson(it2.next().getBgBeanJson(), new a(oVar).getType());
+                List list3 = (List) f.w_.a.m.f.c().fromJson(it2.next().getBgBeanJson(), new a(oVar).getType());
                 iArr3[0] = iArr3[0] + list3.size();
                 Iterator it3 = list3.iterator();
                 while (it3.hasNext()) {
@@ -1266,11 +1266,11 @@ public class MainActivity extends MyActivity {
                 }
             }
             String str3 = "testhehe";
-            glide.w_.a.m.a.f("testhehe", "开始压缩上传缩略图,共有" + iArr2[0] + "个场景组," + iArr3[0] + "个背景," + iArr4[0] + "个前景需要处理");
+            f.w_.a.m.a.f("testhehe", "开始压缩上传缩略图,共有" + iArr2[0] + "个场景组," + iArr3[0] + "个背景," + iArr4[0] + "个前景需要处理");
             for (TemplateEntity templateEntity : m) {
                 iArr2[c2] = iArr2[c2] - i;
                 if (iArr2[c2] == 0) {
-                    glide.w_.a.m.a.f(str3, "场景组全部处理完成");
+                    f.w_.a.m.a.f(str3, "场景组全部处理完成");
                 }
                 MainActivity mainActivity = MainActivity.this;
                 int[] iArr5 = new int[3];
@@ -1278,26 +1278,26 @@ public class MainActivity extends MyActivity {
                 iArr5[i] = iArr3[c2];
                 iArr5[2] = iArr4[c2];
                 mainActivity.I1(m, iArr5);
-                List<BgBean> list4 = (List) glide.w_.a.m.f.c().fromJson(templateEntity.getBgBeanJson(), new b(oVar).getType());
+                List<BgBean> list4 = (List) f.w_.a.m.f.c().fromJson(templateEntity.getBgBeanJson(), new b(oVar).getType());
                 String str4 = "aaat";
-                glide.w_.a.m.a.b("aaat", "当前处理的主题：" + templateEntity.getTemplateName());
+                f.w_.a.m.a.b("aaat", "当前处理的主题：" + templateEntity.getTemplateName());
                 for (BgBean bgBean : list4) {
                     if (TextUtils.isEmpty(bgBean.getBgThumbnailUrl())) {
-                        glide.w_.a.m.a.b(str4, bgBean.getBgName() + "开始压缩：");
+                        f.w_.a.m.a.b(str4, bgBean.getBgName() + "开始压缩：");
                         str = str4;
                         List<TemplateEntity> list5 = m;
                         str2 = str3;
-                        glide.r_.a.p.z.b(MainActivity.this, bgBean.getBgPath(), new c(bgBean, iArr3, templateEntity, list4, m, iArr2, iArr4));
+                        f.r_.a.p.z.b(MainActivity.this, bgBean.getBgPath(), new c(bgBean, iArr3, templateEntity, list4, m, iArr2, iArr4));
                         oVar = this;
                         list = list5;
                     } else {
                         str = str4;
                         List<TemplateEntity> list6 = m;
                         str2 = str3;
-                        glide.w_.a.m.a.f(str2, "当前背景处理剩余" + iArr3[0]);
+                        f.w_.a.m.a.f(str2, "当前背景处理剩余" + iArr3[0]);
                         iArr3[0] = iArr3[0] - 1;
                         if (iArr3[0] == 0) {
-                            glide.w_.a.m.a.f(str2, "背景全部处理完成");
+                            f.w_.a.m.a.f(str2, "背景全部处理完成");
                         }
                         oVar = this;
                         list = list6;
@@ -1311,7 +1311,7 @@ public class MainActivity extends MyActivity {
                             if (TextUtils.isEmpty(next.getForegroundThumbnailUrl())) {
                                 it = it4;
                                 iArr = iArr2;
-                                glide.r_.a.p.z.b(MainActivity.this, next.getProductPath(), new d(next, templateEntity, list4, iArr4, list, iArr2, iArr3));
+                                f.r_.a.p.z.b(MainActivity.this, next.getProductPath(), new d(next, templateEntity, list4, iArr4, list, iArr2, iArr3));
                                 list2 = list;
                             } else {
                                 List<TemplateEntity> list7 = list;
@@ -1319,7 +1319,7 @@ public class MainActivity extends MyActivity {
                                 it = it4;
                                 iArr4[0] = iArr4[0] - 1;
                                 if (iArr4[0] == 0) {
-                                    glide.w_.a.m.a.f(str2, "前景全部处理完成");
+                                    f.w_.a.m.a.f(str2, "前景全部处理完成");
                                 }
                                 list2 = list7;
                                 MainActivity.this.I1(list2, iArr[0], iArr3[0], iArr4[0]);
@@ -1401,25 +1401,25 @@ public class MainActivity extends MyActivity {
                 this.g = iArr3;
             }
 
-            @Override // glide.r_.a.p.z.g
+            @Override // f.r_.a.p.z.g
             public void a(String str) {
                 int[] iArr = this.d;
                 iArr[0] = iArr[0] - 1;
                 if (iArr[0] == 0) {
-                    glide.w_.a.m.a.f("testhehe", "背景全部处理完成");
+                    f.w_.a.m.a.f("testhehe", "背景全部处理完成");
                 }
                 MainActivity.this.I1(this.e, this.f114f[0], this.d[0], this.g[0]);
             }
 
-            @Override // glide.r_.a.p.z.g
+            @Override // f.r_.a.p.z.g
             public void onSuccess(String str) {
                 this.a.setBgThumbnailUrl(str);
-                this.b.setBgBeanJson(glide.w_.a.m.f.a(this.c));
-                glide.r_.a.n.g.s.i().H(this.b);
+                this.b.setBgBeanJson(f.w_.a.m.f.a(this.c));
+                f.r_.a.n.g.s.i().H(this.b);
                 int[] iArr = this.d;
                 iArr[0] = iArr[0] - 1;
                 if (iArr[0] == 0) {
-                    glide.w_.a.m.a.f("testhehe", "背景全部处理完成");
+                    f.w_.a.m.a.f("testhehe", "背景全部处理完成");
                 }
                 MainActivity.this.I1(this.e, this.f114f[0], this.d[0], this.g[0]);
             }
@@ -1447,25 +1447,25 @@ public class MainActivity extends MyActivity {
                 this.g = iArr3;
             }
 
-            @Override // glide.r_.a.p.z.g
+            @Override // f.r_.a.p.z.g
             public void a(String str) {
                 int[] iArr = this.d;
                 iArr[0] = iArr[0] - 1;
                 if (iArr[0] == 0) {
-                    glide.w_.a.m.a.f("testhehe", "前景全部处理完成");
+                    f.w_.a.m.a.f("testhehe", "前景全部处理完成");
                 }
                 MainActivity.this.I1(this.e, this.f115f[0], this.g[0], this.d[0]);
             }
 
-            @Override // glide.r_.a.p.z.g
+            @Override // f.r_.a.p.z.g
             public void onSuccess(String str) {
                 this.a.setForegroundThumbnailUrl(str);
-                this.b.setBgBeanJson(glide.w_.a.m.f.a(this.c));
-                glide.r_.a.n.g.s.i().H(this.b);
+                this.b.setBgBeanJson(f.w_.a.m.f.a(this.c));
+                f.r_.a.n.g.s.i().H(this.b);
                 int[] iArr = this.d;
                 iArr[0] = iArr[0] - 1;
                 if (iArr[0] == 0) {
-                    glide.w_.a.m.a.f("testhehe", "前景全部处理完成");
+                    f.w_.a.m.a.f("testhehe", "前景全部处理完成");
                 }
                 MainActivity.this.I1(this.e, this.f115f[0], this.g[0], this.d[0]);
             }
@@ -1482,10 +1482,10 @@ public class MainActivity extends MyActivity {
             int[] iArr;
             List<TemplateEntity> list2;
             q qVar = this;
-            glide.w_.a.m.a.b("aaat", "syncDbData:");
+            f.w_.a.m.a.b("aaat", "syncDbData:");
             MainActivity.this.G1();
             MainActivity.this.H1();
-            List<TemplateEntity> m = glide.r_.a.n.g.s.i().m();
+            List<TemplateEntity> m = f.r_.a.n.g.s.i().m();
             if (m == null) {
                 return;
             }
@@ -1547,12 +1547,12 @@ public class MainActivity extends MyActivity {
                     }
                 }
                 if (z) {
-                    next.setBgBeanJson(glide.w_.a.m.f.a(list3));
-                    glide.r_.a.n.g.s.i().H(next);
-                    glide.w_.a.m.a.f("testhehe", "TemplateManager.getInstance().update(templateEntity);");
+                    next.setBgBeanJson(f.w_.a.m.f.a(list3));
+                    f.r_.a.n.g.s.i().H(next);
+                    f.w_.a.m.a.f("testhehe", "TemplateManager.getInstance().update(templateEntity);");
                 }
             }
-            TemplateEntity r = glide.r_.a.n.g.s.i().r();
+            TemplateEntity r = f.r_.a.n.g.s.i().r();
             if (r != null) {
                 ArrayList arrayList2 = new ArrayList();
                 List<BgBean> list4 = (List) new Gson().fromJson(r.getBgBeanJson(), new b(qVar).getType());
@@ -1565,7 +1565,7 @@ public class MainActivity extends MyActivity {
                     for (int i4 = 0; i4 < arrayList2.size(); i4++) {
                         if (TextUtils.isEmpty(((BgBean) arrayList2.get(i4)).getBgName())) {
                             ((BgBean) arrayList2.get(i4)).setBgName("背景" + i4);
-                            glide.r_.a.n.g.s.i().F((BgBean) arrayList2.get(i4));
+                            f.r_.a.n.g.s.i().F((BgBean) arrayList2.get(i4));
                         }
                     }
                 }
@@ -1573,11 +1573,11 @@ public class MainActivity extends MyActivity {
             int[] iArr2 = {0};
             int[] iArr3 = {0};
             int[] iArr4 = {0};
-            List<TemplateEntity> m2 = glide.r_.a.n.g.s.i().m();
+            List<TemplateEntity> m2 = f.r_.a.n.g.s.i().m();
             iArr2[0] = m2.size();
             Iterator<TemplateEntity> it2 = m2.iterator();
             while (it2.hasNext()) {
-                List list5 = (List) glide.w_.a.m.f.c().fromJson(it2.next().getBgBeanJson(), new c(qVar).getType());
+                List list5 = (List) f.w_.a.m.f.c().fromJson(it2.next().getBgBeanJson(), new c(qVar).getType());
                 iArr3[0] = iArr3[0] + list5.size();
                 Iterator it3 = list5.iterator();
                 while (it3.hasNext()) {
@@ -1587,11 +1587,11 @@ public class MainActivity extends MyActivity {
                     }
                 }
             }
-            glide.w_.a.m.a.f("testhehe", "开始压缩上传缩略图,共有" + iArr2[0] + "个场景组," + iArr3[0] + "个背景," + iArr4[0] + "个前景需要处理");
+            f.w_.a.m.a.f("testhehe", "开始压缩上传缩略图,共有" + iArr2[0] + "个场景组," + iArr3[0] + "个背景," + iArr4[0] + "个前景需要处理");
             for (TemplateEntity templateEntity : m2) {
                 iArr2[c2] = iArr2[c2] - i;
                 if (iArr2[c2] == 0) {
-                    glide.w_.a.m.a.f("testhehe", "场景组全部处理完成");
+                    f.w_.a.m.a.f("testhehe", "场景组全部处理完成");
                 }
                 MainActivity mainActivity = MainActivity.this;
                 int[] iArr5 = new int[3];
@@ -1599,17 +1599,17 @@ public class MainActivity extends MyActivity {
                 iArr5[i] = iArr3[c2];
                 iArr5[2] = iArr4[c2];
                 mainActivity.I1(m2, iArr5);
-                List<BgBean> list6 = (List) glide.w_.a.m.f.c().fromJson(templateEntity.getBgBeanJson(), new d(qVar).getType());
+                List<BgBean> list6 = (List) f.w_.a.m.f.c().fromJson(templateEntity.getBgBeanJson(), new d(qVar).getType());
                 for (BgBean bgBean3 : list6) {
                     if (TextUtils.isEmpty(bgBean3.getBgThumbnailUrl())) {
-                        glide.r_.a.p.z.b(MainActivity.this, bgBean3.getBgPath(), new e(bgBean3, templateEntity, list6, iArr3, m2, iArr2, iArr4));
+                        f.r_.a.p.z.b(MainActivity.this, bgBean3.getBgPath(), new e(bgBean3, templateEntity, list6, iArr3, m2, iArr2, iArr4));
                         qVar = this;
                         list = m2;
                     } else {
                         List<TemplateEntity> list7 = m2;
                         iArr3[0] = iArr3[0] - 1;
                         if (iArr3[0] == 0) {
-                            glide.w_.a.m.a.f("testhehe", "背景全部处理完成");
+                            f.w_.a.m.a.f("testhehe", "背景全部处理完成");
                         }
                         qVar = this;
                         list = list7;
@@ -1620,14 +1620,14 @@ public class MainActivity extends MyActivity {
                         for (BgBean.ProductBean productBean2 : productBeanList3) {
                             if (TextUtils.isEmpty(productBean2.getForegroundThumbnailUrl())) {
                                 iArr = iArr2;
-                                glide.r_.a.p.z.b(MainActivity.this, productBean2.getProductPath(), new f(productBean2, templateEntity, list6, iArr4, list, iArr2, iArr3));
+                                f.r_.a.p.z.b(MainActivity.this, productBean2.getProductPath(), new f(productBean2, templateEntity, list6, iArr4, list, iArr2, iArr3));
                                 list2 = list;
                             } else {
                                 List<TemplateEntity> list8 = list;
                                 iArr = iArr2;
                                 iArr4[0] = iArr4[0] - 1;
                                 if (iArr4[0] == 0) {
-                                    glide.w_.a.m.a.f("testhehe", "前景全部处理完成");
+                                    f.w_.a.m.a.f("testhehe", "前景全部处理完成");
                                 }
                                 list2 = list8;
                                 MainActivity.this.I1(list2, iArr[0], iArr3[0], iArr4[0]);
@@ -1643,7 +1643,7 @@ public class MainActivity extends MyActivity {
                 }
             }
             MainActivity.this.i1();
-            glide.w_.a.m.a.b("aaae", "数据同步完成");
+            f.w_.a.m.a.b("aaae", "数据同步完成");
             MainActivity.this.o();
         }
     }
@@ -1681,34 +1681,34 @@ public class MainActivity extends MyActivity {
             this.b = pendantCustomEntity;
         }
 
-        @Override // glide.r_.a.p.z.g
+        @Override // f.r_.a.p.z.g
         public void a(String str) {
-            glide.w_.a.m.a.f("testhehe", "挂件上传失败");
+            f.w_.a.m.a.f("testhehe", "挂件上传失败");
             int[] iArr = this.a;
             iArr[0] = iArr[0] - 1;
             if (iArr[0] == 0) {
-                glide.w_.a.m.a.f("testhehe", "所有挂件处理完成,发送挂件数据给控制器");
+                f.w_.a.m.a.f("testhehe", "所有挂件处理完成,发送挂件数据给控制器");
                 MainActivity.this.o1();
             }
         }
 
-        @Override // glide.r_.a.p.z.g
+        @Override // f.r_.a.p.z.g
         public void onSuccess(String str) {
-            glide.w_.a.m.a.f("testhehe", "挂件缩略图上传成功,剩余" + this.a[0] + "个挂件需处理");
+            f.w_.a.m.a.f("testhehe", "挂件缩略图上传成功,剩余" + this.a[0] + "个挂件需处理");
             this.b.setThumbnailUrl(str);
-            glide.w_.a.m.a.f("testhehe", "挂件更新了数据库");
-            glide.r_.a.n.g.n.c().l(this.b);
+            f.w_.a.m.a.f("testhehe", "挂件更新了数据库");
+            f.r_.a.n.g.n.c().l(this.b);
             int[] iArr = this.a;
             iArr[0] = iArr[0] - 1;
             if (iArr[0] == 0) {
-                glide.w_.a.m.a.f("testhehe", "所有挂件处理完成,发送挂件数据给控制器");
+                f.w_.a.m.a.f("testhehe", "所有挂件处理完成,发送挂件数据给控制器");
                 MainActivity.this.o1();
             }
         }
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class u extends glide.w_.a.f.h_.l {
+    public class u extends f.w_.a.f.h_.l {
         public final /* synthetic */ String a;
         public final /* synthetic */ int b;
         public final /* synthetic */ String c;
@@ -1723,8 +1723,8 @@ public class MainActivity extends MyActivity {
             if (MainActivity.this.tabLayout == null) {
                 return;
             }
-            glide.w_.a.m.a.b("aaay", "下载游戏文件完成_savePath：" + this.a);
-            glide.w_.a.m.a.b("aaay", "下载游戏文件完成_savePath：" + new File(this.a).length());
+            f.w_.a.m.a.b("aaay", "下载游戏文件完成_savePath：" + this.a);
+            f.w_.a.m.a.b("aaay", "下载游戏文件完成_savePath：" + new File(this.a).length());
             int i = this.b;
             if (i == 0 || i == 1) {
                 MainActivity.this.k1(this.a, i);
@@ -1735,22 +1735,22 @@ public class MainActivity extends MyActivity {
             }
         }
 
-        @Override // glide.w_.a.f.h_.l
+        @Override // f.w_.a.f.h_.l
         public void onError(Throwable th) {
             super.onError(th);
             if (MainActivity.this.tabLayout == null) {
                 return;
             }
-            glide.w_.a.m.a.b("aaat", "下载游戏文件失败:" + this.c);
+            f.w_.a.m.a.b("aaat", "下载游戏文件失败:" + this.c);
         }
 
-        @Override // glide.w_.a.f.h_.l
-        public void onNext(glide.w_.a.f.h_.e eVar) {
+        @Override // f.w_.a.f.h_.l
+        public void onNext(f.w_.a.f.h_.e eVar) {
             super.onNext(eVar);
             if (MainActivity.this.tabLayout == null || eVar.c() <= 0) {
                 return;
             }
-            glide.w_.a.m.a.b("aaat", "下载游戏文件进度：" + ((int) (((eVar.b() * 1.0d) / eVar.c()) * 100.0d)));
+            f.w_.a.m.a.b("aaat", "下载游戏文件进度：" + ((int) (((eVar.b() * 1.0d) / eVar.c()) * 100.0d)));
         }
     }
 
@@ -1817,7 +1817,7 @@ public class MainActivity extends MyActivity {
 
         public void onTabSelected(TabLayout.Tab tab) {
             MainActivity.this.viewPager.setCurrentItem(tab.getPosition());
-            q.a.a.c.c().l(new glide.r_.a.d.p("tab_change"));
+            q.a.a.c.c().l(new f.r_.a.d.p("tab_change"));
         }
 
         public void onTabUnselected(TabLayout.Tab tab) {
@@ -1850,7 +1850,7 @@ public class MainActivity extends MyActivity {
 
     /* JADX WARN: Multi-variable type inference failed */
     public final void E1(boolean z2) {
-        if (glide.w_.a.b.b.n()) {
+        if (f.w_.a.b.b.n()) {
             this.l.b(new a0(z2), "android.permission.WRITE_EXTERNAL_STORAGE", "android.permission.RECORD_AUDIO", "android.permission.READ_EXTERNAL_STORAGE", "android.permission.CAMERA");
         } else {
             l();
@@ -1864,23 +1864,23 @@ public class MainActivity extends MyActivity {
 
     /* JADX WARN: Multi-variable type inference failed */
     public void G1() {
-        File[] listFiles = new File(glide.w_.a.b.a.g + File.separator + "template_material").listFiles();
+        File[] listFiles = new File(f.w_.a.b.a.g + File.separator + "template_material").listFiles();
         if (listFiles != null && listFiles.length > 0) {
             for (File file : listFiles) {
-                if (glide.w_.a.m.e.r(file.getAbsolutePath()) && !file.getAbsolutePath().endsWith(".mp3")) {
-                    glide.w_.a.m.e.A(file.getAbsolutePath(), file.getAbsolutePath() + ".mp3");
+                if (f.w_.a.m.e.r(file.getAbsolutePath()) && !file.getAbsolutePath().endsWith(".mp3")) {
+                    f.w_.a.m.e.A(file.getAbsolutePath(), file.getAbsolutePath() + ".mp3");
                 }
             }
         }
-        List<SoundEffectEntity> e2 = glide.r_.a.n.g.q.b().e();
+        List<SoundEffectEntity> e2 = f.r_.a.n.g.q.b().e();
         if (e2 != null && e2.size() > 0) {
             for (SoundEffectEntity soundEffectEntity : e2) {
-                if (!glide.w_.a.m.e.r(soundEffectEntity.getSoundEffectPath())) {
-                    glide.r_.a.n.g.q.b().a(soundEffectEntity);
+                if (!f.w_.a.m.e.r(soundEffectEntity.getSoundEffectPath())) {
+                    f.r_.a.n.g.q.b().a(soundEffectEntity);
                 }
             }
             if (e2.get(0).getSoundEffectPath().endsWith("示例语音.mp3") && e2.get(0).getSoundEffectName().equals("示例音效")) {
-                glide.r_.a.n.g.q.b().a(e2.get(0));
+                f.r_.a.n.g.q.b().a(e2.get(0));
                 e2.remove(e2.get(0));
             }
         }
@@ -1893,12 +1893,12 @@ public class MainActivity extends MyActivity {
         sb.append("slgq.mp3");
         String sb2 = sb.toString();
         String str2 = absolutePath + str + "slgc.lrc";
-        if (!glide.w_.a.m.e.q(sb2) || !glide.w_.a.m.e.q(str2)) {
-            glide.w_.a.m.a.b("aaae", "添加示例音乐");
+        if (!f.w_.a.m.e.q(sb2) || !f.w_.a.m.e.q(str2)) {
+            f.w_.a.m.a.b("aaae", "添加示例音乐");
             l();
-            glide.w_.a.m.e.b(this, sb2, "sl.mp3");
+            f.w_.a.m.e.b(this, sb2, "sl.mp3");
             l();
-            glide.w_.a.m.e.b(this, str2, "slgc.lrc");
+            f.w_.a.m.e.b(this, str2, "slgc.lrc");
             SoundEffectEntity soundEffectEntity2 = new SoundEffectEntity();
             soundEffectEntity2.setSoundEffectPath(sb2);
             soundEffectEntity2.setSoundEffectLyricPath(str2);
@@ -1916,12 +1916,12 @@ public class MainActivity extends MyActivity {
             mediaPlayer.release();
             soundEffectEntity2.setSoundEffectDuration(duration);
             soundEffectEntity2.setSoundEffectType(1);
-            glide.r_.a.n.g.q.b().c(soundEffectEntity2);
+            f.r_.a.n.g.q.b().c(soundEffectEntity2);
         }
         if (e2 != null) {
             e2.size();
         }
-        if ((e2 == null || glide.r_.a.n.g.q.b().f() == null) ? false : true) {
+        if ((e2 == null || f.r_.a.n.g.q.b().f() == null) ? false : true) {
             return;
         }
         try {
@@ -1931,40 +1931,40 @@ public class MainActivity extends MyActivity {
                 SoundEffectEntity soundEffectEntity3 = new SoundEffectEntity();
                 soundEffectEntity3.setSoundEffectName(((String) asList.get(size)).split("_")[1].split("\\.")[0]);
                 soundEffectEntity3.setCreateTime(System.currentTimeMillis());
-                soundEffectEntity3.setSoundEffectPath(glide.w_.a.m.e.c("default_sound_effect/" + ((String) asList.get(size))));
+                soundEffectEntity3.setSoundEffectPath(f.w_.a.m.e.c("default_sound_effect/" + ((String) asList.get(size))));
                 soundEffectEntity3.setOrderTime(System.currentTimeMillis());
-                glide.r_.a.n.g.q.b().c(soundEffectEntity3);
+                f.r_.a.n.g.q.b().c(soundEffectEntity3);
             }
             SoundEffectEntity soundEffectEntity4 = new SoundEffectEntity();
             soundEffectEntity4.setOrderTime(-100L);
-            glide.r_.a.n.g.q.b().c(soundEffectEntity4);
+            f.r_.a.n.g.q.b().c(soundEffectEntity4);
         } catch (IOException e4) {
             e4.printStackTrace();
         }
     }
 
     public final void H1() {
-        List<PendantClassifyEntity> e2 = glide.r_.a.n.g.m.b().e();
+        List<PendantClassifyEntity> e2 = f.r_.a.n.g.m.b().e();
         if (e2 == null || e2.size() <= 0) {
             return;
         }
-        boolean a2 = glide.w_.a.m.i.a("is_update_fen_lei");
+        boolean a2 = f.w_.a.m.i.a("is_update_fen_lei");
         for (int size = e2.size() - 1; size >= 0; size--) {
             PendantClassifyEntity pendantClassifyEntity = e2.get(size);
             if (pendantClassifyEntity.getPendantClassifyName().equals("未分类")) {
-                glide.r_.a.n.g.m.b().a(pendantClassifyEntity);
+                f.r_.a.n.g.m.b().a(pendantClassifyEntity);
             } else if (!a2 && pendantClassifyEntity.getType() == 0) {
                 pendantClassifyEntity.setType(0);
-                glide.r_.a.n.g.m.b().i(pendantClassifyEntity);
+                f.r_.a.n.g.m.b().i(pendantClassifyEntity);
             }
         }
-        glide.w_.a.m.i.b("is_update_fen_lei", true);
+        f.w_.a.m.i.b("is_update_fen_lei", true);
     }
 
     /* JADX WARN: Multi-variable type inference failed */
     @q.a.a.l(threadMode = ThreadMode.MAIN)
-    public void H5SkipEvent(glide.w_.a.d.b bVar) {
-        glide.w_.a.m.a.b("aaat", "H5SkipEvent:" + bVar.b());
+    public void H5SkipEvent(f.w_.a.d.b bVar) {
+        f.w_.a.m.a.b("aaat", "H5SkipEvent:" + bVar.b());
         int b2 = bVar.b();
         if (b2 == 1) {
             l();
@@ -1985,11 +1985,11 @@ public class MainActivity extends MyActivity {
                 if (b2 != 5) {
                     return;
                 }
-                glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).m2(), new c());
+                f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).m2(), new c());
                 return;
             }
         }
-        SharePop sharePop = new SharePop(glide.w_.a.b.c.i().j());
+        SharePop sharePop = new SharePop(f.w_.a.b.c.i().j());
         sharePop.g0(1);
         ShareInfoBean shareInfoBean = new ShareInfoBean();
         shareInfoBean.setTitle(bVar.c());
@@ -2009,16 +2009,16 @@ public class MainActivity extends MyActivity {
         }
         if (z2) {
             for (TemplateEntity templateEntity : list) {
-                List list2 = (List) glide.w_.a.m.f.c().fromJson(templateEntity.getBgBeanJson(), new s(this).getType());
+                List list2 = (List) f.w_.a.m.f.c().fromJson(templateEntity.getBgBeanJson(), new s(this).getType());
                 if (list2.size() > 0 && !TextUtils.equals(templateEntity.getTemplateThumbnailUrl(), ((BgBean) list2.get(0)).getBgThumbnailUrl())) {
                     templateEntity.setTemplateThumbnailUrl(((BgBean) list2.get(0)).getBgThumbnailUrl());
-                    glide.r_.a.n.g.s.i().H(templateEntity);
+                    f.r_.a.n.g.s.i().H(templateEntity);
                 }
             }
-            glide.w_.a.m.a.f("testhehe", "压缩上传全部处理完成,开始发送数据");
+            f.w_.a.m.a.f("testhehe", "压缩上传全部处理完成,开始发送数据");
             p1(list);
-            q.a.a.c.c().l(new glide.r_.a.d.p("theme_thumbnail_and_update_compelete"));
-            glide.r_.a.p.z.a = false;
+            q.a.a.c.c().l(new f.r_.a.d.p("theme_thumbnail_and_update_compelete"));
+            f.r_.a.p.z.a = false;
         }
     }
 
@@ -2028,18 +2028,18 @@ public class MainActivity extends MyActivity {
     }
 
     public final void L0() {
-        glide.w_.a.m.a.b("bbbb", "addDefaultTemplate_开始");
-        if (glide.w_.a.b.b.n()) {
-            List<TemplateEntity> m2 = glide.r_.a.n.g.s.i().m();
+        f.w_.a.m.a.b("bbbb", "addDefaultTemplate_开始");
+        if (f.w_.a.b.b.n()) {
+            List<TemplateEntity> m2 = f.r_.a.n.g.s.i().m();
             boolean z2 = false;
             if (m2 != null && m2.size() == 0) {
                 z2 = true;
             }
             if (z2) {
-                new glide.r_.a.n.a().a(true);
+                new f.r_.a.n.a().a(true);
             }
         }
-        glide.w_.a.m.a.b("bbbb", "addDefaultTemplate_结束");
+        f.w_.a.m.a.b("bbbb", "addDefaultTemplate_结束");
     }
 
     public void M0(List<List<String>> list, i0 i0Var) {
@@ -2053,7 +2053,7 @@ public class MainActivity extends MyActivity {
         List<String> list2 = list.get(0);
         TdScRequest tdScRequest = new TdScRequest();
         tdScRequest.setFiles(list2);
-        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).b0(tdScRequest), new n(list, i0Var));
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).b0(tdScRequest), new n(list, i0Var));
     }
 
     public void N0(boolean z2) {
@@ -2076,13 +2076,13 @@ public class MainActivity extends MyActivity {
 
     public final void O0(String str, String str2, int i2) {
         File file = new File(str);
-        glide.w_.a.m.c.e(str);
-        glide.w_.a.f.h_.m.j().s(file);
-        glide.w_.a.f.h_.m.j().r(str2, new u(str, i2, str2));
+        f.w_.a.m.c.e(str);
+        f.w_.a.f.h_.m.j().s(file);
+        f.w_.a.f.h_.m.j().r(str2, new u(str, i2, str2));
     }
 
     public final void P0() {
-        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).g1().f(k()), new d());
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).g1().f(k()), new d());
     }
 
     @Override // com.luxin.yichuang.app.MyActivity
@@ -2092,11 +2092,11 @@ public class MainActivity extends MyActivity {
         if (meFragment != null) {
             meFragment.o();
         }
-        glide.w_.a.m.a.c("getUserInfoSuccess:" + z2);
+        f.w_.a.m.a.c("getUserInfoSuccess:" + z2);
     }
 
     public final void Q0() {
-        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).H0().f(k()), new h0(this));
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).H0().f(k()), new h0(this));
     }
 
     /* JADX WARN: Multi-variable type inference failed */
@@ -2108,12 +2108,12 @@ public class MainActivity extends MyActivity {
         return mainMenuTab;
     }
 
-    public glide.w_.a.g.c S0() {
+    public f.w_.a.g.c S0() {
         return this.l;
     }
 
     public final void T0() {
-        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).q2().f(k()), new e0(this, false));
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).q2().f(k()), new e0(this, false));
     }
 
     public final String U0(UserBean userBean) {
@@ -2145,19 +2145,19 @@ public class MainActivity extends MyActivity {
     }
 
     public final void V0() {
-        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).E0().f(k()), new c0(this));
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).E0().f(k()), new c0(this));
     }
 
     public final void W0() {
-        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).N0().f(k()), new j());
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).N0().f(k()), new j());
     }
 
     public final void X0(Map<String, String> map) {
-        glide.w_.a.m.a.b("aaau", "yetUploadPathAndSltMap.size():" + map.size());
-        List<TemplateEntity> m2 = glide.r_.a.n.g.s.i().m();
+        f.w_.a.m.a.b("aaau", "yetUploadPathAndSltMap.size():" + map.size());
+        List<TemplateEntity> m2 = f.r_.a.n.g.s.i().m();
         boolean z2 = false;
         for (TemplateEntity templateEntity : m2) {
-            List list = (List) glide.w_.a.m.f.c().fromJson(templateEntity.getBgBeanJson(), new m(this).getType());
+            List list = (List) f.w_.a.m.f.c().fromJson(templateEntity.getBgBeanJson(), new m(this).getType());
             Iterator it = list.iterator();
             boolean z3 = false;
             while (it.hasNext()) {
@@ -2171,22 +2171,22 @@ public class MainActivity extends MyActivity {
                 }
             }
             if (z3) {
-                templateEntity.setBgBeanJson(glide.w_.a.m.f.a(list));
-                glide.r_.a.n.g.s.i().H(templateEntity);
+                templateEntity.setBgBeanJson(f.w_.a.m.f.a(list));
+                f.r_.a.n.g.s.i().H(templateEntity);
             }
         }
-        for (PendantCustomEntity pendantCustomEntity : glide.r_.a.n.g.n.c().f()) {
+        for (PendantCustomEntity pendantCustomEntity : f.r_.a.n.g.n.c().f()) {
             String str2 = map.get(pendantCustomEntity.getPendantBgPath());
             if (!TextUtils.isEmpty(str2)) {
                 pendantCustomEntity.setThumbnailUrl(str2);
-                glide.r_.a.n.g.n.c().l(pendantCustomEntity);
+                f.r_.a.n.g.n.c().l(pendantCustomEntity);
             }
         }
         if (z2) {
             p1(m2);
         }
         o1();
-        glide.r_.a.p.z.a = false;
+        f.r_.a.p.z.a = false;
         q1("刷新成功");
     }
 
@@ -2197,24 +2197,24 @@ public class MainActivity extends MyActivity {
     public void Z0() {
     }
 
-    public final void a0(glide.w_.a.d.e eVar) {
+    public final void a0(f.w_.a.d.e eVar) {
         l1();
         if (eVar.a() == 1) {
             u1();
         } else if (eVar.a() == 2) {
-            if (glide.w_.a.b.b.n()) {
+            if (f.w_.a.b.b.n()) {
                 T0();
             }
             f1();
             d1();
-            glide.w_.a.m.a.b("aaat", "loginSuccess");
-            glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).Q2().f(k()), new f());
+            f.w_.a.m.a.b("aaat", "loginSuccess");
+            f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).Q2().f(k()), new f());
         }
         this.m.o();
         L0();
         q.a.a.c.c().l(new s0());
-        if (glide.w_.a.b.b.h() == 1) {
-            glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.w_.a.f.e_.a().b(glide.r_.a.h.d.a_.class)).i2().f(j()), new g(false));
+        if (f.w_.a.b.b.h() == 1) {
+            f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.w_.a.f.e_.a().b(f.r_.a.h.d.a_.class)).i2().f(j()), new g(false));
         }
     }
 
@@ -2223,7 +2223,7 @@ public class MainActivity extends MyActivity {
     }
 
     public final void b1() {
-        glide.w_.a.m.a.b("aaat", "initVpAndTab");
+        f.w_.a.m.a.b("aaat", "initVpAndTab");
         ArrayList arrayList = new ArrayList();
         this.p = arrayList;
         arrayList.clear();
@@ -2236,7 +2236,7 @@ public class MainActivity extends MyActivity {
         MaterialTgFragment D = MaterialTgFragment.D();
         this.H = D;
         this.p.add(D);
-        if (glide.w_.a.b.b.m()) {
+        if (f.w_.a.b.b.m()) {
             this.i = getResources().getStringArray(R.array.main_tab_audit);
             this.j = new int[]{R.drawable.sel_main_tab_1, R.drawable.sel_main_tab_2, R.drawable.sel_main_tab_5, R.drawable.sel_main_tab_3, R.drawable.sel_main_tab_4};
             UseHelpFragment E = UseHelpFragment.E();
@@ -2270,8 +2270,8 @@ public class MainActivity extends MyActivity {
     }
 
     @q.a.a.l(threadMode = ThreadMode.MAIN)
-    public void bindSuccess(glide.w_.a.d.e eVar) {
-        glide.w_.a.m.a.b("aaat", "RefrashDataEvent");
+    public void bindSuccess(f.w_.a.d.e eVar) {
+        f.w_.a.m.a.b("aaat", "RefrashDataEvent");
         m().postDelayed(new e(eVar), 220L);
     }
 
@@ -2284,14 +2284,14 @@ public class MainActivity extends MyActivity {
     }
 
     @q.a.a.l(threadMode = ThreadMode.MAIN)
-    public void controllerCmdEvent(glide.r_.a.d.k kVar) {
+    public void controllerCmdEvent(f.r_.a.d.k kVar) {
         ControllerService s2;
         int a2 = kVar.a();
         if (a2 == 923) {
             Y0();
         }
-        if (glide.w_.a.b.c.i().h(LmZbActivity.class) == null) {
-            glide.t_.a.f.b("cmd:" + a2);
+        if (f.w_.a.b.c.i().h(LmZbActivity.class) == null) {
+            f.t_.a.f.b("cmd:" + a2);
             if (a2 == 503) {
                 TipPop tipPop = this.o;
                 if (tipPop != null) {
@@ -2310,14 +2310,14 @@ public class MainActivity extends MyActivity {
         }
         if (kVar.c() == 35 && !TextUtils.isEmpty(kVar.b())) {
             int parseInt = Integer.parseInt(kVar.b());
-            TaibenTcActivity taibenTcActivity = (TaibenTcActivity) glide.w_.a.b.c.i().h(TaibenTcActivity.class);
+            TaibenTcActivity taibenTcActivity = (TaibenTcActivity) f.w_.a.b.c.i().h(TaibenTcActivity.class);
             boolean z2 = false;
             if (taibenTcActivity != null) {
                 taibenTcActivity.k0(parseInt, true);
                 z2 = true;
             }
-            if (glide.r_.a.p.r.s().C()) {
-                glide.r_.a.p.r.s().v(parseInt, true);
+            if (f.r_.a.p.r.s().C()) {
+                f.r_.a.p.r.s().v(parseInt, true);
                 z2 = true;
             }
             if (z2 || (s2 = MyApp.q().s()) == null || s2.v() != 1 || s2.x() != 3) {
@@ -2329,16 +2329,16 @@ public class MainActivity extends MyActivity {
         if (kVar.c() != 27 || TextUtils.isEmpty(kVar.b())) {
             return;
         }
-        glide.w_.a.m.a.b("aaat", "event.getPendantOperationType() == 27");
-        BgBean bgBean = (BgBean) glide.w_.a.m.f.c().fromJson(kVar.b(), BgBean.class);
+        f.w_.a.m.a.b("aaat", "event.getPendantOperationType() == 27");
+        BgBean bgBean = (BgBean) f.w_.a.m.f.c().fromJson(kVar.b(), BgBean.class);
         if (this.K == bgBean.getThemeId()) {
             return;
         }
         this.K = bgBean.getThemeId();
-        glide.w_.a.m.a.b("aaat", "ykqBgBean.getThemeId():" + bgBean.getThemeId());
-        TemplateEntity B = glide.r_.a.n.g.s.i().B(Long.valueOf(bgBean.getThemeId()));
+        f.w_.a.m.a.b("aaat", "ykqBgBean.getThemeId():" + bgBean.getThemeId());
+        TemplateEntity B = f.r_.a.n.g.s.i().B(Long.valueOf(bgBean.getThemeId()));
         if (B != null) {
-            List<BgBean> list = (List) glide.w_.a.m.f.c().fromJson(B.getBgBeanJson(), new i(this).getType());
+            List<BgBean> list = (List) f.w_.a.m.f.c().fromJson(B.getBgBeanJson(), new i(this).getType());
             ArrayList arrayList = new ArrayList();
             arrayList.add(B.getTemplateThumbnailUrl());
             for (BgBean bgBean2 : list) {
@@ -2348,12 +2348,12 @@ public class MainActivity extends MyActivity {
             }
             TdScRequest tdScRequest = new TdScRequest();
             tdScRequest.setFiles(arrayList);
-            glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).b0(tdScRequest), new k(B, list));
+            f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).b0(tdScRequest), new k(B, list));
         }
     }
 
     @q.a.a.l(threadMode = ThreadMode.MAIN)
-    public void courseSearchEvent(glide.r_.a.d.m mVar) {
+    public void courseSearchEvent(f.r_.a.d.m mVar) {
         if (mVar.a == 1) {
             this.q.F(true);
         }
@@ -2363,8 +2363,8 @@ public class MainActivity extends MyActivity {
     public final void d1() {
         X = "";
         Y = "";
-        if (glide.w_.a.b.b.n()) {
-            glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).a().f(k()), new f0(this));
+        if (f.w_.a.b.b.n()) {
+            f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).a().f(k()), new f0(this));
         }
     }
 
@@ -2373,17 +2373,17 @@ public class MainActivity extends MyActivity {
     }
 
     public final void f1() {
-        if (glide.w_.a.b.b.n()) {
-            ControllerService g2 = glide.r_.a.m.d.e().g();
+        if (f.w_.a.b.b.n()) {
+            ControllerService g2 = f.r_.a.m.d.e().g();
             int i2 = 0;
             if (g2 != null && g2.v() == 2 && g2.x() == 3) {
                 return;
             }
             try {
-                i2 = Integer.parseInt(glide.w_.a.b.b.i());
+                i2 = Integer.parseInt(f.w_.a.b.b.i());
             } catch (Exception unused) {
             }
-            glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).B2(i2), new g0(this));
+            f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).B2(i2), new g0(this));
         }
     }
 
@@ -2392,33 +2392,33 @@ public class MainActivity extends MyActivity {
         int i2 = this.I + 1;
         this.I = i2;
         if (i2 >= 50) {
-            glide.w_.a.m.a.b("aaat", "游戏加载次数过多——停止：");
-            glide.w_.a.f.h_.m.j().f();
+            f.w_.a.m.a.b("aaat", "游戏加载次数过多——停止：");
+            f.w_.a.f.h_.m.j().f();
             return;
         }
-        this.B = glide.r_.a.n.g.h.b().d(0).size() > 0;
-        this.C = glide.r_.a.n.g.h.b().d(1).size() > 0;
-        boolean z2 = glide.r_.a.n.g.j.b().d("0000") != null;
+        this.B = f.r_.a.n.g.h.b().d(0).size() > 0;
+        this.C = f.r_.a.n.g.h.b().d(1).size() > 0;
+        boolean z2 = f.r_.a.n.g.j.b().d("0000") != null;
         this.D = z2;
         if (!this.B) {
-            glide.w_.a.f.h_.m.j().f();
+            f.w_.a.f.h_.m.j().f();
             O0(getExternalFilesDir("game").getAbsolutePath() + "/pt.txt", this.E.getPutong(), 0);
         } else if (!this.C) {
-            glide.w_.a.f.h_.m.j().f();
+            f.w_.a.f.h_.m.j().f();
             O0(getExternalFilesDir("game").getAbsolutePath() + "/wh.txt", this.E.getWanghou(), 1);
         } else if (!z2) {
-            glide.w_.a.f.h_.m.j().f();
+            f.w_.a.f.h_.m.j().f();
             O0(getExternalFilesDir("game").getAbsolutePath() + "/phone.xls", this.E.getPhone_anzhuo(), 2);
         }
         if (this.B && this.C && this.D) {
-            glide.w_.a.m.a.b("aaat", "所以游戏配置加载完成：");
-            glide.w_.a.m.i.k("game_file_ver", this.E.getVersion());
+            f.w_.a.m.a.b("aaat", "所以游戏配置加载完成：");
+            f.w_.a.m.i.k("game_file_ver", this.E.getVersion());
             h1();
         }
     }
 
     @q.a.a.l(threadMode = ThreadMode.MAIN)
-    public void greedaoUpdate(glide.r_.a.d.t tVar) {
+    public void greedaoUpdate(f.r_.a.d.t tVar) {
     }
 
     /* JADX WARN: Multi-variable type inference failed */
@@ -2426,42 +2426,42 @@ public class MainActivity extends MyActivity {
         int i2 = this.I + 1;
         this.I = i2;
         if (i2 >= 50) {
-            glide.w_.a.m.a.b("aaat", "游戏加载次数过多——停止：");
-            glide.w_.a.f.h_.m.j().f();
+            f.w_.a.m.a.b("aaat", "游戏加载次数过多——停止：");
+            f.w_.a.f.h_.m.j().f();
             return;
         }
         String str = getExternalFilesDir("game").getAbsolutePath() + "/game_jp.mp3";
-        if (!glide.w_.a.m.e.r(str)) {
+        if (!f.w_.a.m.e.r(str)) {
             l();
-            glide.w_.a.m.e.b(this, str, "game_jp.mp3");
+            f.w_.a.m.e.b(this, str, "game_jp.mp3");
         }
         String str2 = getExternalFilesDir("game").getAbsolutePath() + "/game_ding.mp3";
-        if (!glide.w_.a.m.e.r(str2)) {
+        if (!f.w_.a.m.e.r(str2)) {
             l();
-            glide.w_.a.m.e.b(this, str2, "game_ding.mp3");
+            f.w_.a.m.e.b(this, str2, "game_ding.mp3");
         }
         String chuangyueshipin_putong = this.E.getChuangyueshipin_putong();
         if (TextUtils.isEmpty(chuangyueshipin_putong)) {
             return;
         }
         String str3 = chuangyueshipin_putong.split("/")[r0.length - 1];
-        glide.w_.a.m.a.b("aaat", "普通穿越视频名称：" + str3);
+        f.w_.a.m.a.b("aaat", "普通穿越视频名称：" + str3);
         String str4 = getExternalFilesDir("game").getAbsolutePath() + "/ptcytag_" + str3;
         int i3 = 0;
-        if (!glide.w_.a.m.e.r(str4)) {
+        if (!f.w_.a.m.e.r(str4)) {
             File[] listFiles = getExternalFilesDir("game").listFiles();
             if (listFiles != null) {
                 int length = listFiles.length;
                 while (i3 < length) {
                     File file = listFiles[i3];
                     if (file.getAbsolutePath().contains("ptcytag_")) {
-                        glide.w_.a.m.a.b("aaat", "普通穿越的旧视频删除：" + file.getAbsolutePath());
-                        glide.w_.a.m.e.e(file.getAbsolutePath());
+                        f.w_.a.m.a.b("aaat", "普通穿越的旧视频删除：" + file.getAbsolutePath());
+                        f.w_.a.m.e.e(file.getAbsolutePath());
                     }
                     i3++;
                 }
             }
-            glide.w_.a.f.h_.m.j().f();
+            f.w_.a.f.h_.m.j().f();
             O0(str4, this.E.getChuangyueshipin_putong(), 3);
             return;
         }
@@ -2470,9 +2470,9 @@ public class MainActivity extends MyActivity {
             return;
         }
         String str5 = chuangyueshipin_wanghou.split("/")[r0.length - 1];
-        glide.w_.a.m.a.b("aaat", "王侯穿越视频名称：" + str5);
+        f.w_.a.m.a.b("aaat", "王侯穿越视频名称：" + str5);
         String str6 = getExternalFilesDir("game").getAbsolutePath() + "/whcytag_" + str5;
-        if (glide.w_.a.m.e.r(str6)) {
+        if (f.w_.a.m.e.r(str6)) {
             return;
         }
         File[] listFiles2 = getExternalFilesDir("game").listFiles();
@@ -2481,40 +2481,40 @@ public class MainActivity extends MyActivity {
             while (i3 < length2) {
                 File file2 = listFiles2[i3];
                 if (file2.getAbsolutePath().contains("whcytag_")) {
-                    glide.w_.a.m.a.b("aaat", "王侯穿越的旧视频删除：" + file2.getAbsolutePath());
-                    glide.w_.a.m.e.e(file2.getAbsolutePath());
+                    f.w_.a.m.a.b("aaat", "王侯穿越的旧视频删除：" + file2.getAbsolutePath());
+                    f.w_.a.m.e.e(file2.getAbsolutePath());
                 }
                 i3++;
             }
         }
-        glide.w_.a.f.h_.m.j().f();
+        f.w_.a.f.h_.m.j().f();
         O0(str6, this.E.getChuangyueshipin_wanghou(), 3);
     }
 
     @q.a.a.l(threadMode = ThreadMode.MAIN)
-    public void homeVideoEvent(glide.w_.a.d.c cVar) {
-        if (glide.r_.a.n.d.t || !glide.w_.a.b.b.n() || glide.w_.a.b.c.i().b(LmZbActivity.class)) {
+    public void homeVideoEvent(f.w_.a.d.c cVar) {
+        if (f.r_.a.n.d.t || !f.w_.a.b.b.n() || f.w_.a.b.c.i().b(LmZbActivity.class)) {
             return;
         }
-        m().postDelayed(new b(glide.w_.a.b.c.i().j()), 120L);
+        m().postDelayed(new b(f.w_.a.b.c.i().j()), 120L);
     }
 
     public void i1() {
-        glide.w_.a.m.a.b("ddd", "pendantCompressThumbnailAndUpload");
-        List<PendantCustomEntity> f2 = glide.r_.a.n.g.n.c().f();
+        f.w_.a.m.a.b("ddd", "pendantCompressThumbnailAndUpload");
+        List<PendantCustomEntity> f2 = f.r_.a.n.g.n.c().f();
         if (f2 == null || f2.size() == 0) {
             return;
         }
-        glide.w_.a.m.a.f("testhehe", "开始挂件压缩上传" + glide.w_.a.m.f.a(f2));
+        f.w_.a.m.a.f("testhehe", "开始挂件压缩上传" + f.w_.a.m.f.a(f2));
         int[] iArr = {f2.size()};
-        glide.w_.a.m.a.f("testhehe", "挂件压缩上传开始,需要处理" + iArr[0] + "个挂件");
+        f.w_.a.m.a.f("testhehe", "挂件压缩上传开始,需要处理" + iArr[0] + "个挂件");
         for (PendantCustomEntity pendantCustomEntity : f2) {
             if (TextUtils.isEmpty(pendantCustomEntity.getThumbnailUrl())) {
-                glide.r_.a.p.z.b(MyApp.q(), pendantCustomEntity.getPendantBgPath(), new t(iArr, pendantCustomEntity));
+                f.r_.a.p.z.b(MyApp.q(), pendantCustomEntity.getPendantBgPath(), new t(iArr, pendantCustomEntity));
             } else {
                 iArr[0] = iArr[0] - 1;
                 if (iArr[0] == 0) {
-                    glide.w_.a.m.a.f("testhehe", "所有挂件处理完成,发送挂件数据给控制器");
+                    f.w_.a.m.a.f("testhehe", "所有挂件处理完成,发送挂件数据给控制器");
                     o1();
                 }
             }
@@ -2534,7 +2534,7 @@ public class MainActivity extends MyActivity {
             if (r0 == 0) goto Lc
             java.lang.String r14 = "aaat"
             java.lang.String r0 = "已经保存过手机号数据了"
-            glide.w_.a.m.a.b(r14, r0)
+            f.w_.a.m.a.b(r14, r0)
             return
         Lc:
             r0 = 0
@@ -2552,7 +2552,7 @@ public class MainActivity extends MyActivity {
             r6.append(r7)     // Catch: java.lang.Throwable -> Lab java.lang.Exception -> Lb0
             r6.append(r4)     // Catch: java.lang.Throwable -> Lab java.lang.Exception -> Lb0
             java.lang.String r6 = r6.toString()     // Catch: java.lang.Throwable -> Lab java.lang.Exception -> Lb0
-            glide.w_.a.m.a.b(r5, r6)     // Catch: java.lang.Throwable -> Lab java.lang.Exception -> Lb0
+            f.w_.a.m.a.b(r5, r6)     // Catch: java.lang.Throwable -> Lab java.lang.Exception -> Lb0
             java.util.ArrayList r5 = new java.util.ArrayList     // Catch: java.lang.Throwable -> Lab java.lang.Exception -> Lb0
             r5.<init>()     // Catch: java.lang.Throwable -> Lab java.lang.Exception -> Lb0
             r6 = 0
@@ -2579,7 +2579,7 @@ public class MainActivity extends MyActivity {
             int r6 = r6 + 1
             goto L3e
         L7a:
-            glide.r_.a.n.g.j r2 = glide.r_.a.n.g.j.b()     // Catch: java.lang.Throwable -> Lab java.lang.Exception -> Lb0
+            f.r_.a.n.g.j r2 = f.r_.a.n.g.j.b()     // Catch: java.lang.Throwable -> Lab java.lang.Exception -> Lb0
             r2.c(r5)     // Catch: java.lang.Throwable -> Lab java.lang.Exception -> Lb0
             java.lang.String r2 = "aaay"
             java.lang.StringBuilder r3 = new java.lang.StringBuilder     // Catch: java.lang.Throwable -> Lab java.lang.Exception -> Lb0
@@ -2589,9 +2589,9 @@ public class MainActivity extends MyActivity {
             int r4 = r5.size()     // Catch: java.lang.Throwable -> Lab java.lang.Exception -> Lb0
             r3.append(r4)     // Catch: java.lang.Throwable -> Lab java.lang.Exception -> Lb0
             java.lang.String r3 = r3.toString()     // Catch: java.lang.Throwable -> Lab java.lang.Exception -> Lb0
-            glide.w_.a.m.a.b(r2, r3)     // Catch: java.lang.Throwable -> Lab java.lang.Exception -> Lb0
+            f.w_.a.m.a.b(r2, r3)     // Catch: java.lang.Throwable -> Lab java.lang.Exception -> Lb0
             r13.g1()     // Catch: java.lang.Throwable -> Lab java.lang.Exception -> Lb0
-            glide.w_.a.m.e.e(r14)     // Catch: java.lang.Throwable -> Lab java.lang.Exception -> Lb0
+            f.w_.a.m.e.e(r14)     // Catch: java.lang.Throwable -> Lab java.lang.Exception -> Lb0
             r1.close()     // Catch: java.io.IOException -> Lc3
             if (r0 == 0) goto Lce
             r0.close()     // Catch: java.io.IOException -> Lc3
@@ -2658,7 +2658,7 @@ public class MainActivity extends MyActivity {
      */
     /* JADX WARN: Code restructure failed: missing block: B:101:0x0202, code lost:
     
-        glide.w_.a.m.a.b("aaay", "普通穿越少了穿越传家之宝:" + r0.toString());
+        f.w_.a.m.a.b("aaay", "普通穿越少了穿越传家之宝:" + r0.toString());
      */
     /* JADX WARN: Code restructure failed: missing block: B:103:0x0223, code lost:
     
@@ -2666,7 +2666,7 @@ public class MainActivity extends MyActivity {
      */
     /* JADX WARN: Code restructure failed: missing block: B:104:0x0225, code lost:
     
-        glide.w_.a.m.a.b("aaay", "普通穿越少了穿越后正在做的事情:" + r0.toString());
+        f.w_.a.m.a.b("aaay", "普通穿越少了穿越后正在做的事情:" + r0.toString());
      */
     /* JADX WARN: Code restructure failed: missing block: B:81:0x0139, code lost:
     
@@ -2686,7 +2686,7 @@ public class MainActivity extends MyActivity {
      */
     /* JADX WARN: Code restructure failed: missing block: B:86:0x0153, code lost:
     
-        glide.w_.a.m.a.b("aaay", "普通穿越少了穿越方法:" + r0.toString());
+        f.w_.a.m.a.b("aaay", "普通穿越少了穿越方法:" + r0.toString());
      */
     /* JADX WARN: Code restructure failed: missing block: B:88:0x0174, code lost:
     
@@ -2694,7 +2694,7 @@ public class MainActivity extends MyActivity {
      */
     /* JADX WARN: Code restructure failed: missing block: B:89:0x0176, code lost:
     
-        glide.w_.a.m.a.b("aaay", "普通穿越少了穿越到的朝代:" + r0.toString());
+        f.w_.a.m.a.b("aaay", "普通穿越少了穿越到的朝代:" + r0.toString());
      */
     /* JADX WARN: Code restructure failed: missing block: B:91:0x0197, code lost:
     
@@ -2702,7 +2702,7 @@ public class MainActivity extends MyActivity {
      */
     /* JADX WARN: Code restructure failed: missing block: B:92:0x0199, code lost:
     
-        glide.w_.a.m.a.b("aaay", "普通穿越少了穿越性别:" + r0.toString());
+        f.w_.a.m.a.b("aaay", "普通穿越少了穿越性别:" + r0.toString());
      */
     /* JADX WARN: Code restructure failed: missing block: B:94:0x01ba, code lost:
     
@@ -2710,7 +2710,7 @@ public class MainActivity extends MyActivity {
      */
     /* JADX WARN: Code restructure failed: missing block: B:95:0x01bc, code lost:
     
-        glide.w_.a.m.a.b("aaay", "普通穿越少了穿越身份:" + r0.toString());
+        f.w_.a.m.a.b("aaay", "普通穿越少了穿越身份:" + r0.toString());
      */
     /* JADX WARN: Code restructure failed: missing block: B:97:0x01dd, code lost:
     
@@ -2718,7 +2718,7 @@ public class MainActivity extends MyActivity {
      */
     /* JADX WARN: Code restructure failed: missing block: B:98:0x01df, code lost:
     
-        glide.w_.a.m.a.b("aaay", "普通穿越少了穿越身世说明:" + r0.toString());
+        f.w_.a.m.a.b("aaay", "普通穿越少了穿越身世说明:" + r0.toString());
      */
     /* JADX WARN: Removed duplicated region for block: B:116:0x02ba A[Catch: IOException -> 0x02be, TRY_ENTER, TryCatch #12 {IOException -> 0x02be, blocks: (B:116:0x02ba, B:118:0x02c2, B:151:0x0284), top: B:15:0x0037 }] */
     /* JADX WARN: Removed duplicated region for block: B:118:0x02c2 A[Catch: IOException -> 0x02be, TRY_LEAVE, TryCatch #12 {IOException -> 0x02be, blocks: (B:116:0x02ba, B:118:0x02c2, B:151:0x0284), top: B:15:0x0037 }] */
@@ -2764,8 +2764,8 @@ public class MainActivity extends MyActivity {
     }
 
     @q.a.a.l(threadMode = ThreadMode.MAIN)
-    public void logOutEvent(glide.w_.a.d.d dVar) {
-        glide.w_.a.m.a.b("aaat", "LoginOutEvent");
+    public void logOutEvent(f.w_.a.d.d dVar) {
+        f.w_.a.m.a.b("aaat", "LoginOutEvent");
         l1();
         this.m.O();
         this.m.o();
@@ -2775,7 +2775,7 @@ public class MainActivity extends MyActivity {
 
     public void m1() {
         if (this.w != null) {
-            glide.w_.a.m.a.b("aaae", "会员身份变化刷新配置");
+            f.w_.a.m.a.b("aaae", "会员身份变化刷新配置");
             this.w.V0();
         }
     }
@@ -2787,21 +2787,21 @@ public class MainActivity extends MyActivity {
 
     public final void n1(int i2) {
         ControllerService g2;
-        if (c1() || (g2 = glide.r_.a.m.d.e().g()) == null || g2.v() != 2 || g2.x() != 3) {
+        if (c1() || (g2 = f.r_.a.m.d.e().g()) == null || g2.v() != 2 || g2.x() != 3) {
             return;
         }
-        glide.r_.a.m.d.e().l(i2);
+        f.r_.a.m.d.e().l(i2);
     }
 
     public void o1() {
         ControllerService s2 = MyApp.q().s();
         if (s2 != null && s2.v() == 1 && s2.x() == 3) {
             Gson gson = new Gson();
-            List<PendantCustomEntity> f2 = glide.r_.a.n.g.n.c().f();
+            List<PendantCustomEntity> f2 = f.r_.a.n.g.n.c().f();
             f2.add(0, new PendantCustomEntity());
             for (PendantCustomEntity pendantCustomEntity : f2) {
                 pendantCustomEntity.setSel(false);
-                Iterator<PendantCustomEntity> it = glide.r_.a.n.d.g().iterator();
+                Iterator<PendantCustomEntity> it = f.r_.a.n.d.g().iterator();
                 while (true) {
                     if (it.hasNext()) {
                         PendantCustomEntity next = it.next();
@@ -2814,10 +2814,10 @@ public class MainActivity extends MyActivity {
                 }
             }
             s2.D(3 + gson.toJson(f2));
-            List<PendantCustomEntity> k2 = glide.r_.a.n.g.n.c().k();
+            List<PendantCustomEntity> k2 = f.r_.a.n.g.n.c().k();
             for (PendantCustomEntity pendantCustomEntity2 : k2) {
                 pendantCustomEntity2.setSel(false);
-                Iterator<PendantCustomEntity> it2 = glide.r_.a.n.d.g().iterator();
+                Iterator<PendantCustomEntity> it2 = f.r_.a.n.d.g().iterator();
                 while (true) {
                     if (it2.hasNext()) {
                         PendantCustomEntity next2 = it2.next();
@@ -2830,7 +2830,7 @@ public class MainActivity extends MyActivity {
                 }
             }
             s2.D(4 + gson.toJson(k2));
-            s2.D('v' + glide.w_.a.m.f.a(glide.r_.a.n.g.m.b().e()));
+            s2.D('v' + f.w_.a.m.f.a(f.r_.a.n.g.m.b().e()));
         }
     }
 
@@ -2839,7 +2839,7 @@ public class MainActivity extends MyActivity {
         MaterialTgFragment materialTgFragment;
         super.onActivityResult(i2, i3, intent);
         if (i2 == 1001) {
-            glide.w_.a.m.a.c("onActivityResult");
+            f.w_.a.m.a.c("onActivityResult");
             this.k.j();
         }
         if (i2 == ScTgActivity.C && (materialTgFragment = this.H) != null) {
@@ -2854,10 +2854,10 @@ public class MainActivity extends MyActivity {
         if (useHelpFragment == null || !useHelpFragment.B()) {
             if (System.currentTimeMillis() - this.M > 2000) {
                 this.M = System.currentTimeMillis();
-                glide.w_.a.m.b.f("再按一次退出应用");
+                f.w_.a.m.b.f("再按一次退出应用");
             } else {
                 l();
-                glide.w_.a.l.a.b(this);
+                f.w_.a.l.a.b(this);
                 super/*androidx.activity.ComponentActivity*/.onBackPressed();
             }
         }
@@ -2866,7 +2866,7 @@ public class MainActivity extends MyActivity {
     @Override // com.six.common.base.BaseActivity, com.trello.rxlifecycle2.components.support.RxAppCompatActivity
     public void onDestroy() {
         super.onDestroy();
-        glide.w_.b.a.c().a();
+        f.w_.b.a.c().a();
         m().removeCallbacks(this.Q);
     }
 
@@ -2890,16 +2890,16 @@ public class MainActivity extends MyActivity {
 
     @Override // com.luxin.yichuang.app.MyActivity, com.six.common.base.BaseActivity
     public void p() {
-        this.k = new glide.w_.a.m.k(this);
+        this.k = new f.w_.a.m.k(this);
         N0(false);
         l();
-        this.l = new glide.w_.a.g.c(this);
+        this.l = new f.w_.a.g.c(this);
         PtVipBean ptVipBean = new PtVipBean();
         ptVipBean.setKey123("tanchuang_jiange");
-        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).q(ptVipBean), new d0());
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).q(ptVipBean), new d0());
         f1();
         d1();
-        if (glide.w_.a.b.b.n()) {
+        if (f.w_.a.b.b.n()) {
             T0();
         }
     }
@@ -2907,15 +2907,15 @@ public class MainActivity extends MyActivity {
     public void p1(List<TemplateEntity> list) {
         ControllerService s2 = MyApp.q().s();
         if (s2 != null && s2.v() == 1 && s2.x() == 3) {
-            glide.w_.a.m.a.f("testhehe", "数据有更新,发送了数据给遥控器");
-            glide.w_.a.m.f.c();
-            s2.D('c' + glide.w_.a.m.f.a(list));
-            s2.D('d' + glide.w_.a.m.f.a(glide.r_.a.n.g.s.i().v()));
-            s2.D('e' + glide.w_.a.m.f.a(glide.r_.a.n.g.s.i().t()));
-            s2.D('n' + glide.w_.a.m.f.a(glide.r_.a.n.g.s.i().u()));
+            f.w_.a.m.a.f("testhehe", "数据有更新,发送了数据给遥控器");
+            f.w_.a.m.f.c();
+            s2.D('c' + f.w_.a.m.f.a(list));
+            s2.D('d' + f.w_.a.m.f.a(f.r_.a.n.g.s.i().v()));
+            s2.D('e' + f.w_.a.m.f.a(f.r_.a.n.g.s.i().t()));
+            s2.D('n' + f.w_.a.m.f.a(f.r_.a.n.g.s.i().u()));
         }
-        glide.w_.a.m.a.f("testhaha", "压缩完成,开始发送数据");
-        glide.w_.a.m.a.f("testhaha", "------------------------------------");
+        f.w_.a.m.a.f("testhaha", "压缩完成,开始发送数据");
+        f.w_.a.m.a.f("testhaha", "------------------------------------");
     }
 
     /* JADX WARN: Multi-variable type inference failed */
@@ -2927,7 +2927,7 @@ public class MainActivity extends MyActivity {
         B();
         Q0();
         F1();
-        glide.w_.b.a c2 = glide.w_.b.a.c();
+        f.w_.b.a c2 = f.w_.b.a.c();
         l();
         c2.g(this);
         W0();
@@ -2941,11 +2941,11 @@ public class MainActivity extends MyActivity {
         sb.append("ts1.png");
         String sb2 = sb.toString();
         l();
-        glide.w_.a.m.e.b(this, sb2, "rx_ts/ts1.png");
+        f.w_.a.m.e.b(this, sb2, "rx_ts/ts1.png");
         l();
-        glide.w_.a.m.e.b(this, absolutePath + str + "ts2.png", "rx_ts/ts2.png");
+        f.w_.a.m.e.b(this, absolutePath + str + "ts2.png", "rx_ts/ts2.png");
         l();
-        glide.w_.a.m.e.b(this, absolutePath + str + "ts3.png", "rx_ts/ts3.png");
+        f.w_.a.m.e.b(this, absolutePath + str + "ts3.png", "rx_ts/ts3.png");
     }
 
     public synchronized void q1(String str) {
@@ -2972,7 +2972,7 @@ public class MainActivity extends MyActivity {
         }
         GoodsShowSharePop goodsShowSharePop = this.G;
         if (goodsShowSharePop == null || !goodsShowSharePop.o()) {
-            if (z2 && glide.w_.a.m.i.a("close_sy_tc_banner")) {
+            if (z2 && f.w_.a.m.i.a("close_sy_tc_banner")) {
                 return;
             }
             this.F.h0(homeVideoBean);
@@ -2980,11 +2980,11 @@ public class MainActivity extends MyActivity {
     }
 
     @q.a.a.l(threadMode = ThreadMode.MAIN)
-    public void showActivityNotifyPop(glide.w_.a.d.a aVar) {
-        glide.w_.a.m.a.c("ActivityNotify:" + aVar.a());
+    public void showActivityNotifyPop(f.w_.a.d.a aVar) {
+        f.w_.a.m.a.c("ActivityNotify:" + aVar.a());
         if (aVar.a()) {
             V = true;
-            if (!glide.w_.a.b.b.n()) {
+            if (!f.w_.a.b.b.n()) {
                 t1();
             } else {
                 if (aVar.b()) {
@@ -2996,20 +2996,20 @@ public class MainActivity extends MyActivity {
     }
 
     @q.a.a.l(threadMode = ThreadMode.MAIN)
-    public void showLiveDrainage(glide.r_.a.d.x xVar) {
+    public void showLiveDrainage(f.r_.a.d.x xVar) {
         N();
     }
 
     public final void t1() {
         if (this.n == null) {
             l();
-            this.n = new glide.r_.a.p.f(this);
+            this.n = new f.r_.a.p.f(this);
         }
         this.n.f();
     }
 
     @q.a.a.l(threadMode = ThreadMode.MAIN)
-    public void themeDbRefresh(glide.r_.a.d.p pVar) {
+    public void themeDbRefresh(f.r_.a.d.p pVar) {
         if (!pVar.a().equals("theme_data_db_refresh")) {
             if (pVar.a().equals("pendant_data_db_refresh")) {
                 new Thread(new p()).start();
@@ -3017,8 +3017,8 @@ public class MainActivity extends MyActivity {
             }
             return;
         }
-        glide.w_.a.m.a.b("aaat", "EventString.THEME_DATA_DB_REFRESH：" + glide.r_.a.p.z.a);
-        if (glide.r_.a.p.z.a) {
+        f.w_.a.m.a.b("aaat", "EventString.THEME_DATA_DB_REFRESH：" + f.r_.a.p.z.a);
+        if (f.r_.a.p.z.a) {
             return;
         }
         new Thread(new o()).start();
@@ -3027,7 +3027,7 @@ public class MainActivity extends MyActivity {
     @Override // com.six.common.base.BaseActivity
     public void u() {
         super.u();
-        glide.w_.a.b.c.i().f(MainActivity.class);
+        f.w_.a.b.c.i().f(MainActivity.class);
     }
 
     public final void u1() {
@@ -3042,7 +3042,7 @@ public class MainActivity extends MyActivity {
         StringBuilder sb = new StringBuilder();
         sb.append("uri != null:");
         sb.append(data != null);
-        glide.w_.a.m.a.b("aaat", sb.toString());
+        f.w_.a.m.a.b("aaat", sb.toString());
         if (data != null) {
             l();
             ShareZtDaoRuActivity.P(this, data);

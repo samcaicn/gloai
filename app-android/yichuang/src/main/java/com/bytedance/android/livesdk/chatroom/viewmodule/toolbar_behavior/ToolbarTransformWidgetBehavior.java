@@ -350,7 +350,7 @@ public final class ToolbarTransformWidgetBehavior implements Observer<com.byteda
             return;
         }
         com.bytedance.android.livesdk.ao.c<Boolean> f = LiveAdUtils.f(id);
-        if (l.a(f != null ? (Boolean) ZeusTransformUtils.preCheckCast(glide.getValue(), Boolean.class, "com.byted.broadcast.lite") : null, true)) {
+        if (l.a(f != null ? (Boolean) ZeusTransformUtils.preCheckCast(f.getValue(), Boolean.class, "com.byted.broadcast.lite") : null, true)) {
             return;
         }
         com.bytedance.android.livesdk.ao.c<Boolean> b3 = LiveAdUtils.b(id);
@@ -499,7 +499,7 @@ public final class ToolbarTransformWidgetBehavior implements Observer<com.byteda
                 l.b(id, "secId");
                 com.bytedance.android.livesdk.ao.c<Boolean> f = LiveAdUtils.f(id);
                 if (f != null) {
-                    glide.setValue(true);
+                    f.setValue(true);
                 }
             }
         }

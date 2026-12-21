@@ -18,12 +18,12 @@ import com.luxin.yichuang.net.requestBean.QsyRequest;
 import com.luxin.yichuang.pop.QsyTipPop;
 import com.six.common.base.BaseActivity;
 import com.six.common.bean.UserBean;
-import glide.g_.a.e;
-import glide.w_.a.m.b;
-import glide.w_.a.m.c;
-import glide.w_.a.m.f;
-import glide.w_.a.m.g;
-import glide.w_.a.m.i;
+import f.g_.a.e;
+import f.w_.a.m.b;
+import f.w_.a.m.c;
+import f.w_.a.m.f;
+import f.w_.a.m.g;
+import f.w_.a.m.i;
 import java.text.SimpleDateFormat;
 import java.util.HashMap;
 import k.a.l;
@@ -95,9 +95,9 @@ public class QsyActivity extends BaseActivity {
 
     public final void J() {
         String str;
-        UserBean j = glide.w_.a.b.b.j();
+        UserBean j = f.w_.a.b.b.j();
         l();
-        e i = glide.g_.a.b.w(this).i().Z(R.drawable.icon_default_user_head).i(R.drawable.icon_default_user_head);
+        e i = f.g_.a.b.w(this).i().Z(R.drawable.icon_default_user_head).i(R.drawable.icon_default_user_head);
         i.G0(j.getHeadImage());
         i.A0(this.ivUserHead);
         if (TextUtils.isEmpty(j.getName())) {
@@ -155,24 +155,24 @@ public class QsyActivity extends BaseActivity {
             long e = i.e("qsy_time");
             SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd");
             String format = simpleDateFormat.format(Long.valueOf(e));
-            glide.w_.a.m.a.b("aaat", "now:" + e);
-            glide.w_.a.m.a.b("aaat", "simpleDateFormat.format(now):" + format);
+            f.w_.a.m.a.b("aaat", "now:" + e);
+            f.w_.a.m.a.b("aaat", "simpleDateFormat.format(now):" + format);
             long time = simpleDateFormat.parse(format).getTime();
             long j2 = 86400000 + time;
-            glide.w_.a.m.a.b("aaat", "date.getTime():" + time);
+            f.w_.a.m.a.b("aaat", "date.getTime():" + time);
             if (System.currentTimeMillis() - j2 > 0) {
                 i.l("qsy_time", System.currentTimeMillis());
                 i.k("cur_qsy_cunt", 0);
-                glide.w_.a.m.a.b("aaat", "比上次去水印那天凌晨的毫秒数还大_到第二天了");
+                f.w_.a.m.a.b("aaat", "比上次去水印那天凌晨的毫秒数还大_到第二天了");
             } else {
-                glide.w_.a.m.a.b("aaat", "还是当天");
+                f.w_.a.m.a.b("aaat", "还是当天");
             }
         } catch (Exception e2) {
             e2.printStackTrace();
         }
         int d = i.d("cur_qsy_cunt", 0);
         this.h = i2 - d;
-        glide.w_.a.m.a.b("aaat", "curUseCunt:" + d);
+        f.w_.a.m.a.b("aaat", "curUseCunt:" + d);
         if (this.h < 0) {
             this.h = 0;
         }
@@ -197,7 +197,7 @@ public class QsyActivity extends BaseActivity {
     @Override // com.six.common.base.BaseActivity
     public void onActivityResult(int i, int i2, @Nullable Intent intent) {
         super.onActivityResult(i, i2, intent);
-        glide.w_.a.m.a.b("aaat", "跳转了会员界面");
+        f.w_.a.m.a.b("aaat", "跳转了会员界面");
         J();
     }
 
@@ -233,16 +233,16 @@ public class QsyActivity extends BaseActivity {
                     return;
                 }
                 QsyRequest qsyRequest = new QsyRequest();
-                qsyRequest.setUserId(glide.w_.a.b.b.i());
+                qsyRequest.setUserId(f.w_.a.b.b.i());
                 qsyRequest.setUrl(obj);
-                String a2 = glide.a(qsyRequest);
-                String a3 = glide.w_.a.f.k_.a.a("sglparassglparas", a2);
+                String a2 = f.a(qsyRequest);
+                String a3 = f.w_.a.f.k_.a.a("sglparassglparas", a2);
                 HashMap hashMap = new HashMap();
                 hashMap.put("para", a3);
-                glide.w_.a.m.a.a("request:" + a2);
-                glide.w_.a.m.a.a("encryptStr:" + a3);
+                f.w_.a.m.a.a("request:" + a2);
+                f.w_.a.m.a.a("encryptStr:" + a3);
                 C("正在去水印，请稍后...");
-                glide.w_.a.f.f_.a(((glide.r_.a.h.d.b) glide.r_.a.h.e.a.a().b(glide.r_.a.h.d.b.class)).a(hashMap).f(j()), new a());
+                f.w_.a.f.f_.a(((f.r_.a.h.d.b) f.r_.a.h.e.a.a().b(f.r_.a.h.d.b.class)).a(hashMap).f(j()), new a());
                 return;
             case R.id.tv_skip_vip /* 2131365399 */:
                 l();

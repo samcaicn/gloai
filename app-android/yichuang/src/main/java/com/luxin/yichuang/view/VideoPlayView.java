@@ -21,7 +21,7 @@ import butterknife.BindView;
 import butterknife.ButterKnife;
 import butterknife.OnClick;
 import com.luxin.yichuang.R;
-import glide.w_.a.m.j;
+import f.w_.a.m.j;
 import java.io.IOException;
 import java.util.Timer;
 import java.util.TimerTask;
@@ -85,12 +85,12 @@ public class VideoPlayView extends RelativeLayout implements SurfaceHolder.Callb
         @Override // android.widget.SeekBar.OnSeekBarChangeListener
         public void onStartTrackingTouch(SeekBar seekBar) {
             VideoPlayView.this.e = true;
-            glide.w_.a.m.a.c("onStartTrackingTouch");
+            f.w_.a.m.a.c("onStartTrackingTouch");
         }
 
         @Override // android.widget.SeekBar.OnSeekBarChangeListener
         public void onStopTrackingTouch(SeekBar seekBar) {
-            glide.w_.a.m.a.c("onStopTrackingTouch");
+            f.w_.a.m.a.c("onStopTrackingTouch");
             VideoPlayView.this.e = false;
             VideoPlayView.this.a.seekTo(seekBar.getProgress());
             VideoPlayView.this.tvInitTime.setText(j.j(r4.a.getCurrentPosition()));
@@ -104,7 +104,7 @@ public class VideoPlayView extends RelativeLayout implements SurfaceHolder.Callb
 
         @Override // android.media.MediaPlayer.OnCompletionListener
         public void onCompletion(MediaPlayer mediaPlayer) {
-            glide.w_.a.m.a.c("onCompletion");
+            f.w_.a.m.a.c("onCompletion");
             if (VideoPlayView.this.d != null) {
                 VideoPlayView.this.d.cancel();
                 VideoPlayView.this.d = null;
@@ -136,7 +136,7 @@ public class VideoPlayView extends RelativeLayout implements SurfaceHolder.Callb
 
         @Override // android.media.MediaPlayer.OnErrorListener
         public boolean onError(MediaPlayer mediaPlayer, int i, int i2) {
-            glide.w_.a.m.a.c("onError");
+            f.w_.a.m.a.c("onError");
             return true;
         }
     }
@@ -396,8 +396,8 @@ public class VideoPlayView extends RelativeLayout implements SurfaceHolder.Callb
 
     public void setUiSize() {
         this.ivChongBo.setVisibility(8);
-        this.ivPlayOrStop.getLayoutParams().width = glide.w_.a.m.c.i(33.0f);
-        this.ivPlayOrStop.getLayoutParams().height = glide.w_.a.m.c.i(33.0f);
+        this.ivPlayOrStop.getLayoutParams().width = f.w_.a.m.c.i(33.0f);
+        this.ivPlayOrStop.getLayoutParams().height = f.w_.a.m.c.i(33.0f);
     }
 
     @Override // android.view.SurfaceHolder.Callback
@@ -429,7 +429,7 @@ public class VideoPlayView extends RelativeLayout implements SurfaceHolder.Callb
     @Override // android.view.SurfaceHolder.Callback
     public void surfaceDestroyed(@NonNull SurfaceHolder surfaceHolder) {
         this.j = this.a.getCurrentPosition();
-        glide.t_.a.f.b("currentPosition:" + this.j);
+        f.t_.a.f.b("currentPosition:" + this.j);
         p();
     }
 

@@ -35,7 +35,7 @@ public final class LynxMonitorReportData extends c {
 
     @Override // com.bytedance.android.monitor.b_.c, com.bytedance.android.monitor.b_.g
     public /* synthetic */ f b() {
-        return (f) ZeusTransformUtils.preCheckCast(getB(), glide.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+        return (f) ZeusTransformUtils.preCheckCast(getB(), f.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
     }
 
     public LynxMonitorReportData(e eVar, b bVar, ContainerCommon containerCommon, ContainerInfo containerInfo) {
@@ -75,12 +75,12 @@ public final class LynxMonitorReportData extends c {
 
     @Override // com.bytedance.android.monitor.b_.g
     public f f() {
-        return (f) ZeusTransformUtils.preCheckCast(this.e, glide.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+        return (f) ZeusTransformUtils.preCheckCast(this.e, f.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
     }
 
     @Override // com.bytedance.android.monitor.b_.g
     public f g() {
-        return (f) ZeusTransformUtils.preCheckCast(this.d, glide.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+        return (f) ZeusTransformUtils.preCheckCast(this.d, f.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
     }
 
     @Override // com.bytedance.android.monitor.b_.g

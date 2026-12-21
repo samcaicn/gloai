@@ -27,8 +27,8 @@ import com.six.common.act.WebViewActivity;
 import com.six.common.base.BaseFragment;
 import com.six.common.net.base.BaseObjectResponse;
 import com.six.common.net.base.BaseObserver;
-import glide.r_.a.d.g0;
-import glide.w_.a.f.f_;
+import f.r_.a.d.g0;
+import f.w_.a.f.f_;
 import java.util.ArrayList;
 import java.util.List;
 import org.greenrobot.eventbus.ThreadMode;
@@ -65,7 +65,7 @@ public class MaterialTgFragment extends BaseFragment {
 
     @BindView(R.id.tv_more_look)
     public TextView tvMoreLook;
-    public final List<glide.r_.a.q.u.a> g = new ArrayList();
+    public final List<f.r_.a.q.u.a> g = new ArrayList();
     public final List<BannerBean> h = new ArrayList();
     public boolean j = false;
     public boolean k = false;
@@ -78,14 +78,14 @@ public class MaterialTgFragment extends BaseFragment {
         @Override // com.luxin.yichuang.view.imgvideobanner.MyImgVideoBannerView.d
         public void a(int i) {
             BannerBean bannerBean;
-            if (glide.w_.a.b.b.m()) {
+            if (f.w_.a.b.b.m()) {
                 return;
             }
-            glide.w_.a.m.a.c("position" + i);
+            f.w_.a.m.a.c("position" + i);
             if (MaterialTgFragment.this.h.size() > 0 && (bannerBean = (BannerBean) MaterialTgFragment.this.h.get(i)) != null) {
                 int to_type = bannerBean.getTo_type();
                 if (to_type == 2) {
-                    if (glide.w_.a.b.b.n()) {
+                    if (f.w_.a.b.b.n()) {
                         VipActivity.W0(MaterialTgFragment.this.e());
                         return;
                     } else {
@@ -94,7 +94,7 @@ public class MaterialTgFragment extends BaseFragment {
                     }
                 }
                 if (to_type == 4) {
-                    if (glide.w_.a.b.b.n()) {
+                    if (f.w_.a.b.b.n()) {
                         WebViewActivity.d0(MaterialTgFragment.this.e(), "推广赚钱中心", "http://go.ycxj.top/yc/h5/index.html#/pages/index/index", true);
                         return;
                     } else {
@@ -115,7 +115,7 @@ public class MaterialTgFragment extends BaseFragment {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class b implements glide.i_.a.a.a.g.d {
+    public class b implements f.i_.a.a.a.g.d {
         public b() {
         }
 
@@ -132,7 +132,7 @@ public class MaterialTgFragment extends BaseFragment {
 
         @Override // com.six.common.net.base.BaseObserver
         public void a(int i, String str) {
-            glide.w_.a.m.a.c("getBannerData:" + str);
+            f.w_.a.m.a.c("getBannerData:" + str);
         }
 
         @Override // com.six.common.net.base.BaseObserver
@@ -146,7 +146,7 @@ public class MaterialTgFragment extends BaseFragment {
             if (MaterialTgFragment.this.h.size() > 0) {
                 MaterialTgFragment.this.g.clear();
                 for (BannerBean bannerBean : MaterialTgFragment.this.h) {
-                    MaterialTgFragment.this.g.add(new glide.r_.a.q.u.a(bannerBean.getUrl(), "", bannerBean.getType(), bannerBean.getTime(), System.currentTimeMillis(), -1L));
+                    MaterialTgFragment.this.g.add(new f.r_.a.q.u.a(bannerBean.getUrl(), "", bannerBean.getType(), bannerBean.getTime(), System.currentTimeMillis(), -1L));
                 }
                 MaterialTgFragment materialTgFragment = MaterialTgFragment.this;
                 materialTgFragment.topBanner.setData(materialTgFragment.g);
@@ -226,11 +226,11 @@ public class MaterialTgFragment extends BaseFragment {
     }
 
     public final void B() {
-        glide.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).B1().f(b()), new d());
+        f.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).B1().f(b()), new d());
     }
 
     public final void C() {
-        glide.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).i1().f(b()), new c());
+        f.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).i1().f(b()), new c());
     }
 
     public void E() {
@@ -249,9 +249,9 @@ public class MaterialTgFragment extends BaseFragment {
     @Override // com.six.common.base.BaseFragment
     public void h(View view) {
         this.llNoTg.setVisibility(8);
-        this.g.add(new glide.r_.a.q.u.a(Integer.valueOf(R.drawable.img_tg_page_top), "", 1, 3000L));
+        this.g.add(new f.r_.a.q.u.a(Integer.valueOf(R.drawable.img_tg_page_top), "", 1, 3000L));
         this.topBanner.setShowPlaceholder(true);
-        this.topBanner.getLayoutParams().height = (int) (glide.w_.a.m.c.y() * 0.576f);
+        this.topBanner.getLayoutParams().height = (int) (f.w_.a.m.c.y() * 0.576f);
         this.topBanner.setBannerItemClickListener(new a());
         this.topBanner.setData(this.g);
         this.rvTgInfo.setLayoutManager(new LinearLayoutManager(e(), 0, false));
@@ -268,12 +268,12 @@ public class MaterialTgFragment extends BaseFragment {
 
     @OnClick({R.id.ll_publish_gj, R.id.ll_publish_cj, R.id.ll_publish_cjz, R.id.tv_more_look})
     public void onClick(View view) {
-        if (!glide.w_.a.b.b.n()) {
+        if (!f.w_.a.b.b.n()) {
             LoginActivity.i0(e(), 3);
             return;
         }
-        if (!glide.w_.a.b.b.t()) {
-            glide.r_.a.g.e.f(glide.r_.a.g.e.Q);
+        if (!f.w_.a.b.b.t()) {
+            f.r_.a.g.e.f(f.r_.a.g.e.Q);
             return;
         }
         if (view.getId() == 2131365048) {
@@ -281,7 +281,7 @@ public class MaterialTgFragment extends BaseFragment {
             return;
         }
         if (this.l <= 0) {
-            glide.w_.a.m.b.f("本月上传素材的次数已用完\n每月1日刷新上传次数");
+            f.w_.a.m.b.f("本月上传素材的次数已用完\n每月1日刷新上传次数");
             return;
         }
         switch (view.getId()) {
@@ -308,7 +308,7 @@ public class MaterialTgFragment extends BaseFragment {
         if (!this.k) {
             C();
         }
-        glide.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).O0().f(b()), new e());
+        f.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).O0().f(b()), new e());
     }
 
     @l(threadMode = ThreadMode.MAIN)

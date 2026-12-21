@@ -1202,7 +1202,7 @@ public final class c implements d, e, Cloneable, ByteChannel {
 
     public f g(int i) {
         if (i == 0) {
-            return glide.b_;
+            return f.b_;
         }
         return new q(this, i);
     }

@@ -35,7 +35,7 @@ public final class PeriodPackageViewModel extends ViewModel {
     private final kotlin.g e = kotlin.h.a((Function0) ZeusTransformUtils.preCheckCast(b.a, Function0.class, "com.byted.broadcast.lite"));
     private final kotlin.g f = kotlin.h.a((Function0) ZeusTransformUtils.preCheckCast(h.a, Function0.class, "com.byted.broadcast.lite"));
     private final kotlin.g g = kotlin.h.a((Function0) ZeusTransformUtils.preCheckCast(g.a, Function0.class, "com.byted.broadcast.lite"));
-    private final kotlin.g h = kotlin.h.a((Function0) ZeusTransformUtils.preCheckCast(glide.a, Function0.class, "com.byted.broadcast.lite"));
+    private final kotlin.g h = kotlin.h.a((Function0) ZeusTransformUtils.preCheckCast(f.a, Function0.class, "com.byted.broadcast.lite"));
 
     public final com.bytedance.ies.sdk.widgets.e<PeriodCardResult> a() {
         return (com.bytedance.ies.sdk.widgets.e) ZeusTransformUtils.preCheckCast(this.b.a(), com.bytedance.ies.sdk.widgets.e.class, "com.byted.broadcast.lite");

@@ -14,11 +14,11 @@ import com.luxin.yichuang.bean.PendantTierBean;
 import com.luxin.yichuang.template.db.entity.BgBean;
 import com.luxin.yichuang.template.db.entity.PendantCustomEntity;
 import com.six.common.base.BaseRecyclerAdapter;
-import glide.r_.a.n.d;
-import glide.r_.a.p.d0;
-import glide.w_.a.b.b;
-import glide.w_.a.m.c;
-import glide.w_.a.m.f;
+import f.r_.a.n.d;
+import f.r_.a.p.d0;
+import f.w_.a.b.b;
+import f.w_.a.m.c;
+import f.w_.a.m.f;
 import java.util.Iterator;
 import java.util.List;
 
@@ -137,7 +137,7 @@ public class PendantControlAdapter extends BaseRecyclerAdapter<PendantTierBean> 
                 }
                 if (pendantTierBean.getRelevancePedantList().size() > 0) {
                     textView12.setVisibility(i3);
-                    int indexOf = pendantTierBean.getRelevancePedantList().indexOf((BgBean.RelevancePendantBean) glide.b(glide.a(usePendantCustomEntity), BgBean.RelevancePendantBean.class));
+                    int indexOf = pendantTierBean.getRelevancePedantList().indexOf((BgBean.RelevancePendantBean) f.b(f.a(usePendantCustomEntity), BgBean.RelevancePendantBean.class));
                     if (indexOf != -1) {
                         textView12.setText((indexOf + 1) + "/" + pendantTierBean.getRelevancePedantList().size());
                     }

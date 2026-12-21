@@ -115,13 +115,13 @@ public class f extends b implements IPreviewViewHolder {
         this.itemView.setOnLongClickListener(null);
         this.C.add(a.a().a(w.class).subscribe(new Consumer() { // from class: com.bytedance.android.livesdk.feed.squarefeed.c.-$$Lambda$f$Se7TkSjCpA67UHEB-12LNIb8u8s
             public final void accept(Object obj) {
-                glide.this.a((w) obj);
+                f.this.a((w) obj);
             }
         }));
         this.z.a(room, this.l.l(), k(), this.l.h(), ((Boolean) ZeusTransformUtils.preCheckCast(LiveConfigSettingKeys.ENABLE_DISLIKE_IN_FEED.getValue(), Boolean.class, "com.byted.broadcast.lite")).booleanValue() ? new View.OnClickListener() { // from class: com.bytedance.android.livesdk.feed.squarefeed.c.-$$Lambda$f$9h4jQZB7c8c2NYU6Zarq1gV08bI
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                glide.this.a(room, view);
+                f.this.a(room, view);
             }
         } : null);
     }

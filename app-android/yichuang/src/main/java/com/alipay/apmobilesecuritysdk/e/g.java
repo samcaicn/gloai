@@ -7,12 +7,12 @@ import android.content.SharedPreferences;
 public final class g {
     public static synchronized String a(Context context, String str) {
         synchronized (g.class) {
-            String a = glide.c_.c.a.a.b.e.a(context, "openapi_file_pri", "openApi" + str, "");
-            if (glide.c_.c.a.a.a.b.d(a)) {
+            String a = f.c_.c.a.a.b.e.a(context, "openapi_file_pri", "openApi" + str, "");
+            if (f.c_.c.a.a.a.b.d(a)) {
                 return "";
             }
-            String f = glide.c_.c.a.a.a.a.c.f(glide.c_.c.a.a.a.a.c.a(), a);
-            return glide.c_.c.a.a.a.b.d(f) ? "" : f;
+            String f = f.c_.c.a.a.a.a.c.f(f.c_.c.a.a.a.a.c.a(), a);
+            return f.c_.c.a.a.a.b.d(f) ? "" : f;
         }
     }
 
@@ -36,7 +36,7 @@ public final class g {
             try {
                 SharedPreferences.Editor edit = context.getSharedPreferences("openapi_file_pri", 0).edit();
                 if (edit != null) {
-                    edit.putString("openApi" + str, glide.c_.c.a.a.a.a.c.b(glide.c_.c.a.a.a.a.c.a(), str2));
+                    edit.putString("openApi" + str, f.c_.c.a.a.a.a.c.b(f.c_.c.a.a.a.a.c.a(), str2));
                     edit.commit();
                 }
             } catch (Throwable unused) {

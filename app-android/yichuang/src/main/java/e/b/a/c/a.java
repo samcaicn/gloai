@@ -58,7 +58,7 @@ public class a implements Application.ActivityLifecycleCallbacks {
             str3 = BuildConfig.FLAVOR;
         }
         jVar.m = str3;
-        glide.d_.a.a.v(jVar);
+        f.d_.a.a.v(jVar);
         return jVar;
     }
 
@@ -87,7 +87,7 @@ public class a implements Application.ActivityLifecycleCallbacks {
                 j = 1000;
             }
             jVar3.l = j;
-            glide.d_.a.a.v(jVar3);
+            f.d_.a.a.v(jVar3);
             b = null;
             if (activity != null) {
                 activity.isChild();

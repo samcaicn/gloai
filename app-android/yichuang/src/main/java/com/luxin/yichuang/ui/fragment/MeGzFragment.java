@@ -15,7 +15,7 @@ import com.six.common.base.BaseFragment;
 import com.six.common.net.base.BaseObjectResponse;
 import com.six.common.net.base.BaseObserver;
 import com.six.common.view.NoDataView;
-import glide.w_.a.f.f_;
+import f.w_.a.f.f_;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -28,7 +28,7 @@ public class MeGzFragment extends BaseFragment {
     public RecyclerView rvMeGz;
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class a implements glide.i_.a.a.a.g.b {
+    public class a implements f.i_.a.a.a.g.b {
 
         /* renamed from: com.luxin.yichuang.ui.fragment.MeGzFragment$a$a, reason: collision with other inner class name */
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
@@ -54,7 +54,7 @@ public class MeGzFragment extends BaseFragment {
                 if (MeGzFragment.this.rvMeGz == null) {
                     return;
                 }
-                glide.w_.a.m.b.f("关注成功");
+                f.w_.a.m.b.f("关注成功");
                 this.d.setFollow(1);
                 MeGzFragment.this.g.notifyItemChanged(this.e);
             }
@@ -83,7 +83,7 @@ public class MeGzFragment extends BaseFragment {
                 if (MeGzFragment.this.rvMeGz == null) {
                     return;
                 }
-                glide.w_.a.m.b.f("关注已取消");
+                f.w_.a.m.b.f("关注已取消");
                 this.d.setFollow(0);
                 MeGzFragment.this.g.notifyItemChanged(this.e);
             }
@@ -98,7 +98,7 @@ public class MeGzFragment extends BaseFragment {
             if (id == 2131363157) {
                 TgScRequest tgScRequest = new TgScRequest();
                 tgScRequest.setUserId(tgScGzBean.getId());
-                glide.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).r1(tgScRequest).f(MeGzFragment.this.b()), new C0111a(tgScGzBean, i));
+                f.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).r1(tgScRequest).f(MeGzFragment.this.b()), new C0111a(tgScGzBean, i));
             } else if (id == 2131363873) {
                 ScTgUserActivity.H(MeGzFragment.this.e(), tgScGzBean.getId());
                 MeGzFragment.this.h = false;
@@ -108,7 +108,7 @@ public class MeGzFragment extends BaseFragment {
                 }
                 TgScRequest tgScRequest2 = new TgScRequest();
                 tgScRequest2.setUserId(tgScGzBean.getId());
-                glide.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).x2(tgScRequest2).f(MeGzFragment.this.b()), new b(tgScGzBean, i));
+                f.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).x2(tgScRequest2).f(MeGzFragment.this.b()), new b(tgScGzBean, i));
             }
         }
     }
@@ -168,7 +168,7 @@ public class MeGzFragment extends BaseFragment {
         if (this.h) {
             return;
         }
-        glide.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).A2().f(b()), new b());
+        f.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).A2().f(b()), new b());
     }
 
     public final void s() {

@@ -401,7 +401,7 @@ public final class d {
                     a(f);
                     a(fVar);
                     a(cVar);
-                } else if (glide.a(c.a) && !c.f.equals(f)) {
+                } else if (f.a(c.a) && !c.f.equals(f)) {
                     a(i2, 15, 0);
                     a(fVar);
                 } else {

@@ -36,12 +36,12 @@ import com.six.common.net.base.BaseObjectResponse;
 import com.six.common.net.base.BaseObserver;
 import com.six.common.pop.TipPop;
 import com.six.common.view.NoDataView;
-import glide.r_.a.n.g.s;
-import glide.r_.a.n.g.t;
-import glide.r_.a.p.a0;
-import glide.r_.a.p.z;
-import glide.w_.a.f.h_.l;
-import glide.w_.a.f.h_.m;
+import f.r_.a.n.g.s;
+import f.r_.a.n.g.t;
+import f.r_.a.p.a0;
+import f.r_.a.p.z;
+import f.w_.a.f.h_.l;
+import f.w_.a.f.h_.m;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -70,7 +70,7 @@ public class MaterialVipTgYetBuySonFragment extends BaseFragment {
     public int o = 0;
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class a implements glide.i_.a.a.a.g.b {
+    public class a implements f.i_.a.a.a.g.b {
         public a() {
         }
 
@@ -91,7 +91,7 @@ public class MaterialVipTgYetBuySonFragment extends BaseFragment {
             if (id != 2131363886) {
                 return;
             }
-            if (!glide.w_.a.b.b.n()) {
+            if (!f.w_.a.b.b.n()) {
                 LoginActivity.i0(MaterialVipTgYetBuySonFragment.this.e(), 3);
                 return;
             }
@@ -114,24 +114,24 @@ public class MaterialVipTgYetBuySonFragment extends BaseFragment {
                 MaterialVipTgYetBuySonFragment.this.P(tgScMainBean, false);
                 return;
             }
-            if (i2 == 3 && glide.w_.a.b.c.i().h(LmZbActivity.class) != null) {
-                AddPendantBean e = glide.r_.a.n.b.e(tgScMainBean.getJson());
+            if (i2 == 3 && f.w_.a.b.c.i().h(LmZbActivity.class) != null) {
+                AddPendantBean e = f.r_.a.n.b.e(tgScMainBean.getJson());
                 if (e != null) {
-                    glide.r_.a.n.b.g(e);
+                    f.r_.a.n.b.g(e);
                 } else {
                     AddPendantBean addPendantBean = new AddPendantBean();
                     addPendantBean.setBuyGjJson(tgScMainBean.getJson());
                     addPendantBean.setTgGjDetailsBeanId((int) tgScMainBean.getId());
                     addPendantBean.setPendantBeanName(tgScMainBean.getName());
-                    String str = (MaterialVipTgYetBuySonFragment.this.e().getExternalFilesDir("pendant").getAbsolutePath() + File.separator) + glide.w_.a.m.c.q(tgScMainBean.getUrl());
-                    if (glide.w_.a.m.e.r(str)) {
+                    String str = (MaterialVipTgYetBuySonFragment.this.e().getExternalFilesDir("pendant").getAbsolutePath() + File.separator) + f.w_.a.m.c.q(tgScMainBean.getUrl());
+                    if (f.w_.a.m.e.r(str)) {
                         addPendantBean.setBuyGjUrl(str);
                     } else {
                         addPendantBean.setBuyGjUrl(tgScMainBean.getUrl());
                     }
-                    glide.r_.a.n.b.a(addPendantBean);
+                    f.r_.a.n.b.a(addPendantBean);
                 }
-                q.a.a.c.c().l(new glide.r_.a.d.f());
+                q.a.a.c.c().l(new f.r_.a.d.f());
             }
         }
     }
@@ -198,7 +198,7 @@ public class MaterialVipTgYetBuySonFragment extends BaseFragment {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class d extends glide.w_.a.g.e {
+    public class d extends f.w_.a.g.e {
         public final /* synthetic */ LiveThemeBean a;
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
@@ -240,7 +240,7 @@ public class MaterialVipTgYetBuySonFragment extends BaseFragment {
             this.a = liveThemeBean;
         }
 
-        @Override // glide.w_.a.g.d
+        @Override // f.w_.a.g.d
         public void c() {
             DownloadThemeScenePop downloadThemeScenePop = new DownloadThemeScenePop(MaterialVipTgYetBuySonFragment.this.e());
             downloadThemeScenePop.z0(this.a);
@@ -260,19 +260,19 @@ public class MaterialVipTgYetBuySonFragment extends BaseFragment {
         @Override // java.util.TimerTask, java.lang.Runnable
         public void run() {
             int d = this.a.h().d();
-            glide.w_.a.m.a.b("aaae", "场景组解压中_进度：" + d);
+            f.w_.a.m.a.b("aaae", "场景组解压中_进度：" + d);
             MaterialVipTgYetBuySonFragment.this.n("场景组解压中，当前进度：" + d + "%");
         }
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class f implements glide.r_.a.f.b {
+    public class f implements f.r_.a.f.b {
         public final /* synthetic */ LiveThemeBean a;
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
         public class a implements z.f {
             public final /* synthetic */ TemplateEntity a;
-            public final /* synthetic */ glide.r_.a.n.a b;
+            public final /* synthetic */ f.r_.a.n.a b;
 
             /* renamed from: com.luxin.yichuang.ui.fragment.MaterialVipTgYetBuySonFragment$f$a$a, reason: collision with other inner class name */
             /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
@@ -280,16 +280,16 @@ public class MaterialVipTgYetBuySonFragment extends BaseFragment {
 
                 /* renamed from: com.luxin.yichuang.ui.fragment.MaterialVipTgYetBuySonFragment$f$a$a$a, reason: collision with other inner class name */
                 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-                public class C0108a implements glide.w_.a.i.b.a {
+                public class C0108a implements f.w_.a.i.b.a {
                     public C0108a() {
                     }
 
-                    @Override // glide.w_.a.i.b.a
+                    @Override // f.w_.a.i.b.a
                     public void affirm() {
-                        MaterialThemeActivity.U0(MaterialVipTgYetBuySonFragment.this.e(), glide.this.a);
+                        MaterialThemeActivity.U0(MaterialVipTgYetBuySonFragment.this.e(), f.this.a);
                     }
 
-                    @Override // glide.w_.a.i.b.a
+                    @Override // f.w_.a.i.b.a
                     public void cancel() {
                     }
                 }
@@ -301,14 +301,14 @@ public class MaterialVipTgYetBuySonFragment extends BaseFragment {
                 public void run() {
                     String m = a.this.b.m();
                     if (TextUtils.isEmpty(m)) {
-                        glide.w_.a.m.b.f("已将该场景组添加到我的场景组");
-                        MaterialThemeActivity.U0(MaterialVipTgYetBuySonFragment.this.e(), glide.this.a);
+                        f.w_.a.m.b.f("已将该场景组添加到我的场景组");
+                        MaterialThemeActivity.U0(MaterialVipTgYetBuySonFragment.this.e(), f.this.a);
                         return;
                     }
                     TipPop tipPop = new TipPop(MaterialVipTgYetBuySonFragment.this.e());
                     String str = "此场景组名称本地已存在，将改名为：" + m;
                     int indexOf = str.indexOf(m);
-                    ForegroundColorSpan foregroundColorSpan = new ForegroundColorSpan(glide.w_.a.m.c.p(2131099732));
+                    ForegroundColorSpan foregroundColorSpan = new ForegroundColorSpan(f.w_.a.m.c.p(2131099732));
                     SpannableString spannableString = new SpannableString(str);
                     spannableString.setSpan(foregroundColorSpan, indexOf, m.length() + indexOf, 17);
                     tipPop.l0(spannableString);
@@ -320,12 +320,12 @@ public class MaterialVipTgYetBuySonFragment extends BaseFragment {
                 }
             }
 
-            public a(TemplateEntity templateEntity, glide.r_.a.n.a aVar) {
+            public a(TemplateEntity templateEntity, f.r_.a.n.a aVar) {
                 this.a = templateEntity;
                 this.b = aVar;
             }
 
-            @Override // glide.r_.a.p.z.f
+            @Override // f.r_.a.p.z.f
             public void a(HashMap<Object, String> hashMap) {
                 s.i().H(this.a);
                 MaterialVipTgYetBuySonFragment.this.c().post(new RunnableC0107a());
@@ -336,10 +336,10 @@ public class MaterialVipTgYetBuySonFragment extends BaseFragment {
             this.a = liveThemeBean;
         }
 
-        @Override // glide.r_.a.f.b
+        @Override // f.r_.a.f.b
         public void a(boolean z) {
-            glide.t_.a.f.f("testupdate").d("下载完场景组json为" + this.a.getThemejson(), new Object[0]);
-            glide.r_.a.n.a aVar = new glide.r_.a.n.a();
+            f.t_.a.f.f("testupdate").d("下载完场景组json为" + this.a.getThemejson(), new Object[0]);
+            f.r_.a.n.a aVar = new f.r_.a.n.a();
             aVar.n(true);
             TemplateEntity f2 = aVar.f(this.a, false);
             z.i(f2, new a(f2, aVar));
@@ -373,20 +373,20 @@ public class MaterialVipTgYetBuySonFragment extends BaseFragment {
             }
         }
 
-        @Override // glide.w_.a.f.h_.l
+        @Override // f.w_.a.f.h_.l
         public void onError(Throwable th) {
             super.onError(th);
-            glide.w_.a.m.e.e(this.e);
+            f.w_.a.m.e.e(this.e);
             MaterialVipTgYetBuySonFragment.this.f();
-            glide.t_.a.f.b("onFail:" + th);
+            f.t_.a.f.b("onFail:" + th);
             if (a0.a(MaterialVipTgYetBuySonFragment.this.e())) {
                 return;
             }
-            glide.w_.a.m.b.f("加载失败！请在网络通畅的情况下重试。");
+            f.w_.a.m.b.f("加载失败！请在网络通畅的情况下重试。");
         }
 
-        @Override // glide.w_.a.f.h_.l
-        public void onNext(glide.w_.a.f.h_.e eVar) {
+        @Override // f.w_.a.f.h_.l
+        public void onNext(f.w_.a.f.h_.e eVar) {
             super.onNext(eVar);
             if (eVar.c() <= 0) {
                 return;
@@ -448,7 +448,7 @@ public class MaterialVipTgYetBuySonFragment extends BaseFragment {
     public void L(HashMap<String, String> hashMap, String str, String str2, BgBean bgBean) {
         File file = new File(str2);
         if (!file.exists() || file.length() <= 0) {
-            glide.w_.a.m.c.e(str2);
+            f.w_.a.m.c.e(str2);
             m.j().s(file);
             m.j().r(str, new g(hashMap, str, bgBean, str2));
             return;
@@ -461,21 +461,21 @@ public class MaterialVipTgYetBuySonFragment extends BaseFragment {
         this.n++;
         n("正在加载\n100%" + ("（" + this.n + "/" + this.o + "）"));
         f();
-        glide.w_.a.m.b.f("场景下载成功!");
+        f.w_.a.m.b.f("场景下载成功!");
         PreviewSceneActivity.L(e(), bgBean.getBgPath(), "");
     }
 
     public final void M(LiveThemeBean liveThemeBean) {
-        if (glide.r_.a.n.c.t(liveThemeBean)) {
+        if (f.r_.a.n.c.t(liveThemeBean)) {
             MaterialThemeActivity.U0(e(), liveThemeBean);
         } else {
-            new glide.w_.a.g.c(e()).b(new d(liveThemeBean), "android.permission.WRITE_EXTERNAL_STORAGE", "android.permission.READ_EXTERNAL_STORAGE");
+            new f.w_.a.g.c(e()).b(new d(liveThemeBean), "android.permission.WRITE_EXTERNAL_STORAGE", "android.permission.READ_EXTERNAL_STORAGE");
         }
     }
 
     public void P(TgScMainBean tgScMainBean, boolean z) {
         StringBuilder sb = new StringBuilder();
-        String str = glide.w_.a.b.a.f415f;
+        String str = f.w_.a.b.a.f415f;
         sb.append(str);
         String str2 = File.separator;
         sb.append(str2);
@@ -484,18 +484,18 @@ public class MaterialVipTgYetBuySonFragment extends BaseFragment {
         String sb2 = sb.toString();
         String str3 = str + str2 + "foreground" + str2;
         String str4 = e().getExternalFilesDir("pendant").getAbsolutePath() + str2;
-        BgBean bgBean = (BgBean) glide.w_.a.m.f.b(tgScMainBean.getJson(), BgBean.class);
+        BgBean bgBean = (BgBean) f.w_.a.m.f.b(tgScMainBean.getJson(), BgBean.class);
         HashMap<String, String> hashMap = new HashMap<>();
-        hashMap.put(bgBean.getDownloadUrl(), sb2 + glide.w_.a.m.c.q(bgBean.getDownloadUrl()));
-        bgBean.setBgPath(sb2 + glide.w_.a.m.c.q(bgBean.getDownloadUrl()));
+        hashMap.put(bgBean.getDownloadUrl(), sb2 + f.w_.a.m.c.q(bgBean.getDownloadUrl()));
+        bgBean.setBgPath(sb2 + f.w_.a.m.c.q(bgBean.getDownloadUrl()));
         if (!z) {
-            int i = glide.r_.a.n.c.a;
+            int i = f.r_.a.n.c.a;
             if (i == 3 || i == 4) {
-                glide.r_.a.n.c.l.clear();
+                f.r_.a.n.c.l.clear();
             }
-            AddBgBean j = glide.r_.a.n.c.j(tgScMainBean.getUrl(), (int) tgScMainBean.getId());
+            AddBgBean j = f.r_.a.n.c.j(tgScMainBean.getUrl(), (int) tgScMainBean.getId());
             if (j != null) {
-                glide.r_.a.n.c.l.remove(j);
+                f.r_.a.n.c.l.remove(j);
             } else {
                 AddBgBean addBgBean = new AddBgBean();
                 addBgBean.setAddBgOrQgLocalPath(bgBean.getBgPath());
@@ -503,30 +503,30 @@ public class MaterialVipTgYetBuySonFragment extends BaseFragment {
                 addBgBean.setAddBgOrQgDownloadPath(tgScMainBean.getUrl());
                 addBgBean.setBgBeanJson(tgScMainBean.getJson());
                 addBgBean.setTgScMainBean(tgScMainBean);
-                if (!glide.r_.a.n.c.a(addBgBean)) {
+                if (!f.r_.a.n.c.a(addBgBean)) {
                     return;
                 }
             }
-            q.a.a.c.c().l(new glide.r_.a.d.b());
+            q.a.a.c.c().l(new f.r_.a.d.b());
             return;
         }
         if (bgBean.getProductBeanList() != null && bgBean.getProductBeanList().size() > 0) {
             for (BgBean.ProductBean productBean : bgBean.getProductBeanList()) {
-                hashMap.put(productBean.getDownloadUrl(), str3 + glide.w_.a.m.c.q(productBean.getDownloadUrl()));
-                productBean.setProductPath(str3 + glide.w_.a.m.c.q(productBean.getDownloadUrl()));
+                hashMap.put(productBean.getDownloadUrl(), str3 + f.w_.a.m.c.q(productBean.getDownloadUrl()));
+                productBean.setProductPath(str3 + f.w_.a.m.c.q(productBean.getDownloadUrl()));
             }
         }
         if (bgBean.getRelevancePendantBeanList() != null && bgBean.getRelevancePendantBeanList().size() > 0) {
             for (BgBean.RelevancePendantBean relevancePendantBean : bgBean.getRelevancePendantBeanList()) {
-                hashMap.put(relevancePendantBean.getDownloadUrl(), str4 + glide.w_.a.m.c.q(relevancePendantBean.getDownloadUrl()));
-                relevancePendantBean.setPendantBgPath(str4 + glide.w_.a.m.c.q(relevancePendantBean.getDownloadUrl()));
+                hashMap.put(relevancePendantBean.getDownloadUrl(), str4 + f.w_.a.m.c.q(relevancePendantBean.getDownloadUrl()));
+                relevancePendantBean.setPendantBgPath(str4 + f.w_.a.m.c.q(relevancePendantBean.getDownloadUrl()));
             }
         }
         this.o = hashMap.size();
         Iterator<Map.Entry<String, String>> it = hashMap.entrySet().iterator();
         boolean z2 = true;
         while (it.hasNext()) {
-            if (!glide.w_.a.m.e.r(it.next().getValue())) {
+            if (!f.w_.a.m.e.r(it.next().getValue())) {
                 z2 = false;
             }
         }
@@ -565,13 +565,13 @@ public class MaterialVipTgYetBuySonFragment extends BaseFragment {
         TdzZtRequest tdzZtRequest = new TdzZtRequest();
         tdzZtRequest.setId(i);
         tdzZtRequest.setType(this.g);
-        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).s1(tdzZtRequest).f(b()), new c());
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).s1(tdzZtRequest).f(b()), new c());
     }
 
     public final void T(String str, String str2, LiveThemeBean liveThemeBean) {
         n.a.a.a.c cVar;
         Timer timer;
-        if (glide.w_.a.m.e.q(str)) {
+        if (f.w_.a.m.e.q(str)) {
             l(200);
             n("场景组解压中，当前进度：0%");
             Timer timer2 = null;
@@ -589,17 +589,17 @@ public class MaterialVipTgYetBuySonFragment extends BaseFragment {
                 if (this.rvSc == null) {
                     return;
                 }
-                glide.w_.a.m.b.f("场景组解压完成");
+                f.w_.a.m.b.f("场景组解压完成");
                 f();
-                glide.w_.a.m.e.e(str);
+                f.w_.a.m.e.e(str);
                 if (t.a().d(liveThemeBean.getId()) == null) {
                     ThemeEntity themeEntity = new ThemeEntity();
                     themeEntity.setThemeId(liveThemeBean.getId());
                     themeEntity.setThemeName(liveThemeBean.getName());
-                    themeEntity.setThemeBeanJson(glide.w_.a.m.f.a(liveThemeBean));
+                    themeEntity.setThemeBeanJson(f.w_.a.m.f.a(liveThemeBean));
                     t.a().b(themeEntity);
                 }
-                glide.r_.a.h.c.b(new f(liveThemeBean));
+                f.r_.a.h.c.b(new f(liveThemeBean));
             } catch (Exception e3) {
                 e = e3;
                 timer2 = timer;
@@ -610,9 +610,9 @@ public class MaterialVipTgYetBuySonFragment extends BaseFragment {
                 if (timer2 != null) {
                     timer2.cancel();
                 }
-                glide.w_.a.m.b.f("场景组解压失败！");
+                f.w_.a.m.b.f("场景组解压失败！");
                 f();
-                glide.w_.a.m.e.e(str2);
+                f.w_.a.m.e.e(str2);
             }
         }
     }
@@ -620,7 +620,7 @@ public class MaterialVipTgYetBuySonFragment extends BaseFragment {
     public final void U() {
         TdzZtRequest tdzZtRequest = new TdzZtRequest();
         tdzZtRequest.setType(this.g);
-        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).X2(tdzZtRequest).f(b()), new h());
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).X2(tdzZtRequest).f(b()), new h());
     }
 
     @Override // com.six.common.base.BaseFragment

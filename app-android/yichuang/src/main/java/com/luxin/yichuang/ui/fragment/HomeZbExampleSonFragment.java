@@ -19,8 +19,8 @@ import com.six.common.base.BaseFragment;
 import com.six.common.net.base.BaseObjectResponse;
 import com.six.common.net.base.BaseObserver;
 import com.six.common.view.NoDataView;
-import glide.i_.a.a.a.g.d;
-import glide.w_.a.f.f_;
+import f.i_.a.a.a.g.d;
+import f.w_.a.f.f_;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -41,7 +41,7 @@ public class HomeZbExampleSonFragment extends BaseFragment {
         }
 
         public void onItemClick(@NonNull BaseQuickAdapter<?, ?> baseQuickAdapter, @NonNull View view, int i) {
-            if (!glide.w_.a.b.b.n()) {
+            if (!f.w_.a.b.b.n()) {
                 LoginActivity.i0(HomeZbExampleSonFragment.this.e(), 3);
                 return;
             }
@@ -151,13 +151,13 @@ public class HomeZbExampleSonFragment extends BaseFragment {
     @Override // com.six.common.base.BaseFragment, com.trello.rxlifecycle2.components.support.RxFragment
     public void onDestroy() {
         super.onDestroy();
-        glide.w_.a.m.a.a("onDestroy");
+        f.w_.a.m.a.a("onDestroy");
     }
 
     @Override // com.trello.rxlifecycle2.components.support.RxFragment
     public void onDestroyView() {
         super.onDestroyView();
-        glide.w_.a.m.a.a("onDestroyView");
+        f.w_.a.m.a.a("onDestroyView");
         this.i = true;
         View view = this.f307f;
         if (view == null || view.getParent() == null) {
@@ -193,12 +193,12 @@ public class HomeZbExampleSonFragment extends BaseFragment {
     public void w() {
         HomeZbExampleRequest homeZbExampleRequest = new HomeZbExampleRequest();
         homeZbExampleRequest.setSmollId(this.h);
-        glide.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).u0(homeZbExampleRequest).f(b()), new c());
+        f.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).u0(homeZbExampleRequest).f(b()), new c());
     }
 
     public void x() {
         HomeZbExampleRequest homeZbExampleRequest = new HomeZbExampleRequest();
         homeZbExampleRequest.setIndustryId(this.h);
-        glide.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).f2(homeZbExampleRequest).f(b()), new b());
+        f.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).f2(homeZbExampleRequest).f(b()), new b());
     }
 }

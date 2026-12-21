@@ -149,10 +149,10 @@ public final class VCDAuthorizationNotifyWidget extends LiveWidget implements Ob
             return;
         }
         this.h = room.getOwnerUserId();
-        glide.b bVar = ((com.bytedance.android.livesdk.message.model.f) ZeusTransformUtils.preCheckCast(baseMessage, com.bytedance.android.livesdk.message.model.f.class, "com.byted.broadcast.lite")).d;
+        f.b bVar = ((com.bytedance.android.livesdk.message.model.f) ZeusTransformUtils.preCheckCast(baseMessage, com.bytedance.android.livesdk.message.model.f.class, "com.byted.broadcast.lite")).d;
         boolean z = true;
         boolean z2 = (bVar == null || !bVar.a || bVar.b) ? false : true;
-        glide.c cVar = ((com.bytedance.android.livesdk.message.model.f) ZeusTransformUtils.preCheckCast(baseMessage, com.bytedance.android.livesdk.message.model.f.class, "com.byted.broadcast.lite")).e;
+        f.c cVar = ((com.bytedance.android.livesdk.message.model.f) ZeusTransformUtils.preCheckCast(baseMessage, com.bytedance.android.livesdk.message.model.f.class, "com.byted.broadcast.lite")).e;
         if (cVar != null) {
             if (!z2 && (!cVar.a || cVar.b)) {
                 z = false;
@@ -211,7 +211,7 @@ public final class VCDAuthorizationNotifyWidget extends LiveWidget implements Ob
     }
 
     private final void a(com.bytedance.android.livesdk.message.model.f fVar) {
-        glide.c cVar;
+        f.c cVar;
         this.e = (a) ZeusTransformUtils.preCheckCast((Object) null, a.class, "com.byted.broadcast.lite");
         if (fVar != null && (cVar = fVar.e) != null) {
             if ((!cVar.b && cVar.a ? cVar : null) != null) {
@@ -268,9 +268,9 @@ public final class VCDAuthorizationNotifyWidget extends LiveWidget implements Ob
         this.d = (a) ZeusTransformUtils.preCheckCast((Object) null, a.class, "com.byted.broadcast.lite");
         com.bytedance.android.livesdk.message.model.f fVar = this.c;
         if (fVar != null) {
-            glide.b bVar = fVar.d;
+            f.b bVar = fVar.d;
             if (bVar != null) {
-                glide.b bVar2 = !bVar.b && bVar.a ? bVar : null;
+                f.b bVar2 = !bVar.b && bVar.a ? bVar : null;
                 if (bVar2 != null) {
                     a aVar = new a(this, 1);
                     IUserService iUserService = (IUserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IUserService.class), IUserService.class, "com.byted.broadcast.lite");

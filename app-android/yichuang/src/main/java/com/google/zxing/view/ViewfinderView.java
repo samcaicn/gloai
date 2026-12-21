@@ -16,8 +16,8 @@ import android.graphics.SweepGradient;
 import android.util.AttributeSet;
 import android.view.View;
 import com.google.zxing.R;
-import glide.m_.c.g;
-import glide.m_.c.j.c;
+import f.m_.c.g;
+import f.m_.c.j.c;
 import java.util.Collection;
 import java.util.HashSet;
 

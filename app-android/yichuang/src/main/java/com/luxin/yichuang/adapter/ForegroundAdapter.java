@@ -11,9 +11,9 @@ import com.luxin.yichuang.bean.ForegroundBean;
 import com.luxin.yichuang.view.RingProgressBar;
 import com.six.common.app.CommonApp;
 import com.six.common.base.BaseRecyclerAdapter;
-import glide.r_.a.n.c;
-import glide.w_.a.b.a;
-import glide.w_.a.b.b;
+import f.r_.a.n.c;
+import f.w_.a.b.a;
+import f.w_.a.b.b;
 import java.io.File;
 import java.util.List;
 
@@ -76,7 +76,7 @@ public class ForegroundAdapter extends BaseRecyclerAdapter<ForegroundBean.ForesD
             imageView2.setVisibility(8);
         }
         textView.setText(foresDTO.getName());
-        glide.g_.a.b.u(CommonApp.e()).t(foresDTO.getFore_url()).Z(2131232369).i(2131232369).A0(imageView);
+        f.g_.a.b.u(CommonApp.e()).t(foresDTO.getFore_url()).Z(2131232369).i(2131232369).A0(imageView);
         if (this.a == baseViewHolder.getAdapterPosition()) {
             ringProgressBar.setVisibility(0);
             this.b = ringProgressBar;

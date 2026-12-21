@@ -323,7 +323,7 @@ public final class AnchorLinkRandomMatchDialog extends h {
                         afVar.h = false;
                         com.bytedance.ies.sdk.widgets.a f = AnchorLinkRandomMatchDialog.this.getF();
                         if (f != null) {
-                            glide.a("cmd_multi_state_change", afVar);
+                            f.a("cmd_multi_state_change", afVar);
                         }
                     }
                     dialogInterface2.dismiss();

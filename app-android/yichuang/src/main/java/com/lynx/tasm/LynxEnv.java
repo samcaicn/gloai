@@ -94,7 +94,7 @@ public class LynxEnv {
 
     public synchronized void a(Application application, f fVar, com.lynx.tasm.provider.a aVar, com.lynx.tasm.behavior.b bVar, d dVar) {
         Application application2 = (Application) ZeusTransformUtils.wrapperContextForParams(application, Application.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
-        f fVar2 = (f) ZeusTransformUtils.wrapperContextForParams(fVar, glide.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+        f fVar2 = (f) ZeusTransformUtils.wrapperContextForParams(fVar, f.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         com.lynx.tasm.behavior.b bVar2 = (com.lynx.tasm.behavior.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.lynx.tasm.behavior.b_.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         if (this.g.get()) {
             LLog.d("LynxEnv", "LynxEnv is already initialized");
@@ -132,7 +132,7 @@ public class LynxEnv {
         b.a(this.A);
         if (com.lynx.a.d.booleanValue()) {
             try {
-                ZeusTransformUtils.forName("java.com.lynx.tasm.loader.RenderkitLoader", BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME).getMethod("initRenderkit", Context.class, glide.class, com.lynx.tasm.provider.j.class).invoke(null, this.b, fVar2, h());
+                ZeusTransformUtils.forName("java.com.lynx.tasm.loader.RenderkitLoader", BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME).getMethod("initRenderkit", Context.class, f.class, com.lynx.tasm.provider.j.class).invoke(null, this.b, fVar2, h());
             } catch (Exception e5) {
                 e5.printStackTrace();
                 LLog.e("LynxEnv", "Reflective call RenderkitLoader.initRenderkit failed: " + e5);
@@ -184,7 +184,7 @@ public class LynxEnv {
     }
 
     public void a(f fVar) {
-        f fVar2 = (f) ZeusTransformUtils.wrapperContextForParams(fVar, glide.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+        f fVar2 = (f) ZeusTransformUtils.wrapperContextForParams(fVar, f.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         if (this.x) {
             return;
         }

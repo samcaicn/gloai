@@ -20,11 +20,11 @@ import butterknife.ButterKnife;
 import butterknife.OnClick;
 import com.luxin.yichuang.R;
 import com.luxin.yichuang.service.ControllerService;
-import glide.r_.a.d.q;
-import glide.r_.a.d.w;
-import glide.r_.a.n.d;
-import glide.r_.a.p.e0;
-import glide.r_.a.p.n;
+import f.r_.a.d.q;
+import f.r_.a.d.w;
+import f.r_.a.n.d;
+import f.r_.a.p.e0;
+import f.r_.a.p.n;
 import java.util.Timer;
 import java.util.TimerTask;
 import q.a.a.c;
@@ -249,7 +249,7 @@ public class DjwControllerView extends FrameLayout implements View.OnTouchListen
     }
 
     private void setDjwMode(int i) {
-        glide.w_.a.m.a.a("selDjwMode:" + i);
+        f.w_.a.m.a.a("selDjwMode:" + i);
         this.c = i;
         this.llDjwNoConnect.setVisibility(8);
         this.llDjwConnectSuccess.setVisibility(0);
@@ -589,7 +589,7 @@ public class DjwControllerView extends FrameLayout implements View.OnTouchListen
     @Override // android.view.ViewGroup, android.view.View
     public void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        glide.w_.a.m.a.b("ddd", "DjwControllerView_onDetachedFromWindow");
+        f.w_.a.m.a.b("ddd", "DjwControllerView_onDetachedFromWindow");
         setLiveCmdEvent(new w(506));
     }
 
@@ -631,21 +631,21 @@ public class DjwControllerView extends FrameLayout implements View.OnTouchListen
         }
         if (a2 == 517) {
             this.tvDjwFrameShow.setTextColor(Color.parseColor("#ff30af50"));
-            this.tvDjwFrameHide.setTextColor(glide.w_.a.m.c.p(2131099969));
+            this.tvDjwFrameHide.setTextColor(f.w_.a.m.c.p(2131099969));
             return;
         }
         if (a2 == 518) {
-            this.tvDjwFrameShow.setTextColor(glide.w_.a.m.c.p(2131099969));
+            this.tvDjwFrameShow.setTextColor(f.w_.a.m.c.p(2131099969));
             this.tvDjwFrameHide.setTextColor(Color.parseColor("#ff30af50"));
             return;
         }
         if (a2 == 519) {
             this.tvTierTop.setTextColor(Color.parseColor("#ff30af50"));
-            this.tvTierBottom.setTextColor(glide.w_.a.m.c.p(2131099969));
+            this.tvTierBottom.setTextColor(f.w_.a.m.c.p(2131099969));
             return;
         }
         if (a2 == 520) {
-            this.tvTierTop.setTextColor(glide.w_.a.m.c.p(2131099969));
+            this.tvTierTop.setTextColor(f.w_.a.m.c.p(2131099969));
             this.tvTierBottom.setTextColor(Color.parseColor("#ff30af50"));
             return;
         }
@@ -780,8 +780,8 @@ public class DjwControllerView extends FrameLayout implements View.OnTouchListen
             this.tv_djw_kt_off.setBackgroundResource(R.drawable.shape_djw_sel_bg);
             return;
         }
-        this.tvTierTop.setTextColor(glide.w_.a.m.c.p(2131099969));
-        this.tvTierBottom.setTextColor(glide.w_.a.m.c.p(2131099969));
+        this.tvTierTop.setTextColor(f.w_.a.m.c.p(2131099969));
+        this.tvTierBottom.setTextColor(f.w_.a.m.c.p(2131099969));
     }
 
     public void setService(ControllerService controllerService) {
@@ -817,11 +817,11 @@ public class DjwControllerView extends FrameLayout implements View.OnTouchListen
         this.tvDjwRightMove.setOnTouchListener(this);
         GradientDrawable gradientDrawable = new GradientDrawable();
         this.f222f = gradientDrawable;
-        gradientDrawable.setCornerRadius(glide.w_.a.m.c.i(5.0f));
+        gradientDrawable.setCornerRadius(f.w_.a.m.c.i(5.0f));
         gradientDrawable.setColor(Color.parseColor("#2D2744"));
         GradientDrawable gradientDrawable2 = new GradientDrawable();
         this.g = gradientDrawable2;
-        gradientDrawable2.setCornerRadius(glide.w_.a.m.c.i(5.0f));
+        gradientDrawable2.setCornerRadius(f.w_.a.m.c.i(5.0f));
         gradientDrawable2.setColor(Color.parseColor("#3A325B"));
         this.llDjwNoConnect.setVisibility(0);
         this.llDjwConnectSuccess.setVisibility(8);

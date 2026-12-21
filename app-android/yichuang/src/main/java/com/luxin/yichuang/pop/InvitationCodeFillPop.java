@@ -16,9 +16,9 @@ import com.luxin.yichuang.net.requestBean.CommonRequest;
 import com.six.common.base.BaseActivity;
 import com.six.common.net.base.BaseObjectResponse;
 import com.six.common.net.base.BaseObserver;
-import glide.w_.a.f.e_;
-import glide.w_.a.f.f_;
-import glide.w_.a.m.g;
+import f.w_.a.f.e_;
+import f.w_.a.f.f_;
+import f.w_.a.m.g;
 import razerdp.basepopup.BasePopupWindow;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
@@ -47,7 +47,7 @@ public class InvitationCodeFillPop extends BasePopupWindow {
         public void d(String str, BaseObjectResponse<PtVipBean> baseObjectResponse) {
             TextView textView;
             String value123 = baseObjectResponse.getData().getValue123();
-            glide.w_.a.m.a.b("getConfigNew", "填写邀请码弹窗提示_文案：" + value123);
+            f.w_.a.m.a.b("getConfigNew", "填写邀请码弹窗提示_文案：" + value123);
             if (TextUtils.isEmpty(value123) || (textView = InvitationCodeFillPop.this.tvTip) == null) {
                 return;
             }
@@ -66,14 +66,14 @@ public class InvitationCodeFillPop extends BasePopupWindow {
 
         @Override // com.six.common.net.base.BaseObserver
         public void a(int i, String str) {
-            glide.w_.a.m.b.f(str);
+            f.w_.a.m.b.f(str);
         }
 
         @Override // com.six.common.net.base.BaseObserver
         public void d(String str, BaseObjectResponse<InvitationInfoBean> baseObjectResponse) {
             if (InvitationCodeFillPop.this.k != null) {
                 InvitationInfoBean data = baseObjectResponse.getData();
-                if (glide.w_.a.b.b.s()) {
+                if (f.w_.a.b.b.s()) {
                     data.setStr("邀请码填写成功");
                 }
                 InvitationCodeFillPop.this.k.a(data);
@@ -97,7 +97,7 @@ public class InvitationCodeFillPop extends BasePopupWindow {
         P(true);
         T(true);
         Q(context.getResources().getColor(2131099698));
-        if (glide.w_.a.b.b.y()) {
+        if (f.w_.a.b.b.y()) {
             this.ivBg.setImageResource(R.drawable.bg_invitation_code_fill2);
         } else {
             this.ivBg.setImageResource(R.drawable.bg_invitation_code_fill);
@@ -105,7 +105,7 @@ public class InvitationCodeFillPop extends BasePopupWindow {
         this.tvTip.setVisibility(4);
         PtVipBean ptVipBean = new PtVipBean();
         ptVipBean.setKey123("yaoqingma_limit");
-        glide.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).h1(ptVipBean), new a());
+        f.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).h1(ptVipBean), new a());
     }
 
     public View b() {
@@ -119,7 +119,7 @@ public class InvitationCodeFillPop extends BasePopupWindow {
         if (baseActivity != null) {
             CommonRequest commonRequest = new CommonRequest();
             commonRequest.setDiscountCode(str);
-            glide.a(((glide.r_.a.h.d.a) e.a().b(glide.r_.a.h.d.a_.class)).m1(commonRequest).f(baseActivity.k()), new b());
+            f.a(((f.r_.a.h.d.a) e.a().b(f.r_.a.h.d.a_.class)).m1(commonRequest).f(baseActivity.k()), new b());
         }
     }
 
@@ -137,7 +137,7 @@ public class InvitationCodeFillPop extends BasePopupWindow {
         if (id == 2131362551) {
             String obj = this.editInvitation.getText().toString();
             if (TextUtils.isEmpty(obj)) {
-                glide.w_.a.m.b.f("请输入邀请码");
+                f.w_.a.m.b.f("请输入邀请码");
                 return;
             } else {
                 f0(obj);
@@ -149,13 +149,13 @@ public class InvitationCodeFillPop extends BasePopupWindow {
         }
         String b2 = g.b(i());
         if (TextUtils.isEmpty(b2)) {
-            glide.w_.a.m.b.f("剪切板内容为空");
+            f.w_.a.m.b.f("剪切板内容为空");
             return;
         }
         if (b2 != null) {
             b2 = b2.replace("邀请码:", "").replace("邀请码：", "");
         }
         this.editInvitation.setText(b2);
-        glide.w_.a.m.b.f("粘贴成功");
+        f.w_.a.m.b.f("粘贴成功");
     }
 }

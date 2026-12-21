@@ -25,7 +25,7 @@ import java.util.HashMap;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
 public class UseHelpFragment extends BaseFragment {
-    public static final FrameLayout.LayoutParams l = new FrameLayout.LayoutParams(-1, glide.w_.a.m.c.x() - glide.w_.a.m.c.w());
+    public static final FrameLayout.LayoutParams l = new FrameLayout.LayoutParams(-1, f.w_.a.m.c.x() - f.w_.a.m.c.w());
     public String g = "http://go.ycxj.top/yc/h5/index.html#/pages/yichuang/course";
     public View h;
     public WebChromeClient.CustomViewCallback i;
@@ -219,9 +219,9 @@ public class UseHelpFragment extends BaseFragment {
         settings.setLayoutAlgorithm(WebSettings.LayoutAlgorithm.NARROW_COLUMNS);
         settings.setDefaultTextEncodingName("UTF-8");
         HashMap hashMap = new HashMap();
-        String c2 = glide.w_.a.b.b.c();
-        if (glide.w_.a.b.b.n()) {
-            this.g += "?userToken=" + glide.w_.a.b.b.k();
+        String c2 = f.w_.a.b.b.c();
+        if (f.w_.a.b.b.n()) {
+            this.g += "?userToken=" + f.w_.a.b.b.k();
         }
         if (TextUtils.isEmpty(c2)) {
             this.webView.loadUrl(this.g);
@@ -230,7 +230,7 @@ public class UseHelpFragment extends BaseFragment {
             this.webView.loadUrl(this.g, hashMap);
         }
         this.webView.addJavascriptInterface(new f(this, null), "Android");
-        glide.w_.a.m.a.a("loadUrl:" + this.g);
+        f.w_.a.m.a.a("loadUrl:" + this.g);
         this.webView.setDownloadListener(new c());
         this.webView.setWebViewClient(new d());
     }
@@ -263,7 +263,7 @@ public class UseHelpFragment extends BaseFragment {
     }
 
     public final void I() {
-        e().m().postDelayed(new Runnable() { // from class: glide.r_.a.o.b.a
+        e().m().postDelayed(new Runnable() { // from class: f.r_.a.o.b.a
             @Override // java.lang.Runnable
             public final void run() {
                 UseHelpFragment.this.D();

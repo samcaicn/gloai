@@ -1,6 +1,6 @@
 package com.meishe.nveffectkit.makeup;
 
-import glide.s_.a.d.a_;
+import f.s_.a.d.a_;
 import java.io.Serializable;
 import java.util.List;
 

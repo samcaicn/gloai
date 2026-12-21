@@ -3,13 +3,13 @@ package com.tencent.mm.opensdk.channel;
 import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
+import android.os.Build;
 import android.os.Bundle;
 import com.tencent.mm.opensdk.channel.a.a;
+import com.tencent.mm.opensdk.constants.Build;
 import com.tencent.mm.opensdk.constants.ConstantsAPI;
 import com.tencent.mm.opensdk.utils.Log;
 import com.tencent.mm.opensdk.utils.b;
-import android.os.Build;
-import com.tencent.mm.opensdk.constants.Build;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_15_035.dex */
 public class MMessageActV2 {

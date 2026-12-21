@@ -74,7 +74,7 @@ public class MeFragment extends BaseFragment {
 
     @BindView(R.id.fl_vip_info)
     public FrameLayout flVipInfo;
-    public glide.w_.a.g.c g;
+    public f.w_.a.g.c g;
     public boolean h = false;
     public String i;
 
@@ -208,11 +208,11 @@ public class MeFragment extends BaseFragment {
     public View viewYpTkmZw;
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class a extends glide.w_.a.g.e {
+    public class a extends f.w_.a.g.e {
         public a() {
         }
 
-        @Override // glide.w_.a.g.d
+        @Override // f.w_.a.g.d
         public void c() {
             RecordWorksActivity.G(MeFragment.this.e());
         }
@@ -230,7 +230,7 @@ public class MeFragment extends BaseFragment {
         @Override // com.six.common.net.base.BaseObserver
         public void d(String str, BaseObjectResponse<PtVipBean> baseObjectResponse) {
             String value123 = baseObjectResponse.getData().getValue123();
-            glide.w_.a.m.a.b("getConfigNew", "53客服_链接：" + value123);
+            f.w_.a.m.a.b("getConfigNew", "53客服_链接：" + value123);
             if (TextUtils.isEmpty(value123)) {
                 return;
             }
@@ -250,15 +250,15 @@ public class MeFragment extends BaseFragment {
 
             /* renamed from: com.luxin.yichuang.ui.fragment.MeFragment$c$a$a, reason: collision with other inner class name */
             /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-            public class C0109a implements glide.w_.a.i.b.a {
+            public class C0109a implements f.w_.a.i.b.a {
                 public C0109a(a aVar) {
                 }
 
-                @Override // glide.w_.a.i.b.a
+                @Override // f.w_.a.i.b.a
                 public void affirm() {
                 }
 
-                @Override // glide.w_.a.i.b.a
+                @Override // f.w_.a.i.b.a
                 public void cancel() {
                 }
             }
@@ -268,14 +268,14 @@ public class MeFragment extends BaseFragment {
 
             @Override // com.six.common.net.base.BaseObserver
             public void a(int i, String str) {
-                glide.w_.a.m.b.f(str);
+                f.w_.a.m.b.f(str);
             }
 
             @Override // com.six.common.net.base.BaseObserver
             public void d(String str, BaseObjectResponse<InvitationInfoBean> baseObjectResponse) {
                 InvitationInfoBean data = baseObjectResponse.getData();
                 if (data == null) {
-                    glide.w_.a.m.b.f("查看失败");
+                    f.w_.a.m.b.f("查看失败");
                     return;
                 }
                 TipPop tipPop = new TipPop(MeFragment.this.e());
@@ -303,7 +303,7 @@ public class MeFragment extends BaseFragment {
         @Override // com.six.common.net.base.BaseObserver
         public void d(String str, BaseObjectResponse<PtVipBean> baseObjectResponse) {
             String value123 = baseObjectResponse.getData().getValue123();
-            glide.w_.a.m.a.b("getConfigNew", "我的团队长是否跳转H5_内容：" + value123);
+            f.w_.a.m.a.b("getConfigNew", "我的团队长是否跳转H5_内容：" + value123);
             boolean z = false;
             if (!TextUtils.isEmpty(value123)) {
                 String[] split = value123.split(",");
@@ -318,7 +318,7 @@ public class MeFragment extends BaseFragment {
             if (z) {
                 return;
             }
-            glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.w_.a.f.e_.a().b(glide.r_.a.h.d.a_.class)).k1().f(MeFragment.this.b()), new a());
+            f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.w_.a.f.e_.a().b(f.r_.a.h.d.a_.class)).k1().f(MeFragment.this.b()), new a());
         }
 
         @Override // com.six.common.net.base.BaseObserver
@@ -330,16 +330,16 @@ public class MeFragment extends BaseFragment {
     public class d implements InvitationCodeFillPop.c {
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-        public class a implements glide.w_.a.i.b.a {
+        public class a implements f.w_.a.i.b.a {
             public a(d dVar) {
             }
 
-            @Override // glide.w_.a.i.b.a
+            @Override // f.w_.a.i.b.a
             public void affirm() {
-                q.a.a.c.c().l(new glide.w_.a.d.e(1));
+                q.a.a.c.c().l(new f.w_.a.d.e(1));
             }
 
-            @Override // glide.w_.a.i.b.a
+            @Override // f.w_.a.i.b.a
             public void cancel() {
             }
         }
@@ -350,7 +350,7 @@ public class MeFragment extends BaseFragment {
         @Override // com.luxin.yichuang.pop.InvitationCodeFillPop.c
         public void a(InvitationInfoBean invitationInfoBean) {
             if (TextUtils.isEmpty(invitationInfoBean.getStr())) {
-                q.a.a.c.c().l(new glide.w_.a.d.e(1));
+                q.a.a.c.c().l(new f.w_.a.d.e(1));
                 new YqPtVipTipPop(MeFragment.this.e()).a0();
                 return;
             }
@@ -377,7 +377,7 @@ public class MeFragment extends BaseFragment {
         @Override // com.six.common.net.base.BaseObserver
         public void d(String str, BaseObjectResponse<PtVipBean> baseObjectResponse) {
             String value123 = baseObjectResponse.getData().getValue123();
-            glide.w_.a.m.a.b("getConfigNew", "商务合作跳转_链接：" + value123);
+            f.w_.a.m.a.b("getConfigNew", "商务合作跳转_链接：" + value123);
             if (TextUtils.isEmpty(value123)) {
                 return;
             }
@@ -401,17 +401,17 @@ public class MeFragment extends BaseFragment {
         @Override // com.six.common.net.base.BaseObserver
         public void d(String str, BaseObjectResponse<KeFuConfigInfoBean> baseObjectResponse) {
             KeFuConfigInfoBean data = baseObjectResponse.getData();
-            IWXAPI createWXAPI = WXAPIFactory.createWXAPI(MeFragment.this.e(), glide.w_.a.b.a.k);
+            IWXAPI createWXAPI = WXAPIFactory.createWXAPI(MeFragment.this.e(), f.w_.a.b.a.k);
             if (!createWXAPI.isWXAppInstalled()) {
-                glide.w_.a.m.b.f("请先安装微信!");
+                f.w_.a.m.b.f("请先安装微信!");
                 return;
             }
             if (createWXAPI.getWXAppSupportAPI() < 671090490) {
-                glide.w_.a.m.b.f("您的微信版本过低,请更新微信版本");
+                f.w_.a.m.b.f("您的微信版本过低,请更新微信版本");
                 return;
             }
             WXOpenCustomerServiceChat.Req req = new WXOpenCustomerServiceChat.Req();
-            req.corpId = glide.w_.a.b.a.t;
+            req.corpId = f.w_.a.b.a.t;
             req.url = data.getUrl();
             createWXAPI.sendReq(req);
         }
@@ -433,7 +433,7 @@ public class MeFragment extends BaseFragment {
         @Override // com.six.common.net.base.BaseObserver
         public void d(String str, BaseObjectResponse<VersionBean> baseObjectResponse) {
             VersionBean data;
-            if (MeFragment.this.tvRedMessageNum == null || (data = baseObjectResponse.getData()) == null || glide.w_.a.m.c.B().compareTo(data.getVersion()) >= 0) {
+            if (MeFragment.this.tvRedMessageNum == null || (data = baseObjectResponse.getData()) == null || f.w_.a.m.c.B().compareTo(data.getVersion()) >= 0) {
                 return;
             }
             MeFragment.this.tvRedMessageNum.setVisibility(0);
@@ -538,7 +538,7 @@ public class MeFragment extends BaseFragment {
                 return;
             }
             MeFragment.this.llWdTkm.setVisibility(0);
-            MeFragment.this.l = glide.w_.a.m.f.a(baseObjectResponse.getData());
+            MeFragment.this.l = f.w_.a.m.f.a(baseObjectResponse.getData());
             for (TkmBean tkmBean : baseObjectResponse.getData()) {
                 if (tkmBean.getType() == 3) {
                     MeFragment.this.m = tkmBean.getTingkeUrl();
@@ -560,19 +560,19 @@ public class MeFragment extends BaseFragment {
 
             /* renamed from: com.luxin.yichuang.ui.fragment.MeFragment$l$a$a, reason: collision with other inner class name */
             /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-            public class C0110a implements glide.w_.a.i.b.a {
+            public class C0110a implements f.w_.a.i.b.a {
                 public final /* synthetic */ UserBean a;
 
                 public C0110a(UserBean userBean) {
                     this.a = userBean;
                 }
 
-                @Override // glide.w_.a.i.b.a
+                @Override // f.w_.a.i.b.a
                 public void affirm() {
                     MeFragment.this.T(this.a);
                 }
 
-                @Override // glide.w_.a.i.b.a
+                @Override // f.w_.a.i.b.a
                 public void cancel() {
                 }
             }
@@ -591,10 +591,10 @@ public class MeFragment extends BaseFragment {
                 if (MeFragment.this.tvUserName == null || (data = baseObjectResponse.getData().getData()) == null) {
                     return;
                 }
-                glide.w_.a.m.a.c("user:" + baseObjectResponse.getData().toString());
-                glide.w_.a.m.a.c("update:" + (glide.w_.a.b.b.j().equals(data) ^ true));
-                glide.w_.a.b.b.N(data);
-                MeFragment.this.T(glide.w_.a.b.b.j());
+                f.w_.a.m.a.c("user:" + baseObjectResponse.getData().toString());
+                f.w_.a.m.a.c("update:" + (f.w_.a.b.b.j().equals(data) ^ true));
+                f.w_.a.b.b.N(data);
+                MeFragment.this.T(f.w_.a.b.b.j());
                 String phone = data.getPhone();
                 String N = MeFragment.this.N(data);
                 if (!TextUtils.isEmpty(N) && TextUtils.equals(N, "普通VIP")) {
@@ -649,7 +649,7 @@ public class MeFragment extends BaseFragment {
         @Override // com.six.common.net.base.BaseObserver
         public void d(String str, BaseObjectResponse<Integer> baseObjectResponse) {
             if (MeFragment.this.tvUserName != null && baseObjectResponse.getData().intValue() == 1) {
-                glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.w_.a.f.e_.a().b(glide.r_.a.h.d.a_.class)).i2().f(MeFragment.this.a()), new a(false));
+                f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.w_.a.f.e_.a().b(f.r_.a.h.d.a_.class)).i2().f(MeFragment.this.a()), new a(false));
             }
         }
 
@@ -673,7 +673,7 @@ public class MeFragment extends BaseFragment {
             @Override // com.six.common.net.base.BaseObserver
             public void d(String str, BaseObjectResponse<String> baseObjectResponse) {
                 String data = baseObjectResponse.getData();
-                glide.w_.a.m.a.b("aaae", "消息文案：" + data);
+                f.w_.a.m.a.b("aaae", "消息文案：" + data);
                 if (MeFragment.this.viewMessageRed == null) {
                     return;
                 }
@@ -704,7 +704,7 @@ public class MeFragment extends BaseFragment {
         @Override // com.six.common.net.base.BaseObserver
         public void d(String str, BaseObjectResponse<PtVipBean> baseObjectResponse) {
             String value123 = baseObjectResponse.getData().getValue123();
-            glide.w_.a.m.a.b("getConfigNew", "消息是否打开_内容：" + value123);
+            f.w_.a.m.a.b("getConfigNew", "消息是否打开_内容：" + value123);
             if (TextUtils.isEmpty(value123)) {
                 return;
             }
@@ -713,7 +713,7 @@ public class MeFragment extends BaseFragment {
                 if (split.length >= 2) {
                     MeFragment.this.j = split[1];
                 }
-                glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).b2().f(MeFragment.this.b()), new a());
+                f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).b2().f(MeFragment.this.b()), new a());
             }
         }
 
@@ -734,7 +734,7 @@ public class MeFragment extends BaseFragment {
         @Override // com.six.common.net.base.BaseObserver
         public void d(String str, BaseObjectResponse<PtVipBean> baseObjectResponse) {
             String value123 = baseObjectResponse.getData().getValue123();
-            glide.w_.a.m.a.b("getConfigNew", "商务合作文案显示_内容：" + value123);
+            f.w_.a.m.a.b("getConfigNew", "商务合作文案显示_内容：" + value123);
             if (MeFragment.this.tvBusinessCooperation == null || TextUtils.isEmpty(value123)) {
                 return;
             }
@@ -758,7 +758,7 @@ public class MeFragment extends BaseFragment {
         @Override // com.six.common.net.base.BaseObserver
         public void d(String str, BaseObjectResponse<PtVipBean> baseObjectResponse) {
             String value123 = baseObjectResponse.getData().getValue123();
-            glide.w_.a.m.a.b("getConfigNew", "客服文案显示_内容：" + value123);
+            f.w_.a.m.a.b("getConfigNew", "客服文案显示_内容：" + value123);
             if (MeFragment.this.tvXnKf == null || TextUtils.isEmpty(value123)) {
                 return;
             }
@@ -786,13 +786,13 @@ public class MeFragment extends BaseFragment {
                 return;
             }
             UserBean data = baseObjectResponse.getData().getData();
-            glide.w_.a.m.a.c("user:" + data.toString());
-            glide.w_.a.m.a.c("update:" + (glide.w_.a.b.b.j().equals(data) ^ true));
-            if (glide.w_.a.b.b.j().equals(data)) {
+            f.w_.a.m.a.c("user:" + data.toString());
+            f.w_.a.m.a.c("update:" + (f.w_.a.b.b.j().equals(data) ^ true));
+            if (f.w_.a.b.b.j().equals(data)) {
                 return;
             }
-            glide.w_.a.b.b.N(data);
-            MeFragment.this.T(glide.w_.a.b.b.j());
+            f.w_.a.b.b.N(data);
+            MeFragment.this.T(f.w_.a.b.b.j());
         }
 
         @Override // com.six.common.net.base.BaseObserver
@@ -802,11 +802,11 @@ public class MeFragment extends BaseFragment {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class q extends glide.w_.a.g.e {
+    public class q extends f.w_.a.g.e {
         public q() {
         }
 
-        @Override // glide.w_.a.g.d
+        @Override // f.w_.a.g.d
         public void c() {
             ZtBfMainActivity.F(MeFragment.this.e());
         }
@@ -817,20 +817,20 @@ public class MeFragment extends BaseFragment {
     }
 
     public final void G() {
-        if (glide.w_.a.b.b.t()) {
+        if (f.w_.a.b.b.t()) {
             return;
         }
-        glide.w_.a.m.a.b("aaat", "autoUseCdk");
-        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.w_.a.f.e_.a().b(glide.r_.a.h.d.a_.class)).V().f(a()), new l(false));
+        f.w_.a.m.a.b("aaat", "autoUseCdk");
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.w_.a.f.e_.a().b(f.r_.a.h.d.a_.class)).V().f(a()), new l(false));
     }
 
     public final void H() {
-        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).J(), new i());
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).J(), new i());
     }
 
     public final void I() {
         this.llScEwm.setVisibility(8);
-        if (glide.w_.a.b.b.t()) {
+        if (f.w_.a.b.b.t()) {
             this.llScEwm.setVisibility(0);
         }
         W();
@@ -841,16 +841,16 @@ public class MeFragment extends BaseFragment {
     }
 
     public final void K() {
-        glide.w_.a.f.f_.a(((glide.w_.a.f.g_.a) glide.w_.a.f.e_.a().b(glide.w_.a.f.g_.a.class)).f().f(a()), new h(this));
+        f.w_.a.f.f_.a(((f.w_.a.f.g_.a) f.w_.a.f.e_.a().b(f.w_.a.f.g_.a.class)).f().f(a()), new h(this));
     }
 
     public void L() {
-        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.w_.a.f.e_.a().b(glide.r_.a.h.d.a_.class)).i2().f(a()), new p(false));
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.w_.a.f.e_.a().b(f.r_.a.h.d.a_.class)).i2().f(a()), new p(false));
     }
 
     public final void M() {
         this.tvRedMessageNum.setVisibility(8);
-        glide.w_.a.f.f_.a(((glide.w_.a.f.g_.a) glide.w_.a.f.e_.a().b(glide.w_.a.f.g_.a.class)).d().f(a()), new g());
+        f.w_.a.f.f_.a(((f.w_.a.f.g_.a) f.w_.a.f.e_.a().b(f.w_.a.f.g_.a.class)).d().f(a()), new g());
     }
 
     public final String N(UserBean userBean) {
@@ -886,7 +886,7 @@ public class MeFragment extends BaseFragment {
 
     public final void P() {
         this.llWdTkm.setVisibility(4);
-        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).m().f(b()), new k());
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).m().f(b()), new k());
     }
 
     public final void R() {
@@ -901,14 +901,14 @@ public class MeFragment extends BaseFragment {
         this.tvSpecialCode.setText("");
         this.llCodeReferrerInfo.setVisibility(8);
         this.ivDzYqm.setVisibility(8);
-        if (glide.r_.a.n.d.q != 1) {
+        if (f.r_.a.n.d.q != 1) {
             this.dragKefu.setVisibility(8);
         }
         this.ivUserHead.setImageResource(R.drawable.icon_default_user_head);
     }
 
     public void S() {
-        String phone = glide.w_.a.b.b.j().getPhone();
+        String phone = f.w_.a.b.b.j().getPhone();
         if (this.h) {
             if (!TextUtils.isEmpty(phone)) {
                 this.tvUserPhone.setText(phone);
@@ -934,12 +934,12 @@ public class MeFragment extends BaseFragment {
         this.k = false;
         this.tvTgZq.setText("推广收益");
         this.llSvipLs.setVisibility(0);
-        if (glide.w_.a.b.b.n()) {
+        if (f.w_.a.b.b.n()) {
             K();
             if (this.o != null && ((userBean.getVipStatus() != this.o.getVipStatus() || userBean.getVipType2() != this.o.getVipType2()) && (mainActivity = (MainActivity) e()) != null)) {
                 mainActivity.m1();
             }
-            glide.g_.a.e i2 = glide.g_.a.b.w(e()).i().Z(R.drawable.icon_default_user_head).i(R.drawable.icon_default_user_head);
+            f.g_.a.e i2 = f.g_.a.b.w(e()).i().Z(R.drawable.icon_default_user_head).i(R.drawable.icon_default_user_head);
             i2.G0(userBean.getHeadImage());
             i2.A0(this.ivUserHead);
             this.tvGoLogin.setVisibility(8);
@@ -1009,15 +1009,15 @@ public class MeFragment extends BaseFragment {
                 }
             }
             this.tvSpecialCode.setText(userBean.getDiscountCode());
-            if (glide.r_.a.n.d.q == 1) {
+            if (f.r_.a.n.d.q == 1) {
                 this.tvKefuDesc.setText("在线客服");
             } else {
                 this.tvKefuDesc.setText("联系客服");
             }
-            if (TextUtils.isEmpty(glide.w_.a.b.b.j().getUpUserId())) {
+            if (TextUtils.isEmpty(f.w_.a.b.b.j().getUpUserId())) {
                 this.tvInvitationCode.setText("填邀请码");
                 this.ivInvitationCode.setImageResource(R.drawable.iv_invitation_code);
-                if (glide.w_.a.b.b.y()) {
+                if (f.w_.a.b.b.y()) {
                     this.ivGetVipTag.setVisibility(8);
                 } else {
                     this.ivGetVipTag.setImageResource(R.drawable.icon_get_vip_tag);
@@ -1029,7 +1029,7 @@ public class MeFragment extends BaseFragment {
             }
         }
         this.llCode.setVisibility(0);
-        if (glide.w_.a.b.b.m()) {
+        if (f.w_.a.b.b.m()) {
             this.ivVipType.setVisibility(8);
             this.ivHhrType.setVisibility(8);
             this.llActivationCode.setVisibility(8);
@@ -1047,13 +1047,13 @@ public class MeFragment extends BaseFragment {
             this.llIssuing.setVisibility(0);
             this.tvSvpls.setText("会员客服");
         }
-        this.tvAppInfo.setText("当前版本V" + glide.w_.a.m.c.B() + "_A_" + glide.w_.a.f.a_.a + "");
+        this.tvAppInfo.setText("当前版本V" + f.w_.a.m.c.B() + "_A_" + f.w_.a.f.a_.a + "");
         this.tvCur.setVisibility(0);
         this.ivDzYqm.setVisibility(0);
-        if (glide.w_.a.b.b.n()) {
+        if (f.w_.a.b.b.n()) {
             return;
         }
-        if (glide.r_.a.n.d.q == 1) {
+        if (f.r_.a.n.d.q == 1) {
             this.tvKefuDesc.setText("在线客服");
         } else {
             this.tvKefuDesc.setText("联系客服");
@@ -1063,10 +1063,10 @@ public class MeFragment extends BaseFragment {
 
     public final void U() {
         MainActivity mainActivity = (MainActivity) e();
-        if (mainActivity == null || !glide.w_.a.b.b.n() || mainActivity.e1() || !TextUtils.isEmpty(glide.w_.a.b.b.j().getOpenid())) {
+        if (mainActivity == null || !f.w_.a.b.b.n() || mainActivity.e1() || !TextUtils.isEmpty(f.w_.a.b.b.j().getOpenid())) {
             return;
         }
-        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).t2().f(b()), new j(mainActivity));
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).t2().f(b()), new j(mainActivity));
     }
 
     public void V() {
@@ -1135,13 +1135,13 @@ public class MeFragment extends BaseFragment {
     }
 
     public void o() {
-        T(glide.w_.a.b.b.j());
+        T(f.w_.a.b.b.j());
     }
 
     @OnClick({R.id.iv_user_head, R.id.tv_go_login, R.id.tv_user_name, R.id.tv_phone_show, R.id.tv_copy_special_code, R.id.fl_vip_info, R.id.ll_yc_mall, R.id.ll_qsy, R.id.ll_me_works, R.id.ll_record, R.id.ll_zn_kf, R.id.ll_zt_bf, R.id.ll_qy_yp, R.id.ll_me_tg, R.id.ll_wd_tkm, R.id.ll_sc_ewm, R.id.ll_sc_pt_vip, R.id.ll_me_yet_buy_tg, R.id.ll_issuing, R.id.ll_my_team, R.id.fl_invitation_code_write, R.id.fl_message, R.id.iv_to_setting, R.id.ll_activation_code, R.id.ll_business_cooperation, R.id.fl_to_update, R.id.drag_kefu, R.id.tv_copy_user_phone, R.id.ll_svip_ls, R.id.iv_dz_yqm, R.id.fl_my_order, R.id.ll_me_gz})
     @RequiresApi(api = 23)
     public void onClick(View view) {
-        if (glide.w_.a.m.c.F().booleanValue()) {
+        if (f.w_.a.m.c.F().booleanValue()) {
             return;
         }
         switch (view.getId()) {
@@ -1172,7 +1172,7 @@ public class MeFragment extends BaseFragment {
             case R.id.ll_zt_bf /* 2131363559 */:
             case R.id.tv_go_login /* 2131364850 */:
             case R.id.tv_user_name /* 2131365586 */:
-                if (!glide.w_.a.b.b.n()) {
+                if (!f.w_.a.b.b.n()) {
                     LoginActivity.i0(e(), 3);
                     return;
                 }
@@ -1180,9 +1180,9 @@ public class MeFragment extends BaseFragment {
         }
         switch (view.getId()) {
             case R.id.drag_kefu /* 2131362051 */:
-                int i2 = glide.r_.a.n.d.q;
+                int i2 = f.r_.a.n.d.q;
                 if (i2 == 1) {
-                    glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).m2(), new f());
+                    f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).m2(), new f());
                     return;
                 } else if (i2 == 2) {
                     KefuWebviewActivity.S(getActivity());
@@ -1192,7 +1192,7 @@ public class MeFragment extends BaseFragment {
                     return;
                 }
             case R.id.fl_invitation_code_write /* 2131362200 */:
-                if (TextUtils.isEmpty(glide.w_.a.b.b.j().getUpUserId())) {
+                if (TextUtils.isEmpty(f.w_.a.b.b.j().getUpUserId())) {
                     InvitationCodeFillPop invitationCodeFillPop = new InvitationCodeFillPop(e());
                     invitationCodeFillPop.g0(new d());
                     invitationCodeFillPop.a0();
@@ -1200,7 +1200,7 @@ public class MeFragment extends BaseFragment {
                 } else {
                     PtVipBean ptVipBean = new PtVipBean();
                     ptVipBean.setKey123("wdtdz_tz_kg_yc");
-                    glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).h1(ptVipBean), new c());
+                    f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).h1(ptVipBean), new c());
                     return;
                 }
             case R.id.fl_message /* 2131362214 */:
@@ -1226,7 +1226,7 @@ public class MeFragment extends BaseFragment {
                 return;
             case R.id.ll_activation_code /* 2131362935 */:
                 if (this.k) {
-                    glide.w_.a.m.b.f("您当前已经是最高级别会员");
+                    f.w_.a.m.b.f("您当前已经是最高级别会员");
                     return;
                 } else {
                     ActivationActivity.b0(getContext(), 1);
@@ -1235,7 +1235,7 @@ public class MeFragment extends BaseFragment {
             case R.id.ll_business_cooperation /* 2131363056 */:
                 PtVipBean ptVipBean2 = new PtVipBean();
                 ptVipBean2.setKey123("shangwuhezuo_ulr_yc");
-                glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).h1(ptVipBean2), new e());
+                f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).h1(ptVipBean2), new e());
                 return;
             case R.id.ll_issuing /* 2131363182 */:
                 WebViewActivity.d0(e(), "推广赚钱中心", "http://go.ycxj.top/yc/h5/index.html#/pages/index/index", true);
@@ -1248,7 +1248,7 @@ public class MeFragment extends BaseFragment {
                     ScTgMeTgActivity.F(e());
                     return;
                 } else {
-                    glide.r_.a.g.e.f(glide.r_.a.g.e.Q);
+                    f.r_.a.g.e.f(f.r_.a.g.e.Q);
                     return;
                 }
             case R.id.ll_me_works /* 2131363238 */:
@@ -1269,7 +1269,7 @@ public class MeFragment extends BaseFragment {
                 return;
             case R.id.ll_qy_yp /* 2131363361 */:
                 if (!this.k) {
-                    glide.r_.a.g.e.f(glide.r_.a.g.e.z);
+                    f.r_.a.g.e.f(f.r_.a.g.e.z);
                     return;
                 } else if (this.n) {
                     CloudDiskActivity.e0(e());
@@ -1279,7 +1279,7 @@ public class MeFragment extends BaseFragment {
                     return;
                 }
             case R.id.ll_record /* 2131363363 */:
-                QrCodeSaveActivity.G(e(), "赠送您一个易创相机特邀会员", "http://go.ycxj.top/yc/h5/index.html#/pages/zhuce/blue-regist?para=" + glide.w_.a.b.b.i());
+                QrCodeSaveActivity.G(e(), "赠送您一个易创相机特邀会员", "http://go.ycxj.top/yc/h5/index.html#/pages/zhuce/blue-regist?para=" + f.w_.a.b.b.i());
                 return;
             case R.id.ll_sc_ewm /* 2131363398 */:
                 ScEwmActivity.Q(e());
@@ -1289,15 +1289,15 @@ public class MeFragment extends BaseFragment {
                     ScPtVipActivity.X(e());
                     return;
                 } else {
-                    glide.r_.a.g.e.f(glide.r_.a.g.e.R);
+                    f.r_.a.g.e.f(f.r_.a.g.e.R);
                     return;
                 }
             case R.id.ll_svip_ls /* 2131363466 */:
-                if (glide.w_.a.b.b.s()) {
+                if (f.w_.a.b.b.s()) {
                     ContactServiceActivity.d0(e());
                     return;
                 } else {
-                    glide.w_.a.m.b.f("升级SVIP会员后可对接会员客服");
+                    f.w_.a.m.b.f("升级SVIP会员后可对接会员客服");
                     return;
                 }
             case R.id.ll_wd_tkm /* 2131363528 */:
@@ -1317,25 +1317,25 @@ public class MeFragment extends BaseFragment {
             case R.id.ll_zn_kf /* 2131363558 */:
                 PtVipBean ptVipBean3 = new PtVipBean();
                 ptVipBean3.setKey123("53kf_url");
-                glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).h1(ptVipBean3), new b());
+                f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).h1(ptVipBean3), new b());
                 return;
             case R.id.ll_zt_bf /* 2131363559 */:
-                UserBean j2 = glide.w_.a.b.b.j();
+                UserBean j2 = f.w_.a.b.b.j();
                 if (j2.getVipType2() == 4 || j2.getVipId() == 138 || j2.getVipId() == 141) {
-                    new glide.w_.a.g.c(e()).b(new q(), "android.permission.WRITE_EXTERNAL_STORAGE", "android.permission.READ_EXTERNAL_STORAGE");
+                    new f.w_.a.g.c(e()).b(new q(), "android.permission.WRITE_EXTERNAL_STORAGE", "android.permission.READ_EXTERNAL_STORAGE");
                     return;
                 } else {
-                    glide.r_.a.g.e.d(glide.r_.a.g.e.f0);
+                    f.r_.a.g.e.d(f.r_.a.g.e.f0);
                     return;
                 }
             case R.id.tv_copy_special_code /* 2131364640 */:
-                glide.w_.a.m.c.b("邀请码:" + this.tvSpecialCode.getText().toString());
+                f.w_.a.m.c.b("邀请码:" + this.tvSpecialCode.getText().toString());
                 return;
             case R.id.tv_copy_user_phone /* 2131364642 */:
-                glide.w_.a.m.c.b(glide.w_.a.b.b.j().getPhone());
+                f.w_.a.m.c.b(f.w_.a.b.b.j().getPhone());
                 return;
             case R.id.tv_phone_show /* 2131365176 */:
-                glide.w_.a.m.i.j("isPhoneShow", !glide.w_.a.m.i.a("isPhoneShow"));
+                f.w_.a.m.i.j("isPhoneShow", !f.w_.a.m.i.a("isPhoneShow"));
                 this.h = !this.h;
                 S();
                 return;
@@ -1347,8 +1347,8 @@ public class MeFragment extends BaseFragment {
     @Override // com.trello.rxlifecycle2.components.support.RxFragment
     public void onResume() {
         super.onResume();
-        this.o = glide.w_.a.b.b.j();
-        if (glide.w_.a.b.b.n()) {
+        this.o = f.w_.a.b.b.j();
+        if (f.w_.a.b.b.n()) {
             L();
             G();
             P();
@@ -1360,12 +1360,12 @@ public class MeFragment extends BaseFragment {
         this.viewMessageRed.setVisibility(4);
         PtVipBean ptVipBean = new PtVipBean();
         ptVipBean.setKey123("xx_kg");
-        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).h1(ptVipBean), new m());
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).h1(ptVipBean), new m());
         PtVipBean ptVipBean2 = new PtVipBean();
         ptVipBean2.setKey123("xx_title_yc");
-        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).h1(ptVipBean2), new n());
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).h1(ptVipBean2), new n());
         PtVipBean ptVipBean3 = new PtVipBean();
         ptVipBean3.setKey123("kf_text");
-        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).h1(ptVipBean3), new o());
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).h1(ptVipBean3), new o());
     }
 }

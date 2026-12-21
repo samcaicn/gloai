@@ -21,7 +21,7 @@ public final /* synthetic */ class i0 implements AsyncFunction {
         this.f8c = cameraDevice;
     }
 
-    public final glide.m_.b.a.a.a apply(Object obj) {
+    public final f.m_.b.a.a.a apply(Object obj) {
         return this.a.d(this.b, this.f8c, (List) obj);
     }
 }

@@ -22,7 +22,7 @@ public final class b extends Handler {
             if (i != 2) {
                 return;
             }
-            glide.b();
+            f.b();
         } else {
             if (message.obj == null || !ZeusTransformUtils.instanceOf(message.obj, a.C0046a.class)) {
                 return;

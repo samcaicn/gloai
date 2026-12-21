@@ -31,7 +31,7 @@ public final class AirdropMonitor {
         com.bytedance.android.live.core.monitor.a.a(jSONObject, "game_id", j);
         com.bytedance.android.live.core.monitor.a.a(jSONObject, "play_kind", l != null ? l.longValue() : 0L);
         com.bytedance.android.live.core.monitor.a.a(jSONObject, DefaultLivePlayerActivity.ROOM_ID, j2);
-        glide.a("ttlive_wgamex_airdrop_gift_authorize_all", i, jSONObject);
+        f.a("ttlive_wgamex_airdrop_gift_authorize_all", i, jSONObject);
     }
 
     public final void a(long j, long j2, Long l, Throwable th) {
@@ -49,7 +49,7 @@ public final class AirdropMonitor {
         if (th != null) {
             com.bytedance.android.live.core.monitor.a.a(jSONObject, "error_msg", th.getMessage());
         }
-        glide.a("ttlive_wgamex_airdrop_gift_authorize_error", 1, jSONObject);
+        f.a("ttlive_wgamex_airdrop_gift_authorize_error", 1, jSONObject);
     }
 
     public final void a(com.bytedance.android.live.network.response.d<com.bytedance.android.livesdk.gift.platform.core.model.c> dVar, a aVar, Throwable th) {
@@ -84,7 +84,7 @@ public final class AirdropMonitor {
         if (th != null) {
             com.bytedance.android.live.core.monitor.a.a(jSONObject, "error_msg", th.getMessage());
         }
-        glide.a("ttlive_wgamex_airdrop_gift_sync_list_all", i, jSONObject);
+        f.a("ttlive_wgamex_airdrop_gift_sync_list_all", i, jSONObject);
     }
 
     public final void a(a aVar, Throwable th) {
@@ -115,6 +115,6 @@ public final class AirdropMonitor {
         if (th != null) {
             com.bytedance.android.live.core.monitor.a.a(jSONObject, "error_msg", th.getMessage());
         }
-        glide.a("ttlive_wgamex_airdrop_gift_sync_list_error", 1, jSONObject);
+        f.a("ttlive_wgamex_airdrop_gift_sync_list_error", 1, jSONObject);
     }
 }

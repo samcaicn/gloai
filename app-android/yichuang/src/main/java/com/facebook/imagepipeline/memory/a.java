@@ -91,7 +91,7 @@ public abstract class a<V> implements com.facebook.common.f.f<V> {
             }
             this.e.a(d2);
             if (f != null) {
-                glide.e();
+                f.e();
             }
             V v = null;
             try {
@@ -268,7 +268,7 @@ public abstract class a<V> implements com.facebook.common.f.f<V> {
         ArrayList arrayList = new ArrayList(this.c.size());
         int size = this.c.size();
         for (int i = 0; i < size; i++) {
-            f fVar = (f) ZeusTransformUtils.preCheckCast(this.c.valueAt(i), glide.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+            f fVar = (f) ZeusTransformUtils.preCheckCast(this.c.valueAt(i), f.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
             int i2 = fVar.a;
             int i3 = fVar.b;
             int g = fVar.g();
@@ -291,7 +291,7 @@ public abstract class a<V> implements com.facebook.common.f.f<V> {
                 arrayList = new ArrayList(this.c.size());
                 SparseIntArray sparseIntArray = new SparseIntArray();
                 for (int i2 = 0; i2 < this.c.size(); i2++) {
-                    f fVar = (f) ZeusTransformUtils.preCheckCast(this.c.valueAt(i2), glide.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+                    f fVar = (f) ZeusTransformUtils.preCheckCast(this.c.valueAt(i2), f.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
                     if (fVar.b() > 0) {
                         arrayList.add(fVar);
                     }
@@ -304,7 +304,7 @@ public abstract class a<V> implements com.facebook.common.f.f<V> {
         }
         b();
         for (i = 0; i < arrayList.size(); i++) {
-            f fVar2 = (f) ZeusTransformUtils.preCheckCast(arrayList.get(i), glide.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+            f fVar2 = (f) ZeusTransformUtils.preCheckCast(arrayList.get(i), f.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
             while (true) {
                 Object d = fVar2.d();
                 if (d == null) {
@@ -333,7 +333,7 @@ public abstract class a<V> implements com.facebook.common.f.f<V> {
         }
         i();
         for (int i2 = 0; i2 < this.c.size() && min > 0; i2++) {
-            f fVar = (f) ZeusTransformUtils.preCheckCast(this.c.valueAt(i2), glide.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+            f fVar = (f) ZeusTransformUtils.preCheckCast(this.c.valueAt(i2), f.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
             while (min > 0) {
                 Object d = fVar.d();
                 if (d == null) {
@@ -351,11 +351,11 @@ public abstract class a<V> implements com.facebook.common.f.f<V> {
     }
 
     private synchronized f<V> i(int i) {
-        return (f) ZeusTransformUtils.preCheckCast(this.c.get(i), glide.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+        return (f) ZeusTransformUtils.preCheckCast(this.c.get(i), f.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
     }
 
     synchronized f<V> f(int i) {
-        f<V> fVar = (f) ZeusTransformUtils.preCheckCast(this.c.get(i), glide.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+        f<V> fVar = (f) ZeusTransformUtils.preCheckCast(this.c.get(i), f.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         if (fVar == null && this.h) {
             if (com.facebook.common.d.a_.a(2)) {
                 com.facebook.common.d.a_.a(this.g, "creating new bucket %s", Integer.valueOf(i));

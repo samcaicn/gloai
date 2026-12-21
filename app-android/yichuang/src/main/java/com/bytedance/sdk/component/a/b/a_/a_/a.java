@@ -4,19 +4,19 @@ import com.bytedance.android.openbroadcast.plugin.BroadcastPluginInitEntrance;
 import com.bytedance.frameworks.baselib.network.http.util.HttpStatus;
 import com.bytedance.frameworks.baselib.network.http.util.UrlUtils;
 import com.bytedance.sdk.component.a.a.l;
+import com.bytedance.sdk.component.a.a.r;
 import com.bytedance.sdk.component.a.a.s;
 import com.bytedance.sdk.component.a.b.a_.a_.c;
 import com.bytedance.sdk.component.a.b.a_.c_.h;
 import com.bytedance.sdk.component.a.b.aa;
 import com.bytedance.sdk.component.a.b.ab;
+import com.bytedance.sdk.component.a.b.r;
 import com.bytedance.sdk.component.a.b.t;
 import com.bytedance.sdk.component.a.b.w;
 import com.bytedance.sdk.component.a.b.y;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.io.IOException;
 import java.util.concurrent.TimeUnit;
-import com.bytedance.sdk.component.a.a.r;
-import com.bytedance.sdk.component.a.b.r;
 
 /* compiled from: CacheInterceptor.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */
@@ -24,7 +24,7 @@ public final class a implements t {
     final f a;
 
     public a(f fVar) {
-        this.a = (f) ZeusTransformUtils.wrapperContextForParams(fVar, glide.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+        this.a = (f) ZeusTransformUtils.wrapperContextForParams(fVar, f.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
     }
 
     @Override // com.bytedance.sdk.component.a.b.t

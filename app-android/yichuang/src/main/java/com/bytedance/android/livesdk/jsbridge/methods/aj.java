@@ -175,7 +175,7 @@ public class aj extends com.bytedance.ies.web.jsbridge2.e<JSONObject, Object> {
             return;
         }
         if (followPair.isFollow()) {
-            this.a = ((IUserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IUserService.class), IUserService.class, "com.byted.broadcast.lite")).user().a(((b.b) ZeusTransformUtils.preCheckCast(((b.b) ZeusTransformUtils.preCheckCast(((b.a) ZeusTransformUtils.preCheckCast(glide.n().a(followPair.getUserId()), b.a.class, "com.byted.broadcast.lite")).a(followPair.getRoomId()), b.b.class, "com.byted.broadcast.lite")).e(followPair.getFromLabel()), b.b.class, "com.byted.broadcast.lite")).c()).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe(new Consumer() { // from class: com.bytedance.android.livesdk.jsbridge.methods.-$$Lambda$aj$C-Fquf7FULyXCInHULQpYCntjnI
+            this.a = ((IUserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IUserService.class), IUserService.class, "com.byted.broadcast.lite")).user().a(((b.b) ZeusTransformUtils.preCheckCast(((b.b) ZeusTransformUtils.preCheckCast(((b.a) ZeusTransformUtils.preCheckCast(f.n().a(followPair.getUserId()), b.a.class, "com.byted.broadcast.lite")).a(followPair.getRoomId()), b.b.class, "com.byted.broadcast.lite")).e(followPair.getFromLabel()), b.b.class, "com.byted.broadcast.lite")).c()).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe(new Consumer() { // from class: com.bytedance.android.livesdk.jsbridge.methods.-$$Lambda$aj$C-Fquf7FULyXCInHULQpYCntjnI
                 public final void accept(Object obj) {
                     aj.this.c((FollowPair) obj);
                 }
@@ -231,7 +231,7 @@ public class aj extends com.bytedance.ies.web.jsbridge2.e<JSONObject, Object> {
 
     /* JADX INFO: Access modifiers changed from: private */
     public static /* synthetic */ com.bytedance.android.livesdk.user.b a(FollowPair followPair, Boolean bool) {
-        return ((b.b) ZeusTransformUtils.preCheckCast(((b.b) ZeusTransformUtils.preCheckCast(((b.b) ZeusTransformUtils.preCheckCast(((b.a) ZeusTransformUtils.preCheckCast(glide.n().a(followPair.getUserId()), b.a.class, "com.byted.broadcast.lite")).a(followPair.getRoomId()), b.b.class, "com.byted.broadcast.lite")).e(followPair.getFromLabel()), b.b.class, "com.byted.broadcast.lite")).a(bool.booleanValue()), b.b.class, "com.byted.broadcast.lite")).c();
+        return ((b.b) ZeusTransformUtils.preCheckCast(((b.b) ZeusTransformUtils.preCheckCast(((b.b) ZeusTransformUtils.preCheckCast(((b.a) ZeusTransformUtils.preCheckCast(f.n().a(followPair.getUserId()), b.a.class, "com.byted.broadcast.lite")).a(followPair.getRoomId()), b.b.class, "com.byted.broadcast.lite")).e(followPair.getFromLabel()), b.b.class, "com.byted.broadcast.lite")).a(bool.booleanValue()), b.b.class, "com.byted.broadcast.lite")).c();
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -241,7 +241,7 @@ public class aj extends com.bytedance.ies.web.jsbridge2.e<JSONObject, Object> {
 
     /* JADX INFO: Access modifiers changed from: private */
     public static /* synthetic */ com.bytedance.android.livesdk.user.j a(FollowPair followPair, Context context, Boolean bool) {
-        return ((j.b) ZeusTransformUtils.preCheckCast(((j.b) ZeusTransformUtils.preCheckCast(((j.b) ZeusTransformUtils.preCheckCast(((j.b) ZeusTransformUtils.preCheckCast(((j.b) ZeusTransformUtils.preCheckCast(((j.b) ZeusTransformUtils.preCheckCast(glide.p().a(followPair.getUserId()), j.b.class, "com.byted.broadcast.lite")).a(followPair.getRoomId()), j.b.class, "com.byted.broadcast.lite")).c(followPair.getFromLabel()), j.b.class, "com.byted.broadcast.lite")).a(followPair.followStatus), j.b.class, "com.byted.broadcast.lite")).a((Activity) ZeusTransformUtils.preCheckCast((Context) ZeusTransformUtils.wrapperContextForParams(context, Context.class, "com.byted.broadcast.lite"), Activity.class, "com.byted.broadcast.lite")), j.b.class, "com.byted.broadcast.lite")).a(bool.booleanValue()), j.b.class, "com.byted.broadcast.lite")).d();
+        return ((j.b) ZeusTransformUtils.preCheckCast(((j.b) ZeusTransformUtils.preCheckCast(((j.b) ZeusTransformUtils.preCheckCast(((j.b) ZeusTransformUtils.preCheckCast(((j.b) ZeusTransformUtils.preCheckCast(((j.b) ZeusTransformUtils.preCheckCast(f.p().a(followPair.getUserId()), j.b.class, "com.byted.broadcast.lite")).a(followPair.getRoomId()), j.b.class, "com.byted.broadcast.lite")).c(followPair.getFromLabel()), j.b.class, "com.byted.broadcast.lite")).a(followPair.followStatus), j.b.class, "com.byted.broadcast.lite")).a((Activity) ZeusTransformUtils.preCheckCast((Context) ZeusTransformUtils.wrapperContextForParams(context, Context.class, "com.byted.broadcast.lite"), Activity.class, "com.byted.broadcast.lite")), j.b.class, "com.byted.broadcast.lite")).a(bool.booleanValue()), j.b.class, "com.byted.broadcast.lite")).d();
     }
 
     /* JADX INFO: Access modifiers changed from: private */

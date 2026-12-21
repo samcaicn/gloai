@@ -112,7 +112,7 @@ public final class LiveTraceSchemaMonitor extends com.bytedance.android.live.cor
                 str3 = "";
             }
             com.bytedance.android.live.core.monitor.a.a(jSONObject, "class_name", str3);
-            glide.b("ttlive_trace_schema_monitor", bVar.getR(), jSONObject);
+            f.b("ttlive_trace_schema_monitor", bVar.getR(), jSONObject);
             f3302b = false;
         }
     }

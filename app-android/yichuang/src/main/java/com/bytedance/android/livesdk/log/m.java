@@ -25,6 +25,6 @@ public class m {
     }
 
     public void a(String str, int i) {
-        glide.a(str, i, this.a, this.b);
+        f.a(str, i, this.a, this.b);
     }
 }

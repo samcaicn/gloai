@@ -784,7 +784,7 @@ public class g extends com.bytedance.android.live.core.f.a implements ILiveRoomP
             }
         });
         a.a f = com.bytedance.android.livesdk.slideuptip.a.a.f();
-        if (f != null && glide.a() && glide.c()) {
+        if (f != null && f.a() && f.c()) {
             com.bytedance.android.livesdk.slideuptip.a.a.b(new b.a() { // from class: com.bytedance.android.livesdk.chatroom.-$$Lambda$g$IRv4s72g5zbmkIdu9u83NcVMQtU
                 public final boolean show(boolean z) {
                     boolean d;
@@ -3707,8 +3707,8 @@ public class g extends com.bytedance.android.live.core.f.a implements ILiveRoomP
                 }
                 g.a(g.this, b);
                 this.d = b;
-                if (ZeusTransformUtils.instanceOf(b, glide.class)) {
-                    ((f) ZeusTransformUtils.preCheckCast(this.d, glide.class, "com.byted.broadcast.lite")).a().getF().a("draw");
+                if (ZeusTransformUtils.instanceOf(b, f.class)) {
+                    ((f) ZeusTransformUtils.preCheckCast(this.d, f.class, "com.byted.broadcast.lite")).a().getF().a("draw");
                 }
                 this.d.prePullStream();
             }
@@ -3760,8 +3760,8 @@ public class g extends com.bytedance.android.live.core.f.a implements ILiveRoomP
 
         public void a(ILiveRoomPlayFragment iLiveRoomPlayFragment) {
             ILiveRoomPlayFragment iLiveRoomPlayFragment2 = (ILiveRoomPlayFragment) ZeusTransformUtils.wrapperContextForParams(iLiveRoomPlayFragment, ILiveRoomPlayFragment.class, "com.byted.broadcast.lite");
-            if (ZeusTransformUtils.instanceOf(iLiveRoomPlayFragment2, glide.class) && ((f) ZeusTransformUtils.preCheckCast(iLiveRoomPlayFragment2, glide.class, "com.byted.broadcast.lite")).a() != null) {
-                ((f) ZeusTransformUtils.preCheckCast(iLiveRoomPlayFragment2, glide.class, "com.byted.broadcast.lite")).a().a = true;
+            if (ZeusTransformUtils.instanceOf(iLiveRoomPlayFragment2, f.class) && ((f) ZeusTransformUtils.preCheckCast(iLiveRoomPlayFragment2, f.class, "com.byted.broadcast.lite")).a() != null) {
+                ((f) ZeusTransformUtils.preCheckCast(iLiveRoomPlayFragment2, f.class, "com.byted.broadcast.lite")).a().a = true;
             }
             a(this.h, iLiveRoomPlayFragment2);
         }

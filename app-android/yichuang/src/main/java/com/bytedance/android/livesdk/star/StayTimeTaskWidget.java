@@ -124,7 +124,7 @@ public final class StayTimeTaskWidget extends LiveRecyclableWidget implements g 
                 ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).put("action_type", str);
             }
             h.a().a("livesdk_dur_task_finish_show", (Map<String, String>) ZeusTransformUtils.preCheckCast(hashMap, Map.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), Room.class);
-            glide.a("ttlive_cny_stay_time_task_message", 1, new JSONObject());
+            f.a("ttlive_cny_stay_time_task_message", 1, new JSONObject());
             Observable.create((ObservableOnSubscribe) ZeusTransformUtils.preCheckCast(new b(bVar2), ObservableOnSubscribe.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).observeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe();
         }
     }

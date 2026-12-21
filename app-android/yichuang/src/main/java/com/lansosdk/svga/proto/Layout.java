@@ -3,8 +3,8 @@ package com.lansosdk.svga.proto;
 import com.squareup.wire.FieldEncoding;
 import com.squareup.wire.Message;
 import com.squareup.wire.ProtoAdapter;
-import glide.x_.a.c;
-import glide.x_.a.d;
+import f.x_.a.c;
+import f.x_.a.d;
 import okio.ByteString;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
@@ -140,7 +140,7 @@ public final class Layout extends Message<Layout, a> {
             return false;
         }
         Layout layout = (Layout) obj;
-        return unknownFields().equals(layout.unknownFields()) && glide.x_.a.g.a.d(this.x, layout.x) && glide.x_.a.g.a.d(this.y, layout.y) && glide.x_.a.g.a.d(this.width, layout.width) && glide.x_.a.g.a.d(this.height, layout.height);
+        return unknownFields().equals(layout.unknownFields()) && f.x_.a.g.a.d(this.x, layout.x) && f.x_.a.g.a.d(this.y, layout.y) && f.x_.a.g.a.d(this.width, layout.width) && f.x_.a.g.a.d(this.height, layout.height);
     }
 
     public int hashCode() {

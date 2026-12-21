@@ -98,7 +98,7 @@ class c implements EglBase {
         EglBase.CC.b();
         EGL14.eglDestroyContext(this.j, this.h);
         EglBase.CC.c();
-        if (!glide.a()) {
+        if (!f.a()) {
             EGL14.eglReleaseThread();
         }
         EGL14.eglTerminate(this.j);

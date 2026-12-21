@@ -129,10 +129,10 @@ public class i extends b {
             if (length > 0) {
                 n.put("activites", jSONArray3);
             }
-            int i2 = glide.d_.a.a.f839f;
+            int i2 = f.d_.a.a.f839f;
             if (i2 > 0) {
                 n.put("launch_from", i2);
-                glide.d_.a.a.f839f = 0;
+                f.d_.a.a.f839f = 0;
             }
             JSONArray jSONArray5 = new JSONArray();
             jSONArray5.put(n);

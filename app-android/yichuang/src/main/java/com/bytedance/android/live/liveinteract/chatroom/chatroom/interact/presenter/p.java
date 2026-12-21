@@ -555,7 +555,7 @@ public class p extends n<a> implements g {
     }
 
     private void x() {
-        glide.a((Activity) ZeusTransformUtils.preCheckCast((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(((a) ZeusTransformUtils.preCheckCast(getViewInterface(), a.class, "com.byted.broadcast.lite")).getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), Activity.class, "com.byted.broadcast.lite")).a(new com.bytedance.android.livesdk.ad.b_.f() { // from class: com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.g.p.1
+        f.a((Activity) ZeusTransformUtils.preCheckCast((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(((a) ZeusTransformUtils.preCheckCast(getViewInterface(), a.class, "com.byted.broadcast.lite")).getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), Activity.class, "com.byted.broadcast.lite")).a(new com.bytedance.android.livesdk.ad.b_.f() { // from class: com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.g.p.1
             public void a(String... strArr) {
                 p.this.w.a("cmd_interact_state_change", new v(1));
             }

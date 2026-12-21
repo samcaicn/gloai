@@ -191,7 +191,7 @@ public final class NewLynxGiftBannerView extends AbsGiftBannerView {
         String secUid2;
         String id;
         Room a2 = com.bytedance.android.live.core.utils.l.a(getF()).a();
-        User f = glide.f();
+        User f = f.f();
         User user = (User) ZeusTransformUtils.preCheckCast(getF().b("data_user_in_room", (Object) null), User.class, "com.byted.broadcast.lite");
         n[] nVarArr = new n[9];
         String str9 = "";
@@ -225,8 +225,8 @@ public final class NewLynxGiftBannerView extends AbsGiftBannerView {
             str7 = "";
         }
         nVarArr[6] = t.a("req_extra_type", str7);
-        nVarArr[7] = t.a("to_user_id", String.valueOf(f != null ? glide.getId() : null));
-        if (f != null && (ownRoom = glide.getOwnRoom()) != null && (c = ownRoom.c()) != null) {
+        nVarArr[7] = t.a("to_user_id", String.valueOf(f != null ? f.getId() : null));
+        if (f != null && (ownRoom = f.getOwnRoom()) != null && (c = ownRoom.c()) != null) {
             List list = c.size() > 0 ? c : null;
             if (list != null && (str8 = (String) ZeusTransformUtils.preCheckCast(list.get(0), String.class, "com.byted.broadcast.lite")) != null) {
                 str9 = str8;

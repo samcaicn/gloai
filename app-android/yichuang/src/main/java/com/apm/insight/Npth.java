@@ -6,15 +6,15 @@ import androidx.annotation.Keep;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import com.apm.insight.runtime.ConfigManager;
-import glide.d_.b.a.b;
-import glide.d_.b.a.c;
-import glide.d_.b.h;
-import glide.d_.b.j;
-import glide.d_.b.n;
-import glide.d_.b.u.a;
-import glide.d_.b.u.p;
-import glide.d_.b.w.l;
-import glide.d_.b.w.q;
+import f.d_.b.a.b;
+import f.d_.b.a.c;
+import f.d_.b.h;
+import f.d_.b.j;
+import f.d_.b.n;
+import f.d_.b.u.a;
+import f.d_.b.u.p;
+import f.d_.b.w.l;
+import f.d_.b.w.q;
 import java.util.Map;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_11_035.dex */
@@ -93,7 +93,7 @@ public final class Npth {
             q.c(application, context, z, z2, z3, z4, j);
             n.h(application, context, iCommonParams);
             Map<String, Object> b = n.b().b();
-            MonitorCrash init = MonitorCrash.init(context, String.valueOf(glide.d_.b.u.q.a(b.get("aid"), 4444)), glide.d_.b.u.q.a(b.get("update_version_code"), 0), String.valueOf(b.get("app_version")));
+            MonitorCrash init = MonitorCrash.init(context, String.valueOf(f.d_.b.u.q.a(b.get("aid"), 4444)), f.d_.b.u.q.a(b.get("update_version_code"), 0), String.valueOf(b.get("app_version")));
             if (init != null) {
                 init.config().setDeviceId(n.b().f()).setChannel(String.valueOf(b.get("channel")));
             }
@@ -297,7 +297,7 @@ public final class Npth {
         q.k(lVar);
     }
 
-    public static void setRequestIntercept(glide.d_.b.t.j jVar) {
+    public static void setRequestIntercept(f.d_.b.t.j jVar) {
         q.j(jVar);
     }
 

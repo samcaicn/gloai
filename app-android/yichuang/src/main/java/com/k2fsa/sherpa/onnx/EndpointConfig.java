@@ -15,9 +15,9 @@ public final class EndpointConfig {
     }
 
     public EndpointConfig(EndpointRule endpointRule, EndpointRule endpointRule2, EndpointRule endpointRule3) {
-        glide.e(endpointRule, "rule1");
-        glide.e(endpointRule2, "rule2");
-        glide.e(endpointRule3, "rule3");
+        f.e(endpointRule, "rule1");
+        f.e(endpointRule2, "rule2");
+        f.e(endpointRule3, "rule3");
         this.rule1 = endpointRule;
         this.rule2 = endpointRule2;
         this.rule3 = endpointRule3;
@@ -53,9 +53,9 @@ public final class EndpointConfig {
     }
 
     public final EndpointConfig copy(EndpointRule endpointRule, EndpointRule endpointRule2, EndpointRule endpointRule3) {
-        glide.e(endpointRule, "rule1");
-        glide.e(endpointRule2, "rule2");
-        glide.e(endpointRule3, "rule3");
+        f.e(endpointRule, "rule1");
+        f.e(endpointRule2, "rule2");
+        f.e(endpointRule3, "rule3");
         return new EndpointConfig(endpointRule, endpointRule2, endpointRule3);
     }
 
@@ -67,7 +67,7 @@ public final class EndpointConfig {
             return false;
         }
         EndpointConfig endpointConfig = (EndpointConfig) obj;
-        return glide.a(this.rule1, endpointConfig.rule1) && glide.a(this.rule2, endpointConfig.rule2) && glide.a(this.rule3, endpointConfig.rule3);
+        return f.a(this.rule1, endpointConfig.rule1) && f.a(this.rule2, endpointConfig.rule2) && f.a(this.rule3, endpointConfig.rule3);
     }
 
     public final EndpointRule getRule1() {
@@ -87,17 +87,17 @@ public final class EndpointConfig {
     }
 
     public final void setRule1(EndpointRule endpointRule) {
-        glide.e(endpointRule, "<set-?>");
+        f.e(endpointRule, "<set-?>");
         this.rule1 = endpointRule;
     }
 
     public final void setRule2(EndpointRule endpointRule) {
-        glide.e(endpointRule, "<set-?>");
+        f.e(endpointRule, "<set-?>");
         this.rule2 = endpointRule;
     }
 
     public final void setRule3(EndpointRule endpointRule) {
-        glide.e(endpointRule, "<set-?>");
+        f.e(endpointRule, "<set-?>");
         this.rule3 = endpointRule;
     }
 

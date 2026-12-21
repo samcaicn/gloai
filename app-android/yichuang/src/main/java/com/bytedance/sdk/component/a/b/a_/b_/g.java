@@ -22,7 +22,7 @@ public final class g {
     public final com.bytedance.sdk.component.a.b.a a;
     public final com.bytedance.sdk.component.a.b.e b;
     public final p c;
-    private glide.a e;
+    private f.a e;
     private ac f;
     private final j g;
     private final Object h;
@@ -80,7 +80,7 @@ public final class g {
         ac acVar;
         boolean z2;
         boolean z3;
-        glide.a aVar;
+        f.a aVar;
         synchronized (this.g) {
             if (this.m) {
                 throw new IllegalStateException("released");
@@ -397,7 +397,7 @@ public final class g {
     }
 
     public boolean e() {
-        glide.a aVar;
+        f.a aVar;
         return this.f != null || ((aVar = this.e) != null && aVar.a()) || this.i.a();
     }
 

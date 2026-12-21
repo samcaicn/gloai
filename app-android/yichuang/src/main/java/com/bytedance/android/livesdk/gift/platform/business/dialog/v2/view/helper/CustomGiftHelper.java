@@ -23,7 +23,7 @@ public final class CustomGiftHelper {
 
     @JvmStatic
     public static final GiftExtraInfo a(c cVar) {
-        Map<String, GiftExtraInfo> a2 = glide.a();
+        Map<String, GiftExtraInfo> a2 = f.a();
         if (cVar == null || a2 == null) {
             return null;
         }

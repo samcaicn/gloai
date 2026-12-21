@@ -81,7 +81,7 @@ public class LynxDevtoolGlobalHelper {
             this.prepareRemoteDebug = forName.getMethod("prepareRemoteDebug", String.class);
             this.setContext = forName.getMethod("setContext", Context.class);
             this.showDebugView = forName.getDeclaredMethod("showDebugView", ViewGroup.class);
-            this.registerCardListener = forName.getDeclaredMethod("registerCardListener", glide.class);
+            this.registerCardListener = forName.getDeclaredMethod("registerCardListener", f.class);
             this.setAppInfo = forName.getDeclaredMethod("setAppInfo", Context.class, Map.class);
             this.recordCommonResource = forName.getDeclaredMethod("recordCommonResource", String.class, String.class);
             this.recordImageResource = forName.getDeclaredMethod("recordImageResource", String.class, Bitmap.class);
@@ -219,7 +219,7 @@ public class LynxDevtoolGlobalHelper {
     }
 
     public void registerCardListener(f fVar) {
-        f fVar2 = (f) ZeusTransformUtils.wrapperContextForParams(fVar, glide.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+        f fVar2 = (f) ZeusTransformUtils.wrapperContextForParams(fVar, f.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         if (initRemoteDebugIfNecessary()) {
             try {
                 this.registerCardListener.invoke(this.bridge, fVar2);

@@ -15,10 +15,10 @@ import com.luxin.yichuang.ui.act.PreviewSceneActivity;
 import com.six.common.app.CommonApp;
 import com.six.common.base.BaseRecyclerAdapter;
 import com.six.common.view.NiceImageView;
-import glide.r_.a.n.c;
-import glide.r_.a.n.g.s;
-import glide.w_.a.b.b;
-import glide.w_.a.m.e;
+import f.r_.a.n.c;
+import f.r_.a.n.g.s;
+import f.w_.a.b.b;
+import f.w_.a.m.e;
 import java.util.List;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
@@ -82,7 +82,7 @@ public class LiveThemeSceneSonAdapter extends BaseRecyclerAdapter<BgBean> {
             frameLayout.setVisibility(0);
             textView2.setText(c.k(f2));
         }
-        glide.g_.a.b.u(CommonApp.e()).t(bgBean.getBgPath()).Z(2131232369).i(2131232369).A0(appCompatImageView);
+        f.g_.a.b.u(CommonApp.e()).t(bgBean.getBgPath()).Z(2131232369).i(2131232369).A0(appCompatImageView);
         textView.setText(bgBean.getBgName());
         imageView.setOnClickListener(new a(bgBean));
     }

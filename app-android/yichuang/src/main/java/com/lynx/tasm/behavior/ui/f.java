@@ -234,19 +234,19 @@ public class f {
         this.g = new ViewTreeObserver.OnGlobalLayoutListener() { // from class: com.lynx.tasm.behavior.ui.f.1
             @Override // android.view.ViewTreeObserver.OnGlobalLayoutListener
             public void onGlobalLayout() {
-                glide.this.c();
+                f.this.c();
             }
         };
         this.h = new ViewTreeObserver.OnScrollChangedListener() { // from class: com.lynx.tasm.behavior.ui.f.2
             @Override // android.view.ViewTreeObserver.OnScrollChangedListener
             public void onScrollChanged() {
-                glide.this.c();
+                f.this.c();
             }
         };
         this.i = new ViewTreeObserver.OnDrawListener() { // from class: com.lynx.tasm.behavior.ui.f.3
             @Override // android.view.ViewTreeObserver.OnDrawListener
             public void onDraw() {
-                glide.this.c();
+                f.this.c();
             }
         };
         viewTreeObserver.addOnGlobalLayoutListener(this.g);

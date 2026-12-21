@@ -48,7 +48,7 @@ public class b {
         if (Thread.currentThread().getId() != Looper.getMainLooper().getThread().getId()) {
             return com.mob.apc.a_.c.a().a(i, str, str2, aVar, j);
         }
-        glide.a().b("[sendMessage] not allow main thread to invoke", new Object[0]);
+        f.a().b("[sendMessage] not allow main thread to invoke", new Object[0]);
         throw new APCException("not allow main thread to invoke");
     }
 

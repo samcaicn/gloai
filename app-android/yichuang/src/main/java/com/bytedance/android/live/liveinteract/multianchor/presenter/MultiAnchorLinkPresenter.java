@@ -55,7 +55,7 @@ public final class MultiAnchorLinkPresenter extends n<IMultiAnchorLinkView> impl
         }
 
         public final void a(d<f> dVar) {
-            f fVar = (f) ZeusTransformUtils.preCheckCast(dVar.data, glide.class, "com.byted.broadcast.lite");
+            f fVar = (f) ZeusTransformUtils.preCheckCast(dVar.data, f.class, "com.byted.broadcast.lite");
             if (fVar != null) {
                 c.h().i = false;
                 IMultiAnchorLinkView iMultiAnchorLinkView = (IMultiAnchorLinkView) ZeusTransformUtils.preCheckCast(MultiAnchorLinkPresenter.this.getViewInterface(), IMultiAnchorLinkView.class, "com.byted.broadcast.lite");

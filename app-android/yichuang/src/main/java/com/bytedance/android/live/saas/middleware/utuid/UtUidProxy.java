@@ -40,7 +40,7 @@ public final class UtUidProxy implements IConfiguration<d, e> {
 
             @Override // com.bytedance.android.live.saas.middleware.base.BaseFunction, com.bytedance.android.live.saas.middleware.base.IFunction
             public d getImpl() {
-                return (d) ZeusTransformUtils.preCheckCast(glide.a, d.class, "com.byted.broadcast.lite");
+                return (d) ZeusTransformUtils.preCheckCast(f.a, d.class, "com.byted.broadcast.lite");
             }
         }, BaseFunction.class, "com.byted.broadcast.lite");
     }

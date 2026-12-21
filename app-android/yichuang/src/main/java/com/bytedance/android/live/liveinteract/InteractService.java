@@ -366,10 +366,10 @@ public class InteractService implements IInteractService {
     public boolean isUserInMultiAnchorLink(String str) {
         AnchorLinkUserCenter f;
         i a2 = i.f.a();
-        if (a2 == null || (f = a2.f()) == null || Lists.isEmpty(glide.f())) {
+        if (a2 == null || (f = a2.f()) == null || Lists.isEmpty(f.f())) {
             return false;
         }
-        Iterator<com.bytedance.android.live.liveinteract.multianchor.g.e> it = glide.f().iterator();
+        Iterator<com.bytedance.android.live.liveinteract.multianchor.g.e> it = f.f().iterator();
         while (it.hasNext()) {
             com.bytedance.android.live.liveinteract.multianchor.g.e eVar = (com.bytedance.android.live.liveinteract.multianchor.g.e) ZeusTransformUtils.preCheckCast(it.next(), com.bytedance.android.live.liveinteract.multianchor.g.e.class, "com.byted.broadcast.lite");
             if (eVar != null && eVar.a() != null && TextUtils.equals(eVar.a().getId(), str)) {
@@ -399,7 +399,7 @@ public class InteractService implements IInteractService {
         if (f == null) {
             return new ArrayList();
         }
-        return glide.f();
+        return f.f();
     }
 
     @Override // com.bytedance.android.live.liveinteract.api.IInteractService
@@ -550,10 +550,10 @@ public class InteractService implements IInteractService {
             return 0;
         }
         AnchorLinkUserCenter f = a2.f();
-        if (Lists.isEmpty(glide.f())) {
+        if (Lists.isEmpty(f.f())) {
             return 0;
         }
-        return glide.f().size();
+        return f.f().size();
     }
 
     @Override // com.bytedance.android.live.liveinteract.api.IInteractService

@@ -33,11 +33,11 @@ import com.luxin.yichuang.bean.GameInfoBean;
 import com.luxin.yichuang.service.ControllerService;
 import com.luxin.yichuang.template.db.entity.GameEntity;
 import com.luxin.yichuang.view.MyTabView;
-import glide.i_.a.a.a.g.d;
-import glide.r_.a.d.j;
-import glide.r_.a.d.w;
-import glide.r_.a.p.e0;
-import glide.r_.a.p.n;
+import f.i_.a.a.a.g.d;
+import f.r_.a.d.j;
+import f.r_.a.d.w;
+import f.r_.a.p.e0;
+import f.r_.a.p.n;
 import java.util.ArrayList;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
@@ -222,13 +222,13 @@ public class ControllerGameView extends LinearLayout {
             if (findViewById != null && findViewById.isPressed()) {
                 switch (i) {
                     case R.id.rb_sex_nan /* 2131363767 */:
-                        ControllerGameView.this.rb_sex_nan.setTextColor(glide.w_.a.m.c.p(2131099838));
-                        ControllerGameView.this.rb_sex_nv.setTextColor(glide.w_.a.m.c.p(2131099821));
+                        ControllerGameView.this.rb_sex_nan.setTextColor(f.w_.a.m.c.p(2131099838));
+                        ControllerGameView.this.rb_sex_nv.setTextColor(f.w_.a.m.c.p(2131099821));
                         ControllerGameView.this.u = "0";
                         return;
                     case R.id.rb_sex_nv /* 2131363768 */:
-                        ControllerGameView.this.rb_sex_nan.setTextColor(glide.w_.a.m.c.p(2131099821));
-                        ControllerGameView.this.rb_sex_nv.setTextColor(glide.w_.a.m.c.p(2131099838));
+                        ControllerGameView.this.rb_sex_nan.setTextColor(f.w_.a.m.c.p(2131099821));
+                        ControllerGameView.this.rb_sex_nv.setTextColor(f.w_.a.m.c.p(2131099838));
                         ControllerGameView.this.u = "1";
                         return;
                     default:
@@ -301,7 +301,7 @@ public class ControllerGameView extends LinearLayout {
     }
 
     public final void f() {
-        glide.w_.a.m.a.b("aaat", "selGameType:" + this.a);
+        f.w_.a.m.a.b("aaat", "selGameType:" + this.a);
         this.tvCloseGame.setVisibility(0);
         switch (this.a) {
             case 0:
@@ -593,7 +593,7 @@ public class ControllerGameView extends LinearLayout {
                                                     q.a.a.c.c().l(new j("后两位月份不能为0"));
                                                     return;
                                                 }
-                                                glide.w_.a.m.a.b("aaat", "Integer.parseInt(str34):" + Integer.parseInt(substring2));
+                                                f.w_.a.m.a.b("aaat", "Integer.parseInt(str34):" + Integer.parseInt(substring2));
                                                 if (Integer.parseInt(substring2) > 12) {
                                                     q.a.a.c.c().l(new j("后两位月份不能大于12"));
                                                     return;
@@ -1096,8 +1096,8 @@ public class ControllerGameView extends LinearLayout {
         this.j = gameSelAdapter;
         gameSelAdapter.setOnItemClickListener(new c());
         this.rv_game_sel.setAdapter(this.j);
-        if (glide.r_.a.g.b.b.size() > 0) {
-            for (GameInfoBean gameInfoBean : glide.r_.a.g.b.b) {
+        if (f.r_.a.g.b.b.size() > 0) {
+            for (GameInfoBean gameInfoBean : f.r_.a.g.b.b) {
                 if (TextUtils.equals("shoujihaogujia", gameInfoBean.getName())) {
                     this.l = gameInfoBean.getTitle();
                     this.o = gameInfoBean.getHuashu();

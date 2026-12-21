@@ -44,13 +44,13 @@ public class f extends n {
         this.d = new com.bytedance.android.livesdk.feed.k_.e() { // from class: com.bytedance.android.livesdk.feed.q.-$$Lambda$f$AcZFUWDu-QM0campCW62deN-3kk
             @Override // com.bytedance.android.livesdk.feed.k_.e
             public final void onItemFilter(String str, List list, com.bytedance.android.live.base.model.feed.a aVar, boolean z) {
-                glide.this.a(str, list, aVar, z);
+                f.this.a(str, list, aVar, z);
             }
         };
         this.e = new b.a() { // from class: com.bytedance.android.livesdk.feed.q.-$$Lambda$f$NfvG6ZgoDxrz-Cd3BKZH85h5Hqc
             @Override // com.bytedance.android.livesdk.feed.c_.b.a
             public final void onItemRemove(String str) {
-                glide.this.b(str);
+                f.this.b(str);
             }
         };
         this.a.h().a(this.d);
@@ -110,11 +110,11 @@ public class f extends n {
             }
             int i2 = 0;
             boolean z = true;
-            while (i2 < glide.size()) {
-                if (((FeedItem) ZeusTransformUtils.preCheckCast(glide.get(i2), FeedItem.class, "com.byted.broadcast.lite")).type == 6) {
+            while (i2 < f.size()) {
+                if (((FeedItem) ZeusTransformUtils.preCheckCast(f.get(i2), FeedItem.class, "com.byted.broadcast.lite")).type == 6) {
                     if (i2 % 2 == 1) {
                         if (z) {
-                            if (i2 < glide.size() - 1) {
+                            if (i2 < f.size() - 1) {
                                 i = i2 + 1;
                                 Collections.swap(f, i2, i);
                                 i2 = i;
@@ -125,7 +125,7 @@ public class f extends n {
                         z = !z;
                     } else {
                         if (!z) {
-                            if (i2 < glide.size() - 1) {
+                            if (i2 < f.size() - 1) {
                                 i = i2 + 1;
                                 Collections.swap(f, i2, i);
                                 i2 = i;

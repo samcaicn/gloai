@@ -77,7 +77,7 @@ public class f extends h {
         if (z) {
             this.f.inflate(t.getLayoutId(), viewGroup, new AsyncLayoutInflater.OnInflateFinishedListener() { // from class: com.bytedance.ies.sdk.widgets.-$$Lambda$f$rjRP73tP3211N4NPZc7WlFV2mos
                 public final void onInflateFinished(View view, int i, ViewGroup viewGroup2) {
-                    glide.this.a(t, viewGroup, view, i, viewGroup2);
+                    f.this.a(t, viewGroup, view, i, viewGroup2);
                 }
             });
             return t;

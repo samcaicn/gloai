@@ -805,7 +805,7 @@ public final class AnnieDialog extends BaseDialogFragment implements IHybridComp
         Iterator it = ((Iterable) ZeusTransformUtils.preCheckCast(InnerMethodCollection.b((HybridDialog) ZeusTransformUtils.preCheckCast(this, HybridDialog.class, "com.byted.broadcast.lite")).entrySet(), Iterable.class, "com.byted.broadcast.lite")).iterator();
         while (it.hasNext()) {
             Map.Entry entry = (Map.Entry) ZeusTransformUtils.preCheckCast(it.next(), Map.Entry.class, "com.byted.broadcast.lite");
-            iJSBridgeManager2.a((String) ZeusTransformUtils.preCheckCast(entry.getKey(), String.class, "com.byted.broadcast.lite"), (f) ZeusTransformUtils.preCheckCast(entry.getValue(), glide.class, "com.byted.broadcast.lite"));
+            iJSBridgeManager2.a((String) ZeusTransformUtils.preCheckCast(entry.getKey(), String.class, "com.byted.broadcast.lite"), (f) ZeusTransformUtils.preCheckCast(entry.getValue(), f.class, "com.byted.broadcast.lite"));
         }
         Iterator it2 = ((Iterable) ZeusTransformUtils.preCheckCast(InnerMethodCollection.a((HybridDialog) ZeusTransformUtils.preCheckCast(this, HybridDialog.class, "com.byted.broadcast.lite")).entrySet(), Iterable.class, "com.byted.broadcast.lite")).iterator();
         while (it2.hasNext()) {
@@ -826,7 +826,7 @@ public final class AnnieDialog extends BaseDialogFragment implements IHybridComp
                 Iterator it5 = ((Iterable) ZeusTransformUtils.preCheckCast(baseJSBridgeMethodFactory.a((Activity) ZeusTransformUtils.preCheckCast(fragmentActivity, Activity.class, "com.byted.broadcast.lite"), (HybridDialog) ZeusTransformUtils.preCheckCast(this, HybridDialog.class, "com.byted.broadcast.lite")).entrySet(), Iterable.class, "com.byted.broadcast.lite")).iterator();
                 while (it5.hasNext()) {
                     Map.Entry entry4 = (Map.Entry) ZeusTransformUtils.preCheckCast(it5.next(), Map.Entry.class, "com.byted.broadcast.lite");
-                    iJSBridgeManager2.a((String) ZeusTransformUtils.preCheckCast(entry4.getKey(), String.class, "com.byted.broadcast.lite"), (f) ZeusTransformUtils.preCheckCast(entry4.getValue(), glide.class, "com.byted.broadcast.lite"));
+                    iJSBridgeManager2.a((String) ZeusTransformUtils.preCheckCast(entry4.getKey(), String.class, "com.byted.broadcast.lite"), (f) ZeusTransformUtils.preCheckCast(entry4.getValue(), f.class, "com.byted.broadcast.lite"));
                 }
             }
         }

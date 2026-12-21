@@ -95,7 +95,7 @@ public class MaterialCenterFragment1 extends BaseFragment {
 
     @Override // com.six.common.base.BaseFragment
     public void h(View view) {
-        glide.w_.a.m.a.b("aaat", "MaterialCenterFragment_initView");
+        f.w_.a.m.a.b("aaat", "MaterialCenterFragment_initView");
         ArrayList arrayList = new ArrayList();
         arrayList.add(MaterialCenterFragment.s());
         MaterialVipTgFragment s = MaterialVipTgFragment.s();

@@ -700,7 +700,7 @@ public final class DiggWidget extends LiveRecyclableWidget implements Observer<c
     }
 
     private final void m() {
-        ((y) ZeusTransformUtils.preCheckCast(((DiggApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(DiggApi.class), DiggApi.class, "com.byted.broadcast.lite")).getIcons(this.p).subscribeOn(Schedulers.io()).flatMap((Function) ZeusTransformUtils.preCheckCast(new e(), Function.class, "com.byted.broadcast.lite")).filter((Predicate) ZeusTransformUtils.preCheckCast(glide.a, Predicate.class, "com.byted.broadcast.lite")).observeOn(AndroidSchedulers.mainThread()).as((ObservableConverter) ZeusTransformUtils.preCheckCast(autoDispose(), ObservableConverter.class, "com.byted.broadcast.lite")), y.class, "com.byted.broadcast.lite")).a((Consumer) ZeusTransformUtils.preCheckCast(new g(), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(h.a, Consumer.class, "com.byted.broadcast.lite"));
+        ((y) ZeusTransformUtils.preCheckCast(((DiggApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(DiggApi.class), DiggApi.class, "com.byted.broadcast.lite")).getIcons(this.p).subscribeOn(Schedulers.io()).flatMap((Function) ZeusTransformUtils.preCheckCast(new e(), Function.class, "com.byted.broadcast.lite")).filter((Predicate) ZeusTransformUtils.preCheckCast(f.a, Predicate.class, "com.byted.broadcast.lite")).observeOn(AndroidSchedulers.mainThread()).as((ObservableConverter) ZeusTransformUtils.preCheckCast(autoDispose(), ObservableConverter.class, "com.byted.broadcast.lite")), y.class, "com.byted.broadcast.lite")).a((Consumer) ZeusTransformUtils.preCheckCast(new g(), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(h.a, Consumer.class, "com.byted.broadcast.lite"));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -856,7 +856,7 @@ public final class DiggWidget extends LiveRecyclableWidget implements Observer<c
             PointF pointF2 = new PointF(motionEvent.getRawX() - r0[0], motionEvent.getRawY() - r0[1]);
             DiggTapView a2 = DiggWidget.a(DiggWidget.this);
             AvatarAnimationControllerImpl f = DiggWidget.this.f();
-            if (f == null || (pointF = glide.g()) == null) {
+            if (f == null || (pointF = f.g()) == null) {
                 pointF = new PointF();
             }
             com.bytedance.ies.sdk.widgets.a aVar = DiggWidget.this.dataCenter;

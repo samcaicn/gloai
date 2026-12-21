@@ -25,8 +25,8 @@ import com.luxin.yichuang.view.PendantView;
 import com.luxin.yichuang.zb.ZbSettingConfig;
 import com.six.common.app.CommonApp;
 import com.six.common.pop.TipPop;
-import glide.r_.a.d.p;
-import glide.r_.a.d.v0;
+import f.r_.a.d.p;
+import f.r_.a.d.v0;
 import org.greenrobot.eventbus.ThreadMode;
 import razerdp.basepopup.BasePopupWindow;
 
@@ -351,9 +351,9 @@ public class ZbSettingPop extends BasePopupWindow implements SeekBar.OnSeekBarCh
                     ZbSettingPop.this.tvBgVoiceDesc.setText("当前背景视频声音【已关】");
                 }
                 if (O4.getRelevancePendantBeanList() == null) {
-                    glide.w_.a.m.a.f("testxxx", "背景sBgVoiceOpen当前挂件数量" + O4.getRelevancePendantBeanList());
+                    f.w_.a.m.a.f("testxxx", "背景sBgVoiceOpen当前挂件数量" + O4.getRelevancePendantBeanList());
                 } else {
-                    glide.w_.a.m.a.f("testxxx", "背景sBgVoiceOpen当前挂件数量" + O4.getRelevancePendantBeanList().size());
+                    f.w_.a.m.a.f("testxxx", "背景sBgVoiceOpen当前挂件数量" + O4.getRelevancePendantBeanList().size());
                 }
                 ((LmZbActivity) ZbSettingPop.this.l).K6(O4.getBgVolume(), O4.isBgVoiceOpen());
             }
@@ -451,7 +451,7 @@ public class ZbSettingPop extends BasePopupWindow implements SeekBar.OnSeekBarCh
             if (z) {
                 ZbSettingPop.this.m.setAllVoiceNum(i);
                 ZbSettingPop.this.tvAllVoiceNum.setText(String.valueOf(i));
-                q.a.a.c.c().l(new glide.r_.a.d.i(null, 2));
+                q.a.a.c.c().l(new f.r_.a.d.i(null, 2));
                 ZbSettingPop.this.w0('Y' + String.valueOf(i));
             }
         }
@@ -466,11 +466,11 @@ public class ZbSettingPop extends BasePopupWindow implements SeekBar.OnSeekBarCh
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class i implements glide.w_.a.i.b.a {
+    public class i implements f.w_.a.i.b.a {
         public i() {
         }
 
-        @Override // glide.w_.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void affirm() {
             ZbSettingPop.this.s0();
             ZbSettingPop.this.tvKtDpi720.setBackgroundResource(R.drawable.shape_djw_sel_bg);
@@ -478,17 +478,17 @@ public class ZbSettingPop extends BasePopupWindow implements SeekBar.OnSeekBarCh
             ZbSettingPop.this.L0();
         }
 
-        @Override // glide.w_.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void cancel() {
         }
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class j implements glide.w_.a.i.b.a {
+    public class j implements f.w_.a.i.b.a {
         public j() {
         }
 
-        @Override // glide.w_.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void affirm() {
             ZbSettingPop.this.s0();
             ZbSettingPop.this.tvKtDpi1080.setBackgroundResource(R.drawable.shape_djw_sel_bg);
@@ -496,17 +496,17 @@ public class ZbSettingPop extends BasePopupWindow implements SeekBar.OnSeekBarCh
             ZbSettingPop.this.L0();
         }
 
-        @Override // glide.w_.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void cancel() {
         }
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class k implements glide.w_.a.i.b.a {
+    public class k implements f.w_.a.i.b.a {
         public k() {
         }
 
-        @Override // glide.w_.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void affirm() {
             ZbSettingPop.this.s0();
             ZbSettingPop.this.tvKtDpi2k.setBackgroundResource(R.drawable.shape_djw_sel_bg);
@@ -514,7 +514,7 @@ public class ZbSettingPop extends BasePopupWindow implements SeekBar.OnSeekBarCh
             ZbSettingPop.this.L0();
         }
 
-        @Override // glide.w_.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void cancel() {
         }
     }
@@ -535,7 +535,7 @@ public class ZbSettingPop extends BasePopupWindow implements SeekBar.OnSeekBarCh
             String str2;
             String str3 = (String) view.getTag();
             if (TextUtils.isEmpty(str3)) {
-                glide.w_.a.m.b.f("请输入时长");
+                f.w_.a.m.b.f("请输入时长");
                 return;
             }
             long parseFloat = TextUtils.equals("按素材时长", str3) ? -1L : Float.parseFloat(str3) * 1000.0f;
@@ -560,22 +560,22 @@ public class ZbSettingPop extends BasePopupWindow implements SeekBar.OnSeekBarCh
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class m implements glide.w_.a.i.b.a {
+    public class m implements f.w_.a.i.b.a {
         public final /* synthetic */ boolean a;
 
         public m(boolean z) {
             this.a = z;
         }
 
-        @Override // glide.w_.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void affirm() {
-            glide.w_.a.m.i.j("is_open_voice_alarm", this.a);
+            f.w_.a.m.i.j("is_open_voice_alarm", this.a);
             if (ZbSettingPop.this.n != null) {
                 ZbSettingPop.this.n.a();
             }
         }
 
-        @Override // glide.w_.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void cancel() {
             ZbSettingPop.this.switchVoiceChangeAlarm.setChecked(false);
         }
@@ -632,7 +632,7 @@ public class ZbSettingPop extends BasePopupWindow implements SeekBar.OnSeekBarCh
         m0();
         this.tvSetBg.setBackgroundResource(R.drawable.shape_djw_sel_bg);
         this.llBgSet.setVisibility(0);
-        if (glide.r_.a.g.f.a()) {
+        if (f.r_.a.g.f.a()) {
             this.llSoundEffecVolume.setVisibility(8);
         }
         p0();
@@ -722,7 +722,7 @@ public class ZbSettingPop extends BasePopupWindow implements SeekBar.OnSeekBarCh
 
     public void H0(boolean z) {
         this.switchVoice.setChecked(z);
-        if (glide.w_.a.m.i.a("is_close_voice")) {
+        if (f.w_.a.m.i.a("is_close_voice")) {
             this.tvVoiceAll.setText("声音总开关【已关】");
             this.switchVoice.setChecked(false);
             this.tvVoiceTip.setVisibility(0);
@@ -731,7 +731,7 @@ public class ZbSettingPop extends BasePopupWindow implements SeekBar.OnSeekBarCh
             this.switchVoice.setChecked(true);
             this.tvVoiceTip.setVisibility(8);
         }
-        q.a.a.c.c().l(new glide.r_.a.d.i(null, 2));
+        q.a.a.c.c().l(new f.r_.a.d.i(null, 2));
     }
 
     public void I() {
@@ -772,7 +772,7 @@ public class ZbSettingPop extends BasePopupWindow implements SeekBar.OnSeekBarCh
         this.tvLoopTypeTime.setText(str2);
         this.rgKtSel.check(zbSettingConfig.getZbTypeId());
         u0();
-        this.switchWlmKtJq.setChecked(glide.w_.a.m.i.a("is_good_mode"));
+        this.switchWlmKtJq.setChecked(f.w_.a.m.i.a("is_good_mode"));
         this.switchRxWzFollow.setChecked(zbSettingConfig.isRxWzFollow());
         this.switchRxShowHide.setChecked(zbSettingConfig.isRxShowHide());
         this.switchKtReinforce.setChecked(!zbSettingConfig.isKtReinforce());
@@ -787,14 +787,14 @@ public class ZbSettingPop extends BasePopupWindow implements SeekBar.OnSeekBarCh
         s0();
         int dpiType = zbSettingConfig.getDpiType();
         if (dpiType == 0) {
-            if (glide.w_.a.b.b.s()) {
+            if (f.w_.a.b.b.s()) {
                 this.tvKtDpi2k.setBackgroundResource(R.drawable.shape_djw_sel_bg);
-            } else if (glide.w_.a.b.b.w()) {
+            } else if (f.w_.a.b.b.w()) {
                 this.tvKtDpi1080.setBackgroundResource(R.drawable.shape_djw_sel_bg);
             } else {
                 this.tvKtDpi720.setBackgroundResource(R.drawable.shape_djw_sel_bg);
             }
-        } else if (glide.w_.a.b.b.s()) {
+        } else if (f.w_.a.b.b.s()) {
             if (dpiType == 1) {
                 this.tvKtDpi720.setBackgroundResource(R.drawable.shape_djw_sel_bg);
             } else if (dpiType == 2) {
@@ -802,7 +802,7 @@ public class ZbSettingPop extends BasePopupWindow implements SeekBar.OnSeekBarCh
             } else if (dpiType == 3) {
                 this.tvKtDpi2k.setBackgroundResource(R.drawable.shape_djw_sel_bg);
             }
-        } else if (!glide.w_.a.b.b.o()) {
+        } else if (!f.w_.a.b.b.o()) {
             this.tvKtDpi720.setBackgroundResource(R.drawable.shape_djw_sel_bg);
         } else if (dpiType == 1) {
             this.tvKtDpi720.setBackgroundResource(R.drawable.shape_djw_sel_bg);
@@ -819,7 +819,7 @@ public class ZbSettingPop extends BasePopupWindow implements SeekBar.OnSeekBarCh
         this.switchCompare.setChecked(zbSettingConfig.isOpenCompare());
         this.switchShow16bi9.setChecked(zbSettingConfig.isShow16bi9());
         this.switchShowYqm.setChecked(zbSettingConfig.isShowYqm());
-        if (glide.w_.a.m.i.a("is_close_voice")) {
+        if (f.w_.a.m.i.a("is_close_voice")) {
             this.tvVoiceAll.setText("声音总开关【已关】");
             this.switchVoice.setChecked(false);
             this.tvVoiceTip.setVisibility(0);
@@ -828,7 +828,7 @@ public class ZbSettingPop extends BasePopupWindow implements SeekBar.OnSeekBarCh
             this.switchVoice.setChecked(true);
             this.tvVoiceTip.setVisibility(8);
         }
-        if (glide.w_.a.m.i.a("is_open_voice_alarm")) {
+        if (f.w_.a.m.i.a("is_open_voice_alarm")) {
             this.switchVoiceChangeAlarm.setChecked(true);
         } else {
             this.switchVoiceChangeAlarm.setChecked(false);
@@ -883,13 +883,13 @@ public class ZbSettingPop extends BasePopupWindow implements SeekBar.OnSeekBarCh
     }
 
     public void O0() {
-        glide.r_.a.g.e.l();
+        f.r_.a.g.e.l();
     }
 
     public void a0() {
         super.a0();
         this.ivBgLoopTag.setImageResource(R.drawable.icon_menu_s_vip_tag);
-        if (glide.w_.a.b.b.x() || !glide.w_.a.b.b.f416f) {
+        if (f.w_.a.b.b.x() || !f.w_.a.b.b.f416f) {
             return;
         }
         this.ivBgLoopTag.setImageResource(R.drawable.icon_new_ty_tag);
@@ -953,12 +953,12 @@ public class ZbSettingPop extends BasePopupWindow implements SeekBar.OnSeekBarCh
         if (compoundButton.isPressed()) {
             switch (compoundButton.getId()) {
                 case R.id.switch_compare /* 2131364169 */:
-                    if (glide.w_.a.b.b.x() || glide.w_.a.b.b.o()) {
+                    if (f.w_.a.b.b.x() || f.w_.a.b.b.o()) {
                         this.m.setOpenCompare(z);
                         L0();
                         return;
                     } else {
-                        glide.r_.a.g.e.d(glide.r_.a.g.e.d0);
+                        f.r_.a.g.e.d(f.r_.a.g.e.d0);
                         this.switchCompare.setChecked(false);
                         return;
                     }
@@ -1003,9 +1003,9 @@ public class ZbSettingPop extends BasePopupWindow implements SeekBar.OnSeekBarCh
                     }
                     return;
                 case R.id.switch_lso_protect_area /* 2131364186 */:
-                    if (!glide.w_.a.b.b.y()) {
+                    if (!f.w_.a.b.b.y()) {
                         this.switchLSOProtectArea.setChecked(false);
-                        glide.r_.a.g.e.g();
+                        f.r_.a.g.e.g();
                         return;
                     } else {
                         this.m.setLSOProtectArea(z);
@@ -1037,7 +1037,7 @@ public class ZbSettingPop extends BasePopupWindow implements SeekBar.OnSeekBarCh
                 case R.id.switch_show_16bi9 /* 2131364199 */:
                     if (this.p) {
                         this.switchShow16bi9.setChecked(!z);
-                        glide.w_.a.m.b.f("当前正在推流直播，请先退出推流直播后再切换16:9模式");
+                        f.w_.a.m.b.f("当前正在推流直播，请先退出推流直播后再切换16:9模式");
                         return;
                     } else {
                         this.m.setShow16bi9(z);
@@ -1049,18 +1049,18 @@ public class ZbSettingPop extends BasePopupWindow implements SeekBar.OnSeekBarCh
                     L0();
                     return;
                 case R.id.switch_theme_auto_play /* 2131364201 */:
-                    if (glide.w_.a.b.b.x() || glide.w_.a.b.b.f416f) {
+                    if (f.w_.a.b.b.x() || f.w_.a.b.b.f416f) {
                         this.m.setBgIsOpenBgLoop(z);
                         L0();
                         return;
                     } else {
                         this.switchThemeAutoPlay.setChecked(false);
-                        glide.r_.a.g.e.b();
+                        f.r_.a.g.e.b();
                         return;
                     }
                 case R.id.switch_voice /* 2131364202 */:
-                    glide.w_.a.m.i.j("is_close_voice", !z);
-                    if (glide.w_.a.m.i.a("is_close_voice")) {
+                    f.w_.a.m.i.j("is_close_voice", !z);
+                    if (f.w_.a.m.i.a("is_close_voice")) {
                         this.tvVoiceAll.setText("声音总开关【已关】");
                         this.switchVoice.setChecked(false);
                         v0(350);
@@ -1071,7 +1071,7 @@ public class ZbSettingPop extends BasePopupWindow implements SeekBar.OnSeekBarCh
                         v0(349);
                         this.tvVoiceTip.setVisibility(8);
                     }
-                    q.a.a.c.c().l(new glide.r_.a.d.i(null, 2));
+                    q.a.a.c.c().l(new f.r_.a.d.i(null, 2));
                     return;
                 case R.id.switch_voice_change_alarm /* 2131364203 */:
                     TipPop tipPop3 = new TipPop(i());
@@ -1080,7 +1080,7 @@ public class ZbSettingPop extends BasePopupWindow implements SeekBar.OnSeekBarCh
                     tipPop3.a0();
                     return;
                 case R.id.switch_wlm_kt_jq /* 2131364204 */:
-                    glide.w_.a.m.i.j("is_good_mode", z);
+                    f.w_.a.m.i.j("is_good_mode", z);
                     if (!z) {
                         w0("Z0043");
                         return;
@@ -1109,7 +1109,7 @@ public class ZbSettingPop extends BasePopupWindow implements SeekBar.OnSeekBarCh
                 this.m.setAllVoiceNum(i3);
                 this.tvAllVoiceNum.setText(String.valueOf(i3));
                 this.seekBarAllVoice.setProgress(i3);
-                q.a.a.c.c().l(new glide.r_.a.d.i(null, 2));
+                q.a.a.c.c().l(new f.r_.a.d.i(null, 2));
                 w0('Y' + String.valueOf(i3));
                 return;
             case R.id.iv_all_voice_sub /* 2131362359 */:
@@ -1122,7 +1122,7 @@ public class ZbSettingPop extends BasePopupWindow implements SeekBar.OnSeekBarCh
                 this.m.setAllVoiceNum(i5);
                 this.tvAllVoiceNum.setText(String.valueOf(i5));
                 this.seekBarAllVoice.setProgress(i5);
-                q.a.a.c.c().l(new glide.r_.a.d.i(null, 2));
+                q.a.a.c.c().l(new f.r_.a.d.i(null, 2));
                 w0('Y' + String.valueOf(i5));
                 return;
             case R.id.iv_init_bg_set /* 2131362547 */:
@@ -1175,8 +1175,8 @@ public class ZbSettingPop extends BasePopupWindow implements SeekBar.OnSeekBarCh
                 r0();
                 return;
             case R.id.tv_bg_vague_level0 /* 2131364385 */:
-                if (!glide.w_.a.b.b.s()) {
-                    glide.r_.a.g.e.f(glide.r_.a.g.e.J);
+                if (!f.w_.a.b.b.s()) {
+                    f.r_.a.g.e.f(f.r_.a.g.e.J);
                     return;
                 }
                 N0(0);
@@ -1184,8 +1184,8 @@ public class ZbSettingPop extends BasePopupWindow implements SeekBar.OnSeekBarCh
                 L0();
                 return;
             case R.id.tv_bg_vague_level1 /* 2131364386 */:
-                if (!glide.w_.a.b.b.s()) {
-                    glide.r_.a.g.e.f(glide.r_.a.g.e.J);
+                if (!f.w_.a.b.b.s()) {
+                    f.r_.a.g.e.f(f.r_.a.g.e.J);
                     return;
                 }
                 N0(1);
@@ -1193,8 +1193,8 @@ public class ZbSettingPop extends BasePopupWindow implements SeekBar.OnSeekBarCh
                 L0();
                 return;
             case R.id.tv_bg_vague_level2 /* 2131364387 */:
-                if (!glide.w_.a.b.b.s()) {
-                    glide.r_.a.g.e.f(glide.r_.a.g.e.J);
+                if (!f.w_.a.b.b.s()) {
+                    f.r_.a.g.e.f(f.r_.a.g.e.J);
                     return;
                 }
                 N0(2);
@@ -1202,8 +1202,8 @@ public class ZbSettingPop extends BasePopupWindow implements SeekBar.OnSeekBarCh
                 L0();
                 return;
             case R.id.tv_bg_vague_level3 /* 2131364388 */:
-                if (!glide.w_.a.b.b.s()) {
-                    glide.r_.a.g.e.f(glide.r_.a.g.e.J);
+                if (!f.w_.a.b.b.s()) {
+                    f.r_.a.g.e.f(f.r_.a.g.e.J);
                     return;
                 }
                 N0(3);
@@ -1211,8 +1211,8 @@ public class ZbSettingPop extends BasePopupWindow implements SeekBar.OnSeekBarCh
                 L0();
                 return;
             case R.id.tv_bg_vague_level4 /* 2131364389 */:
-                if (!glide.w_.a.b.b.s()) {
-                    glide.r_.a.g.e.f(glide.r_.a.g.e.J);
+                if (!f.w_.a.b.b.s()) {
+                    f.r_.a.g.e.f(f.r_.a.g.e.J);
                     return;
                 }
                 N0(4);
@@ -1220,8 +1220,8 @@ public class ZbSettingPop extends BasePopupWindow implements SeekBar.OnSeekBarCh
                 L0();
                 return;
             case R.id.tv_bg_vague_level5 /* 2131364390 */:
-                if (!glide.w_.a.b.b.s()) {
-                    glide.r_.a.g.e.f(glide.r_.a.g.e.J);
+                if (!f.w_.a.b.b.s()) {
+                    f.r_.a.g.e.f(f.r_.a.g.e.J);
                     return;
                 }
                 N0(5);
@@ -1245,7 +1245,7 @@ public class ZbSettingPop extends BasePopupWindow implements SeekBar.OnSeekBarCh
                 tipPop.a0();
                 return;
             case R.id.tv_help /* 2131364870 */:
-                glide.r_.a.h.c.a(glide.r_.a.h.c.l);
+                f.r_.a.h.c.a(f.r_.a.h.c.l);
                 return;
             case R.id.tv_kt_cj_kg_help /* 2131364947 */:
                 KtReinforcePop ktReinforcePop = new KtReinforcePop(i());
@@ -1254,11 +1254,11 @@ public class ZbSettingPop extends BasePopupWindow implements SeekBar.OnSeekBarCh
                 return;
             case R.id.tv_kt_dpi1080 /* 2131364948 */:
                 if (this.p) {
-                    glide.w_.a.m.b.f("当前正在推流直播，请先退出推流直播后再切换清晰度");
+                    f.w_.a.m.b.f("当前正在推流直播，请先退出推流直播后再切换清晰度");
                     return;
                 }
-                if (!glide.w_.a.b.b.w()) {
-                    glide.r_.a.g.e.f(glide.r_.a.g.e.K);
+                if (!f.w_.a.b.b.w()) {
+                    f.r_.a.g.e.f(f.r_.a.g.e.K);
                     return;
                 }
                 TipPop tipPop2 = new TipPop(i());
@@ -1269,11 +1269,11 @@ public class ZbSettingPop extends BasePopupWindow implements SeekBar.OnSeekBarCh
                 return;
             case R.id.tv_kt_dpi2k /* 2131364949 */:
                 if (this.p) {
-                    glide.w_.a.m.b.f("当前正在推流直播，请先退出推流直播后再切换清晰度");
+                    f.w_.a.m.b.f("当前正在推流直播，请先退出推流直播后再切换清晰度");
                     return;
                 }
-                if (!glide.w_.a.b.b.s()) {
-                    glide.r_.a.g.e.f(glide.r_.a.g.e.K);
+                if (!f.w_.a.b.b.s()) {
+                    f.r_.a.g.e.f(f.r_.a.g.e.K);
                     return;
                 }
                 TipPop tipPop3 = new TipPop(i());
@@ -1284,7 +1284,7 @@ public class ZbSettingPop extends BasePopupWindow implements SeekBar.OnSeekBarCh
                 return;
             case R.id.tv_kt_dpi720 /* 2131364950 */:
                 if (this.p) {
-                    glide.w_.a.m.b.f("当前正在推流直播，请先退出推流直播后再切换清晰度");
+                    f.w_.a.m.b.f("当前正在推流直播，请先退出推流直播后再切换清晰度");
                     return;
                 }
                 TipPop tipPop4 = new TipPop(i());
@@ -1297,8 +1297,8 @@ public class ZbSettingPop extends BasePopupWindow implements SeekBar.OnSeekBarCh
                 new KtReinforcePop(i()).a0();
                 return;
             case R.id.tv_loop_type_time_set /* 2131365025 */:
-                if (!glide.w_.a.b.b.x() && !glide.w_.a.b.b.f416f) {
-                    glide.r_.a.g.e.b();
+                if (!f.w_.a.b.b.x() && !f.w_.a.b.b.f416f) {
+                    f.r_.a.g.e.b();
                     return;
                 }
                 int bgLoopType = this.m.getBgLoopType();
@@ -1446,7 +1446,7 @@ public class ZbSettingPop extends BasePopupWindow implements SeekBar.OnSeekBarCh
 
     public final void q0() {
         this.llPendantSoundContainer.removeAllViews();
-        for (PendantCustomEntity pendantCustomEntity : glide.r_.a.n.d.g()) {
+        for (PendantCustomEntity pendantCustomEntity : f.r_.a.n.d.g()) {
             if (pendantCustomEntity.getIsVideo()) {
                 View inflate = View.inflate(i(), R.layout.layout_pendant_voice_setting, null);
                 TextView textView = (TextView) inflate.findViewById(R.id.tv_pendant_name);
@@ -1471,7 +1471,7 @@ public class ZbSettingPop extends BasePopupWindow implements SeekBar.OnSeekBarCh
     }
 
     public void r0() {
-        glide.w_.a.m.i.j("is_good_mode", false);
+        f.w_.a.m.i.j("is_good_mode", false);
         this.m.initRxSet();
         o oVar = this.n;
         if (oVar != null) {
@@ -1570,7 +1570,7 @@ public class ZbSettingPop extends BasePopupWindow implements SeekBar.OnSeekBarCh
         this.m.setAllVoiceNum(i2);
         this.tvAllVoiceNum.setText(String.valueOf(i2));
         this.seekBarAllVoice.setProgress(i2);
-        q.a.a.c.c().l(new glide.r_.a.d.i(null, 2));
+        q.a.a.c.c().l(new f.r_.a.d.i(null, 2));
         w0('Y' + String.valueOf(i2));
     }
 
@@ -1578,7 +1578,7 @@ public class ZbSettingPop extends BasePopupWindow implements SeekBar.OnSeekBarCh
         if (bgBean == null) {
             return;
         }
-        if (glide.w_.a.m.e.v(bgBean.getBgPath())) {
+        if (f.w_.a.m.e.v(bgBean.getBgPath())) {
             this.llBgVoice.setVisibility(0);
             this.tvBgImgTip.setVisibility(8);
         } else {

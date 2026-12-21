@@ -73,16 +73,16 @@ public final class i {
     }
 
     public static final Integer a(int i, Float f) {
-        if (f == null || glide.floatValue() <= 0.0f || i == 0) {
+        if (f == null || f.floatValue() <= 0.0f || i == 0) {
             return null;
         }
-        return Integer.valueOf((int) (i / glide.floatValue()));
+        return Integer.valueOf((int) (i / f.floatValue()));
     }
 
     public static final Integer b(int i, Float f) {
-        if (f == null || glide.floatValue() <= 0.0f || i == 0) {
+        if (f == null || f.floatValue() <= 0.0f || i == 0) {
             return null;
         }
-        return Integer.valueOf((int) (i * glide.floatValue()));
+        return Integer.valueOf((int) (i * f.floatValue()));
     }
 }

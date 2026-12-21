@@ -5,8 +5,8 @@ import android.util.AttributeSet;
 import android.view.GestureDetector;
 import android.view.MotionEvent;
 import android.widget.RelativeLayout;
-import glide.t_.a.f;
-import glide.w_.a.m.c;
+import f.t_.a.f;
+import f.w_.a.m.c;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
 public class DoubleClickViewGroup extends RelativeLayout implements GestureDetector.OnDoubleTapListener, GestureDetector.OnGestureListener {
@@ -92,7 +92,7 @@ public class DoubleClickViewGroup extends RelativeLayout implements GestureDetec
 
     @Override // android.view.GestureDetector.OnGestureListener
     public boolean onDown(MotionEvent motionEvent) {
-        glide.b("onDown");
+        f.b("onDown");
         this.d.a(motionEvent.getX(), motionEvent.getY());
         return false;
     }
@@ -117,7 +117,7 @@ public class DoubleClickViewGroup extends RelativeLayout implements GestureDetec
 
     @Override // android.view.GestureDetector.OnDoubleTapListener
     public boolean onSingleTapConfirmed(MotionEvent motionEvent) {
-        glide.b("onSingleTapConfirmed:");
+        f.b("onSingleTapConfirmed:");
         return false;
     }
 

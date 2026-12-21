@@ -18,14 +18,14 @@ import com.luxin.yichuang.R;
 import com.luxin.yichuang.template.db.entity.BgBean;
 import com.luxin.yichuang.view.PendantView;
 import com.luxin.yichuang.zb.ZbSettingConfig;
-import glide.r_.a.d.h0;
-import glide.r_.a.d.k;
-import glide.r_.a.d.o;
-import glide.r_.a.d.u0;
-import glide.r_.a.d.y;
-import glide.r_.a.g.e;
-import glide.r_.a.n.d;
-import glide.r_.a.p.e0;
+import f.r_.a.d.h0;
+import f.r_.a.d.k;
+import f.r_.a.d.o;
+import f.r_.a.d.u0;
+import f.r_.a.d.y;
+import f.r_.a.g.e;
+import f.r_.a.n.d;
+import f.r_.a.p.e0;
 import java.util.Timer;
 import java.util.TimerTask;
 import razerdp.basepopup.BasePopupWindow;
@@ -213,19 +213,19 @@ public class TierPortraitSettingPop extends BasePopupWindow implements View.OnTo
         this.tvZoomOut.setOnTouchListener(this);
         GradientDrawable gradientDrawable = new GradientDrawable();
         this.m = gradientDrawable;
-        gradientDrawable.setCornerRadius(glide.w_.a.m.c.i(5.0f));
+        gradientDrawable.setCornerRadius(f.w_.a.m.c.i(5.0f));
         gradientDrawable.setColor(Color.parseColor("#8C25F6"));
         GradientDrawable gradientDrawable2 = new GradientDrawable();
         this.n = gradientDrawable2;
-        gradientDrawable2.setCornerRadius(glide.w_.a.m.c.i(5.0f));
+        gradientDrawable2.setCornerRadius(f.w_.a.m.c.i(5.0f));
         gradientDrawable2.setColor(Color.parseColor("#A751FF"));
         GradientDrawable gradientDrawable3 = new GradientDrawable();
         this.o = gradientDrawable3;
-        gradientDrawable3.setCornerRadius(glide.w_.a.m.c.i(5.0f));
+        gradientDrawable3.setCornerRadius(f.w_.a.m.c.i(5.0f));
         gradientDrawable3.setColor(Color.parseColor("#6033E2"));
         GradientDrawable gradientDrawable4 = new GradientDrawable();
         this.p = gradientDrawable4;
-        gradientDrawable4.setCornerRadius(glide.w_.a.m.c.i(5.0f));
+        gradientDrawable4.setCornerRadius(f.w_.a.m.c.i(5.0f));
         gradientDrawable4.setColor(Color.parseColor("#786DFF"));
         this.tvZoomIn.setBackground(gradientDrawable2);
         this.tvZoomOut.setBackground(gradientDrawable4);
@@ -234,7 +234,7 @@ public class TierPortraitSettingPop extends BasePopupWindow implements View.OnTo
 
     public void a0() {
         super.a0();
-        glide.w_.a.b.b.s();
+        f.w_.a.b.b.s();
     }
 
     public View b() {
@@ -392,7 +392,7 @@ public class TierPortraitSettingPop extends BasePopupWindow implements View.OnTo
                 q.a.a.c.c().l(u0Var3);
                 return;
             case R.id.tv_locus /* 2131364979 */:
-                if (!glide.w_.a.b.b.s()) {
+                if (!f.w_.a.b.b.s()) {
                     e.d(e.c0);
                     return;
                 }

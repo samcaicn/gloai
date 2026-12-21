@@ -219,7 +219,7 @@ public class AppConfig implements WeakHandler.IHandler, ConnectionClassManager.C
 
             @Override // com.bytedance.common.utility.concurrent.ThreadPlus, java.lang.Runnable
             public void run() {
-                glide.b().a();
+                f.b().a();
             }
         }
 
@@ -343,7 +343,7 @@ public class AppConfig implements WeakHandler.IHandler, ConnectionClassManager.C
                     } catch (Throwable th) {
                         th.printStackTrace();
                     }
-                    f b2 = glide.b();
+                    f b2 = f.b();
                     SsCronetHttpClient.setCronetHttpDnsConfig(b2);
                     SsCronetHttpClient.setCronetBootFailureChecker(b2);
                     com.bytedance.ttnet.c.a(b2);

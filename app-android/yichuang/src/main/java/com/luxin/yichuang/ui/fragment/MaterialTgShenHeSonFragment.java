@@ -43,30 +43,30 @@ public class MaterialTgShenHeSonFragment extends BaseFragment {
     @BindView(R.id.rv_sc)
     public RecyclerView rvSc;
     public final List<TgScMainBean> i = new ArrayList();
-    public List<glide.r_.a.a.c> l = new ArrayList();
+    public List<f.r_.a.a.c> l = new ArrayList();
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class a implements glide.i_.a.a.a.g.b {
+    public class a implements f.i_.a.a.a.g.b {
 
         /* renamed from: com.luxin.yichuang.ui.fragment.MaterialTgShenHeSonFragment$a$a, reason: collision with other inner class name */
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-        public class C0105a implements glide.w_.a.i.b.a {
+        public class C0105a implements f.w_.a.i.b.a {
             public final /* synthetic */ TgScMainBean a;
 
             public C0105a(TgScMainBean tgScMainBean) {
                 this.a = tgScMainBean;
             }
 
-            @Override // glide.w_.a.i.b.a
+            @Override // f.w_.a.i.b.a
             public void affirm() {
-                glide.r_.a.a.c cVar;
+                f.r_.a.a.c cVar;
                 Iterator it = MaterialTgShenHeSonFragment.this.l.iterator();
                 while (true) {
                     if (!it.hasNext()) {
                         cVar = null;
                         break;
                     } else {
-                        cVar = (glide.r_.a.a.c) it.next();
+                        cVar = (f.r_.a.a.c) it.next();
                         if (cVar.b() == this.a.getId()) {
                             break;
                         }
@@ -75,18 +75,18 @@ public class MaterialTgShenHeSonFragment extends BaseFragment {
                 if (cVar != null) {
                     Iterator<String> it2 = cVar.d().iterator();
                     while (it2.hasNext()) {
-                        glide.w_.a.m.e.e(it2.next());
+                        f.w_.a.m.e.e(it2.next());
                     }
                 }
                 MaterialTgShenHeSonFragment.this.l.remove(cVar);
                 MaterialTgShenHeSonFragment.this.h.getData().remove(this.a);
                 MaterialTgShenHeSonFragment.this.h.notifyDataSetChanged();
-                glide.w_.a.m.b.f("删除成功");
+                f.w_.a.m.b.f("删除成功");
                 MaterialTgShenHeSonFragment materialTgShenHeSonFragment = MaterialTgShenHeSonFragment.this;
-                materialTgShenHeSonFragment.J(materialTgShenHeSonFragment.k, glide.w_.a.m.f.a(MaterialTgShenHeSonFragment.this.l));
+                materialTgShenHeSonFragment.J(materialTgShenHeSonFragment.k, f.w_.a.m.f.a(MaterialTgShenHeSonFragment.this.l));
             }
 
-            @Override // glide.w_.a.i.b.a
+            @Override // f.w_.a.i.b.a
             public void cancel() {
             }
         }
@@ -95,7 +95,7 @@ public class MaterialTgShenHeSonFragment extends BaseFragment {
         }
 
         public void a(@NonNull BaseQuickAdapter baseQuickAdapter, @NonNull View view, int i) {
-            if (!glide.w_.a.b.b.n()) {
+            if (!f.w_.a.b.b.n()) {
                 LoginActivity.i0(MaterialTgShenHeSonFragment.this.e(), 3);
                 return;
             }
@@ -175,7 +175,7 @@ public class MaterialTgShenHeSonFragment extends BaseFragment {
     public class d extends Thread {
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-        public class a extends TypeToken<List<glide.r_.a.a.c>> {
+        public class a extends TypeToken<List<f.r_.a.a.c>> {
             public a(d dVar) {
             }
         }
@@ -203,11 +203,11 @@ public class MaterialTgShenHeSonFragment extends BaseFragment {
         @Override // java.lang.Thread, java.lang.Runnable
         public void run() {
             MaterialTgShenHeSonFragment.this.k = MaterialTgShenHeSonFragment.this.e().getExternalFilesDir("data_info") + File.separator + "shenhe.txt";
-            String z = glide.w_.a.m.e.z(MaterialTgShenHeSonFragment.this.k);
+            String z = f.w_.a.m.e.z(MaterialTgShenHeSonFragment.this.k);
             if (TextUtils.isEmpty(z)) {
                 return;
             }
-            List list = (List) glide.w_.a.m.f.c().fromJson(z, new a(this).getType());
+            List list = (List) f.w_.a.m.f.c().fromJson(z, new a(this).getType());
             MaterialTgShenHeSonFragment.this.l.clear();
             MaterialTgShenHeSonFragment.this.l.addAll(list);
             MaterialTgShenHeSonFragment.this.c().post(new b());
@@ -229,7 +229,7 @@ public class MaterialTgShenHeSonFragment extends BaseFragment {
         @Override // java.lang.Thread, java.lang.Runnable
         public void run() {
             FileOutputStream fileOutputStream;
-            glide.w_.a.m.c.e(this.a);
+            f.w_.a.m.c.e(this.a);
             FileOutputStream fileOutputStream2 = null;
             fileOutputStream2 = null;
             fileOutputStream2 = null;
@@ -249,7 +249,7 @@ public class MaterialTgShenHeSonFragment extends BaseFragment {
             try {
                 fileOutputStream.write(this.b.getBytes());
                 var r1 = "写入txt成功";
-                glide.w_.a.m.a.b("aaat", "写入txt成功");
+                f.w_.a.m.a.b("aaat", "写入txt成功");
                 MaterialTgShenHeSonFragment.this.f();
                 fileOutputStream.close();
                 fileOutputStream2 = r1;
@@ -298,15 +298,15 @@ public class MaterialTgShenHeSonFragment extends BaseFragment {
         public void run() {
             Iterator it = MaterialTgShenHeSonFragment.this.l.iterator();
             while (it.hasNext()) {
-                Iterator<String> it2 = ((glide.r_.a.a.c) it.next()).d().iterator();
+                Iterator<String> it2 = ((f.r_.a.a.c) it.next()).d().iterator();
                 while (it2.hasNext()) {
-                    glide.w_.a.m.e.e(it2.next());
+                    f.w_.a.m.e.e(it2.next());
                 }
             }
             MaterialTgShenHeSonFragment.this.c().post(new a());
             MaterialTgShenHeSonFragment.this.l.clear();
             MaterialTgShenHeSonFragment materialTgShenHeSonFragment = MaterialTgShenHeSonFragment.this;
-            materialTgShenHeSonFragment.J(materialTgShenHeSonFragment.k, glide.w_.a.m.f.a(new ArrayList()));
+            materialTgShenHeSonFragment.J(materialTgShenHeSonFragment.k, f.w_.a.m.f.a(new ArrayList()));
         }
     }
 
@@ -346,7 +346,7 @@ public class MaterialTgShenHeSonFragment extends BaseFragment {
     public final void G() {
         TdzZtRequest tdzZtRequest = new TdzZtRequest();
         tdzZtRequest.setType(this.g);
-        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).h2(tdzZtRequest).f(b()), new c());
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).h2(tdzZtRequest).f(b()), new c());
     }
 
     public final synchronized void H(List<TgScMainBean> list) {
@@ -356,9 +356,9 @@ public class MaterialTgShenHeSonFragment extends BaseFragment {
         C();
     }
 
-    public final synchronized void I(List<glide.r_.a.a.c> list) {
+    public final synchronized void I(List<f.r_.a.a.c> list) {
         ArrayList arrayList = new ArrayList();
-        for (glide.r_.a.a.c cVar : list) {
+        for (f.r_.a.a.c cVar : list) {
             if (this.g == cVar.e()) {
                 TgScMainBean tgScMainBean = new TgScMainBean();
                 tgScMainBean.setId(cVar.b());

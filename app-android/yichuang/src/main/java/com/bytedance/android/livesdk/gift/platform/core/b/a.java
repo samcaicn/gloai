@@ -23,7 +23,7 @@ public class a implements com.bytedance.android.livesdk.message.c {
     private final boolean b;
     private LongSparseArray<List<i>> c = new LongSparseArray<>();
     private List<Long> d = new ArrayList();
-    private glide.a e = new glide.a() { // from class: com.bytedance.android.livesdk.gift.platform.core.b.a.1
+    private f.a e = new f.a() { // from class: com.bytedance.android.livesdk.gift.platform.core.b.a.1
         @Override // com.bytedance.android.livesdk.gift.platform.business.effect.assets.f.a
         public void a(List<AssetsModel> list) {
             Iterator it = a.this.d.iterator();

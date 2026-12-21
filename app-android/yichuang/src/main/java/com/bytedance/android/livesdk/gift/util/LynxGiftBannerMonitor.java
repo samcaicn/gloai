@@ -24,7 +24,7 @@ public final class LynxGiftBannerMonitor {
 
     public final void a(String str, Long l) {
         Map a2 = ak.a(new n[]{t.a("uri", String.valueOf(str)), t.a("gift_id", String.valueOf(l))});
-        glide.a("ttlive_lynx_gift_banner_click", 0, a2);
+        f.a("ttlive_lynx_gift_banner_click", 0, a2);
         a.b("ttlive_gift_lynx_banner", "ttlive_lynx_gift_banner_click " + a2);
         h.a().a("livesdk_lynx_gift_banner_click", new Object[]{Room.class, s.class});
     }

@@ -395,7 +395,7 @@ public final class MultiAnchorPkDataContext extends com.bytedance.live.dataconte
         IMultiAnchorService a3 = IMultiAnchorService.f.a();
         com.bytedance.android.live.liveinteract.multianchor.manager.AnchorLinkUserCenter f2 = a3 != null ? a3.f() : null;
         this.m = f2;
-        this.q = aa.a(this, (Function1) ZeusTransformUtils.preCheckCast(glide.a, Function1.class, "com.byted.broadcast.lite"));
+        this.q = aa.a(this, (Function1) ZeusTransformUtils.preCheckCast(f.a, Function1.class, "com.byted.broadcast.lite"));
         c cVar = new c();
         this.r = cVar;
         Observer<Integer> observer = (Observer) ZeusTransformUtils.preCheckCast(new g(), Observer.class, "com.byted.broadcast.lite");

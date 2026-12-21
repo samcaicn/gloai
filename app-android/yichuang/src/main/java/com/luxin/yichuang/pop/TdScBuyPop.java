@@ -28,7 +28,7 @@ import com.six.common.bean.PayVipBean;
 import com.six.common.net.base.BaseObjectResponse;
 import com.six.common.net.base.BaseObserver;
 import com.six.common.net.requestBean.paymentVipRequest;
-import glide.w_.a.f.f_;
+import f.w_.a.f.f_;
 import java.util.ArrayList;
 import java.util.List;
 import razerdp.basepopup.BasePopupWindow;
@@ -57,7 +57,7 @@ public class TdScBuyPop extends BasePopupWindow {
     public TextView tvXy;
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class a implements glide.i_.a.a.a.g.d {
+    public class a implements f.i_.a.a.a.g.d {
         public a() {
         }
 
@@ -67,7 +67,7 @@ public class TdScBuyPop extends BasePopupWindow {
                 TdScBuyPop.this.l.notifyDataSetChanged();
                 TdScBuyPop tdScBuyPop = TdScBuyPop.this;
                 tdScBuyPop.n = (TdScPackBean) tdScBuyPop.l.getItem(i);
-                TdScBuyPop.this.tvGet.setText("同意协议并支付" + glide.w_.a.m.c.k(TdScBuyPop.this.n.getPrice().doubleValue()) + "元");
+                TdScBuyPop.this.tvGet.setText("同意协议并支付" + f.w_.a.m.c.k(TdScBuyPop.this.n.getPrice().doubleValue()) + "元");
             }
         }
     }
@@ -126,7 +126,7 @@ public class TdScBuyPop extends BasePopupWindow {
 
         @Override // com.six.common.net.base.BaseObserver
         public void a(int i, String str) {
-            glide.w_.a.m.b.f(str);
+            f.w_.a.m.b.f(str);
         }
 
         @Override // com.six.common.net.base.BaseObserver
@@ -178,7 +178,7 @@ public class TdScBuyPop extends BasePopupWindow {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class d implements glide.v_.a.f.c_.b {
+    public class d implements f.v_.a.f.c_.b {
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
         public class a implements Runnable {
@@ -208,7 +208,7 @@ public class TdScBuyPop extends BasePopupWindow {
             @Override // java.lang.Runnable
             public void run() {
                 if (this.a != 1) {
-                    glide.w_.a.m.b.f(this.b);
+                    f.w_.a.m.b.f(this.b);
                     return;
                 }
                 JhTipPop jhTipPop = new JhTipPop(TdScBuyPop.this.i());
@@ -223,7 +223,7 @@ public class TdScBuyPop extends BasePopupWindow {
         public d() {
         }
 
-        @Override // glide.v_.a.f.c_.b
+        @Override // f.v_.a.f.c_.b
         public void a(int i, String str) {
             TdScBuyPop.this.k.m().post(new a(i, str));
         }
@@ -243,8 +243,8 @@ public class TdScBuyPop extends BasePopupWindow {
         P(true);
         T(true);
         SpannableString spannableString = new SpannableString("使用前请先阅读并了解《团队素材服务协议》");
-        spannableString.setSpan(new ForegroundColorSpan(glide.w_.a.m.c.p(R.color.color_467AF1)), 10, 20, 17);
-        spannableString.setSpan(new glide.w_.a.k.a(i(), "团队素材服务协议", "http://api.ycxj.top/upload/qingquanxieyi.html"), 10, 20, 17);
+        spannableString.setSpan(new ForegroundColorSpan(f.w_.a.m.c.p(R.color.color_467AF1)), 10, 20, 17);
+        spannableString.setSpan(new f.w_.a.k.a(i(), "团队素材服务协议", "http://api.ycxj.top/upload/qingquanxieyi.html"), 10, 20, 17);
         this.tvXy.setHighlightColor(CommonApp.e().getResources().getColor(2131099961));
         this.tvXy.setMovementMethod(LinkMovementMethod.getInstance());
         this.tvXy.setText(spannableString);
@@ -273,14 +273,14 @@ public class TdScBuyPop extends BasePopupWindow {
         if (playPop != null) {
             playPop.C0(i, i2, intent);
         }
-        if (i == glide.v_.a.e.a.q && i2 == glide.v_.a.e.a.k) {
-            String stringExtra = intent.getStringExtra(glide.v_.a.e.a.l);
-            if (glide.v_.a.e.a.g.equals(stringExtra)) {
+        if (i == f.v_.a.e.a.q && i2 == f.v_.a.e.a.k) {
+            String stringExtra = intent.getStringExtra(f.v_.a.e.a.l);
+            if (f.v_.a.e.a.g.equals(stringExtra)) {
                 this.k.m().post(new c());
-            } else if (glide.v_.a.e.a.h.equals(stringExtra)) {
-                glide.w_.a.m.b.f("支付失败");
+            } else if (f.v_.a.e.a.h.equals(stringExtra)) {
+                f.w_.a.m.b.f("支付失败");
             } else {
-                glide.v_.a.a.f().d(stringExtra, new d());
+                f.v_.a.a.f().d(stringExtra, new d());
             }
         }
     }
@@ -290,7 +290,7 @@ public class TdScBuyPop extends BasePopupWindow {
         paymentVipRequest paymentviprequest = new paymentVipRequest();
         paymentviprequest.setSellerUserId(this.o);
         paymentviprequest.setVipItemId(i);
-        glide.a(((glide.w_.a.f.g_.a) glide.w_.a.f.e_.a().b(glide.w_.a.f.g_.a.class)).g(paymentviprequest).f(this.k.k()), new b());
+        f.a(((f.w_.a.f.g_.a) f.w_.a.f.e_.a().b(f.w_.a.f.g_.a.class)).g(paymentviprequest).f(this.k.k()), new b());
     }
 
     @OnClick({R.id.tv_get})
@@ -328,7 +328,7 @@ public class TdScBuyPop extends BasePopupWindow {
             this.l.setList(this.m);
             if (this.m.size() > 0) {
                 this.n = this.m.get(0);
-                this.tvGet.setText("同意协议并补差价支付" + glide.w_.a.m.c.k(this.n.getPrice().doubleValue()) + "元");
+                this.tvGet.setText("同意协议并补差价支付" + f.w_.a.m.c.k(this.n.getPrice().doubleValue()) + "元");
                 return;
             }
             return;
@@ -345,11 +345,11 @@ public class TdScBuyPop extends BasePopupWindow {
         this.l.setList(this.m);
         if (this.m.size() > 0) {
             this.n = this.m.get(0);
-            this.tvGet.setText("同意协议并支付" + glide.w_.a.m.c.k(this.n.getPrice().doubleValue()) + "元");
+            this.tvGet.setText("同意协议并支付" + f.w_.a.m.c.k(this.n.getPrice().doubleValue()) + "元");
         }
         if (this.m.size() > i) {
             this.n = this.m.get(i);
-            this.tvGet.setText("同意协议并支付" + glide.w_.a.m.c.k(this.n.getPrice().doubleValue()) + "元");
+            this.tvGet.setText("同意协议并支付" + f.w_.a.m.c.k(this.n.getPrice().doubleValue()) + "元");
         }
     }
 

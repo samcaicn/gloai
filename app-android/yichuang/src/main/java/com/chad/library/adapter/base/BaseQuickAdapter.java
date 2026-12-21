@@ -22,8 +22,10 @@ import androidx.recyclerview.widget.StaggeredGridLayoutManager;
 import com.chad.library.adapter.base.diff.BrvahAsyncDiffer;
 import com.chad.library.adapter.base.diff.BrvahListUpdateCallback;
 import com.chad.library.adapter.base.viewholder.BaseViewHolder;
-import glide.i_.a.a.a.b;
-import glide.i_.a.a.a.g.f;
+import f.i_.a.a.a.b;
+import f.i_.a.a.a.e.a;
+import f.i_.a.a.a.g.a;
+import f.i_.a.a.a.g.f;
 import java.lang.ref.WeakReference;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.GenericSignatureFormatError;
@@ -40,18 +42,16 @@ import java.util.List;
 import kotlin.NoWhenBranchMatchedException;
 import kotlin.TypeCastException;
 import l.i.q;
-import glide.i.a.a.a.e.a;
-import glide.i.a.a.a.g.a;
 
 /* compiled from: BaseQuickAdapter.kt */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_11_035.dex */
-public abstract class BaseQuickAdapter<T, VH extends BaseViewHolder> extends RecyclerView.Adapter<VH> implements glide.i_.a.a.a.b {
+public abstract class BaseQuickAdapter<T, VH extends BaseViewHolder> extends RecyclerView.Adapter<VH> implements f.i_.a.a.a.b {
     public static final a Companion = new a(null);
     public static final int EMPTY_VIEW = 268436821;
     public static final int FOOTER_VIEW = 268436275;
     public static final int HEADER_VIEW = 268435729;
     public static final int LOAD_MORE_VIEW = 268436002;
-    private glide.i_.a.a.a.c.b adapterAnimation;
+    private f.i_.a.a.a.c.b adapterAnimation;
     private boolean animationEnable;
     private final LinkedHashSet<Integer> childClickViewIds;
     private final LinkedHashSet<Integer> childLongClickViewIds;
@@ -65,19 +65,19 @@ public abstract class BaseQuickAdapter<T, VH extends BaseViewHolder> extends Rec
     private boolean isUseEmpty;
     private final int layoutResId;
     private BrvahAsyncDiffer<T> mDiffHelper;
-    private glide.i_.a.a.a.i.a mDraggableModule;
+    private f.i_.a.a.a.i.a mDraggableModule;
     private FrameLayout mEmptyLayout;
     private LinearLayout mFooterLayout;
     private LinearLayout mHeaderLayout;
     private int mLastPosition;
-    private glide.i_.a.a.a.i.b mLoadMoreModule;
-    private glide.i_.a.a.a.g.b mOnItemChildClickListener;
-    private glide.i_.a.a.a.g.c mOnItemChildLongClickListener;
-    private glide.i_.a.a.a.g.d mOnItemClickListener;
+    private f.i_.a.a.a.i.b mLoadMoreModule;
+    private f.i_.a.a.a.g.b mOnItemChildClickListener;
+    private f.i_.a.a.a.g.c mOnItemChildLongClickListener;
+    private f.i_.a.a.a.g.d mOnItemClickListener;
     private f mOnItemLongClickListener;
     private RecyclerView mRecyclerView;
-    private glide.i_.a.a.a.g.a mSpanSizeLookup;
-    private glide.i_.a.a.a.i.c mUpFetchModule;
+    private f.i_.a.a.a.g.a mSpanSizeLookup;
+    private f.i_.a.a.a.i.c mUpFetchModule;
     public WeakReference<RecyclerView> weakRecyclerView;
 
     /* compiled from: BaseQuickAdapter.kt */
@@ -247,9 +247,9 @@ public abstract class BaseQuickAdapter<T, VH extends BaseViewHolder> extends Rec
     private final void addAnimation(RecyclerView.ViewHolder viewHolder) {
         if (this.animationEnable) {
             if (!this.isAnimationFirstOnly || viewHolder.getLayoutPosition() > this.mLastPosition) {
-                glide.i_.a.a.a.c.b bVar = this.adapterAnimation;
+                f.i_.a.a.a.c.b bVar = this.adapterAnimation;
                 if (bVar == null) {
-                    bVar = new glide.i_.a.a.a.c.a(0.0f, 1, null);
+                    bVar = new f.i_.a.a.a.c.a(0.0f, 1, null);
                 }
                 View view = viewHolder.itemView;
                 l.m.b.f.b(view, "holder.itemView");
@@ -288,10 +288,10 @@ public abstract class BaseQuickAdapter<T, VH extends BaseViewHolder> extends Rec
     }
 
     private final void checkModule() {
-        if (this instanceof glide.i_.a.a.a.i.e) {
+        if (this instanceof f.i_.a.a.a.i.e) {
             this.mLoadMoreModule = addLoadMoreModule(this);
         }
-        if (this instanceof glide.i_.a.a.a.i.d) {
+        if (this instanceof f.i_.a.a.a.i.d) {
             this.mDraggableModule = addDraggableModule(this);
         }
     }
@@ -436,7 +436,7 @@ public abstract class BaseQuickAdapter<T, VH extends BaseViewHolder> extends Rec
         compatibilityDataSizeChanged(collection.size());
     }
 
-    public glide.i_.a.a.a.i.a addDraggableModule(BaseQuickAdapter<?, ?> baseQuickAdapter) {
+    public f.i_.a.a.a.i.a addDraggableModule(BaseQuickAdapter<?, ?> baseQuickAdapter) {
         l.m.b.f.f(baseQuickAdapter, "baseQuickAdapter");
         return b.a.a(this, baseQuickAdapter);
     }
@@ -537,12 +537,12 @@ public abstract class BaseQuickAdapter<T, VH extends BaseViewHolder> extends Rec
         return i2;
     }
 
-    public glide.i_.a.a.a.i.b addLoadMoreModule(BaseQuickAdapter<?, ?> baseQuickAdapter) {
+    public f.i_.a.a.a.i.b addLoadMoreModule(BaseQuickAdapter<?, ?> baseQuickAdapter) {
         l.m.b.f.f(baseQuickAdapter, "baseQuickAdapter");
         return b.a.b(this, baseQuickAdapter);
     }
 
-    public glide.i_.a.a.a.i.c addUpFetchModule(BaseQuickAdapter<?, ?> baseQuickAdapter) {
+    public f.i_.a.a.a.i.c addUpFetchModule(BaseQuickAdapter<?, ?> baseQuickAdapter) {
         l.m.b.f.f(baseQuickAdapter, "baseQuickAdapter");
         return b.a.c(this, baseQuickAdapter);
     }
@@ -612,10 +612,10 @@ public abstract class BaseQuickAdapter<T, VH extends BaseViewHolder> extends Rec
 
     public VH createBaseViewHolder(ViewGroup viewGroup, @LayoutRes int i2) {
         l.m.b.f.f(viewGroup, "parent");
-        return createBaseViewHolder(glide.i_.a.a.a.j.a.a(viewGroup, i2));
+        return createBaseViewHolder(f.i_.a.a.a.j.a.a(viewGroup, i2));
     }
 
-    public final glide.i_.a.a.a.c.b getAdapterAnimation() {
+    public final f.i_.a.a.a.c.b getAdapterAnimation() {
         return this.adapterAnimation;
     }
 
@@ -668,8 +668,8 @@ public abstract class BaseQuickAdapter<T, VH extends BaseViewHolder> extends Rec
         throw null;
     }
 
-    public final glide.i_.a.a.a.i.a getDraggableModule() {
-        glide.i_.a.a.a.i.a aVar = this.mDraggableModule;
+    public final f.i_.a.a.a.i.a getDraggableModule() {
+        f.i_.a.a.a.i.a aVar = this.mDraggableModule;
         if (aVar == null) {
             throw new IllegalStateException("Please first implements DraggableModule".toString());
         }
@@ -765,7 +765,7 @@ public abstract class BaseQuickAdapter<T, VH extends BaseViewHolder> extends Rec
     @Override // androidx.recyclerview.widget.RecyclerView.Adapter
     public int getItemCount() {
         if (!hasEmptyView()) {
-            glide.i_.a.a.a.i.b bVar = this.mLoadMoreModule;
+            f.i_.a.a.a.i.b bVar = this.mLoadMoreModule;
             return getHeaderLayoutCount() + getDefItemCount() + getFooterLayoutCount() + ((bVar == null || !bVar.m()) ? 0 : 1);
         }
         if (this.headerWithEmptyEnable && hasHeaderLayout()) {
@@ -814,8 +814,8 @@ public abstract class BaseQuickAdapter<T, VH extends BaseViewHolder> extends Rec
         return i2 < size ? getDefItemViewType(i2) : i2 - size < hasFooterLayout() ? FOOTER_VIEW : LOAD_MORE_VIEW;
     }
 
-    public final glide.i_.a.a.a.i.b getLoadMoreModule() {
-        glide.i_.a.a.a.i.b bVar = this.mLoadMoreModule;
+    public final f.i_.a.a.a.i.b getLoadMoreModule() {
+        f.i_.a.a.a.i.b bVar = this.mLoadMoreModule;
         if (bVar == null) {
             throw new IllegalStateException("Please first implements LoadMoreModule".toString());
         }
@@ -826,7 +826,7 @@ public abstract class BaseQuickAdapter<T, VH extends BaseViewHolder> extends Rec
         throw null;
     }
 
-    public final glide.i_.a.a.a.i.b getMLoadMoreModule$com_github_CymChad_brvah() {
+    public final f.i_.a.a.a.i.b getMLoadMoreModule$com_github_CymChad_brvah() {
         return this.mLoadMoreModule;
     }
 
@@ -834,15 +834,15 @@ public abstract class BaseQuickAdapter<T, VH extends BaseViewHolder> extends Rec
         return this.mRecyclerView;
     }
 
-    public final glide.i_.a.a.a.g.b getOnItemChildClickListener() {
+    public final f.i_.a.a.a.g.b getOnItemChildClickListener() {
         return this.mOnItemChildClickListener;
     }
 
-    public final glide.i_.a.a.a.g.c getOnItemChildLongClickListener() {
+    public final f.i_.a.a.a.g.c getOnItemChildLongClickListener() {
         return this.mOnItemChildLongClickListener;
     }
 
-    public final glide.i_.a.a.a.g.d getOnItemClickListener() {
+    public final f.i_.a.a.a.g.d getOnItemClickListener() {
         return this.mOnItemClickListener;
     }
 
@@ -862,8 +862,8 @@ public abstract class BaseQuickAdapter<T, VH extends BaseViewHolder> extends Rec
         throw null;
     }
 
-    public final glide.i_.a.a.a.i.c getUpFetchModule() {
-        glide.i_.a.a.a.i.c cVar = this.mUpFetchModule;
+    public final f.i_.a.a.a.i.c getUpFetchModule() {
+        f.i_.a.a.a.i.c cVar = this.mUpFetchModule;
         if (cVar == null) {
             throw new IllegalStateException("Please first implements UpFetchModule".toString());
         }
@@ -952,7 +952,7 @@ public abstract class BaseQuickAdapter<T, VH extends BaseViewHolder> extends Rec
         Context context = recyclerView.getContext();
         l.m.b.f.b(context, "recyclerView.context");
         this.context = context;
-        glide.i_.a.a.a.i.a aVar = this.mDraggableModule;
+        f.i_.a.a.a.i.a aVar = this.mDraggableModule;
         if (aVar != null) {
             aVar.a(recyclerView);
         }
@@ -999,11 +999,11 @@ public abstract class BaseQuickAdapter<T, VH extends BaseViewHolder> extends Rec
     @Override // androidx.recyclerview.widget.RecyclerView.Adapter
     public void onBindViewHolder(VH vh, int i2) {
         l.m.b.f.f(vh, "holder");
-        glide.i_.a.a.a.i.c cVar = this.mUpFetchModule;
+        f.i_.a.a.a.i.c cVar = this.mUpFetchModule;
         if (cVar != null) {
             cVar.a(i2);
         }
-        glide.i_.a.a.a.i.b bVar = this.mLoadMoreModule;
+        f.i_.a.a.a.i.b bVar = this.mLoadMoreModule;
         if (bVar != null) {
             bVar.f(i2);
         }
@@ -1013,7 +1013,7 @@ public abstract class BaseQuickAdapter<T, VH extends BaseViewHolder> extends Rec
             case EMPTY_VIEW /* 268436821 */:
                 return;
             case LOAD_MORE_VIEW /* 268436002 */:
-                glide.i_.a.a.a.i.b bVar2 = this.mLoadMoreModule;
+                f.i_.a.a.a.i.b bVar2 = this.mLoadMoreModule;
                 if (bVar2 != null) {
                     bVar2.j().a(vh, i2, bVar2.i());
                     return;
@@ -1032,11 +1032,11 @@ public abstract class BaseQuickAdapter<T, VH extends BaseViewHolder> extends Rec
             onBindViewHolder((BaseQuickAdapter<T, VH>) vh, i2);
             return;
         }
-        glide.i_.a.a.a.i.c cVar = this.mUpFetchModule;
+        f.i_.a.a.a.i.c cVar = this.mUpFetchModule;
         if (cVar != null) {
             cVar.a(i2);
         }
-        glide.i_.a.a.a.i.b bVar = this.mLoadMoreModule;
+        f.i_.a.a.a.i.b bVar = this.mLoadMoreModule;
         if (bVar != null) {
             bVar.f(i2);
         }
@@ -1046,7 +1046,7 @@ public abstract class BaseQuickAdapter<T, VH extends BaseViewHolder> extends Rec
             case EMPTY_VIEW /* 268436821 */:
                 return;
             case LOAD_MORE_VIEW /* 268436002 */:
-                glide.i_.a.a.a.i.b bVar2 = this.mLoadMoreModule;
+                f.i_.a.a.a.i.b bVar2 = this.mLoadMoreModule;
                 if (bVar2 != null) {
                     bVar2.j().a(vh, i2, bVar2.i());
                     return;
@@ -1090,13 +1090,13 @@ public abstract class BaseQuickAdapter<T, VH extends BaseViewHolder> extends Rec
                 l.m.b.f.n("mHeaderLayout");
                 throw null;
             case LOAD_MORE_VIEW /* 268436002 */:
-                glide.i_.a.a.a.i.b bVar = this.mLoadMoreModule;
+                f.i_.a.a.a.i.b bVar = this.mLoadMoreModule;
                 if (bVar == null) {
                     l.m.b.f.k();
                     throw null;
                 }
                 VH createBaseViewHolder = createBaseViewHolder(bVar.j().f(viewGroup));
-                glide.i_.a.a.a.i.b bVar2 = this.mLoadMoreModule;
+                f.i_.a.a.a.i.b bVar2 = this.mLoadMoreModule;
                 if (bVar2 != null) {
                     bVar2.A(createBaseViewHolder);
                     return createBaseViewHolder;
@@ -1150,7 +1150,7 @@ public abstract class BaseQuickAdapter<T, VH extends BaseViewHolder> extends Rec
             default:
                 VH onCreateDefViewHolder = onCreateDefViewHolder(viewGroup, i2);
                 bindViewClickListener(onCreateDefViewHolder, i2);
-                glide.i_.a.a.a.i.a aVar = this.mDraggableModule;
+                f.i_.a.a.a.i.a aVar = this.mDraggableModule;
                 if (aVar != null) {
                     aVar.f(onCreateDefViewHolder);
                 }
@@ -1295,7 +1295,7 @@ public abstract class BaseQuickAdapter<T, VH extends BaseViewHolder> extends Rec
         setList(collection);
     }
 
-    public final void setAdapterAnimation(glide.i_.a.a.a.c.b bVar) {
+    public final void setAdapterAnimation(f.i_.a.a.a.c.b bVar) {
         this.animationEnable = true;
         this.adapterAnimation = bVar;
     }
@@ -1309,25 +1309,25 @@ public abstract class BaseQuickAdapter<T, VH extends BaseViewHolder> extends Rec
     }
 
     public final void setAnimationWithDefault(AnimationType animationType) {
-        glide.i_.a.a.a.c.b aVar;
+        f.i_.a.a.a.c.b aVar;
         l.m.b.f.f(animationType, "animationType");
-        int i2 = glide.i_.a.a.a.a.f78976a[animationType.ordinal()];
+        int i2 = f.i_.a.a.a.a.f78976a[animationType.ordinal()];
         l.m.b.d dVar = null;
         float f2 = 0.0f;
         int i3 = 1;
         if (i2 == 1) {
-            aVar = new glide.i_.a.a.a.c.a(f2, i3, dVar);
+            aVar = new f.i_.a.a.a.c.a(f2, i3, dVar);
         } else if (i2 == 2) {
-            aVar = new glide.i_.a.a.a.c.c(f2, i3, dVar);
+            aVar = new f.i_.a.a.a.c.c(f2, i3, dVar);
         } else if (i2 == 3) {
-            aVar = new glide.i_.a.a.a.c.d();
+            aVar = new f.i_.a.a.a.c.d();
         } else if (i2 == 4) {
-            aVar = new glide.i_.a.a.a.c.e();
+            aVar = new f.i_.a.a.a.c.e();
         } else {
             if (i2 != 5) {
                 throw new NoWhenBranchMatchedException();
             }
-            aVar = new glide.i_.a.a.a.c.f();
+            aVar = new f.i_.a.a.a.c.f();
         }
         setAdapterAnimation(aVar);
     }
@@ -1350,7 +1350,7 @@ public abstract class BaseQuickAdapter<T, VH extends BaseViewHolder> extends Rec
         setDiffConfig(new a.C0909a(itemCallback).a());
     }
 
-    public final void setDiffConfig(glide.i_.a.a.a.e.a<T> aVar) {
+    public final void setDiffConfig(f.i_.a.a.a.e.a<T> aVar) {
         l.m.b.f.f(aVar, "config");
         this.mDiffHelper = new BrvahAsyncDiffer<>(this, aVar);
     }
@@ -1499,7 +1499,7 @@ public abstract class BaseQuickAdapter<T, VH extends BaseViewHolder> extends Rec
         }
     }
 
-    public void setGridSpanSizeLookup(glide.i_.a.a.a.g.a aVar) {
+    public void setGridSpanSizeLookup(f.i_.a.a.a.g.a aVar) {
         this.mSpanSizeLookup = aVar;
     }
 
@@ -1562,19 +1562,19 @@ public abstract class BaseQuickAdapter<T, VH extends BaseViewHolder> extends Rec
                 this.data.addAll(arrayList);
             }
         }
-        glide.i_.a.a.a.i.b bVar = this.mLoadMoreModule;
+        f.i_.a.a.a.i.b bVar = this.mLoadMoreModule;
         if (bVar != null) {
             bVar.v();
         }
         this.mLastPosition = -1;
         notifyDataSetChanged();
-        glide.i_.a.a.a.i.b bVar2 = this.mLoadMoreModule;
+        f.i_.a.a.a.i.b bVar2 = this.mLoadMoreModule;
         if (bVar2 != null) {
             bVar2.g();
         }
     }
 
-    public final void setMLoadMoreModule$com_github_CymChad_brvah(glide.i_.a.a.a.i.b bVar) {
+    public final void setMLoadMoreModule$com_github_CymChad_brvah(f.i_.a.a.a.i.b bVar) {
         this.mLoadMoreModule = bVar;
     }
 
@@ -1594,13 +1594,13 @@ public abstract class BaseQuickAdapter<T, VH extends BaseViewHolder> extends Rec
             list = new ArrayList<>();
         }
         this.data = list;
-        glide.i_.a.a.a.i.b bVar = this.mLoadMoreModule;
+        f.i_.a.a.a.i.b bVar = this.mLoadMoreModule;
         if (bVar != null) {
             bVar.v();
         }
         this.mLastPosition = -1;
         notifyDataSetChanged();
-        glide.i_.a.a.a.i.b bVar2 = this.mLoadMoreModule;
+        f.i_.a.a.a.i.b bVar2 = this.mLoadMoreModule;
         if (bVar2 != null) {
             bVar2.g();
         }
@@ -1608,38 +1608,38 @@ public abstract class BaseQuickAdapter<T, VH extends BaseViewHolder> extends Rec
 
     public void setOnItemChildClick(View view, int i2) {
         l.m.b.f.f(view, "v");
-        glide.i_.a.a.a.g.b bVar = this.mOnItemChildClickListener;
+        f.i_.a.a.a.g.b bVar = this.mOnItemChildClickListener;
         if (bVar != null) {
             bVar.a(this, view, i2);
         }
     }
 
-    public void setOnItemChildClickListener(glide.i_.a.a.a.g.b bVar) {
+    public void setOnItemChildClickListener(f.i_.a.a.a.g.b bVar) {
         this.mOnItemChildClickListener = bVar;
     }
 
     public boolean setOnItemChildLongClick(View view, int i2) {
         l.m.b.f.f(view, "v");
-        glide.i_.a.a.a.g.c cVar = this.mOnItemChildLongClickListener;
+        f.i_.a.a.a.g.c cVar = this.mOnItemChildLongClickListener;
         if (cVar != null) {
             return cVar.a(this, view, i2);
         }
         return false;
     }
 
-    public void setOnItemChildLongClickListener(glide.i_.a.a.a.g.c cVar) {
+    public void setOnItemChildLongClickListener(f.i_.a.a.a.g.c cVar) {
         this.mOnItemChildLongClickListener = cVar;
     }
 
     public void setOnItemClick(View view, int i2) {
         l.m.b.f.f(view, "v");
-        glide.i_.a.a.a.g.d dVar = this.mOnItemClickListener;
+        f.i_.a.a.a.g.d dVar = this.mOnItemClickListener;
         if (dVar != null) {
             dVar.onItemClick(this, view, i2);
         }
     }
 
-    public void setOnItemClickListener(glide.i_.a.a.a.g.d dVar) {
+    public void setOnItemClickListener(f.i_.a.a.a.g.d dVar) {
         this.mOnItemClickListener = dVar;
     }
 

@@ -8,10 +8,10 @@ import com.chad.library.adapter.base.viewholder.BaseViewHolder;
 import com.luxin.yichuang.R;
 import com.luxin.yichuang.template.db.entity.SuoLueTuEntity;
 import com.luxin.yichuang.template.db.entity.TemplateEntity;
-import glide.r_.a.n.g.r;
-import glide.w_.a.b.b;
-import glide.w_.a.m.e;
-import glide.w_.a.m.i;
+import f.r_.a.n.g.r;
+import f.w_.a.b.b;
+import f.w_.a.m.e;
+import f.w_.a.m.i;
 import java.util.List;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
@@ -67,7 +67,7 @@ public class LsShowThemeAdapter extends BaseQuickAdapter<TemplateEntity, BaseVie
         if (d != null && e.r(d.getSltPath())) {
             templateThumbnailUrl = d.getSltPath();
         }
-        glide.g_.a.b.u(this.a).t(templateThumbnailUrl).Z(R.drawable.ic_float_loading).i(R.drawable.ic_float_loading).A0(imageView);
+        f.g_.a.b.u(this.a).t(templateThumbnailUrl).Z(R.drawable.ic_float_loading).i(R.drawable.ic_float_loading).A0(imageView);
         baseViewHolder.setText(R.id.tv_bottom_name, templateEntity.getTemplateName());
     }
 

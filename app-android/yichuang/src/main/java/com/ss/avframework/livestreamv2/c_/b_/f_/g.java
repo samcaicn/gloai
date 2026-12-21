@@ -37,15 +37,15 @@ public class g {
     }
 
     public void a() {
-        this.b = glide.a();
-        this.c = glide.b();
-        this.f657d = glide.a(Process.myPid());
+        this.b = f.a();
+        this.c = f.b();
+        this.f657d = f.a(Process.myPid());
     }
 
     public a b() {
-        long a2 = glide.a();
-        long b = glide.b();
-        long a3 = glide.a(Process.myPid());
+        long a2 = f.a();
+        long b = f.b();
+        long a3 = f.a(Process.myPid());
         float f2 = (float) (a2 - this.b);
         float f3 = (float) (b - this.c);
         float f4 = (float) (a3 - this.f657d);
@@ -62,8 +62,8 @@ public class g {
         aVar.b = this.f660g ? this.f659f : (short) -1;
         Context context = this.a;
         if (context != null) {
-            aVar.c = glide.a(Process.myPid(), context);
-            aVar.f661d = (float) glide.a(context);
+            aVar.c = f.a(Process.myPid(), context);
+            aVar.f661d = (float) f.a(context);
         }
         this.b = a2;
         this.c = b;

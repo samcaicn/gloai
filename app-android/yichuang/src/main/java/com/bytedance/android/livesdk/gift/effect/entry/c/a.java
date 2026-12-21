@@ -99,7 +99,7 @@ public class a implements View.OnClickListener, b {
     }
 
     public void a(f fVar) {
-        this.g = (f) ZeusTransformUtils.wrapperContextForParams(fVar, glide.class, "com.byted.broadcast.lite");
+        this.g = (f) ZeusTransformUtils.wrapperContextForParams(fVar, f.class, "com.byted.broadcast.lite");
     }
 
     public void a(com.bytedance.android.livesdk.gift.effect.entry.e.a aVar) {
@@ -336,7 +336,7 @@ public class a implements View.OnClickListener, b {
         inflate.setLayoutParams(marginLayoutParams2);
         HSImageView hSImageView = (HSImageView) ZeusTransformUtils.preCheckCast(inflate.findViewById(ZeusTransformUtils.mapRes(R.id.webp_iv, "id", "webp_iv")), HSImageView.class, "com.byted.broadcast.lite");
         e.b f = aVar.f();
-        String a2 = f != null ? glide.a(this.d) : null;
+        String a2 = f != null ? f.a(this.d) : null;
         if (!TextUtils.isEmpty(a2)) {
             hSImageView.setController(((com.facebook.drawee.backends.pipeline.e) ZeusTransformUtils.preCheckCast(com.facebook.drawee.backends.pipeline.c.a().a(new Uri.Builder().scheme("file").path(a2).build()).c(true), com.facebook.drawee.backends.pipeline.e.class, "com.byted.broadcast.lite")).j());
         }
@@ -438,20 +438,20 @@ public class a implements View.OnClickListener, b {
 
     private void a(ex.a aVar) {
         final ViewGroup f = f();
-        View findViewById = glide.findViewById(ZeusTransformUtils.mapRes(R.id.clickable_area, "id", "clickable_area"));
+        View findViewById = f.findViewById(ZeusTransformUtils.mapRes(R.id.clickable_area, "id", "clickable_area"));
         if (findViewById != null) {
             findViewById.setOnClickListener(this);
         }
-        ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) ZeusTransformUtils.preCheckCast(glide.getLayoutParams(), ViewGroup.MarginLayoutParams.class, "com.byted.broadcast.lite");
+        ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) ZeusTransformUtils.preCheckCast(f.getLayoutParams(), ViewGroup.MarginLayoutParams.class, "com.byted.broadcast.lite");
         marginLayoutParams.bottomMargin = this.i;
-        glide.setLayoutParams(marginLayoutParams);
-        glide.setX(this.f.getWidth());
-        glide.setY(0.0f);
+        f.setLayoutParams(marginLayoutParams);
+        f.setX(this.f.getWidth());
+        f.setY(0.0f);
         this.f.addView(f);
         com.bytedance.android.livesdk.gift.effect.entry.f.a_.a(f, new com.bytedance.android.livesdk.gift.effect.entry.a.b() { // from class: com.bytedance.android.livesdk.gift.effect.entry.c.a.11
             @Override // com.bytedance.android.livesdk.gift.effect.entry.a.b
             public void a(Animator animator) {
-                UserSpecialEntryView userSpecialEntryView = (UserSpecialEntryView) ZeusTransformUtils.preCheckCast(glide.findViewById(ZeusTransformUtils.mapRes(R.id.view_user_special_entry, "id", "view_user_special_entry")), UserSpecialEntryView.class, "com.byted.broadcast.lite");
+                UserSpecialEntryView userSpecialEntryView = (UserSpecialEntryView) ZeusTransformUtils.preCheckCast(f.findViewById(ZeusTransformUtils.mapRes(R.id.view_user_special_entry, "id", "view_user_special_entry")), UserSpecialEntryView.class, "com.byted.broadcast.lite");
                 if (userSpecialEntryView != null) {
                     userSpecialEntryView.a();
                 }
@@ -608,7 +608,7 @@ public class a implements View.OnClickListener, b {
         layoutParams2.height = an.a(255.0f);
         hSImageView.setLayoutParams(layoutParams2);
         e.b f = aVar.f();
-        String a2 = f != null ? glide.a(this.d) : null;
+        String a2 = f != null ? f.a(this.d) : null;
         if (!TextUtils.isEmpty(a2)) {
             hSImageView.setController(((com.facebook.drawee.backends.pipeline.e) ZeusTransformUtils.preCheckCast(com.facebook.drawee.backends.pipeline.c.a().a(new Uri.Builder().scheme("file").path(a2).build()).c(true), com.facebook.drawee.backends.pipeline.e.class, "com.byted.broadcast.lite")).j());
         }
@@ -707,8 +707,8 @@ public class a implements View.OnClickListener, b {
         final View view = null;
         if (f != null) {
             StringBuilder sb = new StringBuilder();
-            sb.append(glide.a);
-            sb.append(ZeusTransformUtils.getResources(this.d, "com.byted.broadcast.lite").getConfiguration().orientation == 1 ? glide.b : glide.c);
+            sb.append(f.a);
+            sb.append(ZeusTransformUtils.getResources(this.d, "com.byted.broadcast.lite").getConfiguration().orientation == 1 ? f.b : f.c);
             str = sb.toString();
         } else {
             str = null;

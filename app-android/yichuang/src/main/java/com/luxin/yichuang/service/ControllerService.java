@@ -15,7 +15,7 @@ import android.os.IBinder;
 import android.util.Log;
 import androidx.annotation.Nullable;
 import com.luxin.yichuang.R;
-import glide.r_.a.d.l;
+import f.r_.a.d.l;
 import java.io.IOException;
 import java.net.ServerSocket;
 import java.net.Socket;
@@ -28,16 +28,16 @@ import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-public class ControllerService extends Service implements glide.r_.a.f.f {
+public class ControllerService extends Service implements f.r_.a.f.f {
     public Notification a;
     public ThreadPoolExecutor d;
     public ServerSocket e;
 
     /* renamed from: f, reason: collision with root package name */
-    public glide.r_.a.m.f f95f;
+    public f.r_.a.m.f f95f;
     public Socket g;
     public Thread h;
-    public glide.r_.a.m.e i;
+    public f.r_.a.m.e i;
     public i k;
     public boolean n;
     public int b = 0;
@@ -81,7 +81,7 @@ public class ControllerService extends Service implements glide.r_.a.f.f {
                 l lVar = new l();
                 lVar.b(1);
                 q.a.a.c.c().l(lVar);
-                glide.w_.a.m.a.c("服务端匹配中");
+                f.w_.a.m.a.c("服务端匹配中");
                 while (true) {
                     if (ControllerService.this.e != null) {
                         new h(ControllerService.this.e.accept()).start();
@@ -90,7 +90,7 @@ public class ControllerService extends Service implements glide.r_.a.f.f {
             } catch (IOException e) {
                 e.printStackTrace();
                 if (e instanceof SocketException) {
-                    glide.w_.a.m.a.c("服务端异常");
+                    f.w_.a.m.a.c("服务端异常");
                 }
             }
         }
@@ -169,8 +169,8 @@ public class ControllerService extends Service implements glide.r_.a.f.f {
                     if (ControllerService.this.f95f != null) {
                         ControllerService.this.f95f.l("2000");
                     }
-                    glide.w_.a.m.a.c("发送2000了");
-                    ControllerService.this.f95f = new glide.r_.a.m.f();
+                    f.w_.a.m.a.c("发送2000了");
+                    ControllerService.this.f95f = new f.r_.a.m.f();
                     ControllerService.this.f95f.n(ControllerService.this);
                     ControllerService.this.f95f.a(ControllerService.this.g, ControllerService.this.d);
                 }
@@ -200,13 +200,13 @@ public class ControllerService extends Service implements glide.r_.a.f.f {
 
         @Override // android.content.BroadcastReceiver
         public void onReceive(Context context, Intent intent) {
-            glide.w_.a.m.a.c("onReceive:" + intent.getAction());
+            f.w_.a.m.a.c("onReceive:" + intent.getAction());
             if (ControllerService.this.b == 1) {
                 return;
             }
             if (!"android.intent.action.SCREEN_ON".equals(intent.getAction()) && !"android.intent.action.USER_PRESENT".equals(intent.getAction())) {
                 if ("android.intent.action.SCREEN_OFF".equals(intent.getAction())) {
-                    glide.w_.a.m.a.c("休眠");
+                    f.w_.a.m.a.c("休眠");
                     if (ControllerService.this.i == null || ControllerService.this.c != 3) {
                         return;
                     }
@@ -216,9 +216,9 @@ public class ControllerService extends Service implements glide.r_.a.f.f {
                 }
                 return;
             }
-            glide.w_.a.m.a.c("唤醒");
+            f.w_.a.m.a.c("唤醒");
             if (ControllerService.this.i != null) {
-                glide.w_.a.m.a.c("连接状态 control.getConnectState()：" + ControllerService.this.i.l());
+                f.w_.a.m.a.c("连接状态 control.getConnectState()：" + ControllerService.this.i.l());
                 if (ControllerService.this.i.l() != 3) {
                     new Thread(new a()).start();
                 } else if (ControllerService.this.n) {
@@ -255,29 +255,29 @@ public class ControllerService extends Service implements glide.r_.a.f.f {
     }
 
     public void C(int i2) {
-        glide.w_.a.m.d.a(new d(i2));
+        f.w_.a.m.d.a(new d(i2));
     }
 
     public void D(String str) {
-        glide.w_.a.m.d.a(new e(str));
+        f.w_.a.m.d.a(new e(str));
     }
 
     public void E(int i2) {
-        glide.r_.a.m.e eVar = this.i;
+        f.r_.a.m.e eVar = this.i;
         if (eVar != null) {
             eVar.u("2" + i2, 0L);
         }
     }
 
     public void F(String str) {
-        glide.r_.a.m.e eVar = this.i;
+        f.r_.a.m.e eVar = this.i;
         if (eVar != null) {
             eVar.u(str, 0L);
         }
     }
 
     public void G(String str) {
-        glide.w_.a.m.d.a(new f(str));
+        f.w_.a.m.d.a(new f(str));
     }
 
     public void H(boolean z) {
@@ -299,10 +299,10 @@ public class ControllerService extends Service implements glide.r_.a.f.f {
         }
     }
 
-    @Override // glide.r_.a.f.f
+    @Override // f.r_.a.f.f
     public void a() {
-        glide.w_.a.m.a.c("服务端 断开连接");
-        glide.r_.a.m.f fVar = this.f95f;
+        f.w_.a.m.a.c("服务端 断开连接");
+        f.r_.a.m.f fVar = this.f95f;
         if (fVar == null || fVar.f() != 0) {
             return;
         }
@@ -312,39 +312,39 @@ public class ControllerService extends Service implements glide.r_.a.f.f {
         q.a.a.c.c().l(lVar);
     }
 
-    @Override // glide.r_.a.f.f
+    @Override // f.r_.a.f.f
     public void b() {
-        glide.w_.a.m.a.c("遥控端连接");
+        f.w_.a.m.a.c("遥控端连接");
         this.c = 3;
         l lVar = new l();
         lVar.b(3);
         q.a.a.c.c().l(lVar);
     }
 
-    @Override // glide.r_.a.f.f
+    @Override // f.r_.a.f.f
     public void c() {
-        glide.w_.a.m.a.c("服务端已经连接");
+        f.w_.a.m.a.c("服务端已经连接");
         this.c = 3;
         if (this.b == 1) {
-            D('a' + glide.w_.a.b.b.i() + "");
+            D('a' + f.w_.a.b.b.i() + "");
         }
         l lVar = new l();
         lVar.b(3);
         q.a.a.c.c().l(lVar);
     }
 
-    @Override // glide.r_.a.f.f
+    @Override // f.r_.a.f.f
     public void d() {
-        glide.w_.a.m.a.c("遥控端断开连接");
+        f.w_.a.m.a.c("遥控端断开连接");
         this.c = 0;
         l lVar = new l();
         lVar.b(0);
         q.a.a.c.c().l(lVar);
     }
 
-    @Override // glide.r_.a.f.f
+    @Override // f.r_.a.f.f
     public void e() {
-        glide.w_.a.m.a.c("遥控端重连");
+        f.w_.a.m.a.c("遥控端重连");
         this.c = 2;
         l lVar = new l();
         lVar.b(2);
@@ -354,14 +354,14 @@ public class ControllerService extends Service implements glide.r_.a.f.f {
     @Override // android.app.Service
     @Nullable
     public IBinder onBind(Intent intent) {
-        glide.w_.a.m.a.c("onBind");
+        f.w_.a.m.a.c("onBind");
         return this.j;
     }
 
     @Override // android.app.Service
     public void onCreate() {
         super.onCreate();
-        glide.w_.a.m.a.c("onCreate");
+        f.w_.a.m.a.c("onCreate");
         y();
         if (Build.VERSION.SDK_INT >= 26) {
             ((NotificationManager) getSystemService("notification")).createNotificationChannel(new NotificationChannel("channel_1", "ControllerService", 4));
@@ -384,8 +384,8 @@ public class ControllerService extends Service implements glide.r_.a.f.f {
     }
 
     public synchronized void s() {
-        glide.w_.a.m.a.c("disconnectTcp");
-        glide.r_.a.m.e eVar = this.i;
+        f.w_.a.m.a.c("disconnectTcp");
+        f.r_.a.m.e eVar = this.i;
         if (eVar != null) {
             eVar.w(false);
             this.i.k();
@@ -414,7 +414,7 @@ public class ControllerService extends Service implements glide.r_.a.f.f {
         }
     }
 
-    public glide.r_.a.m.e u() {
+    public f.r_.a.m.e u() {
         return this.i;
     }
 
@@ -441,7 +441,7 @@ public class ControllerService extends Service implements glide.r_.a.f.f {
         this.l = true;
         s();
         this.b = 2;
-        glide.r_.a.m.e eVar = new glide.r_.a.m.e(glide.w_.a.m.i.h("live_ip"));
+        f.r_.a.m.e eVar = new f.r_.a.m.e(f.w_.a.m.i.h("live_ip"));
         this.i = eVar;
         eVar.w(true);
         this.i.x(this);

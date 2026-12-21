@@ -36,9 +36,9 @@ import com.six.common.net.base.BaseObjectResponse;
 import com.six.common.net.base.BaseObserver;
 import com.six.common.pop.TipPop;
 import com.youth.banner.transformer.ZoomOutPageTransformer;
-import glide.r_.a.d.i0;
-import glide.r_.a.n.g.s;
-import glide.r_.a.p.a0;
+import f.r_.a.d.i0;
+import f.r_.a.n.g.s;
+import f.r_.a.p.a0;
 import java.io.File;
 import java.math.BigDecimal;
 import java.util.ArrayList;
@@ -100,7 +100,7 @@ public class MaterialThemeActivity extends MyActivity {
     public View viewProgress;
     public String w;
     public int y;
-    public glide.w_.a.g.c z;
+    public f.w_.a.g.c z;
     public int i = 2000;
     public Runnable j = new i();
     public MaterialHotListBean.HotListBean l = new MaterialHotListBean.HotListBean();
@@ -111,25 +111,25 @@ public class MaterialThemeActivity extends MyActivity {
     public final List<ThemeDetailsFragment> x = new ArrayList();
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class a implements glide.w_.a.i.b.a {
+    public class a implements f.w_.a.i.b.a {
         public a() {
         }
 
-        @Override // glide.w_.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void affirm() {
             MaterialThemeActivity.this.rlDownloadMaterial.performClick();
         }
 
-        @Override // glide.w_.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void cancel() {
             MaterialThemeActivity.this.y = 0;
             MaterialThemeActivity.this.viewProgress.getLayoutParams().width = 0;
             MaterialThemeActivity.this.viewProgress.requestLayout();
-            glide.w_.a.m.e.e(MaterialThemeActivity.this.m);
+            f.w_.a.m.e.e(MaterialThemeActivity.this.m);
             MaterialThemeActivity.this.R0();
             MaterialThemeActivity.this.viewProgress.setVisibility(8);
             MaterialThemeActivity.this.rlDownloadMaterial.setBackgroundResource(2131232576);
-            if (glide.w_.a.b.b.m()) {
+            if (f.w_.a.b.b.m()) {
                 return;
             }
             MaterialThemeActivity.this.ivIsNeedVip.setVisibility(0);
@@ -137,11 +137,11 @@ public class MaterialThemeActivity extends MyActivity {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class b extends glide.w_.a.g.e {
+    public class b extends f.w_.a.g.e {
         public b() {
         }
 
-        @Override // glide.w_.a.g.d
+        @Override // f.w_.a.g.d
         public void c() {
             MaterialThemeActivity.this.J0();
         }
@@ -157,12 +157,12 @@ public class MaterialThemeActivity extends MyActivity {
             MaterialThemeActivity.this.rlDownloadMaterial.getViewTreeObserver().removeOnGlobalLayoutListener(this);
             MaterialThemeActivity materialThemeActivity = MaterialThemeActivity.this;
             materialThemeActivity.u = materialThemeActivity.rlDownloadMaterial.getWidth();
-            glide.t_.a.f.b("viewProgressWidth:" + MaterialThemeActivity.this.u);
+            f.t_.a.f.b("viewProgressWidth:" + MaterialThemeActivity.this.u);
         }
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class d extends glide.w_.a.f.h_.l {
+    public class d extends f.w_.a.f.h_.l {
         public final /* synthetic */ String a;
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
@@ -187,36 +187,36 @@ public class MaterialThemeActivity extends MyActivity {
                 return;
             }
             materialThemeActivity.p = false;
-            glide.w_.a.m.a.c("onComplete:");
+            f.w_.a.m.a.c("onComplete:");
             MaterialThemeActivity.this.tvDownlaodInfo.setVisibility(8);
             MaterialThemeActivity.this.tvDownlaodTitle.setVisibility(0);
             MaterialThemeActivity.this.tvDownlaodTitle.setText("已下载，正在解压...");
             MaterialThemeActivity.this.viewProgress.setVisibility(8);
             MaterialThemeActivity.this.rlDownloadMaterial.setBackgroundResource(2131232576);
             MaterialThemeActivity.this.B0();
-            glide.w_.a.m.e.A(MaterialThemeActivity.this.m, MaterialThemeActivity.this.n);
+            f.w_.a.m.e.A(MaterialThemeActivity.this.m, MaterialThemeActivity.this.n);
             new Thread(new a()).start();
         }
 
         /* JADX WARN: Type inference failed for: r3v2, types: [android.content.Context, com.six.common.base.BaseActivity, com.luxin.yichuang.ui.act.MaterialThemeActivity] */
-        @Override // glide.w_.a.f.h_.l
+        @Override // f.w_.a.f.h_.l
         public void onError(Throwable th) {
             super.onError(th);
             if (MaterialThemeActivity.this.tvDownlaodTitle == null) {
                 return;
             }
-            glide.t_.a.f.b("onFail:" + th);
+            f.t_.a.f.b("onFail:" + th);
             var r3 = MaterialThemeActivity.this;
             r3.l();
             if (!a0.a(r3)) {
-                glide.w_.a.m.b.f("加载失败！请在网络通畅的情况下重试。");
+                f.w_.a.m.b.f("加载失败！请在网络通畅的情况下重试。");
             }
             MaterialThemeActivity.this.p = false;
             MaterialThemeActivity.this.tvDownlaodTitle.setText("继续下载高清场景组（" + MaterialThemeActivity.this.y + "%）");
         }
 
-        @Override // glide.w_.a.f.h_.l
-        public void onNext(glide.w_.a.f.h_.e eVar) {
+        @Override // f.w_.a.f.h_.l
+        public void onNext(f.w_.a.f.h_.e eVar) {
             super.onNext(eVar);
             if (MaterialThemeActivity.this.tvDownlaodTitle == null || eVar.c() <= 0) {
                 return;
@@ -248,7 +248,7 @@ public class MaterialThemeActivity extends MyActivity {
         @Override // java.util.TimerTask, java.lang.Runnable
         public void run() {
             int d = this.a.h().d();
-            glide.w_.a.m.a.b("aaae", "场景组解压中_进度：" + d);
+            f.w_.a.m.a.b("aaae", "场景组解压中_进度：" + d);
             MaterialThemeActivity.this.C("场景组解压中，当前进度：" + d + "%");
         }
     }
@@ -272,14 +272,14 @@ public class MaterialThemeActivity extends MyActivity {
                 MaterialThemeActivity.this.tvDownlaodTitle.setText("去直播间");
                 MaterialThemeActivity.this.tvUseFunc.setText("去拍视频");
             }
-            if (glide.w_.a.b.b.m()) {
-                glide.w_.a.b.b.C();
+            if (f.w_.a.b.b.m()) {
+                f.w_.a.b.b.C();
             }
             i0 i0Var = new i0();
             i0Var.j(1);
             q.a.a.c.c().l(i0Var);
-            if (glide.w_.a.b.c.i().h(LmZbActivity.class) != null) {
-                if (glide.r_.a.g.f.a) {
+            if (f.w_.a.b.c.i().h(LmZbActivity.class) != null) {
+                if (f.r_.a.g.f.a) {
                     MaterialThemeActivity.this.rlDownloadMaterial.setVisibility(8);
                 } else {
                     MaterialThemeActivity.this.tvUseFunc.setVisibility(8);
@@ -313,7 +313,7 @@ public class MaterialThemeActivity extends MyActivity {
 
         @Override // com.six.common.net.base.BaseObserver
         public void a(int i, String str) {
-            glide.w_.a.m.a.c(str);
+            f.w_.a.m.a.c(str);
         }
 
         @Override // com.six.common.net.base.BaseObserver
@@ -367,7 +367,7 @@ public class MaterialThemeActivity extends MyActivity {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class k implements glide.i_.a.a.a.g.d {
+    public class k implements f.i_.a.a.a.g.d {
         public k() {
         }
 
@@ -385,14 +385,14 @@ public class MaterialThemeActivity extends MyActivity {
 
         @Override // com.six.common.net.base.BaseObserver
         public void a(int i, String str) {
-            glide.w_.a.m.a.c("onError" + str);
+            f.w_.a.m.a.c("onError" + str);
         }
 
         /* JADX WARN: Type inference failed for: r0v0, types: [android.content.Context, com.six.common.base.BaseActivity, com.luxin.yichuang.ui.act.MaterialThemeActivity] */
         @Override // com.six.common.net.base.BaseObserver
         public void d(String str, BaseObjectResponse<LiveTaibenBean> baseObjectResponse) {
             if (baseObjectResponse.getData() == null) {
-                glide.w_.a.m.a.c("null");
+                f.w_.a.m.a.c("null");
                 return;
             }
             var r0 = MaterialThemeActivity.this;
@@ -408,26 +408,26 @@ public class MaterialThemeActivity extends MyActivity {
 
         @Override // com.six.common.net.base.BaseObserver
         public void e(String str) {
-            glide.w_.a.m.b.f("没有设置配套台词！");
+            f.w_.a.m.b.f("没有设置配套台词！");
         }
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class m extends glide.w_.a.g.e {
+    public class m extends f.w_.a.g.e {
         public final /* synthetic */ int a;
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-        public class a implements glide.r_.a.f.b {
+        public class a implements f.r_.a.f.b {
             public a() {
             }
 
-            @Override // glide.r_.a.f.b
+            @Override // f.r_.a.f.b
             public void a(boolean z) {
                 if (MaterialThemeActivity.this.k.getId() > 100000 && MaterialThemeActivity.this.k.getAuth() == 1) {
                     z = true;
                 }
-                if (!z && !glide.w_.a.b.b.o()) {
-                    glide.r_.a.g.e.m();
+                if (!z && !f.w_.a.b.b.o()) {
+                    f.r_.a.g.e.m();
                 } else {
                     m mVar = m.this;
                     MaterialThemeActivity.this.O0(mVar.a);
@@ -439,10 +439,10 @@ public class MaterialThemeActivity extends MyActivity {
             this.a = i;
         }
 
-        @Override // glide.w_.a.g.d
+        @Override // f.w_.a.g.d
         public void c() {
-            if (s.i().e() >= glide.w_.a.b.b.j) {
-                glide.r_.a.h.c.b(new a());
+            if (s.i().e() >= f.w_.a.b.b.j) {
+                f.r_.a.h.c.b(new a());
             } else {
                 MaterialThemeActivity.this.O0(this.a);
             }
@@ -477,7 +477,7 @@ public class MaterialThemeActivity extends MyActivity {
             MaterialThemeActivity.this.rlDownloadMaterial.getViewTreeObserver().removeOnGlobalLayoutListener(this);
             MaterialThemeActivity materialThemeActivity = MaterialThemeActivity.this;
             materialThemeActivity.u = materialThemeActivity.rlDownloadMaterial.getWidth();
-            glide.t_.a.f.b("viewProgressWidth:" + MaterialThemeActivity.this.u);
+            f.t_.a.f.b("viewProgressWidth:" + MaterialThemeActivity.this.u);
             if (MaterialThemeActivity.this.u == 0 || MaterialThemeActivity.this.y == 0) {
                 return;
             }
@@ -515,7 +515,7 @@ public class MaterialThemeActivity extends MyActivity {
             return;
         }
         Intent intent = new Intent(context, (Class<?>) MaterialThemeActivity.class);
-        glide.r_.a.g.c.a = glide.w_.a.m.f.a(liveThemeBean);
+        f.r_.a.g.c.a = f.w_.a.m.f.a(liveThemeBean);
         context.startActivity(intent);
     }
 
@@ -530,17 +530,17 @@ public class MaterialThemeActivity extends MyActivity {
         this.tvUseFunc.setVisibility(0);
         this.rlDownloadMaterial.getViewTreeObserver().addOnGlobalLayoutListener(new c());
         File file = new File(str);
-        glide.w_.a.m.c.e(str);
+        f.w_.a.m.c.e(str);
         String str3 = this.tvDownlaodTitle.getText().toString().split("（")[0];
-        glide.w_.a.f.h_.m.j().s(file);
-        glide.w_.a.f.h_.m.j().r(str2, new d(str3));
+        f.w_.a.f.h_.m.j().s(file);
+        f.w_.a.f.h_.m.j().r(str2, new d(str3));
     }
 
     public final void B0() {
         CommonRequest commonRequest = new CommonRequest();
         commonRequest.setId(this.k.getId());
         commonRequest.setType(0);
-        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).o0(commonRequest), new h(this));
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).o0(commonRequest), new h(this));
     }
 
     public String C0() {
@@ -548,14 +548,14 @@ public class MaterialThemeActivity extends MyActivity {
     }
 
     public void D0(int i2) {
-        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).Q0(i2), new l());
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).Q0(i2), new l());
     }
 
     @Override // com.six.common.base.BaseActivity
     public void E() {
         super.E();
-        glide.r_.a.g.f.a = false;
-        glide.w_.a.m.a.b("aaae", "场景组详情界面_顶部返回");
+        f.r_.a.g.f.a = false;
+        f.w_.a.m.a.b("aaae", "场景组详情界面_顶部返回");
     }
 
     public void E0() {
@@ -574,7 +574,7 @@ public class MaterialThemeActivity extends MyActivity {
             m().removeCallbacks(this.j);
             this.rlTop.setVisibility(0);
             this.llBottom.setVisibility(0);
-            if (glide.w_.a.m.e.q(this.o)) {
+            if (f.w_.a.m.e.q(this.o)) {
                 themeDetailsFragment.q().setLlBtnHideOrShow(0);
             }
             this.recyclerView.scrollToPosition(this.viewPager2.getCurrentItem());
@@ -603,18 +603,18 @@ public class MaterialThemeActivity extends MyActivity {
     }
 
     public final void I0() {
-        glide.w_.a.b.c.i().e(MaterialSearchActivity.class);
-        glide.w_.a.b.c.i().e(MyFragmentActivity.class);
+        f.w_.a.b.c.i().e(MaterialSearchActivity.class);
+        f.w_.a.b.c.i().e(MyFragmentActivity.class);
     }
 
     public final void J0() {
         if (this.k == null) {
-            glide.w_.a.m.b.f("数据错误！");
+            f.w_.a.m.b.f("数据错误！");
             return;
         }
         if (this.p) {
             this.tvDownlaodTitle.setText("继续下载高清场景组（" + this.y + "%）");
-            glide.w_.a.f.h_.m.j().f();
+            f.w_.a.f.h_.m.j().f();
             return;
         }
         this.tvDownlaodTitle.setText("正在下载高清场景组（" + this.y + "%）");
@@ -623,15 +623,15 @@ public class MaterialThemeActivity extends MyActivity {
 
     public final void K0() {
         l();
-        new glide.w_.a.g.c(this).b(new b(), "android.permission.WRITE_EXTERNAL_STORAGE", "android.permission.READ_EXTERNAL_STORAGE");
+        new f.w_.a.g.c(this).b(new b(), "android.permission.WRITE_EXTERNAL_STORAGE", "android.permission.READ_EXTERNAL_STORAGE");
     }
 
     public final void L0() {
         i0 i0Var = new i0();
         i0Var.h(this.A);
         q.a.a.c.c().l(i0Var);
-        glide.w_.a.b.c.i().e(MaterialSearchActivity.class);
-        glide.w_.a.b.c.i().e(MyFragmentActivity.class);
+        f.w_.a.b.c.i().e(MaterialSearchActivity.class);
+        f.w_.a.b.c.i().e(MyFragmentActivity.class);
     }
 
     public final void M0() {
@@ -652,13 +652,13 @@ public class MaterialThemeActivity extends MyActivity {
 
     /* JADX WARN: Multi-variable type inference failed */
     public final void O0(int i2) {
-        if (glide.w_.a.b.c.i().h(LmZbActivity.class) != null) {
+        if (f.w_.a.b.c.i().h(LmZbActivity.class) != null) {
             x0(i2);
             I0();
             i0 i0Var = new i0();
             i0Var.h(this.A);
             q.a.a.c.c().l(i0Var);
-            glide.w_.a.b.c.i().e(ScDetailsActivity.class);
+            f.w_.a.b.c.i().e(ScDetailsActivity.class);
             finish();
             return;
         }
@@ -666,7 +666,7 @@ public class MaterialThemeActivity extends MyActivity {
         if (i2 != 2131363861) {
             if (i2 == 2131365575) {
                 L0();
-                if (!glide.w_.a.b.b.n()) {
+                if (!f.w_.a.b.b.n()) {
                     l();
                     LoginActivity.i0(this, 3);
                     return;
@@ -680,13 +680,13 @@ public class MaterialThemeActivity extends MyActivity {
             return;
         }
         I0();
-        if (!glide.w_.a.b.b.n()) {
+        if (!f.w_.a.b.b.n()) {
             l();
             LoginActivity.i0(this, 3);
             return;
         }
         List<TemplateEntity> m2 = s.i().m();
-        glide.t_.a.f.f("testccc").d("场景组数据库:" + glide.w_.a.m.f.a(m2), new Object[0]);
+        f.t_.a.f.f("testccc").d("场景组数据库:" + f.w_.a.m.f.a(m2), new Object[0]);
         l();
         LmZbActivity.m6(this);
         finish();
@@ -714,18 +714,18 @@ public class MaterialThemeActivity extends MyActivity {
         MaterialHotListBean.HotListBean hotListBean = liveThemeBean.getList().get(0);
         this.l = hotListBean;
         this.w = hotListBean.getForePic();
-        glide.w_.a.m.a.c("forePic:" + this.w);
+        f.w_.a.m.a.c("forePic:" + this.w);
         H0();
-        this.q = "(高清场景组大小：" + this.k.getFileSize() + "，下载大概需要" + glide.w_.a.m.j.l(((int) Math.ceil(((double) ((float) (((double) Float.parseFloat(this.k.getFileSize().substring(0, this.k.getFileSize().length() - 2))) + 0.3d))) / 1.0d)) * 300) + ")";
+        this.q = "(高清场景组大小：" + this.k.getFileSize() + "，下载大概需要" + f.w_.a.m.j.l(((int) Math.ceil(((double) ((float) (((double) Float.parseFloat(this.k.getFileSize().substring(0, this.k.getFileSize().length() - 2))) + 0.3d))) / 1.0d)) * 300) + ")";
         StringBuilder sb = new StringBuilder();
         sb.append("高清场景组大小：");
         sb.append(this.k.getFileSize());
         this.r = sb.toString();
-        if (!glide.w_.a.m.e.q(this.m) && !glide.w_.a.m.e.q(this.n) && !glide.w_.a.m.e.q(this.o)) {
+        if (!f.w_.a.m.e.q(this.m) && !f.w_.a.m.e.q(this.n) && !f.w_.a.m.e.q(this.o)) {
             T0();
             return;
         }
-        if (glide.w_.a.m.e.q(this.m)) {
+        if (f.w_.a.m.e.q(this.m)) {
             this.y = (int) (new BigDecimal(new File(this.m).length()).divide(new BigDecimal(r0 * 1024.0f * 1024.0f), 2, 4).doubleValue() * 100.0d);
             this.tvDownlaodTitle.setText("继续下载高清场景组（" + this.y + "%）");
             this.tvUseFunc.setText("取消下载");
@@ -735,8 +735,8 @@ public class MaterialThemeActivity extends MyActivity {
             this.tvDownlaodInfo.setText(this.r);
             return;
         }
-        if (!glide.r_.a.n.c.t(this.k)) {
-            glide.w_.a.m.e.e(this.o);
+        if (!f.r_.a.n.c.t(this.k)) {
+            f.w_.a.m.e.e(this.o);
             T0();
             return;
         }
@@ -752,11 +752,11 @@ public class MaterialThemeActivity extends MyActivity {
             this.tvDownlaodTitle.setText("去直播间");
             this.tvUseFunc.setText("去拍视频");
         }
-        if (glide.w_.a.b.b.m()) {
-            glide.w_.a.b.b.C();
+        if (f.w_.a.b.b.m()) {
+            f.w_.a.b.b.C();
         }
-        if (glide.w_.a.b.c.i().h(LmZbActivity.class) != null) {
-            if (glide.r_.a.g.f.a) {
+        if (f.w_.a.b.c.i().h(LmZbActivity.class) != null) {
+            if (f.r_.a.g.f.a) {
                 this.rlDownloadMaterial.setVisibility(8);
             } else {
                 this.tvUseFunc.setVisibility(8);
@@ -785,11 +785,11 @@ public class MaterialThemeActivity extends MyActivity {
         this.tvDownlaodInfo.setText(this.q);
         this.tvDownlaodInfo.setVisibility(0);
         this.tvDownlaodTitle.setText("下载此高清直播场景组");
-        if (glide.w_.a.b.b.m()) {
-            glide.w_.a.b.b.C();
+        if (f.w_.a.b.b.m()) {
+            f.w_.a.b.b.C();
         }
         this.tvUseFunc.setVisibility(8);
-        if (glide.w_.a.b.b.m()) {
+        if (f.w_.a.b.b.m()) {
             return;
         }
         this.ivIsNeedVip.setVisibility(0);
@@ -798,7 +798,7 @@ public class MaterialThemeActivity extends MyActivity {
     public final void V0() {
         n.a.a.a.c cVar;
         Timer timer;
-        if (glide.w_.a.m.e.q(this.n)) {
+        if (f.w_.a.m.e.q(this.n)) {
             y(200);
             C("场景组解压中，当前进度：0%");
             Timer timer2 = null;
@@ -817,9 +817,9 @@ public class MaterialThemeActivity extends MyActivity {
                     return;
                 }
                 this.s = false;
-                glide.w_.a.m.b.f("场景组解压完成");
+                f.w_.a.m.b.f("场景组解压完成");
                 o();
-                glide.w_.a.m.e.e(this.n);
+                f.w_.a.m.e.e(this.n);
                 m().post(new f());
             } catch (Exception e3) {
                 e = e3;
@@ -831,10 +831,10 @@ public class MaterialThemeActivity extends MyActivity {
                 if (timer2 != null) {
                     timer2.cancel();
                 }
-                glide.w_.a.m.b.f("场景组解压失败！");
+                f.w_.a.m.b.f("场景组解压失败！");
                 m().post(new g());
                 o();
-                glide.w_.a.m.e.e(this.o);
+                f.w_.a.m.e.e(this.o);
             }
         }
     }
@@ -846,8 +846,8 @@ public class MaterialThemeActivity extends MyActivity {
 
     public void onBackPressed() {
         super/*androidx.activity.ComponentActivity*/.onBackPressed();
-        glide.r_.a.g.f.a = false;
-        glide.w_.a.m.a.b("aaae", "场景组详情界面_手势返回");
+        f.r_.a.g.f.a = false;
+        f.w_.a.m.a.b("aaae", "场景组详情界面_手势返回");
     }
 
     /* JADX WARN: Multi-variable type inference failed */
@@ -855,14 +855,14 @@ public class MaterialThemeActivity extends MyActivity {
     public void onClick(View view) {
         switch (view.getId()) {
             case R.id.rl_download_material /* 2131363861 */:
-                if (!glide.w_.a.b.b.n()) {
+                if (!f.w_.a.b.b.n()) {
                     l();
                     LoginActivity.i0(this, 3);
                     return;
                 } else if (this.k == null) {
-                    glide.w_.a.m.b.f("获取资源失败~");
+                    f.w_.a.m.b.f("获取资源失败~");
                     return;
-                } else if (glide.w_.a.m.e.q(this.o)) {
+                } else if (f.w_.a.m.e.q(this.o)) {
                     P0(R.id.rl_download_material);
                     return;
                 } else {
@@ -883,19 +883,19 @@ public class MaterialThemeActivity extends MyActivity {
                 D0(this.k.getScriptId());
                 return;
             case R.id.tv_theme_help /* 2131365500 */:
-                if (glide.w_.a.m.e.q(this.o)) {
+                if (f.w_.a.m.e.q(this.o)) {
                     l();
                     UseTipsActivity.F(this);
                     return;
                 }
                 return;
             case R.id.tv_use_func /* 2131365575 */:
-                if (glide.w_.a.m.e.q(this.m)) {
-                    glide.w_.a.f.h_.m.j().f();
+                if (f.w_.a.m.e.q(this.m)) {
+                    f.w_.a.f.h_.m.j().f();
                     y0();
                     return;
                 } else {
-                    if (glide.w_.a.m.e.q(this.o)) {
+                    if (f.w_.a.m.e.q(this.o)) {
                         P0(R.id.tv_use_func);
                         return;
                     }
@@ -910,7 +910,7 @@ public class MaterialThemeActivity extends MyActivity {
     public void onDestroy() {
         m().removeCallbacks(this.j);
         if (this.p) {
-            glide.w_.a.f.h_.m.j().f();
+            f.w_.a.f.h_.m.j().f();
         }
         super.onDestroy();
     }
@@ -923,15 +923,15 @@ public class MaterialThemeActivity extends MyActivity {
     @Override // com.luxin.yichuang.app.MyActivity, com.six.common.base.BaseActivity
     public void p() {
         l();
-        this.z = new glide.w_.a.g.c(this);
-        glide.w_.a.m.a.c("" + this.k.toString());
+        this.z = new f.w_.a.g.c(this);
+        f.w_.a.m.a.c("" + this.k.toString());
         if (this.k.getList().size() > 0 && this.k.getList().get(0).getPendantList() != null) {
-            glide.w_.a.m.a.c("ddd" + this.k.getList().get(0).getPendantList().size());
+            f.w_.a.m.a.c("ddd" + this.k.getList().get(0).getPendantList().size());
         }
         String substring = this.k.getZipUrl().substring(this.k.getZipUrl().lastIndexOf("."), this.k.getZipUrl().length());
-        this.m = glide.r_.a.n.c.l(this.k) + ".temp";
-        this.n = glide.r_.a.n.c.l(this.k) + substring;
-        this.o = glide.r_.a.n.c.l(this.k);
+        this.m = f.r_.a.n.c.l(this.k) + ".temp";
+        this.n = f.r_.a.n.c.l(this.k) + substring;
+        this.o = f.r_.a.n.c.l(this.k);
         S0();
         M0();
         R0();
@@ -953,24 +953,24 @@ public class MaterialThemeActivity extends MyActivity {
     @Override // com.six.common.base.BaseActivity
     public void v(Intent intent) {
         super.v(intent);
-        this.k = (LiveThemeBean) glide.w_.a.m.f.c().fromJson(glide.r_.a.g.c.a, LiveThemeBean.class);
-        glide.r_.a.g.c.a = "";
+        this.k = (LiveThemeBean) f.w_.a.m.f.c().fromJson(f.r_.a.g.c.a, LiveThemeBean.class);
+        f.r_.a.g.c.a = "";
     }
 
     public final void x0(int i2) {
-        glide.r_.a.g.f.a = false;
+        f.r_.a.g.f.a = false;
         if (i2 == 2131365575) {
-            glide.r_.a.g.f.a = true;
-            glide.r_.a.g.f.d = this.t.b();
+            f.r_.a.g.f.a = true;
+            f.r_.a.g.f.d = this.t.b();
             this.l.getName();
         }
-        if (glide.r_.a.g.f.a) {
-            glide.r_.a.n.a aVar = new glide.r_.a.n.a();
+        if (f.r_.a.g.f.a) {
+            f.r_.a.n.a aVar = new f.r_.a.n.a();
             aVar.o(this.k.getUserName());
             TemplateEntity f2 = aVar.f(this.k, true);
             this.A = f2;
             f2.setRecentlyUsedTime(System.currentTimeMillis());
-            List list = (List) glide.w_.a.m.f.c().fromJson(this.A.getBgBeanJson(), new p(this).getType());
+            List list = (List) f.w_.a.m.f.c().fromJson(this.A.getBgBeanJson(), new p(this).getType());
             ((BgBean) list.get(0)).setRecentlyUsedTime(System.currentTimeMillis());
             for (int i3 = 0; i3 < list.size(); i3++) {
                 List<BgBean.ProductBean> productBeanList = ((BgBean) list.get(i3)).getProductBeanList();
@@ -978,8 +978,8 @@ public class MaterialThemeActivity extends MyActivity {
                     productBeanList.get(0).setRecentlyUsedTime(System.currentTimeMillis());
                 }
             }
-            String a2 = glide.w_.a.m.f.a(list);
-            glide.t_.a.f.f("testccc").d("matertheme的:" + a2, new Object[0]);
+            String a2 = f.w_.a.m.f.a(list);
+            f.t_.a.f.f("testccc").d("matertheme的:" + a2, new Object[0]);
             this.A.setBgBeanJson(a2);
             s.i().H(this.A);
             return;
@@ -996,7 +996,7 @@ public class MaterialThemeActivity extends MyActivity {
             }
             this.A.setTemplateIsSel(true);
             this.A.setRecentlyUsedTime(System.currentTimeMillis());
-            List list2 = (List) glide.w_.a.m.f.c().fromJson(this.A.getBgBeanJson(), new n(this).getType());
+            List list2 = (List) f.w_.a.m.f.c().fromJson(this.A.getBgBeanJson(), new n(this).getType());
             ((BgBean) list2.get(0)).setRecentlyUsedTime(System.currentTimeMillis());
             for (int i4 = 0; i4 < list2.size(); i4++) {
                 List<BgBean.ProductBean> productBeanList2 = ((BgBean) list2.get(i4)).getProductBeanList();
@@ -1004,18 +1004,18 @@ public class MaterialThemeActivity extends MyActivity {
                     productBeanList2.get(0).setRecentlyUsedTime(System.currentTimeMillis());
                 }
             }
-            this.A.setBgBeanJson(glide.w_.a.m.f.a(list2));
+            this.A.setBgBeanJson(f.w_.a.m.f.a(list2));
             s.i().H(this.A);
-            glide.w_.a.m.i.k("template_quit_sel_bg_index", this.t.b());
-            glide.w_.a.m.i.l("template_quit_sel_id", this.A.getId().longValue());
+            f.w_.a.m.i.k("template_quit_sel_bg_index", this.t.b());
+            f.w_.a.m.i.l("template_quit_sel_id", this.A.getId().longValue());
             return;
         }
-        glide.r_.a.n.a aVar2 = new glide.r_.a.n.a();
+        f.r_.a.n.a aVar2 = new f.r_.a.n.a();
         aVar2.o(this.k.getUserName());
         TemplateEntity f3 = aVar2.f(this.k, true);
         this.A = f3;
         f3.setRecentlyUsedTime(System.currentTimeMillis());
-        List list3 = (List) glide.w_.a.m.f.c().fromJson(this.A.getBgBeanJson(), new o(this).getType());
+        List list3 = (List) f.w_.a.m.f.c().fromJson(this.A.getBgBeanJson(), new o(this).getType());
         ((BgBean) list3.get(0)).setRecentlyUsedTime(System.currentTimeMillis());
         for (int i5 = 0; i5 < list3.size(); i5++) {
             List<BgBean.ProductBean> productBeanList3 = ((BgBean) list3.get(i5)).getProductBeanList();
@@ -1023,13 +1023,13 @@ public class MaterialThemeActivity extends MyActivity {
                 productBeanList3.get(0).setRecentlyUsedTime(System.currentTimeMillis());
             }
         }
-        String a3 = glide.w_.a.m.f.a(list3);
-        glide.t_.a.f.f("testccc").d("matertheme的:" + a3, new Object[0]);
+        String a3 = f.w_.a.m.f.a(list3);
+        f.t_.a.f.f("testccc").d("matertheme的:" + a3, new Object[0]);
         this.A.setBgBeanJson(a3);
         s.i().H(this.A);
-        glide.w_.a.m.i.k("template_quit_sel_bg_index", this.t.b());
-        glide.w_.a.m.i.l("template_quit_sel_id", this.A.getId().longValue());
-        if (glide.w_.a.b.c.i().h(LmZbActivity.class) == null) {
+        f.w_.a.m.i.k("template_quit_sel_bg_index", this.t.b());
+        f.w_.a.m.i.l("template_quit_sel_id", this.A.getId().longValue());
+        if (f.w_.a.b.c.i().h(LmZbActivity.class) == null) {
             i0 i0Var = new i0();
             i0Var.j(1);
             q.a.a.c.c().l(i0Var);

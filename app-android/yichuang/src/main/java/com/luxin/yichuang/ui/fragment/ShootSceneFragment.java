@@ -56,7 +56,7 @@ public class ShootSceneFragment extends BaseFragment {
     public List<PtkListBean> k = new ArrayList();
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class a implements glide.i_.a.a.a.g.d {
+    public class a implements f.i_.a.a.a.g.d {
         public a() {
         }
 
@@ -123,7 +123,7 @@ public class ShootSceneFragment extends BaseFragment {
         @Override // com.six.common.net.base.BaseObserver
         public void d(String str, BaseObjectResponse<List<SceneShootTypeBean>> baseObjectResponse) {
             if (baseObjectResponse.getData() == null) {
-                glide.w_.a.m.b.f("数据获取失败！");
+                f.w_.a.m.b.f("数据获取失败！");
                 return;
             }
             ShootSceneFragment shootSceneFragment = ShootSceneFragment.this;
@@ -132,7 +132,7 @@ public class ShootSceneFragment extends BaseFragment {
             }
             shootSceneFragment.h = true;
             ShootSceneFragment.this.g.clear();
-            if (glide.w_.a.b.c.i().h(ShootSelSceneActivity.class) != null) {
+            if (f.w_.a.b.c.i().h(ShootSelSceneActivity.class) != null) {
                 SceneShootTypeBean sceneShootTypeBean = new SceneShootTypeBean();
                 sceneShootTypeBean.setName("最近使用");
                 sceneShootTypeBean.setId(-1);
@@ -194,7 +194,7 @@ public class ShootSceneFragment extends BaseFragment {
         String obj = this.editSearch.getText().toString();
         MaterialListRequest materialListRequest = new MaterialListRequest();
         materialListRequest.setName(obj);
-        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).p(materialListRequest).f(b()), new c());
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).p(materialListRequest).f(b()), new c());
     }
 
     public final void B() {
@@ -262,7 +262,7 @@ public class ShootSceneFragment extends BaseFragment {
     }
 
     public final void x() {
-        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).a1().f(b()), new d());
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).a1().f(b()), new d());
     }
 
     public final void y() {

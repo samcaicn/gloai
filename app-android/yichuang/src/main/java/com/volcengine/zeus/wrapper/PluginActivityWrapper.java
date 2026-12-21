@@ -7,8 +7,8 @@ import androidx.annotation.Keep;
 import com.volcengine.zeus.PluginContext;
 import com.volcengine.zeus.Zeus;
 import com.volcengine.zeus.util.FieldUtils;
-import glide.a0.a.b;
-import glide.a0.a.z.l;
+import f.a0.a.b;
+import f.a0.a.z.l;
 
 @Keep
 @SuppressLint({"NewApi"})
@@ -20,7 +20,7 @@ public class PluginActivityWrapper extends GenerateActivityWrapper {
         public a() {
         }
 
-        @Override // glide.a0.a.b, android.app.Application.ActivityLifecycleCallbacks
+        @Override // f.a0.a.b, android.app.Application.ActivityLifecycleCallbacks
         public final void onActivityDestroyed(Activity activity) {
             super.onActivityDestroyed(activity);
             if (activity == PluginActivityWrapper.this.mOriginActivity) {
@@ -48,6 +48,6 @@ public class PluginActivityWrapper extends GenerateActivityWrapper {
         } catch (IllegalAccessException e2) {
             e2.printStackTrace();
         }
-        glide.a0.a.z.b.b(this, activity);
+        f.a0.a.z.b.b(this, activity);
     }
 }

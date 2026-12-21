@@ -330,7 +330,7 @@ public final class AnnieCard extends HybridCard {
         }
         IHybridComponent mCurrentHybridComponent = getF951a();
         if (mCurrentHybridComponent != null) {
-            mCurrentHybridComponent.a("lynxReleaseSendLog", (f) ZeusTransformUtils.preCheckCast(new c(), glide.class, "com.byted.broadcast.lite"));
+            mCurrentHybridComponent.a("lynxReleaseSendLog", (f) ZeusTransformUtils.preCheckCast(new c(), f.class, "com.byted.broadcast.lite"));
         }
         IHybridComponent mCurrentHybridComponent2 = getF951a();
         if (mCurrentHybridComponent2 != null && (hybridView = mCurrentHybridComponent2.getHybridView()) != null) {

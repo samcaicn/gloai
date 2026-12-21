@@ -127,7 +127,7 @@ public final class InteractAudienceGuestInviteDialog extends com.bytedance.andro
                 }
                 com.bytedance.android.live.liveinteract.plantform.a.e a2 = com.bytedance.android.live.liveinteract.plantform.a.e.b.a();
                 if (a2 != null) {
-                    long id = glide.getId();
+                    long id = f.getId();
                     String str = g.d;
                     l.b(str, "msg.openId");
                     a2.a(id, str, dq.c.ordinal(), 2);
@@ -288,7 +288,7 @@ public final class InteractAudienceGuestInviteDialog extends com.bytedance.andro
             }
             Room f = InteractAudienceGuestInviteDialog.this.getF();
             if (f != null && (g = InteractAudienceGuestInviteDialog.this.getG()) != null && (a2 = com.bytedance.android.live.liveinteract.plantform.a.e.b.a()) != null) {
-                long id = glide.getId();
+                long id = f.getId();
                 String str = g.d;
                 l.b(str, "msg.openId");
                 a2.a(id, str, dq.c.ordinal(), 2);
@@ -317,7 +317,7 @@ public final class InteractAudienceGuestInviteDialog extends com.bytedance.andro
             }
             Room f = InteractAudienceGuestInviteDialog.this.getF();
             if (f != null && (g = InteractAudienceGuestInviteDialog.this.getG()) != null && (a2 = com.bytedance.android.live.liveinteract.plantform.a.e.b.a()) != null) {
-                long id = glide.getId();
+                long id = f.getId();
                 String str = g.d;
                 l.b(str, "msg.openId");
                 a2.a(id, str, dq.b.ordinal(), 2);

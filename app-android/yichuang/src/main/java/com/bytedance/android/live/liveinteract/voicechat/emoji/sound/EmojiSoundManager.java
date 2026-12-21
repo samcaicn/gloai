@@ -232,7 +232,7 @@ public final class EmojiSoundManager {
         }
         if (z && this.c == null && (bVar = this.i) != null) {
             com.ss.avframework.livestreamv2.c_.j f = bVar.getF();
-            com.ss.avframework.player.a v = f != null ? glide.v() : null;
+            com.ss.avframework.player.a v = f != null ? f.v() : null;
             this.c = v;
             if (v != null) {
                 v.a((a.b) ZeusTransformUtils.preCheckCast(new c(), a.b.class, "com.byted.broadcast.lite"));

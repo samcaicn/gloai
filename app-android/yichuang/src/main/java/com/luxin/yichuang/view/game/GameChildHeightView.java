@@ -15,7 +15,7 @@ import butterknife.ButterKnife;
 import com.luxin.yichuang.R;
 import com.luxin.yichuang.bean.GameInfoBean;
 import com.luxin.yichuang.template.db.entity.GameEntity;
-import glide.r_.a.n.g.i;
+import f.r_.a.n.g.i;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -81,8 +81,8 @@ public class GameChildHeightView extends LinearLayout {
 
         @Override // java.lang.Runnable
         public void run() {
-            GameChildHeightView.this.c = glide.r_.a.g.b.d;
-            GameChildHeightView.this.d = glide.r_.a.g.b.e;
+            GameChildHeightView.this.c = f.r_.a.g.b.d;
+            GameChildHeightView.this.d = f.r_.a.g.b.e;
             GameChildHeightView gameChildHeightView = GameChildHeightView.this;
             gameChildHeightView.setTranslationX(gameChildHeightView.c);
             GameChildHeightView gameChildHeightView2 = GameChildHeightView.this;
@@ -102,8 +102,8 @@ public class GameChildHeightView extends LinearLayout {
         super(context, attributeSet, i);
         ButterKnife.bind(this, LayoutInflater.from(context).inflate(R.layout.view_game_child_height, (ViewGroup) this, true));
         new a(this, getContext());
-        if (glide.r_.a.g.b.b.size() > 0) {
-            for (GameInfoBean gameInfoBean : glide.r_.a.g.b.b) {
+        if (f.r_.a.g.b.b.size() > 0) {
+            for (GameInfoBean gameInfoBean : f.r_.a.g.b.b) {
                 if (TextUtils.equals("ceshihaizishengao", gameInfoBean.getName())) {
                     this.tv_game_child_height_title.setText(gameInfoBean.getTitle());
                     this.tv_bottom_tip.setText(gameInfoBean.getDesction());
@@ -131,10 +131,10 @@ public class GameChildHeightView extends LinearLayout {
             StringBuilder sb = new StringBuilder();
             sb.append("name:");
             sb.append("张三");
-            glide.w_.a.m.a.b("aaat", sb.toString());
-            glide.w_.a.m.a.b("aaat", "sex:男");
-            glide.w_.a.m.a.b("aaat", "bbHeight:" + parseInt);
-            glide.w_.a.m.a.b("aaat", "mmHeight:" + parseInt2);
+            f.w_.a.m.a.b("aaat", sb.toString());
+            f.w_.a.m.a.b("aaat", "sex:男");
+            f.w_.a.m.a.b("aaat", "bbHeight:" + parseInt);
+            f.w_.a.m.a.b("aaat", "mmHeight:" + parseInt2);
             if (!TextUtils.equals("男", "男") && !TextUtils.equals("女", "男")) {
                 return "格式输入有误";
             }
@@ -254,8 +254,8 @@ public class GameChildHeightView extends LinearLayout {
             float r5 = r4.getTranslationY()
             r4.d = r5
             float r0 = r4.c
-            glide.r_.a.g.b.d = r0
-            glide.r_.a.g.b.e = r5
+            f.r_.a.g.b.d = r0
+            f.r_.a.g.b.e = r5
             java.lang.StringBuilder r5 = new java.lang.StringBuilder
             r5.<init>()
             float r0 = r4.c
@@ -266,7 +266,7 @@ public class GameChildHeightView extends LinearLayout {
             r5.append(r0)
             java.lang.String r5 = r5.toString()
             java.lang.String r0 = "game_wz"
-            glide.w_.a.m.i.m(r0, r5)
+            f.w_.a.m.i.m(r0, r5)
             goto L70
         L64:
             float r0 = r5.getRawX()
@@ -295,20 +295,20 @@ public class GameChildHeightView extends LinearLayout {
     @Override // android.view.View
     public void setVisibility(int i) {
         try {
-            String h = glide.w_.a.m.i.h("game_wz");
+            String h = f.w_.a.m.i.h("game_wz");
             if (!TextUtils.isEmpty(h)) {
                 String[] split = h.split("_");
                 if (split.length == 2) {
                     float parseFloat = Float.parseFloat(split[0]);
                     float parseFloat2 = Float.parseFloat(split[1]);
-                    glide.r_.a.g.b.d = parseFloat;
-                    glide.r_.a.g.b.e = parseFloat2;
+                    f.r_.a.g.b.d = parseFloat;
+                    f.r_.a.g.b.e = parseFloat2;
                 }
             }
         } catch (Exception e) {
             e.printStackTrace();
         }
-        if (glide.r_.a.g.b.d != 0.0f || glide.r_.a.g.b.e != 0.0f) {
+        if (f.r_.a.g.b.d != 0.0f || f.r_.a.g.b.e != 0.0f) {
             post(new c());
         }
         super.setVisibility(i);

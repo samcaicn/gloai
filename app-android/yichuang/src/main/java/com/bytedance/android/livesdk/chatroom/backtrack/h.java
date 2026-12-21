@@ -216,7 +216,7 @@ public class h extends com.bytedance.android.livesdk.widget.CommonBottomDialog i
             return;
         }
         if ("data_backtrack_state_changed".equals(dVar.a())) {
-            f fVar = (f) ZeusTransformUtils.preCheckCast(dVar.b(), glide.class, "com.byted.broadcast.lite");
+            f fVar = (f) ZeusTransformUtils.preCheckCast(dVar.b(), f.class, "com.byted.broadcast.lite");
             if (fVar == null) {
                 return;
             }

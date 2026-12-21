@@ -1099,7 +1099,7 @@ public final class ToolbarMiniAppBehavior implements Observer<com.bytedance.ies.
         if (kotlin.jvm.internal.l.a(aVar != null ? (Boolean) ZeusTransformUtils.preCheckCast(aVar.b("cmd_commerce_ad_show", false), Boolean.class, "com.byted.broadcast.lite") : null, true) || (room = this.b) == null || (stampInfo = ((ILiveMiniAppApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(ILiveMiniAppApi.class), ILiveMiniAppApi.class, "com.byted.broadcast.lite")).getStampInfo(String.valueOf(room.getId()))) == null || (filter = stampInfo.filter((Predicate) ZeusTransformUtils.preCheckCast(e.a, Predicate.class, "com.byted.broadcast.lite"))) == null || (compose = filter.compose((ObservableTransformer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.core.rxutils.j.a(), ObservableTransformer.class, "com.byted.broadcast.lite"))) == null) {
             return;
         }
-        compose.subscribe((Consumer) ZeusTransformUtils.preCheckCast(new d(), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(glide.a, Consumer.class, "com.byted.broadcast.lite"));
+        compose.subscribe((Consumer) ZeusTransformUtils.preCheckCast(new d(), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(f.a, Consumer.class, "com.byted.broadcast.lite"));
     }
 
     private final boolean a(com.bytedance.ies.sdk.widgets.a aVar) {

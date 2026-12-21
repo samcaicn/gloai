@@ -8,7 +8,7 @@ import butterknife.BindView;
 import butterknife.OnClick;
 import com.luxin.yichuang.R;
 import com.six.common.base.BaseActivity;
-import glide.w_.a.m.c;
+import f.w_.a.m.c;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
 public class TsActivity extends BaseActivity {

@@ -114,7 +114,7 @@ public final class HiboardWidget extends LiveRecyclableWidget implements IMessag
         }
         MessageFilterViewModel messageFilterViewModel3 = this.d;
         if (messageFilterViewModel3 != null && (f = messageFilterViewModel3.f()) != null) {
-            glide.observe((LifecycleOwner) ZeusTransformUtils.preCheckCast(this, LifecycleOwner.class, "com.byted.broadcast.lite"), (Observer) ZeusTransformUtils.preCheckCast(new c(), Observer.class, "com.byted.broadcast.lite"));
+            f.observe((LifecycleOwner) ZeusTransformUtils.preCheckCast(this, LifecycleOwner.class, "com.byted.broadcast.lite"), (Observer) ZeusTransformUtils.preCheckCast(new c(), Observer.class, "com.byted.broadcast.lite"));
         }
         enableSubWidgetManager();
         h hVar = this.subWidgetManager;

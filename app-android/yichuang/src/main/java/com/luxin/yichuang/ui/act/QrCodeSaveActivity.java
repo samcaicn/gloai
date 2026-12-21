@@ -18,8 +18,8 @@ import com.six.common.base.BaseActivity;
 import com.six.common.bean.ShareInfoBean;
 import com.six.common.bean.UserBean;
 import com.six.common.pop.TipPop;
-import glide.r_.a.p.c0;
-import glide.w_.a.g.e;
+import f.r_.a.p.c0;
+import f.w_.a.g.e;
 import java.io.File;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
@@ -29,7 +29,7 @@ public class QrCodeSaveActivity extends BaseActivity {
     public FrameLayout flTitle;
     public String g;
     public String h;
-    public glide.w_.a.g.c i;
+    public f.w_.a.g.c i;
 
     @BindView(R.id.iv_qr_code)
     public ImageView ivQrCode;
@@ -59,19 +59,19 @@ public class QrCodeSaveActivity extends BaseActivity {
     public TextView tvYqm;
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public static class a implements glide.w_.a.i.b.a {
+    public static class a implements f.w_.a.i.b.a {
         public final /* synthetic */ Context a;
 
         public a(Context context) {
             this.a = context;
         }
 
-        @Override // glide.w_.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void affirm() {
             BindWxValidateActivity.b0(this.a);
         }
 
-        @Override // glide.w_.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void cancel() {
         }
     }
@@ -83,7 +83,7 @@ public class QrCodeSaveActivity extends BaseActivity {
 
         @Override // java.lang.Runnable
         public void run() {
-            QrCodeSaveActivity.this.ivQrCode.setImageBitmap(glide.m_.c.n.a.b(QrCodeSaveActivity.this.h, QrCodeSaveActivity.this.ivQrCode.getWidth(), QrCodeSaveActivity.this.ivQrCode.getHeight(), QrCodeSaveActivity.this.qrcodeLogo));
+            QrCodeSaveActivity.this.ivQrCode.setImageBitmap(f.m_.c.n.a.b(QrCodeSaveActivity.this.h, QrCodeSaveActivity.this.ivQrCode.getWidth(), QrCodeSaveActivity.this.ivQrCode.getHeight(), QrCodeSaveActivity.this.qrcodeLogo));
         }
     }
 
@@ -93,7 +93,7 @@ public class QrCodeSaveActivity extends BaseActivity {
         }
 
         /* JADX WARN: Type inference failed for: r2v4, types: [android.content.Context, com.six.common.base.BaseActivity, com.luxin.yichuang.ui.act.QrCodeSaveActivity] */
-        @Override // glide.w_.a.g.d
+        @Override // f.w_.a.g.d
         public void c() {
             QrCodeSaveActivity.this.llBtn.setVisibility(4);
             QrCodeSaveActivity.this.tvSmfs.setVisibility(4);
@@ -104,24 +104,24 @@ public class QrCodeSaveActivity extends BaseActivity {
             QrCodeSaveActivity.this.llImg.buildDrawingCache();
             Bitmap drawingCache = QrCodeSaveActivity.this.llImg.getDrawingCache();
             StringBuilder sb = new StringBuilder();
-            sb.append(glide.w_.a.m.e.i());
+            sb.append(f.w_.a.m.e.i());
             String str = File.separator;
             sb.append(str);
-            sb.append(glide.w_.a.m.c.m());
+            sb.append(f.w_.a.m.c.m());
             sb.append(str);
             sb.append("易创推广二维码");
             sb.append(str);
             sb.append(System.currentTimeMillis());
             sb.append(".jpg");
             String sb2 = sb.toString();
-            boolean M = glide.w_.a.m.c.M(drawingCache, sb2);
+            boolean M = f.w_.a.m.c.M(drawingCache, sb2);
             var r2 = QrCodeSaveActivity.this;
             r2.l();
-            glide.w_.a.m.e.B(r2, sb2);
+            f.w_.a.m.e.B(r2, sb2);
             if (M) {
-                glide.w_.a.m.b.f("二维码已保存到相册");
+                f.w_.a.m.b.f("二维码已保存到相册");
             } else {
-                glide.w_.a.m.b.f("二维码保存失败");
+                f.w_.a.m.b.f("二维码保存失败");
             }
             QrCodeSaveActivity.this.llBtn.setVisibility(0);
             QrCodeSaveActivity.this.tvSmfs.setVisibility(0);
@@ -130,25 +130,25 @@ public class QrCodeSaveActivity extends BaseActivity {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class d implements glide.w_.a.i.b.a {
+    public class d implements f.w_.a.i.b.a {
         public final /* synthetic */ String a;
 
         public d(QrCodeSaveActivity qrCodeSaveActivity, String str) {
             this.a = str;
         }
 
-        @Override // glide.w_.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void affirm() {
-            glide.w_.a.m.c.b(this.a);
+            f.w_.a.m.c.b(this.a);
         }
 
-        @Override // glide.w_.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void cancel() {
         }
     }
 
     public static void G(Context context, String str, String str2) {
-        if (!TextUtils.isEmpty(glide.w_.a.b.b.j().getOpenid())) {
+        if (!TextUtils.isEmpty(f.w_.a.b.b.j().getOpenid())) {
             Intent intent = new Intent(context, (Class<?>) QrCodeSaveActivity.class);
             intent.putExtra("title", str);
             intent.putExtra("url", str2);
@@ -200,7 +200,7 @@ public class QrCodeSaveActivity extends BaseActivity {
     @Override // com.six.common.base.BaseActivity
     public void p() {
         l();
-        this.i = new glide.w_.a.g.c(this);
+        this.i = new f.w_.a.g.c(this);
     }
 
     @Override // com.six.common.base.BaseActivity
@@ -210,9 +210,9 @@ public class QrCodeSaveActivity extends BaseActivity {
         this.e.f(8);
         A();
         this.tvTitle.setText(this.g);
-        UserBean j = glide.w_.a.b.b.j();
+        UserBean j = f.w_.a.b.b.j();
         l();
-        glide.g_.a.e i = glide.g_.a.b.w(this).i().Z(R.drawable.icon_default_user_head).i(R.drawable.icon_default_user_head);
+        f.g_.a.e i = f.g_.a.b.w(this).i().Z(R.drawable.icon_default_user_head).i(R.drawable.icon_default_user_head);
         i.G0(j.getHeadImage());
         i.A0(this.ivUserHead);
         this.tvUserName.setText(j.getName());

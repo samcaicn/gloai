@@ -26,12 +26,12 @@ import com.luxin.yichuang.app.MyApp;
 import com.luxin.yichuang.bean.FloatPendantChangeDialogLayersBean;
 import com.luxin.yichuang.service.ControllerService;
 import com.luxin.yichuang.template.db.entity.PendantCustomEntity;
-import glide.r_.a.d.j;
-import glide.r_.a.p.e0;
-import glide.r_.a.p.n;
-import glide.w_.a.m.e;
-import glide.w_.a.m.f;
-import glide.w_.a.m.i;
+import f.r_.a.d.j;
+import f.r_.a.p.e0;
+import f.r_.a.p.n;
+import f.w_.a.m.e;
+import f.w_.a.m.f;
+import f.w_.a.m.i;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Timer;
@@ -341,7 +341,7 @@ public class ControllerGjTzView extends LinearLayout {
             case R.id.ll_pendant_switch /* 2131363303 */:
                 if (this.d != null) {
                     if (this.i) {
-                        g(5 + glide.a(this.d));
+                        g(5 + f.a(this.d));
                         PendantCustomEntity pendantCustomEntity3 = this.d;
                         pendantCustomEntity3.setSel(pendantCustomEntity3.isSel() ^ true);
                         return;
@@ -534,7 +534,7 @@ public class ControllerGjTzView extends LinearLayout {
             this.llVoiceTz.setVisibility(v ? 0 : 8);
             if (v) {
                 this.d.isPlay();
-                glide.w_.a.m.a.b("aaat", "selPendantCustomEntity.getVoiceNum():" + this.d.getVoiceNum());
+                f.w_.a.m.a.b("aaat", "selPendantCustomEntity.getVoiceNum():" + this.d.getVoiceNum());
                 this.tvVolumeNum.setText(this.d.getVoiceNum() + "");
                 this.tvVolumeNum2.setText(this.d.getVoiceNum() + "");
             }

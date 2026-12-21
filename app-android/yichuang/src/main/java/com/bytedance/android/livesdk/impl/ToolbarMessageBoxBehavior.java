@@ -62,7 +62,7 @@ public final class ToolbarMessageBoxBehavior implements n.b {
         final /* synthetic */ f b;
 
         a(ToolbarMessageBoxBehavior toolbarMessageBoxBehavior, f fVar) {
-            f fVar2 = (f) ZeusTransformUtils.wrapperContextForParams(fVar, glide.class, "com.byted.broadcast.lite");
+            f fVar2 = (f) ZeusTransformUtils.wrapperContextForParams(fVar, f.class, "com.byted.broadcast.lite");
             this.a = toolbarMessageBoxBehavior;
             this.b = fVar2;
         }

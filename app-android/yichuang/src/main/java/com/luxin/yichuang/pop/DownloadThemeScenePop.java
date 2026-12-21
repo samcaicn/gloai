@@ -18,11 +18,11 @@ import com.luxin.yichuang.bean.MaterialHotListBean;
 import com.luxin.yichuang.net.requestBean.CommonRequest;
 import com.six.common.net.base.BaseObjectResponse;
 import com.six.common.net.base.BaseObserver;
-import glide.r_.a.p.a0;
-import glide.t_.a.f;
-import glide.w_.a.f.h_.l;
-import glide.w_.a.f.h_.m;
-import glide.w_.a.m.j;
+import f.r_.a.p.a0;
+import f.t_.a.f;
+import f.w_.a.f.h_.l;
+import f.w_.a.f.h_.m;
+import f.w_.a.m.j;
 import java.io.File;
 import java.math.BigDecimal;
 import razerdp.basepopup.BasePopupWindow;
@@ -96,7 +96,7 @@ public class DownloadThemeScenePop extends BasePopupWindow {
             DownloadThemeScenePop.this.llDownloadIng.getViewTreeObserver().removeOnGlobalLayoutListener(this);
             DownloadThemeScenePop downloadThemeScenePop = DownloadThemeScenePop.this;
             downloadThemeScenePop.s = downloadThemeScenePop.llDownloadIng.getWidth();
-            glide.b("viewProgressWidth:" + DownloadThemeScenePop.this.s);
+            f.b("viewProgressWidth:" + DownloadThemeScenePop.this.s);
             if (DownloadThemeScenePop.this.s == 0 || DownloadThemeScenePop.this.t == 0) {
                 return;
             }
@@ -120,7 +120,7 @@ public class DownloadThemeScenePop extends BasePopupWindow {
             DownloadThemeScenePop.this.llDownloadIng.getViewTreeObserver().removeOnGlobalLayoutListener(this);
             DownloadThemeScenePop downloadThemeScenePop = DownloadThemeScenePop.this;
             downloadThemeScenePop.s = downloadThemeScenePop.llDownloadIng.getWidth();
-            glide.b("viewProgressWidth:" + DownloadThemeScenePop.this.s);
+            f.b("viewProgressWidth:" + DownloadThemeScenePop.this.s);
         }
     }
 
@@ -135,16 +135,16 @@ public class DownloadThemeScenePop extends BasePopupWindow {
                 return;
             }
             downloadThemeScenePop.p = false;
-            glide.w_.a.m.a.c("onComplete:");
+            f.w_.a.m.a.c("onComplete:");
             DownloadThemeScenePop.this.x0();
             if (DownloadThemeScenePop.this.k != null) {
-                glide.w_.a.m.e.A(DownloadThemeScenePop.this.m, DownloadThemeScenePop.this.n);
+                f.w_.a.m.e.A(DownloadThemeScenePop.this.m, DownloadThemeScenePop.this.n);
                 if (DownloadThemeScenePop.this.u != null) {
                     DownloadThemeScenePop.this.u.b(DownloadThemeScenePop.this.n, DownloadThemeScenePop.this.o);
                 }
             }
             if (DownloadThemeScenePop.this.l != null) {
-                glide.w_.a.m.e.A(DownloadThemeScenePop.this.r, DownloadThemeScenePop.this.q);
+                f.w_.a.m.e.A(DownloadThemeScenePop.this.r, DownloadThemeScenePop.this.q);
                 if (DownloadThemeScenePop.this.u != null) {
                     DownloadThemeScenePop.this.u.a();
                 }
@@ -152,7 +152,7 @@ public class DownloadThemeScenePop extends BasePopupWindow {
             DownloadThemeScenePop.this.f();
         }
 
-        @Override // glide.w_.a.f.h_.l
+        @Override // f.w_.a.f.h_.l
         public void onError(Throwable th) {
             super.onError(th);
             DownloadThemeScenePop downloadThemeScenePop = DownloadThemeScenePop.this;
@@ -160,16 +160,16 @@ public class DownloadThemeScenePop extends BasePopupWindow {
                 return;
             }
             downloadThemeScenePop.rlDownloadMaterial.setEnabled(true);
-            glide.b("onFail:" + th);
+            f.b("onFail:" + th);
             if (!a0.a(DownloadThemeScenePop.this.i())) {
-                glide.w_.a.m.b.f("加载失败！请在网络通畅的情况下重试。");
+                f.w_.a.m.b.f("加载失败！请在网络通畅的情况下重试。");
             }
             DownloadThemeScenePop.this.p = false;
             DownloadThemeScenePop.this.tvDownloadTitle.setText("继续下载");
         }
 
-        @Override // glide.w_.a.f.h_.l
-        public void onNext(glide.w_.a.f.h_.e eVar) {
+        @Override // f.w_.a.f.h_.l
+        public void onNext(f.w_.a.f.h_.e eVar) {
             super.onNext(eVar);
             if (DownloadThemeScenePop.this.tvDownloadTitle == null || eVar.c() <= 0) {
                 return;
@@ -177,11 +177,11 @@ public class DownloadThemeScenePop extends BasePopupWindow {
             DownloadThemeScenePop.this.p = true;
             if (System.currentTimeMillis() - DownloadThemeScenePop.this.x > 100) {
                 DownloadThemeScenePop.this.x = System.currentTimeMillis();
-                String a = glide.w_.a.m.e.a(eVar.c());
-                String a2 = glide.w_.a.m.e.a(eVar.b());
+                String a = f.w_.a.m.e.a(eVar.c());
+                String a2 = f.w_.a.m.e.a(eVar.b());
                 DownloadThemeScenePop.this.t = (int) (((eVar.b() * 1.0d) / eVar.c()) * 100.0d);
                 DownloadThemeScenePop.this.tvJd.setText(a2 + "/" + a);
-                DownloadThemeScenePop.this.tvSd.setText(glide.w_.a.m.e.a(((eVar.b() - DownloadThemeScenePop.this.v) / (System.currentTimeMillis() - DownloadThemeScenePop.this.w)) * 1000) + "/S");
+                DownloadThemeScenePop.this.tvSd.setText(f.w_.a.m.e.a(((eVar.b() - DownloadThemeScenePop.this.v) / (System.currentTimeMillis() - DownloadThemeScenePop.this.w)) * 1000) + "/S");
                 if (DownloadThemeScenePop.this.s == 0 || DownloadThemeScenePop.this.t == 0) {
                     return;
                 }
@@ -203,7 +203,7 @@ public class DownloadThemeScenePop extends BasePopupWindow {
 
         @Override // com.six.common.net.base.BaseObserver
         public void a(int i, String str) {
-            glide.w_.a.m.a.c(str);
+            f.w_.a.m.a.c(str);
         }
 
         @Override // com.six.common.net.base.BaseObserver
@@ -278,7 +278,7 @@ public class DownloadThemeScenePop extends BasePopupWindow {
     }
 
     public final void w0(String str, String str2) {
-        glide.w_.a.m.a.b("aaat", "downloadUri:" + str2);
+        f.w_.a.m.a.b("aaat", "downloadUri:" + str2);
         this.rlDownloadMaterial.setEnabled(false);
         this.flCjzInfo.setVisibility(8);
         this.llDownloadIng.setVisibility(0);
@@ -286,7 +286,7 @@ public class DownloadThemeScenePop extends BasePopupWindow {
         this.viewProgress.setVisibility(0);
         this.llDownloadIng.getViewTreeObserver().addOnGlobalLayoutListener(new b());
         File file = new File(str);
-        glide.w_.a.m.c.e(str);
+        f.w_.a.m.c.e(str);
         this.tvDownloadTitle.setText("下载中...");
         this.w = System.currentTimeMillis();
         this.x = 0L;
@@ -306,7 +306,7 @@ public class DownloadThemeScenePop extends BasePopupWindow {
             commonRequest.setId(hotListBean.getId());
             commonRequest.setType(1);
         }
-        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).o0(commonRequest), new d(this));
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).o0(commonRequest), new d(this));
     }
 
     public void y0(e eVar) {
@@ -322,9 +322,9 @@ public class DownloadThemeScenePop extends BasePopupWindow {
             this.tvRemark.setVisibility(0);
         }
         String substring = liveThemeBean.getZipUrl().substring(liveThemeBean.getZipUrl().lastIndexOf("."));
-        this.m = glide.r_.a.n.c.l(liveThemeBean) + ".temp";
-        this.n = glide.r_.a.n.c.l(liveThemeBean) + substring;
-        this.o = glide.r_.a.n.c.l(liveThemeBean);
+        this.m = f.r_.a.n.c.l(liveThemeBean) + ".temp";
+        this.n = f.r_.a.n.c.l(liveThemeBean) + substring;
+        this.o = f.r_.a.n.c.l(liveThemeBean);
         this.tvName.setText(liveThemeBean.getName());
         int ceil = (int) Math.ceil(((float) (((double) Float.parseFloat(liveThemeBean.getFileSize().substring(0, liveThemeBean.getFileSize().length() - 2))) + 0.3d)) / 1.0d);
         String fileSize = liveThemeBean.getFileSize();
@@ -332,8 +332,8 @@ public class DownloadThemeScenePop extends BasePopupWindow {
             this.tvSize.setText(fileSize.replace("MB", ""));
         }
         this.tvTime.setText("下载大概需要：" + j.l(ceil * 300));
-        glide.w_.a.b.b.s();
-        if (!glide.w_.a.m.e.q(this.m) && !glide.w_.a.m.e.q(this.n) && !glide.w_.a.m.e.q(this.o)) {
+        f.w_.a.b.b.s();
+        if (!f.w_.a.m.e.q(this.m) && !f.w_.a.m.e.q(this.n) && !f.w_.a.m.e.q(this.o)) {
             this.tvDownloadTitle.setText("立即下载");
             return;
         }

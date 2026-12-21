@@ -25,7 +25,7 @@ import java.util.List;
 public class MyImgVideoBannerView extends FrameLayout {
     public final ViewPager2 a;
     public final LinearLayout b;
-    public final ArrayList<glide.r_.a.q.u.a> c;
+    public final ArrayList<f.r_.a.q.u.a> c;
     public final Handler d;
     public BannerAdapter e;
 
@@ -116,8 +116,8 @@ public class MyImgVideoBannerView extends FrameLayout {
             b();
             if (MyImgVideoBannerView.this.k && MyImgVideoBannerView.this.c.size() > 1) {
                 int currentItem = MyImgVideoBannerView.this.a.getCurrentItem() % MyImgVideoBannerView.this.c.size();
-                glide.r_.a.q.u.a aVar = (glide.r_.a.q.u.a) MyImgVideoBannerView.this.c.get(currentItem);
-                glide.t_.a.f.b("start_item:" + currentItem + ",dataBean.viewType:" + aVar.f397f + ",isPlayComplete:" + z + ",dataBean.isPlayComplete():" + aVar.d());
+                f.r_.a.q.u.a aVar = (f.r_.a.q.u.a) MyImgVideoBannerView.this.c.get(currentItem);
+                f.t_.a.f.b("start_item:" + currentItem + ",dataBean.viewType:" + aVar.f397f + ",isPlayComplete:" + z + ",dataBean.isPlayComplete():" + aVar.d());
                 if (MyImgVideoBannerView.this.i) {
                     return;
                 }
@@ -141,7 +141,7 @@ public class MyImgVideoBannerView extends FrameLayout {
             }
             int currentItem = MyImgVideoBannerView.this.a.getCurrentItem() + 1;
             MyImgVideoBannerView.this.a.setCurrentItem(currentItem);
-            glide.r_.a.q.u.a aVar = (glide.r_.a.q.u.a) MyImgVideoBannerView.this.c.get(currentItem % MyImgVideoBannerView.this.c.size());
+            f.r_.a.q.u.a aVar = (f.r_.a.q.u.a) MyImgVideoBannerView.this.c.get(currentItem % MyImgVideoBannerView.this.c.size());
             if (aVar.f397f == 2) {
                 b();
                 return;
@@ -207,7 +207,7 @@ public class MyImgVideoBannerView extends FrameLayout {
         return this.c.size() == 0 ? this.a.getCurrentItem() : this.a.getCurrentItem() % this.c.size();
     }
 
-    public ArrayList<glide.r_.a.q.u.a> getTestDataVideo() {
+    public ArrayList<f.r_.a.q.u.a> getTestDataVideo() {
         return this.c;
     }
 
@@ -237,7 +237,7 @@ public class MyImgVideoBannerView extends FrameLayout {
         this.g = dVar;
     }
 
-    public void setData(List<glide.r_.a.q.u.a> list) {
+    public void setData(List<f.r_.a.q.u.a> list) {
         if (list.size() > 0 && this.a.getAdapter() == null) {
             BannerAdapter bannerAdapter = new BannerAdapter(getContext(), new ArrayList(), this.f229f);
             this.e = bannerAdapter;
@@ -274,7 +274,7 @@ public class MyImgVideoBannerView extends FrameLayout {
                     imageView.setEnabled(true);
                 }
                 LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(-2, -2);
-                layoutParams.setMargins(glide.w_.a.m.c.i(2.0f), 0, glide.w_.a.m.c.i(2.0f), 0);
+                layoutParams.setMargins(f.w_.a.m.c.i(2.0f), 0, f.w_.a.m.c.i(2.0f), 0);
                 imageView.setLayoutParams(layoutParams);
                 imageView.setImageResource(R.drawable.sel_banner_dot);
                 this.b.addView(imageView);
@@ -285,7 +285,7 @@ public class MyImgVideoBannerView extends FrameLayout {
         this.f229f.a(false);
     }
 
-    public void setData(List<glide.r_.a.q.u.a> list, int i) {
+    public void setData(List<f.r_.a.q.u.a> list, int i) {
         if (list.size() > 0 && this.a.getAdapter() == null) {
             BannerAdapter bannerAdapter = new BannerAdapter(getContext(), new ArrayList(), this.f229f);
             this.e = bannerAdapter;
@@ -322,7 +322,7 @@ public class MyImgVideoBannerView extends FrameLayout {
                     imageView.setEnabled(true);
                 }
                 LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(-2, -2);
-                layoutParams.setMargins(glide.w_.a.m.c.i(2.0f), 0, glide.w_.a.m.c.i(2.0f), 0);
+                layoutParams.setMargins(f.w_.a.m.c.i(2.0f), 0, f.w_.a.m.c.i(2.0f), 0);
                 imageView.setLayoutParams(layoutParams);
                 imageView.setImageResource(R.drawable.sel_banner_dot);
                 this.b.addView(imageView);

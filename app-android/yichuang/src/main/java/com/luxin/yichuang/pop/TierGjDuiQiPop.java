@@ -23,9 +23,9 @@ import com.luxin.yichuang.template.db.entity.BgBean;
 import com.luxin.yichuang.template.db.entity.PendantCustomEntity;
 import com.luxin.yichuang.template.db.entity.TemplateEntity;
 import com.luxin.yichuang.view.PendantView;
-import glide.r_.a.p.d0;
-import glide.w_.a.m.f;
-import glide.w_.a.m.i;
+import f.r_.a.p.d0;
+import f.w_.a.m.f;
+import f.w_.a.m.i;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Iterator;
@@ -69,7 +69,7 @@ public class TierGjDuiQiPop extends BasePopupWindow {
     public TextView tvNoGj;
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class a implements glide.i_.a.a.a.g.d {
+    public class a implements f.i_.a.a.a.g.d {
         public a() {
         }
 
@@ -81,8 +81,8 @@ public class TierGjDuiQiPop extends BasePopupWindow {
                 TierGjDuiQiPop.this.k.d(i);
                 TierGjDuiQiPop.this.k.notifyDataSetChanged();
                 String tierRelation = TierGjDuiQiPop.this.n.getTierRelation();
-                if (glide.r_.a.n.d.g) {
-                    tierRelation = glide.r_.a.n.d.b;
+                if (f.r_.a.n.d.g) {
+                    tierRelation = f.r_.a.n.d.b;
                 }
                 ArrayList arrayList = new ArrayList();
                 arrayList.addAll(d0.d(tierRelation));
@@ -137,7 +137,7 @@ public class TierGjDuiQiPop extends BasePopupWindow {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class b implements glide.i_.a.a.a.g.d {
+    public class b implements f.i_.a.a.a.g.d {
         public b() {
         }
 
@@ -162,7 +162,7 @@ public class TierGjDuiQiPop extends BasePopupWindow {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class c implements glide.i_.a.a.a.g.b {
+    public class c implements f.i_.a.a.a.g.b {
         public c() {
         }
 
@@ -172,7 +172,7 @@ public class TierGjDuiQiPop extends BasePopupWindow {
             }
             BgBean.RelevancePendantBean relevancePendantBean = (BgBean.RelevancePendantBean) TierGjDuiQiPop.this.m.getItem(i);
             if (TierGjDuiQiPop.this.m.b() && relevancePendantBean.getId() == TierGjDuiQiPop.this.p.getId().longValue()) {
-                glide.w_.a.m.b.f("不需要选择自身对齐");
+                f.w_.a.m.b.f("不需要选择自身对齐");
             } else {
                 TierGjDuiQiPop.this.m0(relevancePendantBean.getPendantWidth(), relevancePendantBean.getCenterPositionX(), relevancePendantBean.getCenterPositionY(), relevancePendantBean.getPendantRotation());
             }
@@ -261,7 +261,7 @@ public class TierGjDuiQiPop extends BasePopupWindow {
         if (pendantCustomEntity != null) {
             this.p = pendantCustomEntity;
             this.m.d(pendantCustomEntity);
-            glide.g_.a.b.t(i()).t(pendantCustomEntity.getPendantBgPath()).i(2131232369).Z(2131232369).A0(this.ivGjCover);
+            f.g_.a.b.t(i()).t(pendantCustomEntity.getPendantBgPath()).i(2131232369).Z(2131232369).A0(this.ivGjCover);
             this.tvGjName.setText("当前挂件：" + pendantCustomEntity.getPendantName());
         }
     }
@@ -277,7 +277,7 @@ public class TierGjDuiQiPop extends BasePopupWindow {
         float f3;
         int id = view.getId();
         if (id == 2131362526) {
-            glide.r_.a.h.c.a(glide.r_.a.h.c.n);
+            f.r_.a.h.c.a(f.r_.a.h.c.n);
             return;
         }
         if (id != 2131364746) {
@@ -312,7 +312,7 @@ public class TierGjDuiQiPop extends BasePopupWindow {
             this.q = templateEntity;
             this.o = bgBean;
             this.n = bgBean;
-            List list = (List) glide.c().fromJson(templateEntity.getBgBeanJson(), new d(this).getType());
+            List list = (List) f.c().fromJson(templateEntity.getBgBeanJson(), new d(this).getType());
             Iterator it = list.iterator();
             int i = 0;
             int i2 = 0;
@@ -332,8 +332,8 @@ public class TierGjDuiQiPop extends BasePopupWindow {
             this.k.setList(list);
             this.rvCj.scrollToPosition(i2);
             String tierRelation = bgBean.getTierRelation();
-            if (glide.r_.a.n.d.g) {
-                tierRelation = glide.r_.a.n.d.b;
+            if (f.r_.a.n.d.g) {
+                tierRelation = f.r_.a.n.d.b;
             }
             ArrayList arrayList = new ArrayList();
             arrayList.addAll(d0.d(tierRelation));

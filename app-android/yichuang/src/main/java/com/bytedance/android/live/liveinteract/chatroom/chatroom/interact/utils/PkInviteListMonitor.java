@@ -35,7 +35,7 @@ public final class PkInviteListMonitor {
         this.f5237a.put("reqeust_time", currentTimeMillis - j);
         this.e = i;
         if (i == 1) {
-            glide.b("ttlive_pk_performance_fetch_invite_list_time", 1, this.f5237a);
+            f.b("ttlive_pk_performance_fetch_invite_list_time", 1, this.f5237a);
             this.f5238b = 0L;
         }
     }
@@ -49,7 +49,7 @@ public final class PkInviteListMonitor {
         this.f5237a.put("draw_time", currentTimeMillis - this.f5239c);
         long j = this.d - this.f5238b;
         if (this.e == 0) {
-            glide.a("ttlive_pk_performance_fetch_invite_list_time", 0, j, this.f5237a);
+            f.a("ttlive_pk_performance_fetch_invite_list_time", 0, j, this.f5237a);
             this.f5238b = 0L;
             this.f5239c = 0L;
         }

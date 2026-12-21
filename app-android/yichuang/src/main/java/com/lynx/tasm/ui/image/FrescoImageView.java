@@ -836,7 +836,7 @@ public class FrescoImageView extends SimpleDraweeView {
             return;
         }
         final String a2 = this.mImageSource.a();
-        com.lynx.tasm.behavior.ui.image.a.a((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), (String) null, a2, i, i2, (Transformer) null, new glide.a() { // from class: com.lynx.tasm.ui.image.FrescoImageView.2
+        com.lynx.tasm.behavior.ui.image.a.a((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), (String) null, a2, i, i2, (Transformer) null, new f.a() { // from class: com.lynx.tasm.ui.image.FrescoImageView.2
             public void a(final Object obj, Throwable th) {
                 if (ZeusTransformUtils.instanceOf(obj, com.facebook.common.g.a.class)) {
                     Runnable runnable = new Runnable() { // from class: com.lynx.tasm.ui.image.FrescoImageView.2.1

@@ -20,8 +20,8 @@ import com.luxin.yichuang.bean.PendantTierBean;
 import com.luxin.yichuang.service.ControllerService;
 import com.luxin.yichuang.template.db.entity.BgBean;
 import com.six.common.base.BaseRecyclerAdapter;
-import glide.r_.a.p.d0;
-import glide.r_.a.p.e0;
+import f.r_.a.p.d0;
+import f.r_.a.p.e0;
 import java.util.List;
 import java.util.Timer;
 import java.util.TimerTask;
@@ -55,7 +55,7 @@ public class LocusControllerAdapter extends BaseRecyclerAdapter<PendantTierBean>
     public boolean w;
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class a implements glide.i_.a.a.a.g.d {
+    public class a implements f.i_.a.a.a.g.d {
         public final /* synthetic */ PendantTierBean a;
 
         public a(PendantTierBean pendantTierBean) {
@@ -68,7 +68,7 @@ public class LocusControllerAdapter extends BaseRecyclerAdapter<PendantTierBean>
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class b implements glide.i_.a.a.a.g.d {
+    public class b implements f.i_.a.a.a.g.d {
         public final /* synthetic */ LocusAnimPendantAdapter a;
 
         public b(LocusAnimPendantAdapter locusAnimPendantAdapter) {
@@ -84,7 +84,7 @@ public class LocusControllerAdapter extends BaseRecyclerAdapter<PendantTierBean>
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class c implements glide.i_.a.a.a.g.d {
+    public class c implements f.i_.a.a.a.g.d {
         public final /* synthetic */ PendantTierBean a;
 
         public c(PendantTierBean pendantTierBean) {
@@ -210,10 +210,10 @@ public class LocusControllerAdapter extends BaseRecyclerAdapter<PendantTierBean>
             this.j = -1;
             String[] strArr = this.c;
             if (strArr != null && strArr.length >= 4) {
-                glide.w_.a.m.a.b("aatt", "PTierStates[0]:" + this.c[0]);
-                glide.w_.a.m.a.b("aatt", "PTierStates[1]:" + this.c[1]);
-                glide.w_.a.m.a.b("aatt", "PTierStates[2]:" + this.c[2]);
-                glide.w_.a.m.a.b("aatt", "PTierStates[3]:" + this.c[3]);
+                f.w_.a.m.a.b("aatt", "PTierStates[0]:" + this.c[0]);
+                f.w_.a.m.a.b("aatt", "PTierStates[1]:" + this.c[1]);
+                f.w_.a.m.a.b("aatt", "PTierStates[2]:" + this.c[2]);
+                f.w_.a.m.a.b("aatt", "PTierStates[3]:" + this.c[3]);
                 boolean parseBoolean3 = Boolean.parseBoolean(this.c[0]);
                 boolean parseBoolean4 = Boolean.parseBoolean(this.c[1]);
                 boolean parseBoolean5 = Boolean.parseBoolean(this.c[2]);
@@ -330,11 +330,11 @@ public class LocusControllerAdapter extends BaseRecyclerAdapter<PendantTierBean>
                 case 0:
                     String[] strArr2 = this.d;
                     if (strArr2 != null && strArr2.length >= 5) {
-                        glide.w_.a.m.a.b("aatt", "ATierStates[0]:" + this.d[0]);
-                        glide.w_.a.m.a.b("aatt", "ATierStates[1]:" + this.d[1]);
-                        glide.w_.a.m.a.b("aatt", "ATierStates[2]:" + this.d[2]);
-                        glide.w_.a.m.a.b("aatt", "ATierStates[3]:" + this.d[3]);
-                        glide.w_.a.m.a.b("aatt", "ATierStates[3]:" + this.d[4]);
+                        f.w_.a.m.a.b("aatt", "ATierStates[0]:" + this.d[0]);
+                        f.w_.a.m.a.b("aatt", "ATierStates[1]:" + this.d[1]);
+                        f.w_.a.m.a.b("aatt", "ATierStates[2]:" + this.d[2]);
+                        f.w_.a.m.a.b("aatt", "ATierStates[3]:" + this.d[3]);
+                        f.w_.a.m.a.b("aatt", "ATierStates[3]:" + this.d[4]);
                         boolean parseBoolean6 = Boolean.parseBoolean(this.d[0]);
                         z2 = Boolean.parseBoolean(this.d[1]);
                         parseBoolean = Boolean.parseBoolean(this.d[2]);
@@ -357,11 +357,11 @@ public class LocusControllerAdapter extends BaseRecyclerAdapter<PendantTierBean>
                 case 1:
                     String[] strArr3 = this.e;
                     if (strArr3 != null && strArr3.length >= 5) {
-                        glide.w_.a.m.a.b("aatt", "BTierStates[0]:" + this.e[0]);
-                        glide.w_.a.m.a.b("aatt", "BTierStates[1]:" + this.e[1]);
-                        glide.w_.a.m.a.b("aatt", "BTierStates[2]:" + this.e[2]);
-                        glide.w_.a.m.a.b("aatt", "BTierStates[3]:" + this.e[3]);
-                        glide.w_.a.m.a.b("aatt", "BTierStates[3]:" + this.e[4]);
+                        f.w_.a.m.a.b("aatt", "BTierStates[0]:" + this.e[0]);
+                        f.w_.a.m.a.b("aatt", "BTierStates[1]:" + this.e[1]);
+                        f.w_.a.m.a.b("aatt", "BTierStates[2]:" + this.e[2]);
+                        f.w_.a.m.a.b("aatt", "BTierStates[3]:" + this.e[3]);
+                        f.w_.a.m.a.b("aatt", "BTierStates[3]:" + this.e[4]);
                         boolean parseBoolean7 = Boolean.parseBoolean(this.e[0]);
                         z2 = Boolean.parseBoolean(this.e[1]);
                         parseBoolean = Boolean.parseBoolean(this.e[2]);
@@ -384,11 +384,11 @@ public class LocusControllerAdapter extends BaseRecyclerAdapter<PendantTierBean>
                 case 2:
                     String[] strArr4 = this.f23f;
                     if (strArr4 != null && strArr4.length >= 5) {
-                        glide.w_.a.m.a.b("aatt", "CTierStates[0]:" + this.f23f[0]);
-                        glide.w_.a.m.a.b("aatt", "CTierStates[1]:" + this.f23f[1]);
-                        glide.w_.a.m.a.b("aatt", "CTierStates[2]:" + this.f23f[2]);
-                        glide.w_.a.m.a.b("aatt", "CTierStates[3]:" + this.f23f[3]);
-                        glide.w_.a.m.a.b("aatt", "CTierStates[3]:" + this.f23f[4]);
+                        f.w_.a.m.a.b("aatt", "CTierStates[0]:" + this.f23f[0]);
+                        f.w_.a.m.a.b("aatt", "CTierStates[1]:" + this.f23f[1]);
+                        f.w_.a.m.a.b("aatt", "CTierStates[2]:" + this.f23f[2]);
+                        f.w_.a.m.a.b("aatt", "CTierStates[3]:" + this.f23f[3]);
+                        f.w_.a.m.a.b("aatt", "CTierStates[3]:" + this.f23f[4]);
                         boolean parseBoolean8 = Boolean.parseBoolean(this.f23f[0]);
                         z2 = Boolean.parseBoolean(this.f23f[1]);
                         parseBoolean = Boolean.parseBoolean(this.f23f[2]);
@@ -411,11 +411,11 @@ public class LocusControllerAdapter extends BaseRecyclerAdapter<PendantTierBean>
                 case 3:
                     String[] strArr5 = this.g;
                     if (strArr5 != null && strArr5.length >= 5) {
-                        glide.w_.a.m.a.b("aatt", "UTierStates[0]:" + this.g[0]);
-                        glide.w_.a.m.a.b("aatt", "UTierStates[1]:" + this.g[1]);
-                        glide.w_.a.m.a.b("aatt", "UTierStates[2]:" + this.g[2]);
-                        glide.w_.a.m.a.b("aatt", "UTierStates[3]:" + this.g[3]);
-                        glide.w_.a.m.a.b("aatt", "UTierStates[3]:" + this.g[4]);
+                        f.w_.a.m.a.b("aatt", "UTierStates[0]:" + this.g[0]);
+                        f.w_.a.m.a.b("aatt", "UTierStates[1]:" + this.g[1]);
+                        f.w_.a.m.a.b("aatt", "UTierStates[2]:" + this.g[2]);
+                        f.w_.a.m.a.b("aatt", "UTierStates[3]:" + this.g[3]);
+                        f.w_.a.m.a.b("aatt", "UTierStates[3]:" + this.g[4]);
                         boolean parseBoolean9 = Boolean.parseBoolean(this.g[0]);
                         z2 = Boolean.parseBoolean(this.g[1]);
                         parseBoolean = Boolean.parseBoolean(this.g[2]);
@@ -438,11 +438,11 @@ public class LocusControllerAdapter extends BaseRecyclerAdapter<PendantTierBean>
                 case 4:
                     String[] strArr6 = this.h;
                     if (strArr6 != null && strArr6.length >= 5) {
-                        glide.w_.a.m.a.b("aatt", "VTierStates[0]:" + this.h[0]);
-                        glide.w_.a.m.a.b("aatt", "VTierStates[1]:" + this.h[1]);
-                        glide.w_.a.m.a.b("aatt", "VTierStates[2]:" + this.h[2]);
-                        glide.w_.a.m.a.b("aatt", "VTierStates[3]:" + this.h[3]);
-                        glide.w_.a.m.a.b("aatt", "VTierStates[3]:" + this.h[4]);
+                        f.w_.a.m.a.b("aatt", "VTierStates[0]:" + this.h[0]);
+                        f.w_.a.m.a.b("aatt", "VTierStates[1]:" + this.h[1]);
+                        f.w_.a.m.a.b("aatt", "VTierStates[2]:" + this.h[2]);
+                        f.w_.a.m.a.b("aatt", "VTierStates[3]:" + this.h[3]);
+                        f.w_.a.m.a.b("aatt", "VTierStates[3]:" + this.h[4]);
                         boolean parseBoolean10 = Boolean.parseBoolean(this.h[0]);
                         z2 = Boolean.parseBoolean(this.h[1]);
                         parseBoolean = Boolean.parseBoolean(this.h[2]);
@@ -465,11 +465,11 @@ public class LocusControllerAdapter extends BaseRecyclerAdapter<PendantTierBean>
                 case 5:
                     String[] strArr7 = this.i;
                     if (strArr7 != null && strArr7.length >= 5) {
-                        glide.w_.a.m.a.b("aatt", "WTierStates[0]:" + this.i[0]);
-                        glide.w_.a.m.a.b("aatt", "WTierStates[1]:" + this.i[1]);
-                        glide.w_.a.m.a.b("aatt", "WTierStates[2]:" + this.i[2]);
-                        glide.w_.a.m.a.b("aatt", "WTierStates[3]:" + this.i[3]);
-                        glide.w_.a.m.a.b("aatt", "WTierStates[3]:" + this.i[4]);
+                        f.w_.a.m.a.b("aatt", "WTierStates[0]:" + this.i[0]);
+                        f.w_.a.m.a.b("aatt", "WTierStates[1]:" + this.i[1]);
+                        f.w_.a.m.a.b("aatt", "WTierStates[2]:" + this.i[2]);
+                        f.w_.a.m.a.b("aatt", "WTierStates[3]:" + this.i[3]);
+                        f.w_.a.m.a.b("aatt", "WTierStates[3]:" + this.i[4]);
                         boolean parseBoolean11 = Boolean.parseBoolean(this.i[0]);
                         z2 = Boolean.parseBoolean(this.i[1]);
                         parseBoolean = Boolean.parseBoolean(this.i[2]);
@@ -668,7 +668,7 @@ public class LocusControllerAdapter extends BaseRecyclerAdapter<PendantTierBean>
     }
 
     public void l(String str) {
-        glide.w_.a.m.a.b("aatt", "tierState:" + str);
+        f.w_.a.m.a.b("aatt", "tierState:" + str);
         this.c = new String[0];
         this.d = new String[0];
         this.e = new String[0];

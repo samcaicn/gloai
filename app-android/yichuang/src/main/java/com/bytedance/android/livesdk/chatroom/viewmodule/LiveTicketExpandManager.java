@@ -41,7 +41,7 @@ public final class LiveTicketExpandManager extends av {
     }
 
     private final void d(int i) {
-        glide.a(this, a[3], Integer.valueOf(i));
+        f.a(this, a[3], Integer.valueOf(i));
     }
 
     private final int e() {
@@ -49,7 +49,7 @@ public final class LiveTicketExpandManager extends av {
     }
 
     private final int f() {
-        return ((Number) ZeusTransformUtils.preCheckCast(glide.a(this, a[3]), Number.class, "com.byted.broadcast.lite")).intValue();
+        return ((Number) ZeusTransformUtils.preCheckCast(f.a(this, a[3]), Number.class, "com.byted.broadcast.lite")).intValue();
     }
 
     private LiveTicketExpandManager() {

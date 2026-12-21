@@ -13,7 +13,7 @@ import org.json.JSONArray;
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_11_035.dex */
 public class g {
     public final Context a;
-    public final glide.d_.a.d b;
+    public final f.d_.a.d b;
 
     /* renamed from: c, reason: collision with root package name */
     public final SharedPreferences f293c;
@@ -36,7 +36,7 @@ public class g {
     public String n;
     public boolean o;
 
-    public g(Context context, glide.d_.a.d dVar) {
+    public g(Context context, f.d_.a.d dVar) {
         this.n = null;
         this.a = context;
         this.b = dVar;
@@ -173,7 +173,7 @@ public class g {
         if (this.b.u() == 0) {
             String str = e.b.a.m.t.a;
             if (TextUtils.isEmpty(str)) {
-                e.b.a.m.t.a = glide.h_.a.a.a.d.b();
+                e.b.a.m.t.a = f.h_.a.a.a.d.b();
                 if (e.b.a.m.r.b) {
                     StringBuilder b = e.a.a.a.a_.b("getProcessName, ");
                     b.append(e.b.a.m.t.a);

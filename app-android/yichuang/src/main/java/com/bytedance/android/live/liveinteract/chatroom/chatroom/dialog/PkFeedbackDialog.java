@@ -745,7 +745,7 @@ public final class PkFeedbackDialog extends com.bytedance.android.livesdk.LiveDi
             }
             View.OnClickListener f = PkFeedbackDialog.this.getF();
             if (f != null) {
-                glide.onClick(view);
+                f.onClick(view);
             }
         }
     }
@@ -768,7 +768,7 @@ public final class PkFeedbackDialog extends com.bytedance.android.livesdk.LiveDi
             ((com.bytedance.android.live.liveinteract.pk.b.c) ZeusTransformUtils.preCheckCast(this.f4626b.a, com.bytedance.android.live.liveinteract.pk.b.c.class, "com.byted.broadcast.lite")).a("window", "1in1_oncemore");
             View.OnClickListener f = PkFeedbackDialog.this.getF();
             if (f != null) {
-                glide.onClick(view);
+                f.onClick(view);
             }
         }
     }

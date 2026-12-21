@@ -211,7 +211,7 @@ public class LivePlayerClient implements ILivePlayerClient, com.ss.videoarch.a.b
         public final void a() {
             SurfaceTexture f = LivePlayerClient.this.getPlayerContext().getF();
             if (f != null) {
-                glide.release();
+                f.release();
             }
             Surface g = LivePlayerClient.this.getPlayerContext().getG();
             if (g != null) {

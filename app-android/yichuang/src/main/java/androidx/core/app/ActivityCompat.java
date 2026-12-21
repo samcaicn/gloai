@@ -1,6 +1,7 @@
 package androidx.core.app;
 
 import android.app.Activity;
+import android.app.SharedElementCallback;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentSender;
@@ -21,12 +22,11 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 import androidx.annotation.RestrictTo;
+import androidx.core.app.SharedElementCallback;
 import androidx.core.content.ContextCompat;
 import androidx.core.view.DragAndDropPermissionsCompat;
 import java.util.List;
 import java.util.Map;
-import android.app.SharedElementCallback;
-import androidx.core.app.SharedElementCallback;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_15_035.dex */
 public class ActivityCompat extends ContextCompat {

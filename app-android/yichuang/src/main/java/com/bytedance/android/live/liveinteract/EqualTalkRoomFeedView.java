@@ -259,7 +259,7 @@ public final class EqualTalkRoomFeedView extends FrameLayout implements IInterac
                 float height2 = r0.getHeight() * width;
                 Float f = EqualTalkRoomFeedView.this.k;
                 l.b(f, "mTopMarginRatio");
-                layoutParams.height = (int) ((height2 * glide.floatValue()) - height);
+                layoutParams.height = (int) ((height2 * f.floatValue()) - height);
             } else {
                 HSImageView hSImageView2 = (HSImageView) ZeusTransformUtils.preCheckCast(EqualTalkRoomFeedView.this.a(ZeusTransformUtils.mapRes(R.id.iv_top_bg, "id", "iv_top_bg")), HSImageView.class, "com.byted.broadcast.lite");
                 l.b(hSImageView2, "iv_top_bg");
@@ -278,7 +278,7 @@ public final class EqualTalkRoomFeedView extends FrameLayout implements IInterac
             long optLong = appData.optLong("timestamp");
             if (optLong != this.f4450b && appData.has("ver")) {
                 this.f4450b = optLong;
-                SeiAppData b2 = glide.b(appData);
+                SeiAppData b2 = f.b(appData);
                 l.b(b2, "createSei(appData)");
                 a(b2);
             }

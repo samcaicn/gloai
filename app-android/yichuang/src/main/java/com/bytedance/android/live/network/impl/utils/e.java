@@ -62,7 +62,7 @@ public class e implements b {
                 a = e.a(client);
                 return a;
             }
-        }).addCallAdapterFactory(PbAnnotationCallAdapterFactory.a.a(RxJava2CallAdapterFactory.createAsync())).addConverterFactory(d.a()).addConverterFactory(a.a(GsonConverterFactory.create(NetworkGson.a.a()))).addInterceptor(glide.a()).httpExecutor(new SsHttpExecutor());
+        }).addCallAdapterFactory(PbAnnotationCallAdapterFactory.a.a(RxJava2CallAdapterFactory.createAsync())).addConverterFactory(d.a()).addConverterFactory(a.a(GsonConverterFactory.create(NetworkGson.a.a()))).addInterceptor(f.a()).httpExecutor(new SsHttpExecutor());
         if (com.bytedance.android.livesdk.b_.a.a().c() && com.bytedance.android.livesdk.b_.a.a().b() != null && (b = com.bytedance.android.livesdk.b_.a.a().b()) != null) {
             httpExecutor.addInterceptor(b);
         }

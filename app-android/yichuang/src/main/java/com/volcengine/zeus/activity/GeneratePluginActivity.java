@@ -53,8 +53,8 @@ import android.widget.Toolbar;
 import androidx.annotation.Keep;
 import com.volcengine.zeus.plugin.Plugin;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
-import glide.a0.a.w.c;
-import glide.a0.a.z.b;
+import f.a0.a.w.c;
+import f.a0.a.z.b;
 import java.io.FileDescriptor;
 import java.io.PrintWriter;
 import java.util.List;
@@ -914,7 +914,7 @@ public abstract class GeneratePluginActivity extends Activity implements IPlugin
         ZeusTransformUtils.clearConstructorCache();
         this.mProxyActivity.zeusSuperSetContentView(i2);
         ZeusTransformUtils.clearConstructorCache();
-        glide.a0.a.c.c.c(this, findViewById(16908290));
+        f.a0.a.c.c.c(this, findViewById(16908290));
     }
 
     @Override // android.app.Activity
@@ -968,7 +968,7 @@ public abstract class GeneratePluginActivity extends Activity implements IPlugin
     }
 
     @Override // com.volcengine.zeus.activity.IPluginActivity
-    public void setPluginProxyActivity(glide.a0.a.c.b bVar, Plugin plugin) {
+    public void setPluginProxyActivity(f.a0.a.c.b bVar, Plugin plugin) {
         this.mProxyActivity = (GenerateProxyActivity) bVar;
         this.mPlugin = plugin;
     }

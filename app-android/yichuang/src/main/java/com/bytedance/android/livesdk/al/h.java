@@ -30,7 +30,7 @@ public class h implements e {
 
     @Override // com.bytedance.android.livesdk.al.e
     public f c() {
-        return (f) ZeusTransformUtils.preCheckCast(g.a(glide.class), glide.class, "com.byted.broadcast.lite");
+        return (f) ZeusTransformUtils.preCheckCast(g.a(f.class), f.class, "com.byted.broadcast.lite");
     }
 
     @Override // com.bytedance.android.livesdk.al.e

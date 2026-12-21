@@ -39,14 +39,14 @@ public class FeedUrlService implements IHostFeed {
             if (!it.hasNext()) {
                 break;
             }
-            f fVar2 = (f) ZeusTransformUtils.preCheckCast(it.next(), glide.class, "com.byted.broadcast.lite");
+            f fVar2 = (f) ZeusTransformUtils.preCheckCast(it.next(), f.class, "com.byted.broadcast.lite");
             if (fVar2 != null && fVar2.h() == j) {
                 fVar = fVar2;
                 break;
             }
         }
         if (fVar == null) {
-            fVar = (f) ZeusTransformUtils.preCheckCast(d.get(0), glide.class, "com.byted.broadcast.lite");
+            fVar = (f) ZeusTransformUtils.preCheckCast(d.get(0), f.class, "com.byted.broadcast.lite");
         }
         if (fVar != null) {
             hashMap.put(IHostFeed.KEY_FEED_URL, fVar.c());

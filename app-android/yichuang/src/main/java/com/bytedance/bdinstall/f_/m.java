@@ -91,7 +91,7 @@ public class m implements com.bytedance.bdinstall.b_.g {
             this.c.put(y.class, new y(this.b, rVar));
             this.c.put(n.class, new n(this.a, this.b, rVar));
             this.c.put(g.class, new g(this.a, this.b, rVar));
-            this.c.put(glide.class, new f(this.a, this.b));
+            this.c.put(f.class, new f(this.a, this.b));
         }
         a(rVar);
         if (z) {
@@ -181,7 +181,7 @@ public class m implements com.bytedance.bdinstall.b_.g {
                 this.c.put(w.class, new w(this.a, this.b));
                 this.c.put(y.class, new y(this.b, this.f));
                 this.c.put(z.class, new z(this.a));
-                this.c.put(glide.class, new f(this.a, this.b));
+                this.c.put(f.class, new f(this.a, this.b));
                 this.c.put(c.class, new c(this.a, this.b));
                 this.c.put(b.class, new b(this.a));
                 this.c.put(h.class, new h(this.b));

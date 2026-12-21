@@ -13,9 +13,9 @@ import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.luxin.yichuang.R;
 import com.luxin.yichuang.adapter.TemplateAdapter2;
 import com.luxin.yichuang.template.db.entity.TemplateEntity;
-import glide.i_.a.a.a.g.d;
-import glide.r_.a.g.e;
-import glide.r_.a.n.g.s;
+import f.i_.a.a.a.g.d;
+import f.r_.a.g.e;
+import f.r_.a.n.g.s;
 import razerdp.basepopup.BasePopupWindow;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
@@ -33,7 +33,7 @@ public class SceneSelThemePop extends BasePopupWindow {
         }
 
         public void onItemClick(@NonNull BaseQuickAdapter<?, ?> baseQuickAdapter, @NonNull View view, int i) {
-            if (((TemplateEntity) SceneSelThemePop.this.k.getItem(i)).getServiceId() > 100000 && ((TemplateEntity) SceneSelThemePop.this.k.getItem(i)).getZtType() != 1 && !glide.w_.a.b.b.v() && !glide.w_.a.b.b.g) {
+            if (((TemplateEntity) SceneSelThemePop.this.k.getItem(i)).getServiceId() > 100000 && ((TemplateEntity) SceneSelThemePop.this.k.getItem(i)).getZtType() != 1 && !f.w_.a.b.b.v() && !f.w_.a.b.b.g) {
                 e.f(e.O);
                 return;
             }
@@ -94,7 +94,7 @@ public class SceneSelThemePop extends BasePopupWindow {
         }
         TemplateEntity templateEntity = this.m;
         if (templateEntity == null) {
-            glide.w_.a.m.b.f("请先选择要加到哪个场景组");
+            f.w_.a.m.b.f("请先选择要加到哪个场景组");
             return;
         }
         b bVar2 = this.l;

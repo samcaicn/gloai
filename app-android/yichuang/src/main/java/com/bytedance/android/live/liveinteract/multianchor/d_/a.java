@@ -199,7 +199,7 @@ public class a extends b.AbstractC0119b<b.a> implements Observer<com.bytedance.i
         this.k.setupWithViewPager(this.f5588b);
         this.k.getTabAt(0).setText(an.a(ZeusTransformUtils.mapRes(R.string.ttlive_interact_anchor_container_pk, "string", "ttlive_interact_anchor_container_pk")));
         this.k.getTabAt(1).setText(an.a(ZeusTransformUtils.mapRes(R.string.ttlive_interact_anchor_container_anchor, "string", "ttlive_interact_anchor_container_anchor")));
-        glide.a(this.f5589c.findViewById(ZeusTransformUtils.mapRes(R.id.set, "id", "set")), an.a(ZeusTransformUtils.mapRes(R.string.ttlive_setting, "string", "ttlive_setting")));
+        f.a(this.f5589c.findViewById(ZeusTransformUtils.mapRes(R.id.set, "id", "set")), an.a(ZeusTransformUtils.mapRes(R.string.ttlive_setting, "string", "ttlive_setting")));
         this.f5589c.findViewById(ZeusTransformUtils.mapRes(R.id.set, "id", "set")).setOnClickListener(new View.OnClickListener() { // from class: com.bytedance.android.live.liveinteract.multianchor.d_.a.3
             @Override // android.view.View.OnClickListener
             public void onClick(View view) {

@@ -156,7 +156,7 @@ public class ThemeFragment extends BaseFragment {
         @Override // java.lang.Runnable
         public void run() {
             ThemeFragment.this.F();
-            glide.w_.a.b.b.s();
+            f.w_.a.b.b.s();
             TabLayout.Tab tabAt = ThemeFragment.this.tabLayout.getTabAt(3);
             if (tabAt != null) {
                 tabAt.select();
@@ -171,14 +171,14 @@ public class ThemeFragment extends BaseFragment {
 
         @Override // java.lang.Runnable
         public void run() {
-            if (glide.w_.a.b.b.t()) {
+            if (f.w_.a.b.b.t()) {
                 r1 = 4;
-            } else if (!glide.w_.a.b.b.s()) {
-                r1 = glide.w_.a.b.b.A() ? 1 : 3;
-                if (glide.w_.a.b.b.o()) {
+            } else if (!f.w_.a.b.b.s()) {
+                r1 = f.w_.a.b.b.A() ? 1 : 3;
+                if (f.w_.a.b.b.o()) {
                     r1 = 5;
                 }
-                if (glide.w_.a.b.b.r()) {
+                if (f.w_.a.b.b.r()) {
                     r1 = 6;
                 }
             }
@@ -187,7 +187,7 @@ public class ThemeFragment extends BaseFragment {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class e implements glide.i_.a.a.a.g.d {
+    public class e implements f.i_.a.a.a.g.d {
         public e() {
         }
 
@@ -220,15 +220,15 @@ public class ThemeFragment extends BaseFragment {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class g implements glide.i_.a.a.a.g.d {
+    public class g implements f.i_.a.a.a.g.d {
         public g() {
         }
 
         public void onItemClick(@NonNull BaseQuickAdapter<?, ?> baseQuickAdapter, @NonNull View view, int i) {
-            if (!glide.w_.a.b.b.n()) {
+            if (!f.w_.a.b.b.n()) {
                 LoginActivity.i0(ThemeFragment.this.e(), 3);
             } else {
-                ScDetailsActivity.O0(ThemeFragment.this.e(), 3, glide.w_.a.m.f.a((LiveThemeBean) ThemeFragment.this.l.getData().get(i)));
+                ScDetailsActivity.O0(ThemeFragment.this.e(), 3, f.w_.a.m.f.a((LiveThemeBean) ThemeFragment.this.l.getData().get(i)));
             }
         }
     }
@@ -306,7 +306,7 @@ public class ThemeFragment extends BaseFragment {
     }
 
     public final void A() {
-        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).L().f(b()), new a());
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).L().f(b()), new a());
     }
 
     public final void B() {
@@ -430,13 +430,13 @@ public class ThemeFragment extends BaseFragment {
     @Override // com.six.common.base.BaseFragment, com.trello.rxlifecycle2.components.support.RxFragment
     public void onDestroy() {
         super.onDestroy();
-        glide.w_.a.m.a.a("onDestroy");
+        f.w_.a.m.a.a("onDestroy");
     }
 
     @Override // com.trello.rxlifecycle2.components.support.RxFragment
     public void onDestroyView() {
         super.onDestroyView();
-        glide.w_.a.m.a.a("onDestroyView");
+        f.w_.a.m.a.a("onDestroyView");
         this.k = true;
         View view = this.f307f;
         if (view == null || view.getParent() == null) {
@@ -457,6 +457,6 @@ public class ThemeFragment extends BaseFragment {
     public final void z(String str) {
         MaterialSearchRequest materialSearchRequest = new MaterialSearchRequest();
         materialSearchRequest.setName(str);
-        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).n(materialSearchRequest), new j());
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).n(materialSearchRequest), new j());
     }
 }

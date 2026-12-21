@@ -70,7 +70,7 @@ public class BeautyPop extends BasePopupWindow {
         }
 
         public void onClick() {
-            glide.r_.a.p.h0.a.b(BeautyPop.this.i(), "beauty_use_course");
+            f.r_.a.p.h0.a.b(BeautyPop.this.i(), "beauty_use_course");
         }
     }
 
@@ -104,8 +104,8 @@ public class BeautyPop extends BasePopupWindow {
                 sb2.append(".png");
                 sb = sb2.toString();
                 str = BeautyPop.this.i0() + str2 + System.currentTimeMillis() + ".png";
-                glide.w_.a.m.c.Q(this.b, sb);
-                glide.w_.a.m.c.Q(this.b, str);
+                f.w_.a.m.c.Q(this.b, sb);
+                f.w_.a.m.c.Q(this.b, str);
             } else {
                 String absolutePath2 = BeautyPop.this.i().getExternalFilesDir("bg_file").getAbsolutePath();
                 StringBuilder sb3 = new StringBuilder();
@@ -116,8 +116,8 @@ public class BeautyPop extends BasePopupWindow {
                 sb3.append(".jpg");
                 sb = sb3.toString();
                 str = BeautyPop.this.i0() + str3 + System.currentTimeMillis() + ".jpg";
-                glide.w_.a.m.c.O(this.b, sb);
-                glide.w_.a.m.c.O(this.b, str);
+                f.w_.a.m.c.O(this.b, sb);
+                f.w_.a.m.c.O(this.b, str);
             }
             if (BeautyPop.this.r != null) {
                 BeautyPop.this.r.a(sb, str, this.a, BeautyPop.this.u);
@@ -144,7 +144,7 @@ public class BeautyPop extends BasePopupWindow {
     public View b() {
         View e2 = e(R.layout.pop_beauty);
         ButterKnife.bind(this, e2);
-        if (glide.w_.a.b.b.l) {
+        if (f.w_.a.b.b.l) {
             this.n = CameraUtils.getFrontCameraOrientation();
             j0();
             FURenderer build = new FURenderer.Builder(i()).maxFaces(4).inputImageOrientation(this.n).setExternalInputType(1).setOnTrackingStatusChangedListener(new a(this)).build();
@@ -185,11 +185,11 @@ public class BeautyPop extends BasePopupWindow {
         sb.append(str);
         String str2 = File.separator;
         sb.append(str2);
-        sb.append(glide.w_.a.m.c.m());
+        sb.append(f.w_.a.m.c.m());
         sb.append(str2);
         sb.append("人像替身");
         String sb2 = sb.toString();
-        glide.w_.a.m.c.f(sb2);
+        f.w_.a.m.c.f(sb2);
         return sb2;
     }
 
@@ -284,7 +284,7 @@ public class BeautyPop extends BasePopupWindow {
     public void onViewClicked(View view) {
         int id = view.getId();
         if (id == 2131362526) {
-            glide.r_.a.h.c.a(glide.r_.a.h.c.c);
+            f.r_.a.h.c.a(f.r_.a.h.c.c);
         } else {
             if (id != 2131364615) {
                 return;
@@ -308,7 +308,7 @@ public class BeautyPop extends BasePopupWindow {
         GLES20.glFramebufferTexture2D(36160, 36064, 3553, i3, 0);
         GLES20.glFramebufferRenderbuffer(36160, 36096, 36161, i5);
         if (GLES20.glCheckFramebufferStatus(36160) != 36053) {
-            glide.w_.a.m.a.b("aaat", "Framebuffer error");
+            f.w_.a.m.a.b("aaat", "Framebuffer error");
         }
         ByteBuffer allocateDirect = ByteBuffer.allocateDirect(i * i2 * 4);
         allocateDirect.position(0);

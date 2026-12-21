@@ -603,7 +603,7 @@ public class z extends com.bytedance.android.livesdk.widget.CommonBottomDialog i
             return;
         }
         if (f != null) {
-            glide.onClick(view);
+            f.onClick(view);
             if (ZeusTransformUtils.instanceOf(f, com.bytedance.android.livesdk.chatroom.viewmodule.toolbar_behavior.f.class)) {
                 if (((com.bytedance.android.livesdk.chatroom.viewmodule.toolbar_behavior.f) ZeusTransformUtils.preCheckCast(f, com.bytedance.android.livesdk.chatroom.viewmodule.toolbar_behavior.f.class, "com.byted.broadcast.lite")).a()) {
                     dismiss();

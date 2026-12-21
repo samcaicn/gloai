@@ -35,9 +35,9 @@ public class g {
         a(IBroadcastToolbarConfig.class, new BroadcastToolbarConfig.a());
         a(IInteractGameToolbarConfig.class, new InteractGameToolbarConfig.a());
         a(com.bytedance.android.livesdk.schema.interfaces.b.class, (b) new LiveActionHandlerImpl.a());
-        a(glide.class, new i.a());
+        a(f.class, new i.a());
         a(ILiveRecordService.class, new LiveRecordService.a());
-        ((i) ZeusTransformUtils.preCheckCast(c(glide.class), i.class, "com.byted.broadcast.lite")).a(new c());
+        ((i) ZeusTransformUtils.preCheckCast(c(f.class), i.class, "com.byted.broadcast.lite")).a(new c());
         a(com.bytedance.android.livesdk.al.c.class, new a.C0040a());
         ((com.bytedance.android.livesdk.al.a) ZeusTransformUtils.preCheckCast(c(com.bytedance.android.livesdk.al.c.class), com.bytedance.android.livesdk.al.a.class, "com.byted.broadcast.lite")).a(new c());
     }

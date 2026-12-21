@@ -11,8 +11,8 @@ import androidx.annotation.Keep;
 import com.volcengine.zeus.Zeus;
 import com.volcengine.zeus.log.ZeusLogger;
 import com.volcengine.zeus.plugin.PluginManager;
-import glide.a0.a.h;
-import glide.a0.a.m;
+import f.a0.a.h;
+import f.a0.a.m;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
@@ -33,12 +33,12 @@ public class ServiceManagerNative {
             this.a = serviceConnection;
         }
 
-        @Override // glide.a0.a.m
+        @Override // f.a0.a.m
         public final int a() {
             return this.a.hashCode();
         }
 
-        @Override // glide.a0.a.m
+        @Override // f.a0.a.m
         public final void e(ComponentName componentName, IBinder iBinder) {
             this.a.onServiceConnected(componentName, iBinder);
         }
@@ -70,7 +70,7 @@ public class ServiceManagerNative {
             this.conn2Service.put(serviceConnection, new HashSet<>());
         }
         this.conn2Service.get(serviceConnection).add(queryServiceFromPlugin);
-        h c = glide.a0.a.x.a.c(queryServiceFromPlugin.processName);
+        h c = f.a0.a.x.a.c(queryServiceFromPlugin.processName);
         IBinder asBinder = c.asBinder();
         HashMap<ServiceConnection, HashSet<ComponentName>> hashMap = this.process2ConnAndService.get(asBinder);
         if (hashMap == null) {
@@ -106,7 +106,7 @@ public class ServiceManagerNative {
             return context.startService(intent);
         }
         try {
-            return glide.a0.a.x.a.c(queryServiceFromPlugin.processName).a(intent, str);
+            return f.a0.a.x.a.c(queryServiceFromPlugin.processName).a(intent, str);
         } catch (RemoteException e) {
             e.printStackTrace();
             return null;
@@ -119,7 +119,7 @@ public class ServiceManagerNative {
             return context.stopService(intent);
         }
         try {
-            return glide.a0.a.x.a.c(queryServiceFromPlugin.processName).b(intent, str);
+            return f.a0.a.x.a.c(queryServiceFromPlugin.processName).b(intent, str);
         } catch (RemoteException e) {
             e.printStackTrace();
             return false;
@@ -132,7 +132,7 @@ public class ServiceManagerNative {
             Iterator<ServiceInfo> it = hashSet.iterator();
             while (it.hasNext()) {
                 try {
-                    glide.a0.a.x.a.c(it.next().processName).c(this.serviceConn2ServiceConn.get(serviceConnection));
+                    f.a0.a.x.a.c(it.next().processName).c(this.serviceConn2ServiceConn.get(serviceConnection));
                 } catch (RemoteException e) {
                     e.printStackTrace();
                 }

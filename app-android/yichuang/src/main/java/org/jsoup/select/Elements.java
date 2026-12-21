@@ -147,7 +147,7 @@ public class Elements extends ArrayList<Element> {
     }
 
     public Elements filter(NodeFilter nodeFilter) {
-        glide.b(nodeFilter, this);
+        f.b(nodeFilter, this);
         return this;
     }
 
@@ -350,7 +350,7 @@ public class Elements extends ArrayList<Element> {
     }
 
     public Elements traverse(q.b.f.h hVar) {
-        glide.d(hVar, this);
+        f.d(hVar, this);
         return this;
     }
 

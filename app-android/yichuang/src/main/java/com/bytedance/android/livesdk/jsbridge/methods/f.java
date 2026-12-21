@@ -42,7 +42,7 @@ public class f implements com.bytedance.ies.web.a.d {
             buildUpon.appendQueryParameter("share_ht_uid", ((IUserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IUserService.class), IUserService.class, "com.byted.broadcast.lite")).user().b());
             ((com.bytedance.android.live.room.m) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.room.m.class), com.bytedance.android.live.room.m.class, "com.byted.broadcast.lite")).share().a(buildUpon.toString()).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe(new Consumer() { // from class: com.bytedance.android.livesdk.jsbridge.methods.-$$Lambda$f$PC51iT3w_a6hGTQ-gbppLQoUuTI
                 public final void accept(Object obj) {
-                    glide.this.a(optString, (String) obj);
+                    f.this.a(optString, (String) obj);
                 }
             }, new Consumer() { // from class: com.bytedance.android.livesdk.jsbridge.methods.-$$Lambda$f$DQG59H4_AtiXL1d8_-DjRQOB-SY
                 public final void accept(Object obj) {

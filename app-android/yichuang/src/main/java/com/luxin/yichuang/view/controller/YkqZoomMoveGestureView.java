@@ -144,8 +144,8 @@ public class YkqZoomMoveGestureView extends LinearLayout {
                     int i2 = this.c;
                     if (i2 == 1) {
                         float f2 = rawX - this.d;
-                        float y = f2 / glide.w_.a.m.c.y();
-                        float x = (rawY - this.e) / glide.w_.a.m.c.x();
+                        float y = f2 / f.w_.a.m.c.y();
+                        float x = (rawY - this.e) / f.w_.a.m.c.x();
                         if (y != 0.0f || x != 0.0f) {
                             this.f224f.add(this.j.format(y) + "_" + this.j.format(x) + "&");
                         }

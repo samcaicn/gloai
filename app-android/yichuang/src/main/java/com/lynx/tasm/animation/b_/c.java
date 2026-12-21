@@ -67,7 +67,7 @@ public class c {
             this.w = view.getAlpha();
         }
         int sign = lynxUI.getSign();
-        f fVar = (f) ZeusTransformUtils.preCheckCast(this.v.get(sign), glide.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+        f fVar = (f) ZeusTransformUtils.preCheckCast(this.v.get(sign), f.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         if (fVar != null) {
             if (view.getAnimation() != null) {
                 fVar.a(i, i2, i3, i4);
@@ -133,7 +133,7 @@ public class c {
         } else {
             animation.setAnimationListener(new a(this, "layout-animation-update"));
         }
-        if (ZeusTransformUtils.instanceOf(animation, glide.class)) {
+        if (ZeusTransformUtils.instanceOf(animation, f.class)) {
             lynxUI.requestLayout();
         } else {
             lynxUI.updateLayout(i, i2, i3, i4, i5, i6, i7, i8, i9, i10, i11, i12, i13, i14, i15, i16, rect);
@@ -205,12 +205,12 @@ public class c {
             if (cVar == null || (f = cVar.f()) == null) {
                 return;
             }
-            View view = glide.getView();
+            View view = f.getView();
             b.a(f, "animationstart", this.b);
             String str = this.b;
             if (str == "layout-animation-create" || str == "layout-animation-update") {
-                if (ZeusTransformUtils.instanceOf(animation, glide.class)) {
-                    cVar.g().put(glide.getSign(), (f) ZeusTransformUtils.preCheckCast(animation, glide.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
+                if (ZeusTransformUtils.instanceOf(animation, f.class)) {
+                    cVar.g().put(f.getSign(), (f) ZeusTransformUtils.preCheckCast(animation, f.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
                     return;
                 } else {
                     if (ZeusTransformUtils.instanceOf(animation, h.class) && view.getLayerType() == 0) {
@@ -234,7 +234,7 @@ public class c {
             if (cVar == null || (f = cVar.f()) == null) {
                 return;
             }
-            View view = glide.getView();
+            View view = f.getView();
             b.a(f, "animationend", this.b);
             String str = this.b;
             if (str != "layout-animation-create" && str != "layout-animation-update") {
@@ -243,13 +243,13 @@ public class c {
                         view.setLayerType(0, null);
                         cVar.x = false;
                     }
-                    glide.updateLayout(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, new Rect());
+                    f.updateLayout(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, new Rect());
                     return;
                 }
                 return;
             }
-            if (ZeusTransformUtils.instanceOf(animation, glide.class)) {
-                cVar.g().remove(glide.getSign());
+            if (ZeusTransformUtils.instanceOf(animation, f.class)) {
+                cVar.g().remove(f.getSign());
             } else if (ZeusTransformUtils.instanceOf(animation, h.class) && cVar.x) {
                 view.setLayerType(0, null);
                 cVar.x = false;

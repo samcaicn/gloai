@@ -479,7 +479,7 @@ public final class DynamicEmojiDialog extends a implements DynamicEmojiClickList
             }
             Context context = (Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite");
             l.b(context, "context");
-            glide.a aVar = new glide.a(context);
+            f.a aVar = new f.a(context);
             aVar.a(an.a(ZeusTransformUtils.mapRes(R.string.ttlive_interact_match_confirm_dialog, "string", "ttlive_interact_match_confirm_dialog")));
             aVar.b(an.a(ZeusTransformUtils.mapRes(R.string.ttlive_cancel, "string", "ttlive_cancel")));
             aVar.a((DialogInterface.OnClickListener) ZeusTransformUtils.preCheckCast(new DialogInterface.OnClickListener() { // from class: com.bytedance.android.live.liveinteract.videotalk.emoji.DynamicEmojiDialog$fastMatch$1$2$1
@@ -669,10 +669,10 @@ public final class DynamicEmojiDialog extends a implements DynamicEmojiClickList
     private final void showVideoTalkDisconnectDialog(final int disconnectSource) {
         Context context = (Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite");
         l.b(context, "context");
-        glide.a d = new glide.a(context).d(an.a(ZeusTransformUtils.mapRes(R.string.ttlive_live_radio_interact_audience_disconnect_confirm, "string", "ttlive_live_radio_interact_audience_disconnect_confirm")));
+        f.a d = new f.a(context).d(an.a(ZeusTransformUtils.mapRes(R.string.ttlive_live_radio_interact_audience_disconnect_confirm, "string", "ttlive_live_radio_interact_audience_disconnect_confirm")));
         String a = an.a(ZeusTransformUtils.mapRes(R.string.ttlive_live_interact_confirm_kick_out, "string", "ttlive_live_interact_confirm_kick_out"));
         l.b(a, "ResUtil.getString(R.stri…nteract_confirm_kick_out)");
-        glide.a b = d.b(a, (DialogInterface.OnClickListener) ZeusTransformUtils.preCheckCast(new DialogInterface.OnClickListener() { // from class: com.bytedance.android.live.liveinteract.videotalk.emoji.DynamicEmojiDialog$showVideoTalkDisconnectDialog$1
+        f.a b = d.b(a, (DialogInterface.OnClickListener) ZeusTransformUtils.preCheckCast(new DialogInterface.OnClickListener() { // from class: com.bytedance.android.live.liveinteract.videotalk.emoji.DynamicEmojiDialog$showVideoTalkDisconnectDialog$1
             @Override // android.content.DialogInterface.OnClickListener
             public final void onClick(DialogInterface dialogInterface, int i) {
                 ((DialogInterface) ZeusTransformUtils.wrapperContextForParams(dialogInterface, DialogInterface.class, "com.byted.broadcast.lite")).dismiss();
