@@ -271,4 +271,42 @@ object DeviceAuth {
         }
         null
     }
+
+    /**
+     * ealive 兼容层接口（萤瓴 fastadmin 风格）：请求头用 `token`（不是 Bearer）。
+     * 响应 {code:1/0, msg, time, data}，取 data 返回。
+     */
+    private suspend fun ealivePost(ctx: Context, path: String, body: JSONObject = JSONObject()): org.json.JSONArray? =
+        withContext(Dispatchers.IO) {
+            val acc = ensureToken(ctx) ?: return@withContext null
+            try {
+                val conn = URL(BASE + path).openConnection() as HttpURLConnection
+                conn.requestMethod = "POST"
+                conn.connectTimeout = 10_000; conn.readTimeout = 20_000
+                conn.setRequestProperty("token", acc.token)
+                conn.setRequestProperty("Content-Type", "application/json; charset=utf-8")
+                conn.doOutput = true
+                conn.outputStream.use { it.write(body.toString().toByteArray()) }
+                val code = conn.responseCode
+                val text = (if (code in 200..299) conn.inputStream else conn.errorStream)
+                    ?.bufferedReader()?.readText() ?: ""
+                if (code !in 200..299) return@withContext null
+                val root = JSONObject(text)
+                if (root.optInt("code", 0) != 1) return@withContext null
+                val d = root.opt("data")
+                when (d) {
+                    is org.json.JSONArray -> d
+                    is org.json.JSONObject -> org.json.JSONArray().put(d)
+                    else -> null
+                }
+            } catch (e: Exception) { null }
+        }
+
+    /** 算力明细：api/ealive.score_record/index → [{id,date,score,memo}] */
+    suspend fun scoreRecords(ctx: Context): org.json.JSONArray? =
+        ealivePost(ctx, "/api/ealive.score_record/index")
+
+    /** 我的克隆音色：api/ealive.voice_character/getCloneVoices → [{id,name,voice,demo_url,...}] */
+    suspend fun cloneVoices(ctx: Context): org.json.JSONArray? =
+        ealivePost(ctx, "/api/ealive.voice_character/getCloneVoices")
 }

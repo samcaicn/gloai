@@ -886,6 +886,7 @@ fun SettingsPage(vm: MainViewModel, s: Settings, ui: UiState, products: List<Pro
                 "产品" -> ProductPage(vm, products, Modifier)
                 "音色" -> VoicePage(vm, s, Modifier)
                 "话术" -> ScriptPage(vm, ui, Modifier)
+                "算力记录" -> ScoreRecordPage(Modifier)
             }
             Button(onClick = { sub = "" }, modifier = Modifier.align(Alignment.TopEnd).padding(10.dp),
                 colors = ButtonDefaults.buttonColors(containerColor = Accent)) {
@@ -984,9 +985,9 @@ fun SettingsPage(vm: MainViewModel, s: Settings, ui: UiState, products: List<Pro
         CardBox {
             Text("功能", fontWeight = FontWeight.Bold, fontSize = 16.sp, color = TextMain)
             Spacer(Modifier.height(10.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                listOf("店铺", "产品", "音色").forEach { n ->
-                    OutlinedButton(onClick = { sub = n }, modifier = Modifier.weight(1f)) { Text(n, fontSize = 12.sp) }
+            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                listOf("店铺", "产品", "音色", "算力记录").forEach { n ->
+                    OutlinedButton(onClick = { sub = n }, modifier = Modifier.weight(1f)) { Text(n, fontSize = 10.sp) }
                 }
             }
             Spacer(Modifier.height(8.dp))
@@ -1144,6 +1145,70 @@ private fun AccountSheet(
             TextButton(onClick = { if (!busy) onClose() }) { Text("关闭") }
         }
     )
+}
+
+/** 算力记录页（复刻 soundlive「算力记录」）：调 Worker api/ealive.score_record/index */
+@Composable
+fun ScoreRecordPage(mod: Modifier) {
+    val ctx = LocalContext.current
+    var records by remember { mutableStateOf<List<Triple<String, Int, String>>>(emptyList()) }
+    var loading by remember { mutableStateOf(true) }
+    var err by remember { mutableStateOf<String?>(null) }
+    LaunchedEffect(Unit) {
+        val arr = DeviceAuth.scoreRecords(ctx)
+        if (arr == null) {
+            err = "加载失败：请检查网络或先完成设备自动注册"
+        } else {
+            val list = mutableListOf<Triple<String, Int, String>>()
+            for (i in 0 until arr.length()) {
+                val o = arr.optJSONObject(i) ?: continue
+                list.add(Triple(
+                    o.optString("date", ""),
+                    o.optInt("score", 0),
+                    o.optString("memo", "")
+                ))
+            }
+            records = list
+        }
+        loading = false
+    }
+    Column(mod.fillMaxSize().background(Bg)) {
+        Spacer(Modifier.height(16.dp))
+        Text("算力记录", color = TextMain, fontSize = 20.sp, fontWeight = FontWeight.Bold,
+            modifier = Modifier.padding(horizontal = 20.dp))
+        Spacer(Modifier.height(12.dp))
+        when {
+            loading -> Box(Modifier.fillMaxWidth().padding(24.dp), contentAlignment = Alignment.Center) {
+                Text("加载中…", color = Muted, fontSize = 13.sp)
+            }
+            err != null -> Column(Modifier.padding(20.dp)) {
+                Text(err ?: "", color = Danger, fontSize = 13.sp)
+                Spacer(Modifier.height(10.dp))
+                Hint("算力 = 可合成字符数，1 字 = 1 积分；兑换/播讲都会记流水")
+            }
+            records.isEmpty() -> Box(Modifier.fillMaxWidth().padding(24.dp), contentAlignment = Alignment.Center) {
+                Text("暂无算力记录", color = Muted, fontSize = 13.sp)
+            }
+            else -> LazyColumn(modifier = Modifier.fillMaxSize().padding(horizontal = 16.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                items(records) { r ->
+                    CardBox {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Column(Modifier.weight(1f)) {
+                                Text(r.third.ifBlank { "算力变动" }, color = TextMain, fontSize = 13.sp)
+                                Spacer(Modifier.height(3.dp))
+                                Text(r.first, color = Ink3, fontSize = 11.sp)
+                            }
+                            Text(
+                                text = if (r.second >= 0) "+${r.second}" else "${r.second}",
+                                color = if (r.second >= 0) Success else Danger,
+                                fontSize = 14.sp, fontWeight = FontWeight.Bold)
+                        }
+                    }
+                }
+            }
+        }
+    }
 }
 
 /*
