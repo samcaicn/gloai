@@ -101,6 +101,33 @@ jobs:
           ./gradlew :app:assembleRelease -PciRun=$VERSION_CODE --stacktrace > build_release.log 2>&1 \
             || { grep -E '^e: ' build_release.log | head -80 || true; tail -60 build_release.log; exit 1; }
 
+      - name: Remap + renumber injected pre-dex
+        shell: bash
+        env:
+          SIGNING_STORE_FILE: ${{ env.SIGNING_STORE_FILE }}
+          SIGNING_KEY_ALIAS: ${{ env.SIGNING_KEY_ALIAS }}
+          SIGNING_KEY_PASSWORD: ${{ env.SIGNING_KEY_PASSWORD }}
+          SIGNING_STORE_PASSWORD: ${{ env.SIGNING_STORE_PASSWORD }}
+        run: |
+          set -euo pipefail
+          APK=$(find app/build/outputs/apk/release -maxdepth 1 -name '*.apk' -type f | head -1)
+          [ -n "$APK" ] || { echo "::error::没有找到 release APK"; exit 1; }
+          if ! ls yichuang/libs/*.jar >/dev/null 2>&1; then
+            echo "yichuang/libs 下没有预置 dex，跳过本步"; exit 0
+          fi
+          mkdir -p dist
+          # 预置 dex(yichuang/libs/*.jar) 里的 R.* 常量是造 jar 时的资源编号，必须按本次构建
+          # 的资源表改写，否则运行时 inflate/findViewById 全部错位。old 侧直接从 jar 自己的
+          # R 类提取(自校准，不依赖手工维护的静态表)，new 侧由 aapt2 dump 本次 APK 得到。
+          AAPT2=$(ls -d "$ANDROID_HOME"/build-tools/*/aapt2 2>/dev/null | sort -V | tail -1)
+          "$AAPT2" dump resources "$APK" > dist/res_ids_new.txt
+          python3 scripts/dex_r_ids.py yichuang/libs/yichuang-dex.jar dist/res_ids_old.txt
+          python3 scripts/gen_idmap.py dist/res_ids_old.txt dist/res_ids_new.txt dist/idmap.txt
+          # 外部 jar 的 dex 以原始名(classes10.dex ...)打入 APK，编号不与 app 自身 dex 连续，
+          # DexPathList 遇断号即停止加载 -> 重写 ID 后统一重排并按连续编号重新签名。
+          scripts/renumber_dex.sh "$APK" "$RUNNER_TEMP/app-patched.apk" --idmap dist/idmap.txt
+          mv "$RUNNER_TEMP/app-patched.apk" "$APK"
+
       - name: Diagnose resource duplicates (only on failure)
         if: failure()
         shell: bash
