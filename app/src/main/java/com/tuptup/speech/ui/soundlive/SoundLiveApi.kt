@@ -86,8 +86,10 @@ object SoundLiveApi {
         return if (ok) asArray(data).toVoices() else emptyList()
     }
 
-    suspend fun myClones(ctx: Context): List<Voice> =
-        (DeviceAuth.cloneVoices(ctx) ?: return emptyList()).toVoices()
+    suspend fun myClones(ctx: Context): List<Voice> {
+        val arr = DeviceAuth.cloneVoices(ctx) ?: return emptyList()
+        return arr.toVoices()
+    }
 
     suspend fun scoreRecords(ctx: Context): List<Score> {
         val arr = DeviceAuth.scoreRecords(ctx) ?: return emptyList()
