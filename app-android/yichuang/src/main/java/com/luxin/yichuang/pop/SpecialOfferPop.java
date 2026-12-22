@@ -96,7 +96,7 @@ public class SpecialOfferPop extends BasePopupWindow {
 
     public void I() {
         super.I();
-        glide.g_.a.b.u(this.m).t(this.l.getPic_url()).Z(R.drawable.bg_special_offer).A0(this.ivSpecialBg);
+        f.g_.a.b.u(this.m).t(this.l.getPic_url()).Z(R.drawable.bg_special_offer).A0(this.ivSpecialBg);
         this.tvAffirm.setText(this.l.getButton_text());
         g0();
     }

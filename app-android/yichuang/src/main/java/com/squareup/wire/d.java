@@ -57,7 +57,7 @@ public abstract class d<E> {
 
         /* renamed from: a, reason: avoid collision after fix types in other method */
         public int a2(Integer num) {
-            return glide.b(num.intValue());
+            return f.b(num.intValue());
         }
 
         /* renamed from: a, reason: avoid collision after fix types in other method */
@@ -86,7 +86,7 @@ public abstract class d<E> {
 
         /* renamed from: a, reason: avoid collision after fix types in other method */
         public int a2(Integer num) {
-            return glide.c(num.intValue());
+            return f.c(num.intValue());
         }
 
         /* renamed from: a, reason: avoid collision after fix types in other method */
@@ -115,18 +115,18 @@ public abstract class d<E> {
 
         /* renamed from: a, reason: avoid collision after fix types in other method */
         public int a2(Integer num) {
-            return glide.c(glide.d(num.intValue()));
+            return f.c(f.d(num.intValue()));
         }
 
         /* renamed from: a, reason: avoid collision after fix types in other method */
         public void a2(f fVar, Integer num) throws IOException {
-            fVar.g(glide.d(num.intValue()));
+            fVar.g(f.d(num.intValue()));
         }
 
         @Override // com.squareup.wire.d
         /* renamed from: a, reason: merged with bridge method [inline-methods] */
         public Integer b(e eVar) throws IOException {
-            return Integer.valueOf(glide.e(eVar.f()));
+            return Integer.valueOf(f.e(eVar.f()));
         }
     };
 
@@ -160,9 +160,9 @@ public abstract class d<E> {
     public int a(int i2, E e2) {
         int a = a((d<E>) e2);
         if (this.r == a.LENGTH_DELIMITED) {
-            a += glide.c(a);
+            a += f.c(a);
         }
-        return a + glide.a(i2);
+        return a + f.a(i2);
     }
 
     public void a(f fVar, int i2, E e2) throws IOException {
@@ -231,7 +231,7 @@ public abstract class d<E> {
 
             /* renamed from: a, reason: avoid collision after fix types in other method */
             public int a2(Long l2) {
-                return glide.a(l2.longValue());
+                return f.a(l2.longValue());
             }
 
             /* renamed from: a, reason: avoid collision after fix types in other method */
@@ -258,7 +258,7 @@ public abstract class d<E> {
 
             /* renamed from: a, reason: avoid collision after fix types in other method */
             public int a2(Long l2) {
-                return glide.a(l2.longValue());
+                return f.a(l2.longValue());
             }
 
             /* renamed from: a, reason: avoid collision after fix types in other method */
@@ -285,18 +285,18 @@ public abstract class d<E> {
 
             /* renamed from: a, reason: avoid collision after fix types in other method */
             public int a2(Long l2) {
-                return glide.a(glide.b(l2.longValue()));
+                return f.a(f.b(l2.longValue()));
             }
 
             /* renamed from: a, reason: avoid collision after fix types in other method */
             public void a2(f fVar, Long l2) throws IOException {
-                fVar.d(glide.b(l2.longValue()));
+                fVar.d(f.b(l2.longValue()));
             }
 
             @Override // com.squareup.wire.d
             /* renamed from: a, reason: merged with bridge method [inline-methods] */
             public Long b(e eVar) throws IOException {
-                return Long.valueOf(glide.c(eVar.g()));
+                return Long.valueOf(f.c(eVar.g()));
             }
         };
         d<Long> dVar2 = new d<Long>(a.FIXED64, Long.class) { // from class: com.squareup.wire.d.14
@@ -395,7 +395,7 @@ public abstract class d<E> {
 
             /* renamed from: a, reason: avoid collision after fix types in other method */
             public int a2(String str) {
-                return glide.a(str);
+                return f.a(str);
             }
 
             /* renamed from: a, reason: avoid collision after fix types in other method */

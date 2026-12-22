@@ -43,12 +43,12 @@ import com.six.common.base.BaseActivity;
 import com.six.common.net.base.BaseObjectResponse;
 import com.six.common.net.base.BaseObserver;
 import com.six.common.pop.TipPop;
-import glide.a_.c_.i0;
-import glide.a_.c_.m0;
-import glide.a_.c_.n0;
-import glide.a_.c_.q0;
-import glide.a_.c_.r0;
-import glide.a_.c_.x0;
+import f.a_.c_.i0;
+import f.a_.c_.m0;
+import f.a_.c_.n0;
+import f.a_.c_.q0;
+import f.a_.c_.r0;
+import f.a_.c_.x0;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Timer;
@@ -76,7 +76,7 @@ public class CameraActivity extends BaseActivity implements View.OnTouchListener
     public CountDownTimer T;
     public boolean U;
     public boolean V;
-    public glide.w_.b.a W;
+    public f.w_.b.a W;
 
     @BindView(R.id.fl_djw_out_in)
     public FrameLayout flDjwOutIn;
@@ -174,12 +174,12 @@ public class CameraActivity extends BaseActivity implements View.OnTouchListener
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class b implements glide.w_.a.i.b.a {
+    public class b implements f.w_.a.i.b.a {
         public b() {
         }
 
         /* JADX WARN: Type inference failed for: r0v6, types: [android.content.Context, com.six.common.base.BaseActivity, com.luxin.yichuang.ui.act.CameraActivity] */
-        @Override // glide.w_.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void affirm() {
             CameraActivity.this.K = true;
             if (CameraActivity.this.q == 1) {
@@ -192,7 +192,7 @@ public class CameraActivity extends BaseActivity implements View.OnTouchListener
             CameraActivity.this.p1("102");
         }
 
-        @Override // glide.w_.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void cancel() {
         }
     }
@@ -289,18 +289,18 @@ public class CameraActivity extends BaseActivity implements View.OnTouchListener
             }
             CameraActivity.this.G = i;
             if (CameraActivity.this.G == 1) {
-                CameraActivity.this.E = glide.r_.a.i.a.a;
-                CameraActivity.this.F = glide.r_.a.i.a.d;
+                CameraActivity.this.E = f.r_.a.i.a.a;
+                CameraActivity.this.F = f.r_.a.i.a.d;
                 return;
             }
             if (CameraActivity.this.G == 2) {
-                CameraActivity.this.E = glide.r_.a.i.a.b;
-                CameraActivity.this.F = glide.r_.a.i.a.e;
+                CameraActivity.this.E = f.r_.a.i.a.b;
+                CameraActivity.this.F = f.r_.a.i.a.e;
                 return;
             }
             if (CameraActivity.this.G == 3) {
-                CameraActivity.this.E = glide.r_.a.i.a.c;
-                CameraActivity.this.F = glide.r_.a.i.a.f359f;
+                CameraActivity.this.E = f.r_.a.i.a.c;
+                CameraActivity.this.F = f.r_.a.i.a.f359f;
             }
         }
 
@@ -317,16 +317,16 @@ public class CameraActivity extends BaseActivity implements View.OnTouchListener
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class d implements glide.w_.a.i.b.a {
+    public class d implements f.w_.a.i.b.a {
         public d() {
         }
 
-        @Override // glide.w_.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void affirm() {
             CameraActivity.this.x1();
         }
 
-        @Override // glide.w_.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void cancel() {
         }
     }
@@ -351,19 +351,19 @@ public class CameraActivity extends BaseActivity implements View.OnTouchListener
 
         @Override // java.lang.Runnable
         public void run() {
-            String str = "易创相机遥控器提词UID:" + CameraActivity.this.p + ";Ip:" + glide.w_.a.m.i.h("live_ip") + ";Type:1;TaibenId:" + CameraActivity.this.x;
-            glide.w_.a.m.a.b("ddd", str);
+            String str = "易创相机遥控器提词UID:" + CameraActivity.this.p + ";Ip:" + f.w_.a.m.i.h("live_ip") + ";Type:1;TaibenId:" + CameraActivity.this.x;
+            f.w_.a.m.a.b("ddd", str);
             if (TextUtils.isEmpty(CameraActivity.this.p)) {
                 CameraActivity.this.p = "1";
             }
-            glide.w_.a.b.b.J(CameraActivity.this.p);
+            f.w_.a.b.b.J(CameraActivity.this.p);
             String[] split = str.split(";");
             if (split[0].contains("UID") && split[2].contains("Type") && split[3].contains("TaibenId")) {
-                glide.r_.a.p.p.m().v(Integer.parseInt(split[2].substring(split[2].indexOf(":") + 1, split[2].length())), Integer.parseInt(split[3].substring(split[3].indexOf(":") + 1, split[3].length())));
+                f.r_.a.p.p.m().v(Integer.parseInt(split[2].substring(split[2].indexOf(":") + 1, split[2].length())), Integer.parseInt(split[3].substring(split[3].indexOf(":") + 1, split[3].length())));
             }
             if (split[1].contains("Ip")) {
-                glide.w_.a.m.i.m("live_ip", split[1].substring(split[1].indexOf(":") + 1, split[1].length()));
-                glide.r_.a.m.d e = glide.r_.a.m.d.e();
+                f.w_.a.m.i.m("live_ip", split[1].substring(split[1].indexOf(":") + 1, split[1].length()));
+                f.r_.a.m.d e = f.r_.a.m.d.e();
                 CameraActivity cameraActivity = CameraActivity.this;
                 cameraActivity.l();
                 e.m(cameraActivity);
@@ -378,23 +378,23 @@ public class CameraActivity extends BaseActivity implements View.OnTouchListener
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class g implements glide.o_.a.a {
+    public class g implements f.o_.a.a {
         public g() {
         }
 
         /* JADX WARN: Type inference failed for: r4v1, types: [com.six.common.base.BaseActivity, com.luxin.yichuang.ui.act.CameraActivity, android.app.Activity] */
-        @Override // glide.o_.a.a
+        @Override // f.o_.a.a
         public void a(List<String> list, boolean z) {
-            glide.w_.a.m.a.c("never:" + z);
-            glide.w_.a.m.b.f("请先开启悬浮窗权限");
+            f.w_.a.m.a.c("never:" + z);
+            f.w_.a.m.b.f("请先开启悬浮窗权限");
             if (z) {
                 var r4 = CameraActivity.this;
                 r4.l();
-                glide.o_.a.e.e(r4, list);
+                f.o_.a.e.e(r4, list);
             }
         }
 
-        @Override // glide.o_.a.a
+        @Override // f.o_.a.a
         public void b(List<String> list, boolean z) {
             if (z) {
                 CameraActivity.this.r1();
@@ -429,12 +429,12 @@ public class CameraActivity extends BaseActivity implements View.OnTouchListener
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class i implements glide.w_.a.i.b.a {
+    public class i implements f.w_.a.i.b.a {
         public i() {
         }
 
         /* JADX WARN: Type inference failed for: r0v5, types: [android.content.Context, com.six.common.base.BaseActivity, com.luxin.yichuang.ui.act.CameraActivity] */
-        @Override // glide.w_.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void affirm() {
             Iterator<ActivityManager.AppTask> it = ((ActivityManager) CameraActivity.this.getSystemService("activity")).getAppTasks().iterator();
             while (true) {
@@ -453,7 +453,7 @@ public class CameraActivity extends BaseActivity implements View.OnTouchListener
             MainActivity.C1(r0);
         }
 
-        @Override // glide.w_.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void cancel() {
         }
     }
@@ -481,7 +481,7 @@ public class CameraActivity extends BaseActivity implements View.OnTouchListener
             }
 
             public void onResume() {
-                glide.w_.a.m.a.b("aatt", "onResume-startCamera");
+                f.w_.a.m.a.b("aatt", "onResume-startCamera");
                 CameraActivity.this.A1();
             }
         }
@@ -517,7 +517,7 @@ public class CameraActivity extends BaseActivity implements View.OnTouchListener
         @Override // java.lang.Runnable
         public void run() {
             CameraActivity.this.d1();
-            glide.w_.a.m.a.b("aaxx", "publishRunnable_run:");
+            f.w_.a.m.a.b("aaxx", "publishRunnable_run:");
             if (CameraActivity.this.q == 2 || CameraActivity.this.q == 1 || CameraActivity.this.q != 3) {
                 return;
             }
@@ -547,7 +547,7 @@ public class CameraActivity extends BaseActivity implements View.OnTouchListener
         @Override // com.six.common.net.base.BaseObserver
         public void d(String str, BaseObjectResponse<PtVipBean> baseObjectResponse) {
             CameraActivity.this.Q = baseObjectResponse.getData().getValue123();
-            glide.w_.a.m.a.b("aaat", "后台运行教程_url：" + CameraActivity.this.Q);
+            f.w_.a.m.a.b("aaat", "后台运行教程_url：" + CameraActivity.this.Q);
             if (TextUtils.isEmpty(CameraActivity.this.Q)) {
                 return;
             }
@@ -578,7 +578,7 @@ public class CameraActivity extends BaseActivity implements View.OnTouchListener
             @Override // android.os.CountDownTimer
             public void onTick(long j) {
                 if (CameraActivity.this.shootVideoCamera.isRunning()) {
-                    glide.w_.a.m.a.b("aaat", "sdk已经启动完成");
+                    f.w_.a.m.a.b("aaat", "sdk已经启动完成");
                     if (CameraActivity.this.T != null) {
                         CameraActivity.this.T.cancel();
                         CameraActivity.this.T = null;
@@ -613,7 +613,7 @@ public class CameraActivity extends BaseActivity implements View.OnTouchListener
         }
 
         public void a(int i, int i2) {
-            glide.w_.a.m.a.b("aaat", "分辨率更改：CameraSize:" + CameraActivity.this.shootVideoCamera.getCameraSize());
+            f.w_.a.m.a.b("aaat", "分辨率更改：CameraSize:" + CameraActivity.this.shootVideoCamera.getCameraSize());
             if (CameraActivity.this.S != null) {
                 CameraActivity.this.S.k0(0, 90);
             }
@@ -626,7 +626,7 @@ public class CameraActivity extends BaseActivity implements View.OnTouchListener
         }
 
         public void a(int i) {
-            glide.t_.a.f.b("执行错误,错误码是:" + i);
+            f.t_.a.f.b("执行错误,错误码是:" + i);
         }
     }
 
@@ -642,12 +642,12 @@ public class CameraActivity extends BaseActivity implements View.OnTouchListener
             if (CameraActivity.this.W != null) {
                 CameraActivity.this.W.l();
             }
-            glide.w_.a.m.a.f("aaam", "onReleaseOnGPU:" + Thread.currentThread().getName());
-            glide.w_.a.m.a.f("aaam", "AppToastUtils.isMainThread():" + glide.w_.a.m.b.d());
+            f.w_.a.m.a.f("aaam", "onReleaseOnGPU:" + Thread.currentThread().getName());
+            f.w_.a.m.a.f("aaam", "AppToastUtils.isMainThread():" + f.w_.a.m.b.d());
         }
 
         public int b(int i, int i2, int i3) {
-            if (glide.w_.a.b.b.l) {
+            if (f.w_.a.b.b.l) {
                 return CameraActivity.this.S != null ? CameraActivity.this.S.o0(i, i2, i3) : i;
             }
             if (CameraActivity.this.S != null) {
@@ -689,7 +689,7 @@ public class CameraActivity extends BaseActivity implements View.OnTouchListener
         public void run() {
             if (this.a.contains("taiBenId")) {
                 CameraActivity.this.x = Integer.parseInt(this.a.replace("taiBenId", ""));
-                glide.w_.a.m.a.b("ddd", "taiBenId:" + CameraActivity.this.x);
+                f.w_.a.m.a.b("ddd", "taiBenId:" + CameraActivity.this.x);
             }
             String str = this.a;
             str.hashCode();
@@ -975,8 +975,8 @@ public class CameraActivity extends BaseActivity implements View.OnTouchListener
                 case '\r':
                     if (CameraActivity.this.G != 3) {
                         CameraActivity.this.G = 3;
-                        CameraActivity.this.E = glide.r_.a.i.a.c;
-                        CameraActivity.this.F = glide.r_.a.i.a.f359f;
+                        CameraActivity.this.E = f.r_.a.i.a.c;
+                        CameraActivity.this.F = f.r_.a.i.a.f359f;
                     }
                     if (CameraActivity.this.H != null) {
                         CameraActivity.this.H.p0(CameraActivity.this.G);
@@ -986,8 +986,8 @@ public class CameraActivity extends BaseActivity implements View.OnTouchListener
                 case 14:
                     if (CameraActivity.this.G != 2) {
                         CameraActivity.this.G = 2;
-                        CameraActivity.this.E = glide.r_.a.i.a.b;
-                        CameraActivity.this.F = glide.r_.a.i.a.e;
+                        CameraActivity.this.E = f.r_.a.i.a.b;
+                        CameraActivity.this.F = f.r_.a.i.a.e;
                     }
                     if (CameraActivity.this.H != null) {
                         CameraActivity.this.H.p0(CameraActivity.this.G);
@@ -997,8 +997,8 @@ public class CameraActivity extends BaseActivity implements View.OnTouchListener
                 case 15:
                     if (CameraActivity.this.G != 1) {
                         CameraActivity.this.G = 1;
-                        CameraActivity.this.E = glide.r_.a.i.a.a;
-                        CameraActivity.this.F = glide.r_.a.i.a.d;
+                        CameraActivity.this.E = f.r_.a.i.a.a;
+                        CameraActivity.this.F = f.r_.a.i.a.d;
                     }
                     if (CameraActivity.this.H != null) {
                         CameraActivity.this.H.p0(CameraActivity.this.G);
@@ -1091,7 +1091,7 @@ public class CameraActivity extends BaseActivity implements View.OnTouchListener
                     CameraActivity.y1(r03);
                     return;
                 case 28:
-                    if (glide.w_.a.b.c.i().h(MainActivity.class) != null) {
+                    if (f.w_.a.b.c.i().h(MainActivity.class) != null) {
                         var r04 = CameraActivity.this;
                         r04.l();
                         MainActivity.C1(r04);
@@ -1102,7 +1102,7 @@ public class CameraActivity extends BaseActivity implements View.OnTouchListener
                     CameraActivity.this.Z0();
                     return;
                 case 30:
-                    glide.w_.a.m.b.f("多机位抠像\n已保存到场景中");
+                    f.w_.a.m.b.f("多机位抠像\n已保存到场景中");
                     return;
                 default:
                     return;
@@ -1121,10 +1121,10 @@ public class CameraActivity extends BaseActivity implements View.OnTouchListener
             public void onEncodeCallback(byte[] bArr) {
                 CameraActivity.this.R = false;
                 if (CameraActivity.this.i) {
-                    if (glide.r_.a.i.a.g == 1 && CameraActivity.this.m.size() > 0) {
+                    if (f.r_.a.i.a.g == 1 && CameraActivity.this.m.size() > 0) {
                         CameraActivity.this.l.addAll(new Vector(CameraActivity.this.m));
                         CameraActivity.this.m.clear();
-                        glide.w_.a.m.a.b("aaav", "录屏模式_添加了sps跟pps信息：");
+                        f.w_.a.m.a.b("aaav", "录屏模式_添加了sps跟pps信息：");
                     }
                     CameraActivity.this.l.add(bArr);
                 }
@@ -1203,7 +1203,7 @@ public class CameraActivity extends BaseActivity implements View.OnTouchListener
     public class u implements ServiceConnection {
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-        public class a implements glide.r_.a.i.e.a {
+        public class a implements f.r_.a.i.e.a {
 
             /* renamed from: com.luxin.yichuang.ui.act.CameraActivity$u$a$a, reason: collision with other inner class name */
             /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
@@ -1224,7 +1224,7 @@ public class CameraActivity extends BaseActivity implements View.OnTouchListener
                     CameraActivity.this.tvConnectState.setTextColor(Color.parseColor("#3FED6B"));
                     CameraActivity.this.llConnectState.setBackgroundResource(R.drawable.shape_black_40_r13);
                     CameraActivity.this.M = false;
-                    glide.r_.a.p.n.W().c0();
+                    f.r_.a.p.n.W().c0();
                     if (CameraActivity.this.w) {
                         CameraActivity.this.p1("523");
                     } else {
@@ -1268,14 +1268,14 @@ public class CameraActivity extends BaseActivity implements View.OnTouchListener
             public a() {
             }
 
-            @Override // glide.r_.a.i.e.a
+            @Override // f.r_.a.i.e.a
             public void a(String str, String str2) {
                 CameraActivity.this.l1(str, str2);
             }
 
-            @Override // glide.r_.a.i.e.a
+            @Override // f.r_.a.i.e.a
             public void b() {
-                glide.w_.a.m.a.a("disConnect");
+                f.w_.a.m.a.a("disConnect");
                 if (CameraActivity.this.k != null) {
                     CameraActivity.this.k.cancel();
                     CameraActivity.this.k = null;
@@ -1284,18 +1284,18 @@ public class CameraActivity extends BaseActivity implements View.OnTouchListener
                 CameraActivity.this.runOnUiThread(new b());
             }
 
-            @Override // glide.r_.a.i.e.a
+            @Override // f.r_.a.i.e.a
             public void c() {
                 CameraActivity.this.runOnUiThread(new RunnableC0032a());
             }
 
-            @Override // glide.r_.a.i.e.a
+            @Override // f.r_.a.i.e.a
             public void d(String str) {
                 CameraActivity.this.p = str;
-                glide.w_.a.m.a.a("mUserId:" + CameraActivity.this.p);
+                f.w_.a.m.a.a("mUserId:" + CameraActivity.this.p);
             }
 
-            @Override // glide.r_.a.i.e.a
+            @Override // f.r_.a.i.e.a
             public void e() {
             }
         }
@@ -1319,8 +1319,8 @@ public class CameraActivity extends BaseActivity implements View.OnTouchListener
     }
 
     public CameraActivity() {
-        int i2 = glide.r_.a.i.a.b;
-        int i3 = glide.r_.a.i.a.e;
+        int i2 = f.r_.a.i.a.b;
+        int i3 = f.r_.a.i.a.e;
         this.G = 2;
         this.L = 3;
     }
@@ -1346,7 +1346,7 @@ public class CameraActivity extends BaseActivity implements View.OnTouchListener
         if (this.shootVideoCamera.start()) {
             this.shootVideoCamera.setOnCameraLayerTextureOutListener(new q());
         } else {
-            glide.t_.a.f.b("绿幕相机开启失败");
+            f.t_.a.f.b("绿幕相机开启失败");
         }
     }
 
@@ -1428,7 +1428,7 @@ public class CameraActivity extends BaseActivity implements View.OnTouchListener
     /* JADX WARN: Multi-variable type inference failed */
     public final void Z0() {
         moveTaskToBack(true);
-        Object h2 = glide.w_.a.b.c.i().h(MainActivity.class);
+        Object h2 = f.w_.a.b.c.i().h(MainActivity.class);
         if (h2 == null || !(h2 instanceof MainActivity)) {
             return;
         }
@@ -1442,7 +1442,7 @@ public class CameraActivity extends BaseActivity implements View.OnTouchListener
         u uVar = new u(this, null);
         this.N = uVar;
         bindService(intent, uVar, 1);
-        glide.w_.a.m.a.b("aaav", "bindNettyService");
+        f.w_.a.m.a.b("aaav", "bindNettyService");
     }
 
     public float b1(boolean z) {
@@ -1453,12 +1453,12 @@ public class CameraActivity extends BaseActivity implements View.OnTouchListener
         Camera.Parameters parameters = camera.getParameters();
         if (z) {
             if (parameters.getZoom() >= parameters.getMaxZoom()) {
-                glide.w_.a.m.b.f("已经放大到最大倍速，不能再继续放大~");
+                f.w_.a.m.b.f("已经放大到最大倍速，不能再继续放大~");
             } else {
                 parameters.setZoom(Math.min(parameters.getZoom() + 1, parameters.getMaxZoom()));
             }
         } else if (parameters.getZoom() <= 0) {
-            glide.w_.a.m.b.f("已经缩小到最小倍速，不能再继续缩小~");
+            f.w_.a.m.b.f("已经缩小到最小倍速，不能再继续缩小~");
         } else {
             parameters.setZoom(Math.max(parameters.getZoom() - 1, 0));
         }
@@ -1476,8 +1476,8 @@ public class CameraActivity extends BaseActivity implements View.OnTouchListener
     }
 
     public void d1() {
-        int y = glide.w_.a.m.c.y();
-        int x = glide.w_.a.m.c.x();
+        int y = f.w_.a.m.c.y();
+        int x = f.w_.a.m.c.x();
         int i2 = this.q;
         if (i2 != 2 && i2 != 1 && i2 == 3) {
             int i3 = this.w ? -90 : 0;
@@ -1494,7 +1494,7 @@ public class CameraActivity extends BaseActivity implements View.OnTouchListener
             djwConfigBean.setMirror(this.g);
             djwConfigBean.setScreenRecord(true);
             djwConfigBean.setLandscapeRecorded(this.w);
-            q1("001", glide.w_.a.m.f.a(djwConfigBean));
+            q1("001", f.w_.a.m.f.a(djwConfigBean));
         }
         int i5 = this.G;
         if (i5 == 1) {
@@ -1505,7 +1505,7 @@ public class CameraActivity extends BaseActivity implements View.OnTouchListener
             p1("509");
         }
         this.l.clear();
-        glide.w_.a.m.a.b("aaav", "changeConfig_sendDataVector.clear();：");
+        f.w_.a.m.a.b("aaav", "changeConfig_sendDataVector.clear();：");
     }
 
     public final void e1() {
@@ -1622,15 +1622,15 @@ public class CameraActivity extends BaseActivity implements View.OnTouchListener
     /* JADX WARN: Multi-variable type inference failed */
     public final boolean n1() {
         boolean z;
-        if (glide.r_.a.p.h0.g.i() || glide.r_.a.p.h0.g.j() || glide.r_.a.p.h0.g.k()) {
+        if (f.r_.a.p.h0.g.i() || f.r_.a.p.h0.g.j() || f.r_.a.p.h0.g.k()) {
             PowerManager powerManager = (PowerManager) getSystemService("power");
             if (powerManager == null || Build.VERSION.SDK_INT < 23) {
                 z = false;
             } else {
                 z = powerManager.isIgnoringBatteryOptimizations(getPackageName());
-                glide.w_.a.m.a.b("aaat", "SDK_INT_isIgnoringBatteryOptimizations:" + z);
+                f.w_.a.m.a.b("aaat", "SDK_INT_isIgnoringBatteryOptimizations:" + z);
             }
-            glide.w_.a.m.a.b("aaat", "isIgnoringBatteryOptimizations:" + z);
+            f.w_.a.m.a.b("aaat", "isIgnoringBatteryOptimizations:" + z);
         } else {
             z = false;
         }
@@ -1672,10 +1672,10 @@ public class CameraActivity extends BaseActivity implements View.OnTouchListener
         super.onActivityResult(i2, i3, intent);
         if (i2 == 101) {
             if (i3 != -1 || this.q != 3) {
-                glide.w_.a.m.b.e("录屏权限未开启，已切换到摄像投屏");
+                f.w_.a.m.b.e("录屏权限未开启，已切换到摄像投屏");
                 f1();
                 p1("101");
-                glide.w_.a.m.a.b("ddd", "拒绝了录屏权限");
+                f.w_.a.m.a.b("ddd", "拒绝了录屏权限");
                 return;
             }
             if (this.t == null) {
@@ -1686,7 +1686,7 @@ public class CameraActivity extends BaseActivity implements View.OnTouchListener
                 t tVar = new t(this, null);
                 this.s = tVar;
                 bindService(this.t, tVar, 1);
-                glide.w_.a.m.a.b("ddd", "bindService");
+                f.w_.a.m.a.b("ddd", "bindService");
             }
         }
     }
@@ -1843,7 +1843,7 @@ public class CameraActivity extends BaseActivity implements View.OnTouchListener
                 }
                 return;
             case R.id.tv_connect_state /* 2131364629 */:
-                glide.w_.a.m.a.a("点击重连");
+                f.w_.a.m.a.a("点击重连");
                 s1();
                 return;
             case R.id.tv_djw_camera /* 2131364701 */:
@@ -1865,14 +1865,14 @@ public class CameraActivity extends BaseActivity implements View.OnTouchListener
         t1();
         m().removeCallbacks(this.j);
         super.onDestroy();
-        glide.w_.a.m.a.b("aaat", "onDestroy:");
-        glide.r_.a.p.n.W().c0();
+        f.w_.a.m.a.b("aaat", "onDestroy:");
+        f.r_.a.p.n.W().c0();
     }
 
     @Override // com.six.common.base.BaseActivity, com.trello.rxlifecycle2.components.support.RxAppCompatActivity
     public void onPause() {
         super.onPause();
-        glide.w_.a.m.a.b("aaat", "onPause:");
+        f.w_.a.m.a.b("aaat", "onPause:");
         this.shootVideoCamera.onPause();
     }
 
@@ -1881,10 +1881,10 @@ public class CameraActivity extends BaseActivity implements View.OnTouchListener
         long j2;
         super.onResume();
         this.o = true;
-        glide.w_.a.m.a.b("aaat", "onResume:");
+        f.w_.a.m.a.b("aaat", "onResume:");
         n1();
-        if (glide.w_.a.b.c.i().b(LmZbActivity.class)) {
-            glide.w_.a.b.c.i().e(LmZbActivity.class);
+        if (f.w_.a.b.c.i().b(LmZbActivity.class)) {
+            f.w_.a.b.c.i().e(LmZbActivity.class);
             j2 = 300;
         } else {
             j2 = 0;
@@ -1906,14 +1906,14 @@ public class CameraActivity extends BaseActivity implements View.OnTouchListener
             this.V = false;
         }
         B1(true);
-        glide.w_.a.m.a.b("aaat", "onStop:");
+        f.w_.a.m.a.b("aaat", "onStop:");
     }
 
     @Override // android.view.View.OnTouchListener
     public boolean onTouch(View view, MotionEvent motionEvent) {
         int action = motionEvent.getAction();
         if (action == 0) {
-            glide.w_.a.m.a.a("MotionEvent.ACTION_DOWN");
+            f.w_.a.m.a.a("MotionEvent.ACTION_DOWN");
             Timer timer = this.n;
             if (timer != null) {
                 timer.cancel();
@@ -1923,8 +1923,8 @@ public class CameraActivity extends BaseActivity implements View.OnTouchListener
             this.n = timer2;
             timer2.schedule(new j(view), 0L, 60L);
         } else if (action == 1 || action == 3) {
-            glide.w_.a.m.a.a("MotionEvent.ACTION_UP");
-            glide.w_.a.m.a.a("MotionEvent.ACTION_CANCEL");
+            f.w_.a.m.a.a("MotionEvent.ACTION_UP");
+            f.w_.a.m.a.a("MotionEvent.ACTION_CANCEL");
             Timer timer3 = this.n;
             if (timer3 != null) {
                 timer3.cancel();
@@ -1939,7 +1939,7 @@ public class CameraActivity extends BaseActivity implements View.OnTouchListener
         this.ivHtTipLookHelp.setVisibility(8);
         PtVipBean ptVipBean = new PtVipBean();
         ptVipBean.setKey123("houtai_run");
-        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).h1(ptVipBean), new m());
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).h1(ptVipBean), new m());
     }
 
     public final void p1(String str) {
@@ -1950,10 +1950,10 @@ public class CameraActivity extends BaseActivity implements View.OnTouchListener
     @Override // com.six.common.base.BaseActivity
     @SuppressLint({"ClickableViewAccessibility"})
     public void q() {
-        glide.w_.a.m.a.b("aaat", "initView");
+        f.w_.a.m.a.b("aaat", "initView");
         getWindow().addFlags(128);
-        glide.w_.a.m.c.C(getWindow());
-        this.W = glide.w_.b.a.c();
+        f.w_.a.m.c.C(getWindow());
+        this.W = f.w_.b.a.c();
         this.ivZoomIn.setOnTouchListener(this);
         this.ivZoomOut.setOnTouchListener(this);
         k1();
@@ -1974,24 +1974,24 @@ public class CameraActivity extends BaseActivity implements View.OnTouchListener
     public final void r1() {
         NettyClientService nettyClientService = this.O;
         if (nettyClientService == null || nettyClientService.a() == null || !this.i) {
-            glide.w_.a.m.b.f("请先连接多机位");
+            f.w_.a.m.b.f("请先连接多机位");
             return;
         }
         p1("006");
-        if (glide.r_.a.p.r.s().C()) {
-            glide.r_.a.p.r.s().I();
+        if (f.r_.a.p.r.s().C()) {
+            f.r_.a.p.r.s().I();
         }
-        ControllerService g2 = glide.r_.a.m.d.e().g();
+        ControllerService g2 = f.r_.a.m.d.e().g();
         if (g2 == null || g2.v() != 2 || g2.x() != 3) {
             m().postDelayed(new f(), 600L);
             return;
         }
-        if (!glide.r_.a.p.n.W().o0()) {
-            glide.r_.a.p.n.W().O0();
-        } else if (glide.r_.a.p.n.W().U() == null || glide.r_.a.p.n.W().U().getVisibility() != 0) {
-            glide.r_.a.p.n.W().O0();
+        if (!f.r_.a.p.n.W().o0()) {
+            f.r_.a.p.n.W().O0();
+        } else if (f.r_.a.p.n.W().U() == null || f.r_.a.p.n.W().U().getVisibility() != 0) {
+            f.r_.a.p.n.W().O0();
         } else {
-            glide.r_.a.p.n.W().Q0();
+            f.r_.a.p.n.W().Q0();
         }
     }
 
@@ -2060,7 +2060,7 @@ public class CameraActivity extends BaseActivity implements View.OnTouchListener
             this.llConnectState.setVisibility(0);
             return;
         }
-        glide.w_.a.m.b.f("点两下屏幕中间可显示操作菜单~");
+        f.w_.a.m.b.f("点两下屏幕中间可显示操作菜单~");
         this.llToolbarRight.setVisibility(8);
         this.flDjwOutIn.setVisibility(8);
         this.llToolbarLeft.setVisibility(8);
@@ -2071,7 +2071,7 @@ public class CameraActivity extends BaseActivity implements View.OnTouchListener
     /* JADX WARN: Multi-variable type inference failed */
     public final void x1() {
         l();
-        glide.o_.a.e g2 = glide.o_.a.e.g(this);
+        f.o_.a.e g2 = f.o_.a.e.g(this);
         g2.c("android.permission.SYSTEM_ALERT_WINDOW");
         g2.d(new g());
     }

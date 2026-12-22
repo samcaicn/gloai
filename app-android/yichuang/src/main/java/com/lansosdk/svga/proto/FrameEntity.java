@@ -3,8 +3,8 @@ package com.lansosdk.svga.proto;
 import com.squareup.wire.FieldEncoding;
 import com.squareup.wire.Message;
 import com.squareup.wire.ProtoAdapter;
-import glide.x_.a.c;
-import glide.x_.a.d;
+import f.x_.a.c;
+import f.x_.a.d;
 import java.util.List;
 import okio.ByteString;
 
@@ -28,7 +28,7 @@ public final class FrameEntity extends Message<FrameEntity, a> {
         /* renamed from: f, reason: collision with root package name */
         public Transform f5f;
         public String g;
-        public List<ShapeEntity> h = glide.x_.a.g.a.g();
+        public List<ShapeEntity> h = f.x_.a.g.a.g();
 
         public a g(Float f2) {
             this.d = f2;
@@ -137,7 +137,7 @@ public final class FrameEntity extends Message<FrameEntity, a> {
             return false;
         }
         FrameEntity frameEntity = (FrameEntity) obj;
-        return unknownFields().equals(frameEntity.unknownFields()) && glide.x_.a.g.a.d(this.alpha, frameEntity.alpha) && glide.x_.a.g.a.d(this.layout, frameEntity.layout) && glide.x_.a.g.a.d(this.transform, frameEntity.transform) && glide.x_.a.g.a.d(this.clipPath, frameEntity.clipPath) && this.shapes.equals(frameEntity.shapes);
+        return unknownFields().equals(frameEntity.unknownFields()) && f.x_.a.g.a.d(this.alpha, frameEntity.alpha) && f.x_.a.g.a.d(this.layout, frameEntity.layout) && f.x_.a.g.a.d(this.transform, frameEntity.transform) && f.x_.a.g.a.d(this.clipPath, frameEntity.clipPath) && this.shapes.equals(frameEntity.shapes);
     }
 
     public int hashCode() {
@@ -191,7 +191,7 @@ public final class FrameEntity extends Message<FrameEntity, a> {
         this.layout = layout;
         this.transform = transform;
         this.clipPath = str;
-        this.shapes = glide.x_.a.g.a.e("shapes", list);
+        this.shapes = f.x_.a.g.a.e("shapes", list);
     }
 
     /* renamed from: newBuilder, reason: merged with bridge method [inline-methods] */
@@ -201,7 +201,7 @@ public final class FrameEntity extends Message<FrameEntity, a> {
         aVar.e = this.layout;
         aVar.f5f = this.transform;
         aVar.g = this.clipPath;
-        aVar.h = glide.x_.a.g.a.a("shapes", this.shapes);
+        aVar.h = f.x_.a.g.a.a("shapes", this.shapes);
         aVar.b(unknownFields());
         return aVar;
     }

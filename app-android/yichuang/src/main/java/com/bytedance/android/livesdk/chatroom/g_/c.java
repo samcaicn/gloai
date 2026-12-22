@@ -852,7 +852,7 @@ public class c extends a implements e.b {
             return false;
         }
         a.a f = com.bytedance.android.livesdk.slideuptip.SlideTaskManager.a.f();
-        if (!(f != null && glide.a()) && !TextUtils.equals(String.valueOf(this.e.getId()), CrossRoomCountdownProvider.a.b())) {
+        if (!(f != null && f.a()) && !TextUtils.equals(String.valueOf(this.e.getId()), CrossRoomCountdownProvider.a.b())) {
             return false;
         }
         if (CrossRoomCountdownProvider.a.c() <= 0 && ((IUserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IUserService.class), IUserService.class, "com.byted.broadcast.lite")).user().d()) {

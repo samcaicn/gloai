@@ -14,9 +14,9 @@ import android.view.ViewGroup;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import com.luxin.yichuang.bean.GcSetBean;
-import glide.w_.a.m.c;
-import glide.w_.a.m.e;
-import glide.w_.a.m.f;
+import f.w_.a.m.c;
+import f.w_.a.m.e;
+import f.w_.a.m.f;
 import java.io.File;
 import java.util.ArrayList;
 
@@ -92,7 +92,7 @@ public class LrcView extends View {
         if (TextUtils.isEmpty(z)) {
             this.m = new GcSetBean();
         } else {
-            this.m = (GcSetBean) glide.c().fromJson(z, GcSetBean.class);
+            this.m = (GcSetBean) f.c().fromJson(z, GcSetBean.class);
         }
         this.i = this.m.getGcLineType();
         this.k = this.m.getGcTextSize();

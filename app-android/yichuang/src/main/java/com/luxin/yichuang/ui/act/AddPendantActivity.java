@@ -36,13 +36,13 @@ import com.luxin.yichuang.ui.fragment.MaterialVipTgYetBuySonFragment;
 import com.six.common.app.CommonApp;
 import com.six.common.base.BaseActivity;
 import com.six.common.pop.TipPop;
-import glide.r_.a.d.p;
-import glide.r_.a.d.v0;
-import glide.r_.a.n.g.m;
-import glide.r_.a.n.g.n;
-import glide.r_.a.p.a0;
-import glide.r_.a.p.z;
-import glide.w_.a.f.h_.l;
+import f.r_.a.d.p;
+import f.r_.a.d.v0;
+import f.r_.a.n.g.m;
+import f.r_.a.n.g.n;
+import f.r_.a.p.a0;
+import f.r_.a.p.z;
+import f.w_.a.f.h_.l;
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -105,7 +105,7 @@ public class AddPendantActivity extends BaseActivity {
 
         public void onTabSelected(TabLayout.Tab tab) {
             if (AddPendantActivity.this.tabLayout.isEnabled()) {
-                glide.w_.a.m.a.b("aaae", "selTabPosition:" + tab.getPosition());
+                f.w_.a.m.a.b("aaae", "selTabPosition:" + tab.getPosition());
                 AddPendantActivity.this.d0();
             }
         }
@@ -126,7 +126,7 @@ public class AddPendantActivity extends BaseActivity {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class d implements glide.i_.a.a.a.g.b {
+    public class d implements f.i_.a.a.a.g.b {
         public d() {
         }
 
@@ -134,22 +134,22 @@ public class AddPendantActivity extends BaseActivity {
             if (view.getId() != 2131362429) {
                 return;
             }
-            glide.r_.a.n.b.g((AddPendantBean) AddPendantActivity.this.k.getItem(i));
-            q.a.a.c.c().l(new glide.r_.a.d.f());
+            f.r_.a.n.b.g((AddPendantBean) AddPendantActivity.this.k.getItem(i));
+            q.a.a.c.c().l(new f.r_.a.d.f());
         }
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class e implements glide.w_.a.i.b.a {
+    public class e implements f.w_.a.i.b.a {
         public e() {
         }
 
-        @Override // glide.w_.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void affirm() {
             AddPendantActivity.this.finish();
         }
 
-        @Override // glide.w_.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void cancel() {
         }
     }
@@ -187,9 +187,9 @@ public class AddPendantActivity extends BaseActivity {
             this.b = addPendantBean;
         }
 
-        @Override // glide.r_.a.p.z.g
+        @Override // f.r_.a.p.z.g
         public void a(String str) {
-            if (glide.r_.a.n.d.e) {
+            if (f.r_.a.n.d.e) {
                 AddPendantActivity.this.Z(this.a);
                 AddPendantActivity.this.o();
                 AddPendantActivity.this.finish();
@@ -197,7 +197,7 @@ public class AddPendantActivity extends BaseActivity {
             }
             int intValue = this.a.getId().intValue();
             this.a.setPendantId(intValue);
-            glide.w_.a.m.a.a("pendantId:" + intValue);
+            f.w_.a.m.a.a("pendantId:" + intValue);
             n.c().l(this.a);
             AddPendantActivity.this.m.add(0, this.a);
             AddPendantActivity.this.S(this.a);
@@ -207,14 +207,14 @@ public class AddPendantActivity extends BaseActivity {
             } else {
                 AddPendantActivity.this.a0();
                 AddPendantActivity.this.o();
-                glide.w_.a.m.b.f("挂件添加成功");
+                f.w_.a.m.b.f("挂件添加成功");
             }
         }
 
-        @Override // glide.r_.a.p.z.g
+        @Override // f.r_.a.p.z.g
         public void onSuccess(String str) {
             this.a.setThumbnailUrl(str);
-            if (glide.r_.a.n.d.e) {
+            if (f.r_.a.n.d.e) {
                 AddPendantActivity.this.Z(this.a);
                 AddPendantActivity.this.o();
                 AddPendantActivity.this.finish();
@@ -222,7 +222,7 @@ public class AddPendantActivity extends BaseActivity {
             }
             int intValue = this.a.getId().intValue();
             this.a.setPendantId(intValue);
-            glide.w_.a.m.a.a("pendantId:" + intValue);
+            f.w_.a.m.a.a("pendantId:" + intValue);
             n.c().l(this.a);
             AddPendantActivity.this.m.add(0, this.a);
             AddPendantActivity.this.S(this.a);
@@ -232,7 +232,7 @@ public class AddPendantActivity extends BaseActivity {
             } else {
                 AddPendantActivity.this.a0();
                 AddPendantActivity.this.o();
-                glide.w_.a.m.b.f("挂件添加成功");
+                f.w_.a.m.b.f("挂件添加成功");
             }
         }
     }
@@ -255,21 +255,21 @@ public class AddPendantActivity extends BaseActivity {
         }
 
         /* JADX WARN: Type inference failed for: r3v2, types: [android.content.Context, com.six.common.base.BaseActivity, com.luxin.yichuang.ui.act.AddPendantActivity] */
-        @Override // glide.w_.a.f.h_.l
+        @Override // f.w_.a.f.h_.l
         public void onError(Throwable th) {
             super.onError(th);
             AddPendantActivity.this.o();
-            glide.t_.a.f.b("onFail:" + th);
+            f.t_.a.f.b("onFail:" + th);
             var r3 = AddPendantActivity.this;
             r3.l();
             if (a0.a(r3)) {
                 return;
             }
-            glide.w_.a.m.b.f("下载失败！请在网络通畅的情况下重试。");
+            f.w_.a.m.b.f("下载失败！请在网络通畅的情况下重试。");
         }
 
-        @Override // glide.w_.a.f.h_.l
-        public void onNext(glide.w_.a.f.h_.e eVar) {
+        @Override // f.w_.a.f.h_.l
+        public void onNext(f.w_.a.f.h_.e eVar) {
             super.onNext(eVar);
             if (eVar.c() <= 0) {
                 return;
@@ -297,28 +297,28 @@ public class AddPendantActivity extends BaseActivity {
             if (AddPendantActivity.this.rvSelPendant == null) {
                 return;
             }
-            glide.w_.a.m.e.A(this.a, this.b);
+            f.w_.a.m.e.A(this.a, this.b);
             AddPendantActivity.this.b0(this.b, this.c, this.e);
         }
 
         /* JADX WARN: Type inference failed for: r3v2, types: [android.content.Context, com.six.common.base.BaseActivity, com.luxin.yichuang.ui.act.AddPendantActivity] */
-        @Override // glide.w_.a.f.h_.l
+        @Override // f.w_.a.f.h_.l
         public void onError(Throwable th) {
             super.onError(th);
             if (AddPendantActivity.this.rvSelPendant == null) {
                 return;
             }
-            glide.t_.a.f.b("onFail:" + th);
+            f.t_.a.f.b("onFail:" + th);
             var r3 = AddPendantActivity.this;
             r3.l();
             if (a0.a(r3)) {
                 return;
             }
-            glide.w_.a.m.b.f("加载失败！请在网络通畅的情况下重试。");
+            f.w_.a.m.b.f("加载失败！请在网络通畅的情况下重试。");
         }
 
-        @Override // glide.w_.a.f.h_.l
-        public void onNext(glide.w_.a.f.h_.e eVar) {
+        @Override // f.w_.a.f.h_.l
+        public void onNext(f.w_.a.f.h_.e eVar) {
             super.onNext(eVar);
             if (AddPendantActivity.this.rvSelPendant == null || eVar.c() <= 0) {
                 return;
@@ -357,8 +357,8 @@ public class AddPendantActivity extends BaseActivity {
         if (pendantCustomEntity == null) {
             return;
         }
-        if (glide.r_.a.n.b.b != 0 && (d2 = m.b().d(glide.r_.a.n.b.a, 0)) != null) {
-            Gson c2 = glide.w_.a.m.f.c();
+        if (f.r_.a.n.b.b != 0 && (d2 = m.b().d(f.r_.a.n.b.a, 0)) != null) {
+            Gson c2 = f.w_.a.m.f.c();
             List list = (List) c2.fromJson(d2.getPendantClassifyListIdsJson(), new a(this).getType());
             if (list == null) {
                 list = new ArrayList();
@@ -367,14 +367,14 @@ public class AddPendantActivity extends BaseActivity {
             d2.setPendantClassifyListIdsJson(c2.toJson(list));
             m.b().i(d2);
         }
-        c0('v' + glide.w_.a.m.f.a(m.b().g(0)));
+        c0('v' + f.w_.a.m.f.a(m.b().g(0)));
     }
 
     /* JADX WARN: Multi-variable type inference failed */
     public final void T(AddPendantBean addPendantBean) {
         String str;
         int size = this.n - this.l.size();
-        if (glide.r_.a.n.d.e) {
+        if (f.r_.a.n.d.e) {
             C("正在添加贴纸" + size + "/" + this.n);
         } else {
             C("正在添加挂件" + size + "/" + this.n);
@@ -383,7 +383,7 @@ public class AddPendantActivity extends BaseActivity {
             String localPath = addPendantBean.getLocalPath();
             PendantCustomEntity pendantCustomEntity = new PendantCustomEntity();
             pendantCustomEntity.setPendantBgPath(localPath);
-            if (glide.w_.a.m.e.v(localPath)) {
+            if (f.w_.a.m.e.v(localPath)) {
                 MediaPlayer mediaPlayer = new MediaPlayer();
                 try {
                     mediaPlayer.setDataSource(localPath);
@@ -417,9 +417,9 @@ public class AddPendantActivity extends BaseActivity {
             pendantCustomEntity.setIsOpenVoice(true);
             pendantCustomEntity.setStrength(30);
             pendantCustomEntity.setChromaticAberration(70);
-            pendantCustomEntity.setUserId(glide.w_.a.b.b.i());
+            pendantCustomEntity.setUserId(f.w_.a.b.b.i());
             pendantCustomEntity.setCreateTime(System.currentTimeMillis());
-            if (!glide.r_.a.n.d.e) {
+            if (!f.r_.a.n.d.e) {
                 n.c().d(pendantCustomEntity);
             }
             l();
@@ -438,7 +438,7 @@ public class AddPendantActivity extends BaseActivity {
             if (this.l.size() == 0) {
                 a0();
                 o();
-                glide.w_.a.m.b.f("挂件添加成功");
+                f.w_.a.m.b.f("挂件添加成功");
             } else {
                 T(this.l.get(0));
             }
@@ -447,7 +447,7 @@ public class AddPendantActivity extends BaseActivity {
             PendantBean.ListDTO listDTO = addPendantBean.getListDTO();
             l();
             String absolutePath = getExternalFilesDir("pendant").getAbsolutePath();
-            String q = glide.w_.a.m.c.q(listDTO.getUrl());
+            String q = f.w_.a.m.c.q(listDTO.getUrl());
             String str2 = absolutePath + "/" + q;
             String str3 = absolutePath + "/" + q.split("\\.")[0] + ".temp";
             File file = new File(str2);
@@ -461,7 +461,7 @@ public class AddPendantActivity extends BaseActivity {
                 str = str3;
             }
             if (!file.exists() || file.length() <= 0) {
-                glide.w_.a.f.h_.m.j().f();
+                f.w_.a.f.h_.m.j().f();
                 X(str, str2, listDTO.getUrl(), listDTO, addPendantBean);
             } else {
                 b0(str2, listDTO, addPendantBean);
@@ -470,7 +470,7 @@ public class AddPendantActivity extends BaseActivity {
         if (TextUtils.isEmpty(addPendantBean.getBuyGjJson())) {
             return;
         }
-        PendantCustomEntity pendantCustomEntity3 = (PendantCustomEntity) glide.w_.a.m.f.c().fromJson(addPendantBean.getBuyGjJson(), PendantCustomEntity.class);
+        PendantCustomEntity pendantCustomEntity3 = (PendantCustomEntity) f.w_.a.m.f.c().fromJson(addPendantBean.getBuyGjJson(), PendantCustomEntity.class);
         PendantCustomEntity h2 = n.c().h(pendantCustomEntity3.getCreateTime());
         if (h2 != null) {
             W(h2, true, addPendantBean);
@@ -480,7 +480,7 @@ public class AddPendantActivity extends BaseActivity {
         l();
         sb.append(getExternalFilesDir("pendant").getAbsolutePath());
         sb.append(File.separator);
-        String str6 = sb.toString() + glide.w_.a.m.c.q(pendantCustomEntity3.getDownloadUrl());
+        String str6 = sb.toString() + f.w_.a.m.c.q(pendantCustomEntity3.getDownloadUrl());
         pendantCustomEntity3.setId(null);
         pendantCustomEntity3.setServiceId(addPendantBean.getTgGjDetailsBeanId());
         pendantCustomEntity3.setPendantId(addPendantBean.getTgGjDetailsBeanId());
@@ -491,14 +491,14 @@ public class AddPendantActivity extends BaseActivity {
             pendantCustomEntity3.setCreateTime(System.currentTimeMillis());
         }
         pendantCustomEntity3.setPendantBgPath(str6);
-        if (glide.w_.a.m.e.r(str6)) {
+        if (f.w_.a.m.e.r(str6)) {
             n.c().d(pendantCustomEntity3);
             W(pendantCustomEntity3, false, addPendantBean);
         } else {
             File file2 = new File(str6);
-            glide.w_.a.m.c.e(str6);
-            glide.w_.a.f.h_.m.j().s(file2);
-            glide.w_.a.f.h_.m.j().r(pendantCustomEntity3.getDownloadUrl(), new i(pendantCustomEntity3, addPendantBean));
+            f.w_.a.m.c.e(str6);
+            f.w_.a.f.h_.m.j().s(file2);
+            f.w_.a.f.h_.m.j().r(pendantCustomEntity3.getDownloadUrl(), new i(pendantCustomEntity3, addPendantBean));
         }
     }
 
@@ -534,7 +534,7 @@ public class AddPendantActivity extends BaseActivity {
 
     /* JADX WARN: Multi-variable type inference failed */
     public final void V() {
-        if (glide.r_.a.n.b.c.size() <= 0) {
+        if (f.r_.a.n.b.c.size() <= 0) {
             finish();
             return;
         }
@@ -548,7 +548,7 @@ public class AddPendantActivity extends BaseActivity {
     }
 
     public void W(PendantCustomEntity pendantCustomEntity, boolean z, AddPendantBean addPendantBean) {
-        if (glide.r_.a.n.d.e) {
+        if (f.r_.a.n.d.e) {
             Z(pendantCustomEntity);
             o();
             finish();
@@ -569,21 +569,21 @@ public class AddPendantActivity extends BaseActivity {
         }
         a0();
         o();
-        glide.w_.a.m.b.f("挂件添加成功");
+        f.w_.a.m.b.f("挂件添加成功");
     }
 
     public final void X(String str, String str2, String str3, PendantBean.ListDTO listDTO, AddPendantBean addPendantBean) {
         File file = new File(str);
-        glide.w_.a.m.c.e(str);
-        glide.w_.a.f.h_.m.j().s(file);
-        glide.w_.a.f.h_.m.j().r(str3, new j(str, str2, listDTO, addPendantBean));
+        f.w_.a.m.c.e(str);
+        f.w_.a.f.h_.m.j().s(file);
+        f.w_.a.f.h_.m.j().r(str3, new j(str, str2, listDTO, addPendantBean));
     }
 
     public final void Z(PendantCustomEntity pendantCustomEntity) {
         v0 v0Var = new v0();
-        pendantCustomEntity.setTier(glide.r_.a.n.d.f375f);
+        pendantCustomEntity.setTier(f.r_.a.n.d.f375f);
         v0Var.e(2);
-        if (glide.r_.a.n.d.e) {
+        if (f.r_.a.n.d.e) {
             pendantCustomEntity.setTier("T1");
             v0Var.e(5);
         }
@@ -601,8 +601,8 @@ public class AddPendantActivity extends BaseActivity {
             }
         }
         q.a.a.c.c().l(new p("pendant_data_db_refresh"));
-        glide.r_.a.d.f fVar = new glide.r_.a.d.f(1);
-        if (glide.r_.a.n.d.d || glide.r_.a.n.d.e) {
+        f.r_.a.d.f fVar = new f.r_.a.d.f(1);
+        if (f.r_.a.n.d.d || f.r_.a.n.d.e) {
             PendantCustomEntity pendantCustomEntity2 = this.m.get(0);
             Z(pendantCustomEntity2);
             fVar.d(pendantCustomEntity2);
@@ -616,12 +616,12 @@ public class AddPendantActivity extends BaseActivity {
         PendantCustomEntity j2 = n.c().j(listDTO.getId());
         if (TextUtils.isEmpty(listDTO.getPendantJson())) {
             pendantCustomEntity = new PendantCustomEntity();
-            pendantCustomEntity.setUserId(glide.w_.a.b.b.i());
+            pendantCustomEntity.setUserId(f.w_.a.b.b.i());
             pendantCustomEntity.setCreateTime(System.currentTimeMillis());
             pendantCustomEntity.setPendantName(listDTO.getPendantName());
             pendantCustomEntity.setPendantBgPath(str);
             long j3 = 1;
-            if (glide.w_.a.m.e.v(str)) {
+            if (f.w_.a.m.e.v(str)) {
                 MediaPlayer mediaPlayer = new MediaPlayer();
                 try {
                     mediaPlayer.setDataSource(str);
@@ -660,13 +660,13 @@ public class AddPendantActivity extends BaseActivity {
             pendantCustomEntity.setThumbnailUrl(listDTO.getCoverUrl());
             pendantCustomEntity.setCoverUrl(listDTO.getCoverUrl());
         } else {
-            pendantCustomEntity = (PendantCustomEntity) glide.w_.a.m.f.b(listDTO.getPendantJson(), PendantCustomEntity.class);
-            pendantCustomEntity.setUserId(glide.w_.a.b.b.i());
+            pendantCustomEntity = (PendantCustomEntity) f.w_.a.m.f.b(listDTO.getPendantJson(), PendantCustomEntity.class);
+            pendantCustomEntity.setUserId(f.w_.a.b.b.i());
             pendantCustomEntity.setCreateTime(System.currentTimeMillis());
             pendantCustomEntity.setPendantId((int) pendantCustomEntity.getServiceId());
             pendantCustomEntity.setPendantBgPath(str);
         }
-        if (glide.r_.a.n.d.e) {
+        if (f.r_.a.n.d.e) {
             Z(pendantCustomEntity);
             o();
             finish();
@@ -689,7 +689,7 @@ public class AddPendantActivity extends BaseActivity {
         if (this.l.size() == 0) {
             a0();
             o();
-            glide.w_.a.m.b.f("挂件添加成功");
+            f.w_.a.m.b.f("挂件添加成功");
         } else {
             T(this.l.get(0));
         }
@@ -721,8 +721,8 @@ public class AddPendantActivity extends BaseActivity {
 
     @Override // com.six.common.base.BaseActivity
     public void finish() {
-        glide.w_.a.h.c.a();
-        glide.r_.a.n.b.b();
+        f.w_.a.h.c.a();
+        f.r_.a.n.b.b();
         super.finish();
     }
 
@@ -752,8 +752,8 @@ public class AddPendantActivity extends BaseActivity {
             return;
         }
         this.l.clear();
-        this.l.addAll(glide.r_.a.n.b.c);
-        if ((glide.r_.a.n.d.d || glide.r_.a.n.d.e) && this.l.size() > 0 && (pendantCustomEntity = this.l.get(0).getPendantCustomEntity()) != null) {
+        this.l.addAll(f.r_.a.n.b.c);
+        if ((f.r_.a.n.d.d || f.r_.a.n.d.e) && this.l.size() > 0 && (pendantCustomEntity = this.l.get(0).getPendantCustomEntity()) != null) {
             Z(pendantCustomEntity);
             finish();
         } else {
@@ -783,14 +783,14 @@ public class AddPendantActivity extends BaseActivity {
         this.ivNoSelBg.setVisibility(0);
         this.tvNoSelBg.setVisibility(0);
         this.rvSelPendant.setVisibility(8);
-        glide.w_.a.m.c.C(getWindow());
+        f.w_.a.m.c.C(getWindow());
         this.e.setTitle("添加挂件");
         this.tvSelNum.setText("0个图层挂件");
-        if (glide.r_.a.n.d.d) {
+        if (f.r_.a.n.d.d) {
             this.e.setTitle("添加并关联挂件");
             this.tvSelNum.setText("0个图层挂件");
         }
-        if (glide.r_.a.n.d.e) {
+        if (f.r_.a.n.d.e) {
             this.e.setTitle("添加贴纸挂件");
             this.tvSelNum.setText("0个图层挂件");
         }
@@ -805,8 +805,8 @@ public class AddPendantActivity extends BaseActivity {
         this.g = AddPendantMyFragment.u(1);
         this.h = AddPendantNetFragment.w();
         this.i = AddPendantMyFragment.u(2);
-        glide.w_.a.h.c.c(true, false, true);
-        glide.w_.a.h.c.d = 100;
+        f.w_.a.h.c.c(true, false, true);
+        f.w_.a.h.c.d = 100;
         arrayList.add(this.j);
         arrayList.add(this.g);
         arrayList.add(this.h);
@@ -831,7 +831,7 @@ public class AddPendantActivity extends BaseActivity {
         RecyclerView recyclerView = this.rvSelPendant;
         l();
         recyclerView.setLayoutManager(new LinearLayoutManager(this, 0, false));
-        AddPendantSelAdapter addPendantSelAdapter = new AddPendantSelAdapter(glide.r_.a.n.b.c);
+        AddPendantSelAdapter addPendantSelAdapter = new AddPendantSelAdapter(f.r_.a.n.b.c);
         this.k = addPendantSelAdapter;
         addPendantSelAdapter.addChildClickViewIds(new int[]{R.id.iv_delete});
         this.k.setOnItemChildClickListener(new d());
@@ -844,8 +844,8 @@ public class AddPendantActivity extends BaseActivity {
     }
 
     @q.a.a.l(threadMode = ThreadMode.MAIN)
-    public void refreshSelPendantEvent(glide.r_.a.d.f fVar) {
-        int size = glide.r_.a.n.b.c.size();
+    public void refreshSelPendantEvent(f.r_.a.d.f fVar) {
+        int size = f.r_.a.n.b.c.size();
         if (size > 0) {
             this.ivNoSelBg.setVisibility(8);
             this.tvNoSelBg.setVisibility(8);
@@ -856,11 +856,11 @@ public class AddPendantActivity extends BaseActivity {
             this.rvSelPendant.setVisibility(8);
         }
         this.r += fVar.c();
-        if (glide.r_.a.n.d.d && fVar.c() == 0) {
+        if (f.r_.a.n.d.d && fVar.c() == 0) {
             this.r = 0;
         }
         this.tvSelNum.setText(size + "个图层挂件");
-        glide.w_.a.m.a.b("aaat", "selPhoto:" + this.r);
+        f.w_.a.m.a.b("aaat", "selPhoto:" + this.r);
         this.k.notifyDataSetChanged();
         AddPendantMyFragment addPendantMyFragment = this.g;
         if (addPendantMyFragment != null) {

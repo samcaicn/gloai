@@ -66,7 +66,7 @@ import java.util.concurrent.TimeUnit;
 
 /* compiled from: LinkInRoomAudioWindowManager.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_8_035.dex */
-public class a implements a.InterfaceC0110a, a.b, glide.a, h.b<d>, g {
+public class a implements a.InterfaceC0110a, a.b, f.a, h.b<d>, g {
 
     /* renamed from: a, reason: collision with root package name */
     private Context f5199a;

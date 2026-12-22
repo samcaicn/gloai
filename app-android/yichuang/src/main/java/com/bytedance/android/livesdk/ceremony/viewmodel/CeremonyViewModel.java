@@ -319,7 +319,7 @@ public final class CeremonyViewModel extends ViewModel implements g {
         Boolean bool;
         f fVar = new f((a) ZeusTransformUtils.wrapperContextForParams(aVar, a.class, "com.byted.broadcast.lite"));
         if (f().c(j) == null) {
-            f().a((glide.a) ZeusTransformUtils.preCheckCast(new e(j, fVar), glide.a_.class, "com.byted.broadcast.lite"));
+            f().a((f.a) ZeusTransformUtils.preCheckCast(new e(j, fVar), f.a_.class, "com.byted.broadcast.lite"));
             RoomContext roomContext = this.h;
             Boolean bool2 = null;
             if (roomContext == null || (h = roomContext.h()) == null || (bool = (Boolean) ZeusTransformUtils.preCheckCast(h.c(), Boolean.class, "com.byted.broadcast.lite")) == null) {
@@ -340,7 +340,7 @@ public final class CeremonyViewModel extends ViewModel implements g {
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u001d\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0010!\n\u0002\u0018\u0002\n\u0000*\u0001\u0000\b\n\u0018\u00002\u00020\u0001J\b\u0010\u0002\u001a\u00020\u0003H\u0016J\u0018\u0010\u0004\u001a\u00020\u00032\u000e\u0010\u0005\u001a\n\u0012\u0004\u0012\u00020\u0007\u0018\u00010\u0006H\u0016¨\u0006\b"}, d2 = {"com/bytedance/android/livesdk/ceremony/viewmodel/CeremonyViewModel$loadResource$1", "Lcom/bytedance/android/livesdk/gift/platform/business/effect/assets/IAssetsManager$SyncAssetsListListener;", "onSyncAssetsListFailed", "", "onSyncAssetsListSuccess", "assetsModels", "", "Lcom/bytedance/android/live/core/resources/AssetsModel;", "livesdk_release"}, k = 1, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
     /* renamed from: com.bytedance.android.livesdk.ceremony.b.b$e */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-    public static final class e implements glide.a {
+    public static final class e implements f.a {
         final /* synthetic */ long b;
         final /* synthetic */ f c;
 

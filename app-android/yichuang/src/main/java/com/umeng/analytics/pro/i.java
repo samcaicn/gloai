@@ -110,7 +110,7 @@ public class i {
                 if (TextUtils.isEmpty(multiProcessSP2)) {
                     UMUtils.setMultiProcessSP(d, h, c(f));
                 } else {
-                    if (glide.equals(d(multiProcessSP2))) {
+                    if (f.equals(d(multiProcessSP2))) {
                         return;
                     }
                     b(true, false);

@@ -31,7 +31,7 @@ import com.six.common.app.CommonApp;
 import com.six.common.base.BaseActivity;
 import com.six.common.net.base.BaseObjectResponse;
 import com.six.common.net.base.BaseObserver;
-import glide.w_.a.f.f_;
+import f.w_.a.f.f_;
 import razerdp.basepopup.BasePopupWindow;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
@@ -189,7 +189,7 @@ public class TgScBuyPop extends BasePopupWindow {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class c implements glide.v_.a.f.c_.b {
+    public class c implements f.v_.a.f.c_.b {
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
         public class a implements Runnable {
@@ -219,7 +219,7 @@ public class TgScBuyPop extends BasePopupWindow {
             @Override // java.lang.Runnable
             public void run() {
                 if (this.a != 1) {
-                    glide.w_.a.m.b.f(this.b);
+                    f.w_.a.m.b.f(this.b);
                     return;
                 }
                 JhTipPop jhTipPop = new JhTipPop(TgScBuyPop.this.i());
@@ -233,7 +233,7 @@ public class TgScBuyPop extends BasePopupWindow {
         public c() {
         }
 
-        @Override // glide.v_.a.f.c_.b
+        @Override // f.v_.a.f.c_.b
         public void a(int i, String str) {
             TgScBuyPop.this.k.m().post(new a(i, str));
         }
@@ -252,8 +252,8 @@ public class TgScBuyPop extends BasePopupWindow {
         P(true);
         T(true);
         SpannableString spannableString = new SpannableString("购买前请先阅读并了解《用户素材购买协议》");
-        spannableString.setSpan(new ForegroundColorSpan(glide.w_.a.m.c.p(2131099838)), 10, 20, 17);
-        spannableString.setSpan(new glide.w_.a.k.a(i(), "用户素材购买协议", "http://api.ycxj.top/upload/qingquanxieyi.html"), 10, 20, 17);
+        spannableString.setSpan(new ForegroundColorSpan(f.w_.a.m.c.p(2131099838)), 10, 20, 17);
+        spannableString.setSpan(new f.w_.a.k.a(i(), "用户素材购买协议", "http://api.ycxj.top/upload/qingquanxieyi.html"), 10, 20, 17);
         this.tvXy.setHighlightColor(CommonApp.e().getResources().getColor(2131099961));
         this.tvXy.setMovementMethod(LinkMovementMethod.getInstance());
         this.tvXy.setText(spannableString);
@@ -277,14 +277,14 @@ public class TgScBuyPop extends BasePopupWindow {
         if (playPop != null) {
             playPop.C0(i, i2, intent);
         }
-        if (i == glide.v_.a.e.a.q && i2 == glide.v_.a.e.a.k) {
-            String stringExtra = intent.getStringExtra(glide.v_.a.e.a.l);
-            if (glide.v_.a.e.a.g.equals(stringExtra)) {
+        if (i == f.v_.a.e.a.q && i2 == f.v_.a.e.a.k) {
+            String stringExtra = intent.getStringExtra(f.v_.a.e.a.l);
+            if (f.v_.a.e.a.g.equals(stringExtra)) {
                 this.k.m().post(new b());
-            } else if (glide.v_.a.e.a.h.equals(stringExtra)) {
-                glide.w_.a.m.b.f("支付失败");
+            } else if (f.v_.a.e.a.h.equals(stringExtra)) {
+                f.w_.a.m.b.f("支付失败");
             } else {
-                glide.v_.a.a.f().d(stringExtra, new c());
+                f.v_.a.a.f().d(stringExtra, new c());
             }
         }
     }
@@ -299,9 +299,9 @@ public class TgScBuyPop extends BasePopupWindow {
         double price = tgCjDetailsBean.getPrice();
         this.l = price;
         this.p = 2;
-        this.tvTgScPrice.setText(glide.w_.a.m.c.k(price));
+        this.tvTgScPrice.setText(f.w_.a.m.c.k(price));
         this.tvTgUserName.setText(tgCjDetailsBean.getUserName());
-        glide.g_.a.b.t(i()).t(tgCjDetailsBean.getHeadImage()).Z(R.drawable.icon_default_user_head).i(R.drawable.icon_default_user_head).A0(this.ivTgUserHead);
+        f.g_.a.b.t(i()).t(tgCjDetailsBean.getHeadImage()).Z(R.drawable.icon_default_user_head).i(R.drawable.icon_default_user_head).A0(this.ivTgUserHead);
     }
 
     public void n0(LiveThemeBean liveThemeBean) {
@@ -316,9 +316,9 @@ public class TgScBuyPop extends BasePopupWindow {
         double price = liveThemeBean.getPrice();
         this.l = price;
         this.p = 1;
-        this.tvTgScPrice.setText(glide.w_.a.m.c.k(price));
+        this.tvTgScPrice.setText(f.w_.a.m.c.k(price));
         this.tvTgUserName.setText(liveThemeBean.getUserName());
-        glide.g_.a.b.t(i()).t(liveThemeBean.getHeadImage()).Z(R.drawable.icon_default_user_head).i(R.drawable.icon_default_user_head).A0(this.ivTgUserHead);
+        f.g_.a.b.t(i()).t(liveThemeBean.getHeadImage()).Z(R.drawable.icon_default_user_head).i(R.drawable.icon_default_user_head).A0(this.ivTgUserHead);
         this.tvCjzCjNum.setText("包含以下" + liveThemeBean.getList().size() + "个场景");
     }
 
@@ -332,9 +332,9 @@ public class TgScBuyPop extends BasePopupWindow {
         double price = tgGjDetailsBean.getPrice();
         this.l = price;
         this.p = 3;
-        this.tvTgScPrice.setText(glide.w_.a.m.c.k(price));
+        this.tvTgScPrice.setText(f.w_.a.m.c.k(price));
         this.tvTgUserName.setText(tgGjDetailsBean.getUserName());
-        glide.g_.a.b.t(i()).t(tgGjDetailsBean.getHeadImage()).Z(R.drawable.icon_default_user_head).i(R.drawable.icon_default_user_head).A0(this.ivTgUserHead);
+        f.g_.a.b.t(i()).t(tgGjDetailsBean.getHeadImage()).Z(R.drawable.icon_default_user_head).i(R.drawable.icon_default_user_head).A0(this.ivTgUserHead);
     }
 
     @OnClick({R.id.tv_buy})
@@ -343,7 +343,7 @@ public class TgScBuyPop extends BasePopupWindow {
             return;
         }
         if (!this.checkbox.isChecked()) {
-            glide.w_.a.m.b.f("请先阅读并同意《用户素材购买协议》");
+            f.w_.a.m.b.f("请先阅读并同意《用户素材购买协议》");
             return;
         }
         TdzZtRequest tdzZtRequest = new TdzZtRequest();
@@ -352,7 +352,7 @@ public class TgScBuyPop extends BasePopupWindow {
         tdzZtRequest.setSucai_name(this.o);
         tdzZtRequest.setType(this.p);
         tdzZtRequest.setPrice(this.l);
-        glide.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).w1(tdzZtRequest).f(this.k.k()), new a());
+        f.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).w1(tdzZtRequest).f(this.k.k()), new a());
     }
 
     public void p0(d dVar) {

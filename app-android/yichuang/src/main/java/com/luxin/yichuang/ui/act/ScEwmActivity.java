@@ -22,7 +22,7 @@ import com.six.common.base.BaseActivity;
 import com.six.common.bean.UserBean;
 import com.six.common.net.base.BaseObjectResponse;
 import com.six.common.net.base.BaseObserver;
-import glide.w_.a.f.d_;
+import f.w_.a.f.d_;
 import java.io.File;
 import o.c0;
 import o.d0;
@@ -147,7 +147,7 @@ public class ScEwmActivity extends BaseActivity {
             }
             ScEwmActivity scEwmActivity5 = ScEwmActivity.this;
             scEwmActivity5.l();
-            glide.g_.a.b.w(scEwmActivity5).t(ScEwmActivity.this.h.getLuqunErweima()).Z(2131232369).i(2131232369).A0(ScEwmActivity.this.ivQrCode);
+            f.g_.a.b.w(scEwmActivity5).t(ScEwmActivity.this.h.getLuqunErweima()).Z(2131232369).i(2131232369).A0(ScEwmActivity.this.ivQrCode);
             ScEwmActivity.this.ivDelEwm.setVisibility(0);
             ScEwmActivity.this.llScEwm.setVisibility(8);
         }
@@ -164,7 +164,7 @@ public class ScEwmActivity extends BaseActivity {
 
         @Override // com.six.common.net.base.BaseObserver
         public void a(int i, String str) {
-            glide.w_.a.m.b.f(str);
+            f.w_.a.m.b.f(str);
         }
 
         @Override // com.six.common.net.base.BaseObserver
@@ -182,7 +182,7 @@ public class ScEwmActivity extends BaseActivity {
             } else {
                 ScEwmActivity.this.ivIsShow.setImageResource(R.drawable.icon_ewm_xj_hide);
             }
-            glide.w_.a.m.b.f("修改成功");
+            f.w_.a.m.b.f("修改成功");
         }
     }
 
@@ -206,7 +206,7 @@ public class ScEwmActivity extends BaseActivity {
         public e() {
         }
 
-        @Override // glide.w_.a.f.d_.b
+        @Override // f.w_.a.f.d_.b
         public void onProgress(int i) {
             ScEwmActivity.this.m().post(new a(i));
         }
@@ -220,7 +220,7 @@ public class ScEwmActivity extends BaseActivity {
 
         @Override // com.six.common.net.base.BaseObserver
         public void a(int i, String str) {
-            glide.w_.a.m.b.f(str);
+            f.w_.a.m.b.f(str);
         }
 
         @Override // com.six.common.net.base.BaseObserver
@@ -256,7 +256,7 @@ public class ScEwmActivity extends BaseActivity {
             }
             ScEwmActivity scEwmActivity = ScEwmActivity.this;
             scEwmActivity.l();
-            glide.g_.a.b.w(scEwmActivity).t(this.d).Z(2131232369).i(2131232369).A0(ScEwmActivity.this.ivQrCode);
+            f.g_.a.b.w(scEwmActivity).t(this.d).Z(2131232369).i(2131232369).A0(ScEwmActivity.this.ivQrCode);
             ScEwmActivity.this.N();
         }
     }
@@ -272,7 +272,7 @@ public class ScEwmActivity extends BaseActivity {
 
     public final void N() {
         this.tvSc.setText("上传");
-        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).J2().f(k()), new c());
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).J2().f(k()), new c());
     }
 
     public final void O() {
@@ -301,7 +301,7 @@ public class ScEwmActivity extends BaseActivity {
         String obj = this.editTitle.getText().toString();
         String obj2 = this.editContent.getText().toString();
         if (this.h != null && TextUtils.equals(str, this.i) && TextUtils.equals(obj, this.h.getLuqunWenan()) && TextUtils.equals(obj2, this.h.getLuqunWenan1())) {
-            glide.w_.a.m.b.f("内容未改变，无需修改");
+            f.w_.a.m.b.f("内容未改变，无需修改");
             return;
         }
         TdzZtRequest tdzZtRequest = new TdzZtRequest();
@@ -309,22 +309,22 @@ public class ScEwmActivity extends BaseActivity {
         tdzZtRequest.setLuqunWenan(obj);
         tdzZtRequest.setLuqunWenan1(obj2);
         tdzZtRequest.setErweimaKaiguanFront(0);
-        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).e1(tdzZtRequest).f(k()), new g(str));
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).e1(tdzZtRequest).f(k()), new g(str));
     }
 
     public final void S() {
         C("正在修改...");
         TdzZtRequest tdzZtRequest = new TdzZtRequest();
         tdzZtRequest.setErweimaKaiguanFront(!this.j ? 1 : 0);
-        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).y0(tdzZtRequest).f(k()), new d());
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).y0(tdzZtRequest).f(k()), new d());
     }
 
     public final void T(String str) {
         File file = new File(str);
         if (file.exists()) {
-            glide.w_.a.f.d dVar = new glide.w_.a.f.d(h0.c(c0.d("multipart/form-data"), file));
+            f.w_.a.f.d dVar = new f.w_.a.f.d(h0.c(c0.d("multipart/form-data"), file));
             dVar.l(new e());
-            glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.b.a().b(glide.r_.a.h.d.a_.class)).H2(d0.b.c("file", file.getName(), dVar), 4, glide.w_.a.b.b.i()), new f(false));
+            f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.b.a().b(f.r_.a.h.d.a_.class)).H2(d0.b.c("file", file.getName(), dVar), 4, f.w_.a.b.b.i()), new f(false));
         }
     }
 
@@ -336,12 +336,12 @@ public class ScEwmActivity extends BaseActivity {
     @Override // com.six.common.base.BaseActivity
     public void onActivityResult(int i, int i2, @Nullable Intent intent) {
         super.onActivityResult(i, i2, intent);
-        if (i != 2 || intent == null || glide.r_.a.n.c.l.size() <= 0) {
+        if (i != 2 || intent == null || f.r_.a.n.c.l.size() <= 0) {
             return;
         }
-        this.g = glide.r_.a.n.c.l.get(0).getAddBgOrQgLocalPath();
+        this.g = f.r_.a.n.c.l.get(0).getAddBgOrQgLocalPath();
         l();
-        glide.g_.a.b.w(this).t(this.g).Z(2131232369).i(2131232369).A0(this.ivQrCode);
+        f.g_.a.b.w(this).t(this.g).Z(2131232369).i(2131232369).A0(this.ivQrCode);
         this.ivDelEwm.setVisibility(0);
         this.llScEwm.setVisibility(8);
         this.i = "";
@@ -368,9 +368,9 @@ public class ScEwmActivity extends BaseActivity {
                 S();
                 return;
             case R.id.ll_sc_ewm /* 2131363398 */:
-                glide.w_.a.h.c.c(false, false, true);
-                glide.w_.a.h.c.b(1, 0);
-                glide.w_.a.h.c.h = true;
+                f.w_.a.h.c.c(false, false, true);
+                f.w_.a.h.c.b(1, 0);
+                f.w_.a.h.c.h = true;
                 l();
                 PhotosActivity.I(this, CloudDiskActivity.class.getName());
                 return;
@@ -388,15 +388,15 @@ public class ScEwmActivity extends BaseActivity {
                 String obj = this.editTitle.getText().toString();
                 String obj2 = this.editContent.getText().toString();
                 if (TextUtils.isEmpty(obj)) {
-                    glide.w_.a.m.b.f("请输入入群标题");
+                    f.w_.a.m.b.f("请输入入群标题");
                     return;
                 }
                 if (TextUtils.isEmpty(obj2)) {
-                    glide.w_.a.m.b.f("请输入入群文案");
+                    f.w_.a.m.b.f("请输入入群文案");
                     return;
                 }
                 if (TextUtils.isEmpty(this.i) && TextUtils.isEmpty(this.g)) {
-                    glide.w_.a.m.b.f("请先选择二维码图片");
+                    f.w_.a.m.b.f("请先选择二维码图片");
                     return;
                 }
                 EwmBean ewmBean = new EwmBean();
@@ -412,15 +412,15 @@ public class ScEwmActivity extends BaseActivity {
                 String obj3 = this.editTitle.getText().toString();
                 String obj4 = this.editContent.getText().toString();
                 if (TextUtils.isEmpty(obj3)) {
-                    glide.w_.a.m.b.f("请输入入群标题");
+                    f.w_.a.m.b.f("请输入入群标题");
                     return;
                 }
                 if (TextUtils.isEmpty(obj4)) {
-                    glide.w_.a.m.b.f("请输入入群文案");
+                    f.w_.a.m.b.f("请输入入群文案");
                     return;
                 }
                 if (TextUtils.isEmpty(this.i) && TextUtils.isEmpty(this.g)) {
-                    glide.w_.a.m.b.f("请先选择二维码图片");
+                    f.w_.a.m.b.f("请先选择二维码图片");
                     return;
                 } else if (TextUtils.isEmpty(this.i)) {
                     T(this.g);
@@ -436,9 +436,9 @@ public class ScEwmActivity extends BaseActivity {
 
     @Override // com.six.common.base.BaseActivity
     public void p() {
-        UserBean j = glide.w_.a.b.b.j();
+        UserBean j = f.w_.a.b.b.j();
         l();
-        glide.g_.a.e Z = glide.g_.a.b.w(this).i().Z(R.drawable.icon_default_user_head);
+        f.g_.a.e Z = f.g_.a.b.w(this).i().Z(R.drawable.icon_default_user_head);
         Z.G0(j.getHeadImage());
         Z.i(R.drawable.icon_default_user_head).A0(this.ivUserHeadQrCode);
         this.tvWxNameQrCode.setText(j.getName());

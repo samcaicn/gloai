@@ -47,7 +47,7 @@ public final class DefaultImagepipelineConfig {
     private static final kotlin.g B = kotlin.h.a((Function0) ZeusTransformUtils.preCheckCast(ab.a, Function0.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
     private static final kotlin.g C = kotlin.h.a((Function0) ZeusTransformUtils.preCheckCast(n.a, Function0.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
     private static final kotlin.g D = kotlin.h.a((Function0) ZeusTransformUtils.preCheckCast(o.a, Function0.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
-    private static final kotlin.g E = kotlin.h.a((Function0) ZeusTransformUtils.preCheckCast(glide.a, Function0.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
+    private static final kotlin.g E = kotlin.h.a((Function0) ZeusTransformUtils.preCheckCast(f.a, Function0.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
     private static final kotlin.g F = kotlin.h.a((Function0) ZeusTransformUtils.preCheckCast(d.a, Function0.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
 
     private final com.facebook.imagepipeline.core.l D() {

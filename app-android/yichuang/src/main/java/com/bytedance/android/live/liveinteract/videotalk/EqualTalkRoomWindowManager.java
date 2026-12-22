@@ -169,7 +169,7 @@ public final class EqualTalkRoomWindowManager implements LifecycleOwner, a.a, Eq
         Float f = (Float) ZeusTransformUtils.preCheckCast(settingKey.getValue(), Float.class, "com.byted.broadcast.lite");
         this.mTopMarginRatio = f;
         l.b(f, "mTopMarginRatio");
-        this.mWindowTopMargin = (an.b() / 360.0f) * 640.0f * glide.floatValue();
+        this.mWindowTopMargin = (an.b() / 360.0f) * 640.0f * f.floatValue();
         this.mSeiHelper = new f((a.a) ZeusTransformUtils.preCheckCast(this, a.a.class, "com.byted.broadcast.lite"));
         this.mCompositeDisposable = new CompositeDisposable();
         this.emojiSoundManager = new EmojiSoundManager(wrapperContext, z, bVar2);
@@ -919,7 +919,7 @@ public final class EqualTalkRoomWindowManager implements LifecycleOwner, a.a, Eq
         l.b(canvas, "canvas");
         Float f = this.mTopMarginRatio;
         l.b(f, "mTopMarginRatio");
-        int height = (int) (canvas.getHeight() * ((coerceAtMost * 1.0f) / canvas.getWidth()) * glide.floatValue());
+        int height = (int) (canvas.getHeight() * ((coerceAtMost * 1.0f) / canvas.getWidth()) * f.floatValue());
         HSImageView hSImageView = (HSImageView) ZeusTransformUtils.preCheckCast(((View) ZeusTransformUtils.preCheckCast(this.contentView, View.class, "com.byted.broadcast.lite")).findViewById(ZeusTransformUtils.mapRes(R.id.iv_top_bg, "id", "iv_top_bg")), HSImageView.class, "com.byted.broadcast.lite");
         l.b(hSImageView, "contentView.iv_top_bg");
         hSImageView.getLayoutParams().height = height;

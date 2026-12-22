@@ -26,16 +26,16 @@ public final class OnlineRecognizerConfig {
     }
 
     public OnlineRecognizerConfig(FeatureConfig featureConfig, OnlineModelConfig onlineModelConfig, OnlineLMConfig onlineLMConfig, OnlineCtcFstDecoderConfig onlineCtcFstDecoderConfig, HomophoneReplacerConfig homophoneReplacerConfig, EndpointConfig endpointConfig, boolean z, String str, int i, String str2, float f2, String str3, String str4, float f3) {
-        glide.e(featureConfig, "featConfig");
-        glide.e(onlineModelConfig, "modelConfig");
-        glide.e(onlineLMConfig, "lmConfig");
-        glide.e(onlineCtcFstDecoderConfig, "ctcFstDecoderConfig");
-        glide.e(homophoneReplacerConfig, "hr");
-        glide.e(endpointConfig, "endpointConfig");
-        glide.e(str, "decodingMethod");
-        glide.e(str2, "hotwordsFile");
-        glide.e(str3, "ruleFsts");
-        glide.e(str4, "ruleFars");
+        f.e(featureConfig, "featConfig");
+        f.e(onlineModelConfig, "modelConfig");
+        f.e(onlineLMConfig, "lmConfig");
+        f.e(onlineCtcFstDecoderConfig, "ctcFstDecoderConfig");
+        f.e(homophoneReplacerConfig, "hr");
+        f.e(endpointConfig, "endpointConfig");
+        f.e(str, "decodingMethod");
+        f.e(str2, "hotwordsFile");
+        f.e(str3, "ruleFsts");
+        f.e(str4, "ruleFars");
         this.featConfig = featureConfig;
         this.modelConfig = onlineModelConfig;
         this.lmConfig = onlineLMConfig;
@@ -113,16 +113,16 @@ public final class OnlineRecognizerConfig {
     }
 
     public final OnlineRecognizerConfig copy(FeatureConfig featureConfig, OnlineModelConfig onlineModelConfig, OnlineLMConfig onlineLMConfig, OnlineCtcFstDecoderConfig onlineCtcFstDecoderConfig, HomophoneReplacerConfig homophoneReplacerConfig, EndpointConfig endpointConfig, boolean z, String str, int i, String str2, float f2, String str3, String str4, float f3) {
-        glide.e(featureConfig, "featConfig");
-        glide.e(onlineModelConfig, "modelConfig");
-        glide.e(onlineLMConfig, "lmConfig");
-        glide.e(onlineCtcFstDecoderConfig, "ctcFstDecoderConfig");
-        glide.e(homophoneReplacerConfig, "hr");
-        glide.e(endpointConfig, "endpointConfig");
-        glide.e(str, "decodingMethod");
-        glide.e(str2, "hotwordsFile");
-        glide.e(str3, "ruleFsts");
-        glide.e(str4, "ruleFars");
+        f.e(featureConfig, "featConfig");
+        f.e(onlineModelConfig, "modelConfig");
+        f.e(onlineLMConfig, "lmConfig");
+        f.e(onlineCtcFstDecoderConfig, "ctcFstDecoderConfig");
+        f.e(homophoneReplacerConfig, "hr");
+        f.e(endpointConfig, "endpointConfig");
+        f.e(str, "decodingMethod");
+        f.e(str2, "hotwordsFile");
+        f.e(str3, "ruleFsts");
+        f.e(str4, "ruleFars");
         return new OnlineRecognizerConfig(featureConfig, onlineModelConfig, onlineLMConfig, onlineCtcFstDecoderConfig, homophoneReplacerConfig, endpointConfig, z, str, i, str2, f2, str3, str4, f3);
     }
 
@@ -134,7 +134,7 @@ public final class OnlineRecognizerConfig {
             return false;
         }
         OnlineRecognizerConfig onlineRecognizerConfig = (OnlineRecognizerConfig) obj;
-        return glide.a(this.featConfig, onlineRecognizerConfig.featConfig) && glide.a(this.modelConfig, onlineRecognizerConfig.modelConfig) && glide.a(this.lmConfig, onlineRecognizerConfig.lmConfig) && glide.a(this.ctcFstDecoderConfig, onlineRecognizerConfig.ctcFstDecoderConfig) && glide.a(this.hr, onlineRecognizerConfig.hr) && glide.a(this.endpointConfig, onlineRecognizerConfig.endpointConfig) && this.enableEndpoint == onlineRecognizerConfig.enableEndpoint && glide.a(this.decodingMethod, onlineRecognizerConfig.decodingMethod) && this.maxActivePaths == onlineRecognizerConfig.maxActivePaths && glide.a(this.hotwordsFile, onlineRecognizerConfig.hotwordsFile) && Float.compare(this.hotwordsScore, onlineRecognizerConfig.hotwordsScore) == 0 && glide.a(this.ruleFsts, onlineRecognizerConfig.ruleFsts) && glide.a(this.ruleFars, onlineRecognizerConfig.ruleFars) && Float.compare(this.blankPenalty, onlineRecognizerConfig.blankPenalty) == 0;
+        return f.a(this.featConfig, onlineRecognizerConfig.featConfig) && f.a(this.modelConfig, onlineRecognizerConfig.modelConfig) && f.a(this.lmConfig, onlineRecognizerConfig.lmConfig) && f.a(this.ctcFstDecoderConfig, onlineRecognizerConfig.ctcFstDecoderConfig) && f.a(this.hr, onlineRecognizerConfig.hr) && f.a(this.endpointConfig, onlineRecognizerConfig.endpointConfig) && this.enableEndpoint == onlineRecognizerConfig.enableEndpoint && f.a(this.decodingMethod, onlineRecognizerConfig.decodingMethod) && this.maxActivePaths == onlineRecognizerConfig.maxActivePaths && f.a(this.hotwordsFile, onlineRecognizerConfig.hotwordsFile) && Float.compare(this.hotwordsScore, onlineRecognizerConfig.hotwordsScore) == 0 && f.a(this.ruleFsts, onlineRecognizerConfig.ruleFsts) && f.a(this.ruleFars, onlineRecognizerConfig.ruleFars) && Float.compare(this.blankPenalty, onlineRecognizerConfig.blankPenalty) == 0;
     }
 
     public final float getBlankPenalty() {
@@ -209,12 +209,12 @@ public final class OnlineRecognizerConfig {
     }
 
     public final void setCtcFstDecoderConfig(OnlineCtcFstDecoderConfig onlineCtcFstDecoderConfig) {
-        glide.e(onlineCtcFstDecoderConfig, "<set-?>");
+        f.e(onlineCtcFstDecoderConfig, "<set-?>");
         this.ctcFstDecoderConfig = onlineCtcFstDecoderConfig;
     }
 
     public final void setDecodingMethod(String str) {
-        glide.e(str, "<set-?>");
+        f.e(str, "<set-?>");
         this.decodingMethod = str;
     }
 
@@ -223,17 +223,17 @@ public final class OnlineRecognizerConfig {
     }
 
     public final void setEndpointConfig(EndpointConfig endpointConfig) {
-        glide.e(endpointConfig, "<set-?>");
+        f.e(endpointConfig, "<set-?>");
         this.endpointConfig = endpointConfig;
     }
 
     public final void setFeatConfig(FeatureConfig featureConfig) {
-        glide.e(featureConfig, "<set-?>");
+        f.e(featureConfig, "<set-?>");
         this.featConfig = featureConfig;
     }
 
     public final void setHotwordsFile(String str) {
-        glide.e(str, "<set-?>");
+        f.e(str, "<set-?>");
         this.hotwordsFile = str;
     }
 
@@ -242,12 +242,12 @@ public final class OnlineRecognizerConfig {
     }
 
     public final void setHr(HomophoneReplacerConfig homophoneReplacerConfig) {
-        glide.e(homophoneReplacerConfig, "<set-?>");
+        f.e(homophoneReplacerConfig, "<set-?>");
         this.hr = homophoneReplacerConfig;
     }
 
     public final void setLmConfig(OnlineLMConfig onlineLMConfig) {
-        glide.e(onlineLMConfig, "<set-?>");
+        f.e(onlineLMConfig, "<set-?>");
         this.lmConfig = onlineLMConfig;
     }
 
@@ -256,17 +256,17 @@ public final class OnlineRecognizerConfig {
     }
 
     public final void setModelConfig(OnlineModelConfig onlineModelConfig) {
-        glide.e(onlineModelConfig, "<set-?>");
+        f.e(onlineModelConfig, "<set-?>");
         this.modelConfig = onlineModelConfig;
     }
 
     public final void setRuleFars(String str) {
-        glide.e(str, "<set-?>");
+        f.e(str, "<set-?>");
         this.ruleFars = str;
     }
 
     public final void setRuleFsts(String str) {
-        glide.e(str, "<set-?>");
+        f.e(str, "<set-?>");
         this.ruleFsts = str;
     }
 

@@ -86,11 +86,11 @@ public class c extends com.facebook.imagepipeline.h.a {
                 jSONObject.put("url", bVar.b());
                 jSONObject.put("userId", ((com.bytedance.android.live.base.e.b) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.base.a_.a(com.bytedance.android.live.base.e.b.class), com.bytedance.android.live.base.e.b.class, "com.byted.broadcast.lite")).a());
                 jSONObject.put("networkType", NetworkUtils.getNetworkAccessType(context));
-                glide.a("hotsoon_image_load_log", "image_error", jSONObject);
+                f.a("hotsoon_image_load_log", "image_error", jSONObject);
             } catch (Exception e) {
                 e.printStackTrace();
             }
-            glide.c("hotsoon_image_load_error_rate", 1, jSONObject);
+            f.c("hotsoon_image_load_error_rate", 1, jSONObject);
             com.bytedance.android.live.core.monitor.d.a(bVar.b().toString(), th.toString(), !((z) ZeusTransformUtils.preCheckCast(LiveSettingKeys.LIVE_FRESCO_CONFIG_KEY.getValue(), z.class, "com.byted.broadcast.lite")).a);
         }
     }
@@ -138,7 +138,7 @@ public class c extends com.facebook.imagepipeline.h.a {
             jSONObject.put("url", uri);
         } catch (JSONException unused) {
         }
-        glide.c("hotsoon_image_load_error_rate", 0, jSONObject);
+        f.c("hotsoon_image_load_error_rate", 0, jSONObject);
         if (j > 0) {
             JSONObject jSONObject2 = new JSONObject();
             try {
@@ -146,8 +146,8 @@ public class c extends com.facebook.imagepipeline.h.a {
                 jSONObject2.put("url", uri);
             } catch (JSONException unused2) {
             }
-            glide.a("hotsoon_image_load_duration", "hotsoon_image_load", jSONObject2);
-            glide.a("hotsoon_image_load", "load_time", (float) j);
+            f.a("hotsoon_image_load_duration", "hotsoon_image_load", jSONObject2);
+            f.a("hotsoon_image_load", "load_time", (float) j);
             if (Logger.debug()) {
                 Logger.d("image_monitor", "no cache = " + uri + " duration = " + j);
             }

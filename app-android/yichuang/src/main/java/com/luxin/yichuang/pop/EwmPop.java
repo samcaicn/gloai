@@ -17,10 +17,10 @@ import com.six.common.base.BaseActivity;
 import com.six.common.bean.UserBean;
 import com.six.common.net.base.BaseObjectResponse;
 import com.six.common.net.base.BaseObserver;
-import glide.g_.a.e;
-import glide.r_.a.p.m;
-import glide.w_.a.f.f_;
-import glide.w_.a.g.c;
+import f.g_.a.e;
+import f.r_.a.p.m;
+import f.w_.a.f.f_;
+import f.w_.a.g.c;
 import razerdp.basepopup.BasePopupWindow;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
@@ -70,7 +70,7 @@ public class EwmPop extends BasePopupWindow {
             if (TextUtils.isEmpty(upUser.getHeadImage())) {
                 EwmPop.this.ivUserHeadQrCode.setImageResource(R.drawable.icon_default_user_head);
             } else {
-                e Z = glide.g_.a.b.t(EwmPop.this.i()).i().Z(R.drawable.icon_default_user_head);
+                e Z = f.g_.a.b.t(EwmPop.this.i()).i().Z(R.drawable.icon_default_user_head);
                 Z.G0(upUser.getHeadImage());
                 Z.i(R.drawable.icon_default_user_head).A0(EwmPop.this.ivUserHeadQrCode);
             }
@@ -83,7 +83,7 @@ public class EwmPop extends BasePopupWindow {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class b extends glide.w_.a.g.e {
+    public class b extends f.w_.a.g.e {
         public final /* synthetic */ BaseActivity a;
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
@@ -91,13 +91,13 @@ public class EwmPop extends BasePopupWindow {
             public a() {
             }
 
-            @Override // glide.r_.a.p.m.b
+            @Override // f.r_.a.p.m.b
             public void a(boolean z) {
                 if (!z) {
-                    glide.w_.a.m.b.f("二维码保存失败！");
+                    f.w_.a.m.b.f("二维码保存失败！");
                     return;
                 }
-                glide.w_.a.m.b.f("二维码保存成功！");
+                f.w_.a.m.b.f("二维码保存成功！");
                 EwmPop.this.ivUserHeadQrCode.setVisibility(8);
                 EwmPop.this.rlContentQrCode.setVisibility(8);
                 EwmPop.this.ivCloseQrCode.setVisibility(8);
@@ -109,7 +109,7 @@ public class EwmPop extends BasePopupWindow {
             this.a = baseActivity;
         }
 
-        @Override // glide.w_.a.g.d
+        @Override // f.w_.a.g.d
         public void c() {
             m.c(this.a, EwmPop.this.k, m.a() + ".jpg", new a());
         }
@@ -137,13 +137,13 @@ public class EwmPop extends BasePopupWindow {
         this.l = z;
         this.llHelp.setVisibility(8);
         if (z) {
-            UserBean j = glide.w_.a.b.b.j();
-            e Z = glide.g_.a.b.t(i()).i().Z(R.drawable.icon_default_user_head);
+            UserBean j = f.w_.a.b.b.j();
+            e Z = f.g_.a.b.t(i()).i().Z(R.drawable.icon_default_user_head);
             Z.G0(j.getHeadImage());
             Z.i(R.drawable.icon_default_user_head).A0(this.ivUserHeadQrCode);
             this.tvWxNameQrCode.setText(j.getName());
         } else {
-            glide.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).X1(), new a());
+            f.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).X1(), new a());
         }
         this.tvQrCodeText.setText(ewmBean.getLuqunWenan());
         this.tvQrCodeTextTip.setText(ewmBean.getLuqunWenan1());
@@ -151,7 +151,7 @@ public class EwmPop extends BasePopupWindow {
         if (TextUtils.isEmpty(ewmBean.getLuqunErweima())) {
             return;
         }
-        e Z2 = glide.g_.a.b.t(i()).i().Z(2131232369);
+        e Z2 = f.g_.a.b.t(i()).i().Z(2131232369);
         Z2.G0(this.k);
         Z2.i(2131232369).A0(this.ivQrCode);
     }
@@ -165,7 +165,7 @@ public class EwmPop extends BasePopupWindow {
             case R.id.tv_bc_qr_code /* 2131364364 */:
             case R.id.tv_bc_qr_code2 /* 2131364365 */:
                 if (this.l) {
-                    glide.w_.a.m.b.f("当前是预览效果，不可以保存");
+                    f.w_.a.m.b.f("当前是预览效果，不可以保存");
                     return;
                 } else {
                     if (TextUtils.isEmpty(this.k)) {

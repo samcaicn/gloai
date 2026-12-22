@@ -44,7 +44,7 @@ public class h {
         this.d = new JSONObject();
         this.g = j.a(wrapperContext, gVar);
         Map<String, String> f = gVar.f336b.f();
-        if (f == null || glide.isEmpty()) {
+        if (f == null || f.isEmpty()) {
             jSONObject = null;
         } else {
             jSONObject = new JSONObject();
@@ -53,7 +53,7 @@ public class h {
                 ca.da.ca.ja.t.a(jSONObject, c2);
             }
             try {
-                Iterator<Map.Entry<String, String>> it = glide.entrySet().iterator();
+                Iterator<Map.Entry<String, String>> it = f.entrySet().iterator();
                 while (it.hasNext()) {
                     Map.Entry entry = (Map.Entry) ZeusTransformUtils.preCheckCast(it.next(), Map.Entry.class, "com.byted.broadcast.lite");
                     if (!TextUtils.isEmpty((CharSequence) ZeusTransformUtils.preCheckCast(entry.getKey(), CharSequence.class, "com.byted.broadcast.lite"))) {

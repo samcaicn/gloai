@@ -202,8 +202,8 @@ public class a extends RecyclerView.Adapter<AbstractC0072a<RoomDecoration>> {
                         if (bitmap == null) {
                             return;
                         }
-                        glide.this.a.setImageBitmap(bitmap.copy(Bitmap.Config.ARGB_8888, false));
-                        glide.this.itemView.setOnClickListener(glide.this.b);
+                        f.this.a.setImageBitmap(bitmap.copy(Bitmap.Config.ARGB_8888, false));
+                        f.this.itemView.setOnClickListener(f.this.b);
                     }
                 });
             }

@@ -213,7 +213,7 @@ public class l {
         if (arrayList.isEmpty()) {
             return null;
         }
-        return glide.a(arrayList).a();
+        return f.a(arrayList).a();
     }
 
     public static com.facebook.imagepipeline.k.b[] c(ImageModel imageModel) {

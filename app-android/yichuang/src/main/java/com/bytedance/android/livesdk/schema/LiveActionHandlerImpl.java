@@ -154,7 +154,7 @@ public class LiveActionHandlerImpl implements com.bytedance.android.livesdk.sche
                 com.bytedance.android.live.browser.webview.c f = a2.f(bg.c((String) ZeusTransformUtils.preCheckCast(queryParameter2, String.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)) == 1);
                 String queryParameter3 = uri.getQueryParameter(AppConstants.BUNDLE_ENABLE_SHARE);
                 Objects.requireNonNull(queryParameter3);
-                com.bytedance.android.live.browser.webview.c g = glide.g(bg.c((String) ZeusTransformUtils.preCheckCast(queryParameter3, String.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)) == 1);
+                com.bytedance.android.live.browser.webview.c g = f.g(bg.c((String) ZeusTransformUtils.preCheckCast(queryParameter3, String.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)) == 1);
                 String queryParameter4 = uri.getQueryParameter(AppConstants.BUNDLE_HIDE_NAV_BAR);
                 Objects.requireNonNull(queryParameter4);
                 com.bytedance.android.live.browser.webview.c b = g.b(bg.c((String) ZeusTransformUtils.preCheckCast(queryParameter4, String.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)) == 1);

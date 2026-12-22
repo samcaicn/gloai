@@ -16,10 +16,10 @@ import com.bytedance.frameworks.baselib.network.http.ok3.impl.urldispatcher.Disp
 import com.bytedance.frameworks.baselib.network.http.ok3.impl.urldispatcher.URLDispatcher;
 import com.bytedance.frameworks.baselib.network.http.util.ProcessUtils;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
-import glide.af;
-import glide.h_;
-import glide.s_;
-import glide.y_;
+import f.af;
+import f.h_;
+import f.s_;
+import f.y_;
 import java.net.Inet4Address;
 import java.net.Inet6Address;
 import java.net.InetAddress;

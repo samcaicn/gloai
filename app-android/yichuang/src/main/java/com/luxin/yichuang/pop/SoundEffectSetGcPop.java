@@ -25,9 +25,9 @@ import com.luxin.yichuang.service.ControllerService;
 import com.luxin.yichuang.view.ColorBarView;
 import com.six.common.app.CommonApp;
 import com.six.common.base.BaseActivity;
-import glide.r_.a.d.s;
-import glide.w_.a.f.h_.l;
-import glide.w_.a.f.h_.m;
+import f.r_.a.d.s;
+import f.w_.a.f.h_.l;
+import f.w_.a.f.h_.m;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
@@ -109,19 +109,19 @@ public class SoundEffectSetGcPop extends BasePopupWindow {
             if (findViewById != null && findViewById.isPressed()) {
                 switch (i) {
                     case R.id.rb_loop_one /* 2131363748 */:
-                        glide.r_.a.n.e.c = 2;
+                        f.r_.a.n.e.c = 2;
                         break;
                     case R.id.rb_loop_order /* 2131363749 */:
-                        glide.r_.a.n.e.c = 0;
+                        f.r_.a.n.e.c = 0;
                         break;
                     case R.id.rb_loop_random /* 2131363750 */:
-                        glide.r_.a.n.e.c = 1;
+                        f.r_.a.n.e.c = 1;
                         break;
                 }
                 s sVar = new s();
                 sVar.m(1);
                 q.a.a.c.c().l(sVar);
-                SoundEffectSetGcPop.this.j0("H5_" + glide.r_.a.n.e.c());
+                SoundEffectSetGcPop.this.j0("H5_" + f.r_.a.n.e.c());
             }
         }
     }
@@ -134,11 +134,11 @@ public class SoundEffectSetGcPop extends BasePopupWindow {
         @Override // android.widget.CompoundButton.OnCheckedChangeListener
         public void onCheckedChanged(CompoundButton compoundButton, boolean z) {
             if (compoundButton != null && compoundButton.isPressed()) {
-                glide.r_.a.n.e.b = z;
+                f.r_.a.n.e.b = z;
                 s sVar = new s();
                 sVar.m(2);
                 q.a.a.c.c().l(sVar);
-                SoundEffectSetGcPop.this.j0("H2_" + glide.r_.a.n.e.e());
+                SoundEffectSetGcPop.this.j0("H2_" + f.r_.a.n.e.e());
             }
         }
     }
@@ -239,7 +239,7 @@ public class SoundEffectSetGcPop extends BasePopupWindow {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class h implements glide.i_.a.a.a.g.d {
+    public class h implements f.i_.a.a.a.g.d {
         public final /* synthetic */ List a;
 
         public h(List list) {
@@ -298,7 +298,7 @@ public class SoundEffectSetGcPop extends BasePopupWindow {
             @Override // java.lang.Runnable
             public void run() {
                 i.this.a.o();
-                glide.w_.a.m.b.f("下载失败！");
+                f.w_.a.m.b.f("下载失败！");
             }
         }
 
@@ -315,11 +315,11 @@ public class SoundEffectSetGcPop extends BasePopupWindow {
                 return;
             }
             soundEffectSetGcPop.o = false;
-            glide.w_.a.m.e.A(this.b, this.c);
+            f.w_.a.m.e.A(this.b, this.c);
             this.a.m().post(new b());
         }
 
-        @Override // glide.w_.a.f.h_.l
+        @Override // f.w_.a.f.h_.l
         public void onError(Throwable th) {
             super.onError(th);
             SoundEffectSetGcPop soundEffectSetGcPop = SoundEffectSetGcPop.this;
@@ -328,11 +328,11 @@ public class SoundEffectSetGcPop extends BasePopupWindow {
             }
             soundEffectSetGcPop.o = false;
             this.a.m().post(new c());
-            glide.t_.a.f.b("onFail:" + th);
+            f.t_.a.f.b("onFail:" + th);
         }
 
-        @Override // glide.w_.a.f.h_.l
-        public void onNext(glide.w_.a.f.h_.e eVar) {
+        @Override // f.w_.a.f.h_.l
+        public void onNext(f.w_.a.f.h_.e eVar) {
             super.onNext(eVar);
             if (SoundEffectSetGcPop.this.rvGcTextType == null || eVar.c() <= 0) {
                 return;
@@ -349,9 +349,9 @@ public class SoundEffectSetGcPop extends BasePopupWindow {
         Q(context.getResources().getColor(2131099961));
         String str = i().getExternalFilesDir("data_info") + File.separator + "gc_config.txt";
         this.k = str;
-        String z = glide.w_.a.m.e.z(str);
+        String z = f.w_.a.m.e.z(str);
         if (!TextUtils.isEmpty(z)) {
-            this.l = (GcSetBean) glide.w_.a.m.f.c().fromJson(z, GcSetBean.class);
+            this.l = (GcSetBean) f.w_.a.m.f.c().fromJson(z, GcSetBean.class);
         } else {
             this.l = new GcSetBean();
         }
@@ -422,7 +422,7 @@ public class SoundEffectSetGcPop extends BasePopupWindow {
     }
 
     public void l0() {
-        this.switchGc.setChecked(glide.r_.a.n.e.b);
+        this.switchGc.setChecked(f.r_.a.n.e.b);
     }
 
     public void m0(int i2) {
@@ -465,12 +465,12 @@ public class SoundEffectSetGcPop extends BasePopupWindow {
         String tTFPath = this.l.getTTFPath(i(), str);
         String str2 = tTFPath + ".temp";
         String tTFDownloadUrl = this.l.getTTFDownloadUrl(str);
-        BaseActivity baseActivity = (BaseActivity) glide.w_.a.b.c.i().j();
-        if (!glide.w_.a.m.e.r(tTFPath)) {
+        BaseActivity baseActivity = (BaseActivity) f.w_.a.b.c.i().j();
+        if (!f.w_.a.m.e.r(tTFPath)) {
             this.o = true;
             baseActivity.C("正在下载，请稍后...");
             m.j().f();
-            glide.w_.a.m.c.e(str2);
+            f.w_.a.m.c.e(str2);
             m.j().s(new File(str2));
             m.j().r(tTFDownloadUrl, new i(baseActivity, str2, tTFPath, str));
             return;
@@ -523,11 +523,11 @@ public class SoundEffectSetGcPop extends BasePopupWindow {
 
     public void onDismiss() {
         super.onDismiss();
-        glide.w_.a.m.e.D(this.k, glide.w_.a.m.f.a(this.l));
+        f.w_.a.m.e.D(this.k, f.w_.a.m.f.a(this.l));
     }
 
     public void p0() {
-        int i2 = glide.r_.a.n.e.c;
+        int i2 = f.r_.a.n.e.c;
         if (i2 == 2) {
             this.rgLoopSel.check(R.id.rb_loop_one);
         } else if (i2 == 0) {

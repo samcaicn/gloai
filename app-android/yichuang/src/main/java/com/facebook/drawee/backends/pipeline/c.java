@@ -114,12 +114,12 @@ public class c {
     private static void e() {
         h hVar;
         if (b == null && DefaultDraweeConfig.b.a() != null) {
-            b = (f) ZeusTransformUtils.preCheckCast(DefaultDraweeConfig.b.a(), glide.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+            b = (f) ZeusTransformUtils.preCheckCast(DefaultDraweeConfig.b.a(), f.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         }
         if (b != null || (hVar = c) == null) {
             return;
         }
-        b = (f) ZeusTransformUtils.preCheckCast(hVar.a(), glide.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+        b = (f) ZeusTransformUtils.preCheckCast(hVar.a(), f.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
     }
 
     public static e a() {

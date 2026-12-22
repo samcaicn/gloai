@@ -11,11 +11,11 @@ import com.luxin.yichuang.R;
 import com.luxin.yichuang.template.db.entity.BgBean;
 import com.luxin.yichuang.template.db.entity.PendantCustomEntity;
 import com.six.common.base.BaseRecyclerAdapter;
-import glide.g_.a.n.e;
-import glide.r_.a.n.c;
-import glide.r_.a.n.d;
-import glide.r_.a.p.d0;
-import glide.w_.a.m.b;
+import f.g_.a.n.e;
+import f.r_.a.n.c;
+import f.r_.a.n.d;
+import f.r_.a.p.d0;
+import f.w_.a.m.b;
 import java.util.List;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
@@ -60,7 +60,7 @@ public class PendantAddRelevanceSonAdapter extends BaseRecyclerAdapter<PendantCu
         if (TextUtils.isEmpty(coverUrl)) {
             coverUrl = pendantCustomEntity.getPendantBgPath();
         }
-        glide.g_.a.b.u(getContext()).t(coverUrl).q0(i).A0(imageView);
+        f.g_.a.b.u(getContext()).t(coverUrl).q0(i).A0(imageView);
         String tier = pendantCustomEntity.getTier();
         if (!this.b && !TextUtils.equals(this.a, tier)) {
             frameLayout.setVisibility(0);

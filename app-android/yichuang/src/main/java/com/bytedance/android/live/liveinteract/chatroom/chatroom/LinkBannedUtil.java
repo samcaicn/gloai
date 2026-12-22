@@ -86,7 +86,7 @@ public final class LinkBannedUtil {
         Button f = gVar.f();
         if (f != null) {
             Resources resources3 = ZeusTransformUtils.getResources(context2, "com.byted.broadcast.lite");
-            glide.setText((CharSequence) ZeusTransformUtils.preCheckCast(resources3 != null ? resources3.getString(ZeusTransformUtils.mapRes(R.string.ttlive_interact_pk_dialog_banned_tips_known, "string", "ttlive_interact_pk_dialog_banned_tips_known")) : null, CharSequence.class, "com.byted.broadcast.lite"));
+            f.setText((CharSequence) ZeusTransformUtils.preCheckCast(resources3 != null ? resources3.getString(ZeusTransformUtils.mapRes(R.string.ttlive_interact_pk_dialog_banned_tips_known, "string", "ttlive_interact_pk_dialog_banned_tips_known")) : null, CharSequence.class, "com.byted.broadcast.lite"));
         }
         Button f2 = gVar.f();
         if (f2 != null) {
@@ -292,7 +292,7 @@ public final class LinkBannedUtil {
         Button f = gVar.f();
         if (f != null) {
             Resources resources3 = ZeusTransformUtils.getResources(context2, "com.byted.broadcast.lite");
-            glide.setText((CharSequence) ZeusTransformUtils.preCheckCast(resources3 != null ? resources3.getString(ZeusTransformUtils.mapRes(R.string.ttlive_interact_pk_dialog_banned_tips_known, "string", "ttlive_interact_pk_dialog_banned_tips_known")) : null, CharSequence.class, "com.byted.broadcast.lite"));
+            f.setText((CharSequence) ZeusTransformUtils.preCheckCast(resources3 != null ? resources3.getString(ZeusTransformUtils.mapRes(R.string.ttlive_interact_pk_dialog_banned_tips_known, "string", "ttlive_interact_pk_dialog_banned_tips_known")) : null, CharSequence.class, "com.byted.broadcast.lite"));
         }
         Button g = gVar.g();
         if (g != null) {

@@ -276,16 +276,16 @@ public final class UserSpecialEntryView extends FrameLayout {
         }
 
         public /* synthetic */ void onFinalImageSet(String str, Object obj, Animatable animatable) {
-            a(str, (f) ZeusTransformUtils.preCheckCast(obj, glide.class, "com.byted.broadcast.lite"), (Animatable) ZeusTransformUtils.wrapperContextForParams(animatable, Animatable.class, "com.byted.broadcast.lite"));
+            a(str, (f) ZeusTransformUtils.preCheckCast(obj, f.class, "com.byted.broadcast.lite"), (Animatable) ZeusTransformUtils.wrapperContextForParams(animatable, Animatable.class, "com.byted.broadcast.lite"));
         }
 
         public /* synthetic */ void onIntermediateImageSet(String str, Object obj) {
-            a(str, (f) ZeusTransformUtils.preCheckCast(obj, glide.class, "com.byted.broadcast.lite"));
+            a(str, (f) ZeusTransformUtils.preCheckCast(obj, f.class, "com.byted.broadcast.lite"));
         }
 
         public void a(String str, f fVar, Animatable animatable) {
             int i;
-            f fVar2 = (f) ZeusTransformUtils.wrapperContextForParams(fVar, glide.class, "com.byted.broadcast.lite");
+            f fVar2 = (f) ZeusTransformUtils.wrapperContextForParams(fVar, f.class, "com.byted.broadcast.lite");
             int i2 = 0;
             if (fVar2 != null) {
                 i2 = fVar2.a();

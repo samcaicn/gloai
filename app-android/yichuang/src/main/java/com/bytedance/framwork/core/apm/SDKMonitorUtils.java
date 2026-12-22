@@ -4,8 +4,8 @@ import android.content.Context;
 import android.text.TextUtils;
 import android.util.Log;
 import com.bytedance.framwork.core.apm.SDKMonitor;
-import glide.e_.a.a.a;
-import glide.h_.b.a.d.f;
+import f.e_.a.a.a;
+import f.h_.b.a.d.f;
 import java.net.MalformedURLException;
 import java.net.URL;
 import java.util.Iterator;
@@ -55,7 +55,7 @@ public class SDKMonitorUtils {
 
     public static synchronized void setConfigUrl(String str, List<String> list) {
         synchronized (SDKMonitorUtils.class) {
-            if (!TextUtils.isEmpty(str) && !glide.b(list)) {
+            if (!TextUtils.isEmpty(str) && !f.b(list)) {
                 c.put(str, list);
             }
         }
@@ -63,7 +63,7 @@ public class SDKMonitorUtils {
 
     public static synchronized void setDefaultReportUrl(String str, List<String> list) {
         synchronized (SDKMonitorUtils.class) {
-            if (!TextUtils.isEmpty(str) && !glide.b(list)) {
+            if (!TextUtils.isEmpty(str) && !f.b(list)) {
                 b.put(str, list);
             }
         }

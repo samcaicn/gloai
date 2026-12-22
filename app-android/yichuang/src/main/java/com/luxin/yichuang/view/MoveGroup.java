@@ -21,7 +21,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import com.luxin.yichuang.R;
 import com.meicam.sdk.NvsMakeupEffectInfo;
-import glide.a_.c_.v;
+import f.a_.c_.v;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
 public class MoveGroup extends View {
@@ -92,7 +92,7 @@ public class MoveGroup extends View {
         @Override // java.lang.Runnable
         public void run() {
             Vibrator vibrator;
-            if (!MoveGroup.this.n(this.a, this.b) || glide.r_.a.n.d.d || (vibrator = (Vibrator) MoveGroup.this.getContext().getSystemService("vibrator")) == null) {
+            if (!MoveGroup.this.n(this.a, this.b) || f.r_.a.n.d.d || (vibrator = (Vibrator) MoveGroup.this.getContext().getSystemService("vibrator")) == null) {
                 return;
             }
             vibrator.vibrate(200L);
@@ -471,7 +471,7 @@ public class MoveGroup extends View {
         int action = motionEvent.getAction();
         float x2 = motionEvent.getX();
         float y2 = motionEvent.getY();
-        if (!this.w || (!TextUtils.isEmpty(glide.r_.a.n.d.f375f) && !glide.r_.a.n.d.f375f.equals("前景") && glide.r_.a.n.d.d)) {
+        if (!this.w || (!TextUtils.isEmpty(f.r_.a.n.d.f375f) && !f.r_.a.n.d.f375f.equals("前景") && f.r_.a.n.d.d)) {
             return false;
         }
         int i = action & NvsMakeupEffectInfo.MAKEUP_EFFECT_CUSTOM_ENABLED_FLAG_ALL;

@@ -120,7 +120,7 @@ public final class c extends h.a {
             return a.a;
         }
         if (type == Void.class) {
-            return glide.a_;
+            return f.a_;
         }
         if (!this.a || type != l.h.class) {
             return null;

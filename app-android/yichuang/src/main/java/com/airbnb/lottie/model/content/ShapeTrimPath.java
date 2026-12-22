@@ -1,18 +1,18 @@
 package com.airbnb.lottie.model.content;
 
-import glide.b_.a.f;
-import glide.b_.a.q.b.c;
-import glide.b_.a.q.b.s;
-import glide.b_.a.s.j.b;
-import glide.b_.a.s.k.a;
+import f.b_.a.f;
+import f.b_.a.q.b.c;
+import f.b_.a.q.b.s;
+import f.b_.a.s.j.b;
+import f.b_.a.s.k.a;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_15_035.dex */
 public class ShapeTrimPath implements b {
     public final String a;
     public final Type b;
-    public final glide.b_.a.s.i.b c;
-    public final glide.b_.a.s.i.b d;
-    public final glide.b_.a.s.i.b e;
+    public final f.b_.a.s.i.b c;
+    public final f.b_.a.s.i.b d;
+    public final f.b_.a.s.i.b e;
     public final boolean f;
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_15_035.dex */
@@ -31,7 +31,7 @@ public class ShapeTrimPath implements b {
         }
     }
 
-    public ShapeTrimPath(String str, Type type, glide.b_.a.s.i.b bVar, glide.b_.a.s.i.b bVar2, glide.b_.a.s.i.b bVar3, boolean z) {
+    public ShapeTrimPath(String str, Type type, f.b_.a.s.i.b bVar, f.b_.a.s.i.b bVar2, f.b_.a.s.i.b bVar3, boolean z) {
         this.a = str;
         this.b = type;
         this.c = bVar;
@@ -44,7 +44,7 @@ public class ShapeTrimPath implements b {
         return new s(aVar, this);
     }
 
-    public glide.b_.a.s.i.b b() {
+    public f.b_.a.s.i.b b() {
         return this.d;
     }
 
@@ -52,11 +52,11 @@ public class ShapeTrimPath implements b {
         return this.a;
     }
 
-    public glide.b_.a.s.i.b d() {
+    public f.b_.a.s.i.b d() {
         return this.e;
     }
 
-    public glide.b_.a.s.i.b e() {
+    public f.b_.a.s.i.b e() {
         return this.c;
     }
 

@@ -8,8 +8,8 @@ import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 import com.six.common.R;
-import glide.w_.a.f.h_.g;
-import glide.w_.a.f.h_.j;
+import f.w_.a.f.h_.g;
+import f.w_.a.f.h_.j;
 import java.io.File;
 import razerdp.basepopup.BasePopupWindow;
 
@@ -28,7 +28,7 @@ public class VersionUpdatePop extends BasePopupWindow {
     public String u;
     public f v;
     public int w;
-    public glide.w_.a.e.a x;
+    public f.w_.a.e.a x;
     public boolean y;
     public k.a.q.b z;
 
@@ -87,7 +87,7 @@ public class VersionUpdatePop extends BasePopupWindow {
             if (VersionUpdatePop.this.z != null && !VersionUpdatePop.this.z.isDisposed()) {
                 VersionUpdatePop.this.z.dispose();
             }
-            glide.w_.a.d.a aVar = new glide.w_.a.d.a(true);
+            f.w_.a.d.a aVar = new f.w_.a.d.a(true);
             aVar.c(VersionUpdatePop.this.y);
             q.a.a.c.c().l(aVar);
         }
@@ -149,8 +149,8 @@ public class VersionUpdatePop extends BasePopupWindow {
 
             @Override // java.lang.Runnable
             public void run() {
-                glide.t_.a.f.b("errorInfo:" + this.a);
-                glide.w_.a.m.b.f("下载失败，请重新下载");
+                f.t_.a.f.b("errorInfo:" + this.a);
+                f.w_.a.m.b.f("下载失败，请重新下载");
                 VersionUpdatePop.this.t.setVisibility(8);
                 if (TextUtils.equals("温馨提示", VersionUpdatePop.this.k.getText())) {
                     VersionUpdatePop.this.q.setVisibility(0);
@@ -164,21 +164,21 @@ public class VersionUpdatePop extends BasePopupWindow {
         public e() {
         }
 
-        @Override // glide.w_.a.f.h_.g
+        @Override // f.w_.a.f.h_.g
         public void a() {
         }
 
-        @Override // glide.w_.a.f.h_.g
+        @Override // f.w_.a.f.h_.g
         public void b() {
             VersionUpdatePop.this.t.post(new b());
         }
 
-        @Override // glide.w_.a.f.h_.g
+        @Override // f.w_.a.f.h_.g
         public void onFail(String str) {
             VersionUpdatePop.this.t.post(new c(str));
         }
 
-        @Override // glide.w_.a.f.h_.g
+        @Override // f.w_.a.f.h_.g
         public void onProgress(int i) {
             VersionUpdatePop.this.s.post(new a(i));
         }
@@ -221,7 +221,7 @@ public class VersionUpdatePop extends BasePopupWindow {
         this.m.setVisibility(8);
     }
 
-    public void m0(glide.w_.a.e.a aVar) {
+    public void m0(f.w_.a.e.a aVar) {
         this.x = aVar;
     }
 
@@ -259,11 +259,11 @@ public class VersionUpdatePop extends BasePopupWindow {
 
     public final void v0() {
         e eVar = new e();
-        j.e().f(new File(glide.w_.a.b.a.e));
+        j.e().f(new File(f.w_.a.b.a.e));
         j.e().g(eVar);
-        glide.w_.a.f.h_.d dVar = new glide.w_.a.f.h_.d(eVar);
+        f.w_.a.f.h_.d dVar = new f.w_.a.f.h_.d(eVar);
         if (TextUtils.isEmpty(this.u)) {
-            glide.w_.a.m.b.f("未发现APK下载链接");
+            f.w_.a.m.b.f("未发现APK下载链接");
             return;
         }
         j.e().d(this.u, dVar);

@@ -8,7 +8,7 @@ public interface g {
     public static final g a = new g() { // from class: o.a
         @Override // o.g
         public final g0 a(k0 k0Var, i0 i0Var) {
-            return glide.a(k0Var, i0Var);
+            return f.a(k0Var, i0Var);
         }
     };
 

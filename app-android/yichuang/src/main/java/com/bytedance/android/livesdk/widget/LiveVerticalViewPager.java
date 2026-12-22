@@ -183,7 +183,7 @@ public class LiveVerticalViewPager extends ViewGroup implements com.bytedance.an
     }
 
     public void setOverScrollListener(f fVar) {
-        this.ah = (f) ZeusTransformUtils.wrapperContextForParams(fVar, glide.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+        this.ah = (f) ZeusTransformUtils.wrapperContextForParams(fVar, f.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
     }
 
     public int getScrollSource() {

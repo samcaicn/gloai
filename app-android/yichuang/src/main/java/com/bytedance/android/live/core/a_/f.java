@@ -50,13 +50,13 @@ public class f<K, V> implements b<K, V> {
         this((Function) ZeusTransformUtils.wrapperContextForParams(function, Function.class, "com.byted.broadcast.lite"), new Function4() { // from class: com.bytedance.android.live.core.a_.-$$Lambda$f$k16s6jctSOdnkhsra4MW6gd7gkU
             public final Object apply(Object obj, Object obj2, Object obj3, Object obj4) {
                 List a2;
-                a2 = glide.a(obj, (List) obj2, (Integer) obj3, (List) obj4);
+                a2 = f.a(obj, (List) obj2, (Integer) obj3, (List) obj4);
                 return a2;
             }
         }, new BiFunction() { // from class: com.bytedance.android.live.core.a_.-$$Lambda$f$xPoUpNiigUxxfXpwVusXWbpo7sM
             public final Object apply(Object obj, Object obj2) {
                 List b2;
-                b2 = glide.b(obj, (List) obj2);
+                b2 = f.b(obj, (List) obj2);
                 return b2;
             }
         });

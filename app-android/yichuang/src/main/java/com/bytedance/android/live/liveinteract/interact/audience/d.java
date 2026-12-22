@@ -46,7 +46,7 @@ import java.util.List;
 
 /* compiled from: InteractAudienceVideoWindowManager.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_8_035.dex */
-public class d extends h.d implements Observer<com.bytedance.ies.sdk.widgets.d>, a.InterfaceC0110a, glide.a, InteractAudienceGuestWindow.a {
+public class d extends h.d implements Observer<com.bytedance.ies.sdk.widgets.d>, a.InterfaceC0110a, f.a, InteractAudienceGuestWindow.a {
     private int A;
     private View B;
     private TextView C;

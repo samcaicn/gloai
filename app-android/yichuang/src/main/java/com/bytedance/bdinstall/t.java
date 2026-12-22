@@ -70,10 +70,10 @@ public class t {
 
     private static ExecutorService d(String str) {
         if (str == null) {
-            return (ExecutorService) ZeusTransformUtils.preCheckCast(glide.get(new Object[0]), ExecutorService.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+            return (ExecutorService) ZeusTransformUtils.preCheckCast(f.get(new Object[0]), ExecutorService.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         }
         ExecutorService executorService = (ExecutorService) ZeusTransformUtils.preCheckCast(b.get(str), ExecutorService.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
-        return executorService == null ? (ExecutorService) ZeusTransformUtils.preCheckCast(glide.get(new Object[0]), ExecutorService.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME) : executorService;
+        return executorService == null ? (ExecutorService) ZeusTransformUtils.preCheckCast(f.get(new Object[0]), ExecutorService.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME) : executorService;
     }
 
     public static Looper a(String str) {

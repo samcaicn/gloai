@@ -18,9 +18,9 @@ import com.luxin.yichuang.service.ControllerService;
 import com.luxin.yichuang.template.db.entity.PendantCustomEntity;
 import com.six.common.base.BaseRecyclerAdapter;
 import com.six.common.view.NiceImageView;
-import glide.r_.a.d.j;
-import glide.r_.a.p.d0;
-import glide.r_.a.p.e0;
+import f.r_.a.d.j;
+import f.r_.a.p.d0;
+import f.r_.a.p.e0;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -41,7 +41,7 @@ public class ControllerAnimHomeCourseEditAdapter extends BaseRecyclerAdapter<Pen
     public boolean j;
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class a implements glide.i_.a.a.a.g.d {
+    public class a implements f.i_.a.a.a.g.d {
         public final /* synthetic */ TransitionsAdapter a;
 
         public a(TransitionsAdapter transitionsAdapter) {
@@ -79,7 +79,7 @@ public class ControllerAnimHomeCourseEditAdapter extends BaseRecyclerAdapter<Pen
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class c implements glide.i_.a.a.a.g.d {
+    public class c implements f.i_.a.a.a.g.d {
         public final /* synthetic */ TransitionsAdapter a;
         public final /* synthetic */ PendantCustomEntity b;
 
@@ -174,15 +174,15 @@ public class ControllerAnimHomeCourseEditAdapter extends BaseRecyclerAdapter<Pen
             transitionsAdapter.a = pendantTierBean.getPortraitAnim();
             String portraitAnim = pendantTierBean.getPortraitAnim();
             textView6.setText("本场");
-            textView7.setText(glide.r_.a.b.b.a(pendantTierBean.getPortraitAnim()));
+            textView7.setText(f.r_.a.b.b.a(pendantTierBean.getPortraitAnim()));
             if (TextUtils.equals(pendantTierBean.getPortraitAnim(), "no_animation")) {
                 transitionsAdapter.a = "use_all_transitions";
                 textView6.setText("全局");
-                textView7.setText(glide.r_.a.b.b.a(this.a));
+                textView7.setText(f.r_.a.b.b.a(this.a));
                 if (this.a.equals("no_animation")) {
                     textView8.setVisibility(8);
                 } else {
-                    textView8.setText("人像全局动画效果已生效:" + glide.r_.a.b.b.a(this.a));
+                    textView8.setText("人像全局动画效果已生效:" + f.r_.a.b.b.a(this.a));
                     textView8.setVisibility(0);
                 }
             } else {
@@ -214,7 +214,7 @@ public class ControllerAnimHomeCourseEditAdapter extends BaseRecyclerAdapter<Pen
             appCompatImageView.setVisibility(0);
             textView3.setVisibility(0);
             linearLayout.setVisibility(0);
-            glide.g_.a.b.u(getContext()).t(usePendantCustomEntity.getThumbnailUrl()).A0(appCompatImageView);
+            f.g_.a.b.u(getContext()).t(usePendantCustomEntity.getThumbnailUrl()).A0(appCompatImageView);
             textView3.setText(usePendantCustomEntity.getPendantName());
             String[] strArr2 = {"use_all_transitions", "alpha", "small_to_bigger", "big_to_smaller", "left_to_right", "right_to_left", "top_to_bottom", "bottom_to_top"};
             ArrayList arrayList2 = new ArrayList(Arrays.asList(strArr2));
@@ -244,15 +244,15 @@ public class ControllerAnimHomeCourseEditAdapter extends BaseRecyclerAdapter<Pen
             transitionsAdapter2.a = usePendantCustomEntity.getTransitionsSel();
             String transitionsSel = usePendantCustomEntity.getTransitionsSel();
             textView6.setText("本场");
-            textView7.setText(glide.r_.a.b.b.a(usePendantCustomEntity.getTransitionsSel()));
+            textView7.setText(f.r_.a.b.b.a(usePendantCustomEntity.getTransitionsSel()));
             if (TextUtils.equals(usePendantCustomEntity.getTransitionsSel(), "no_animation")) {
                 transitionsAdapter2.a = "use_all_transitions";
                 textView6.setText("全局");
-                textView7.setText(glide.r_.a.b.b.a(this.b));
+                textView7.setText(f.r_.a.b.b.a(this.b));
                 if (this.b.equals("no_animation")) {
                     textView8.setVisibility(8);
                 } else {
-                    textView8.setText("挂件全局动画效果已生效:" + glide.r_.a.b.b.a(this.b));
+                    textView8.setText("挂件全局动画效果已生效:" + f.r_.a.b.b.a(this.b));
                     textView8.setVisibility(0);
                 }
                 i = 8;

@@ -33,7 +33,7 @@ public final class LiveCashExchangeMonitor {
         HashMap<String, Object> hashMap = new HashMap<>();
         a(hashMap);
         ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("cash_balance", String.valueOf(num));
-        glide.a("ttlive_income_exchange_success", 0, (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"));
+        f.a("ttlive_income_exchange_success", 0, (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"));
         j.b().c("ttlive_exchange", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"));
     }
 
@@ -44,7 +44,7 @@ public final class LiveCashExchangeMonitor {
             ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("error_code", String.valueOf(((a) ZeusTransformUtils.preCheckCast(th, a.class, "com.byted.broadcast.lite")).b()));
             ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("error_message", String.valueOf(th.getMessage()));
         }
-        glide.a("ttlive_income_exchange_error", 11, (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"));
+        f.a("ttlive_income_exchange_error", 11, (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"));
         j.b().c("ttlive_exchange", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"));
     }
 
@@ -57,7 +57,7 @@ public final class LiveCashExchangeMonitor {
         c rechargeCenter = ((IRechargeService) ZeusTransformUtils.preCheckCast(e.a(IRechargeService.class), IRechargeService.class, "com.byted.broadcast.lite")).rechargeCenter();
         l.b(rechargeCenter, "ServiceManager.getServic…        .rechargeCenter()");
         map.put("current_balance", Integer.valueOf(rechargeCenter.getExchangeInfo().getExchangeBalance()));
-        glide.a("ttlive_income_exchange_success", 0, (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"));
+        f.a("ttlive_income_exchange_success", 0, (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"));
         j.b().c("ttlive_exchange", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"));
     }
 
@@ -68,7 +68,7 @@ public final class LiveCashExchangeMonitor {
             ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("error_code", String.valueOf(((a) ZeusTransformUtils.preCheckCast(th, a.class, "com.byted.broadcast.lite")).b()));
             ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("error_message", String.valueOf(th.getMessage()));
         }
-        glide.a("ttlive_income_exchange_error", 12, (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"));
+        f.a("ttlive_income_exchange_error", 12, (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"));
         j.b().c("ttlive_exchange", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"));
     }
 
@@ -77,7 +77,7 @@ public final class LiveCashExchangeMonitor {
         a(hashMap);
         ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("order_id", String.valueOf(incomeExchangeOrder != null ? incomeExchangeOrder.getOrderId() : null));
         ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("extra", String.valueOf(incomeExchangeOrder != null ? incomeExchangeOrder.getExtra() : null));
-        glide.a("ttlive_income_exchange_success", 0, (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"));
+        f.a("ttlive_income_exchange_success", 0, (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"));
         j.b().c("ttlive_exchange", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"));
     }
 
@@ -88,7 +88,7 @@ public final class LiveCashExchangeMonitor {
             ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("error_code", String.valueOf(((a) ZeusTransformUtils.preCheckCast(th, a.class, "com.byted.broadcast.lite")).b()));
             ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("error_message", String.valueOf(th.getMessage()));
         }
-        glide.a("ttlive_income_exchange_error", 12, (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"));
+        f.a("ttlive_income_exchange_error", 12, (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"));
         j.b().c("ttlive_exchange", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"));
     }
 

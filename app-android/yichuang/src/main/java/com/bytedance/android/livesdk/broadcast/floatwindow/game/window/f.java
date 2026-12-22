@@ -122,9 +122,9 @@ public class f extends FrameLayout implements Observer<com.bytedance.ies.sdk.wid
         this.f = new LiveGameControlMenuListAdapter(new OnMenuBtnListener() { // from class: com.bytedance.android.livesdk.broadcast.floatwindow.game.window.f.1
             @Override // com.bytedance.android.livesdk.broadcast.floatwindow.game.window.adapter.OnMenuBtnListener
             public void a() {
-                glide.this.h();
-                if (glide.this.g != null) {
-                    glide.this.g.a();
+                f.this.h();
+                if (f.this.g != null) {
+                    f.this.g.a();
                 } else {
                     com.bytedance.android.live.core.b_.a.c("FloatWindow#LiveGameControlView", "onMenuSizeChanged but listener is null");
                 }
@@ -132,9 +132,9 @@ public class f extends FrameLayout implements Observer<com.bytedance.ies.sdk.wid
 
             @Override // com.bytedance.android.livesdk.broadcast.floatwindow.game.window.adapter.OnMenuBtnListener
             public void a(MenuItemType menuItemType, boolean z) {
-                glide.this.h();
-                if (glide.this.g != null) {
-                    glide.this.g.b(menuItemType, z);
+                f.this.h();
+                if (f.this.g != null) {
+                    f.this.g.b(menuItemType, z);
                     return;
                 }
                 com.bytedance.android.live.core.b_.a.c("FloatWindow#LiveGameControlView", "onSpecificMenuRemoveOrAdd but listener is null, menuType=" + menuItemType);
@@ -142,10 +142,10 @@ public class f extends FrameLayout implements Observer<com.bytedance.ies.sdk.wid
 
             @Override // com.bytedance.android.livesdk.broadcast.floatwindow.game.window.adapter.OnMenuBtnListener
             public boolean b(MenuItemType menuItemType, boolean z) {
-                if (glide.this.g == null || glide.this.f == null) {
+                if (f.this.g == null || f.this.f == null) {
                     return true;
                 }
-                boolean a2 = glide.this.g.a(menuItemType, z);
+                boolean a2 = f.this.g.a(menuItemType, z);
                 FloatWindowEvents.a.a(menuItemType, z);
                 return a2;
             }

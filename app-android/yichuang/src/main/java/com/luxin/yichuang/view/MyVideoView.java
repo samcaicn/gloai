@@ -119,12 +119,12 @@ public class MyVideoView extends RelativeLayout {
                 MyVideoView.this.l = 0L;
             }
             MyVideoView myVideoView2 = MyVideoView.this;
-            myVideoView2.tvEndTime.setText(glide.w_.a.m.j.j(myVideoView2.c));
+            myVideoView2.tvEndTime.setText(f.w_.a.m.j.j(myVideoView2.c));
             MyVideoView myVideoView3 = MyVideoView.this;
             myVideoView3.seekBarTime.setMax((int) myVideoView3.c);
             MyVideoView.this.b = true;
-            glide.w_.a.m.a.b("aaat", "onPrepared");
-            BaseActivity baseActivity = (BaseActivity) glide.w_.a.b.c.i().j();
+            f.w_.a.m.a.b("aaat", "onPrepared");
+            BaseActivity baseActivity = (BaseActivity) f.w_.a.b.c.i().j();
             if (baseActivity != null) {
                 baseActivity.o();
             }
@@ -132,7 +132,7 @@ public class MyVideoView extends RelativeLayout {
             if (MyVideoView.this.l != 0) {
                 MyVideoView.this.a.seekTo(MyVideoView.this.l);
                 MyVideoView myVideoView4 = MyVideoView.this;
-                myVideoView4.tvInitTime.setText(glide.w_.a.m.j.j(myVideoView4.l));
+                myVideoView4.tvInitTime.setText(f.w_.a.m.j.j(myVideoView4.l));
             }
         }
     }
@@ -143,7 +143,7 @@ public class MyVideoView extends RelativeLayout {
         }
 
         public void onCompletion(IMediaPlayer iMediaPlayer) {
-            glide.w_.a.m.a.c("onCompletion");
+            f.w_.a.m.a.c("onCompletion");
             MyVideoView.this.l = 0L;
             if (MyVideoView.this.d != null) {
                 MyVideoView.this.d.cancel();
@@ -166,7 +166,7 @@ public class MyVideoView extends RelativeLayout {
         }
 
         public boolean onError(IMediaPlayer iMediaPlayer, int i, int i2) {
-            glide.w_.a.m.a.c("onError");
+            f.w_.a.m.a.c("onError");
             return true;
         }
     }
@@ -210,25 +210,25 @@ public class MyVideoView extends RelativeLayout {
                 return;
             }
             long currentPosition = (int) MyVideoView.this.a.getCurrentPosition();
-            MyVideoView.this.tvInitTime.setText(glide.w_.a.m.j.j(currentPosition));
+            MyVideoView.this.tvInitTime.setText(f.w_.a.m.j.j(currentPosition));
             if (MyVideoView.this.n != null) {
-                MyVideoView.this.n.b(glide.w_.a.m.j.k(currentPosition));
+                MyVideoView.this.n.b(f.w_.a.m.j.k(currentPosition));
             }
         }
 
         @Override // android.widget.SeekBar.OnSeekBarChangeListener
         public void onStartTrackingTouch(SeekBar seekBar) {
             MyVideoView.this.e = true;
-            glide.w_.a.m.a.c("onStartTrackingTouch");
+            f.w_.a.m.a.c("onStartTrackingTouch");
         }
 
         @Override // android.widget.SeekBar.OnSeekBarChangeListener
         public void onStopTrackingTouch(SeekBar seekBar) {
-            glide.w_.a.m.a.c("onStopTrackingTouch");
+            f.w_.a.m.a.c("onStopTrackingTouch");
             MyVideoView.this.e = false;
             MyVideoView.this.a.seekTo(seekBar.getProgress());
             MyVideoView myVideoView = MyVideoView.this;
-            myVideoView.tvInitTime.setText(glide.w_.a.m.j.j(myVideoView.a.getCurrentPosition()));
+            myVideoView.tvInitTime.setText(f.w_.a.m.j.j(myVideoView.a.getCurrentPosition()));
         }
     }
 
@@ -383,7 +383,7 @@ public class MyVideoView extends RelativeLayout {
     @Override // android.view.ViewGroup, android.view.View
     public void onAttachedToWindow() {
         super.onAttachedToWindow();
-        glide.w_.a.m.a.b("aaxx", "onAttachedToWindow");
+        f.w_.a.m.a.b("aaxx", "onAttachedToWindow");
         if (TextUtils.isEmpty(this.g)) {
             return;
         }
@@ -421,7 +421,7 @@ public class MyVideoView extends RelativeLayout {
     @Override // android.view.ViewGroup, android.view.View
     public void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        glide.w_.a.m.a.b("aaxx", "onDetachedFromWindow");
+        f.w_.a.m.a.b("aaxx", "onDetachedFromWindow");
         B();
     }
 
@@ -458,7 +458,7 @@ public class MyVideoView extends RelativeLayout {
     }
 
     public void t() {
-        glide.w_.a.m.a.b("aaat", "hideBtn");
+        f.w_.a.m.a.b("aaat", "hideBtn");
         if (this.h == null) {
             this.h = new i();
         }
@@ -480,7 +480,7 @@ public class MyVideoView extends RelativeLayout {
         this.rlSurface.addView(this.i, new LinearLayout.LayoutParams(-1, -1));
         try {
             String str = this.g;
-            if (!glide.w_.a.m.e.q(str)) {
+            if (!f.w_.a.m.e.q(str)) {
                 str = MyApp.r().j(this.g);
             }
             this.a.setDataSource(str);

@@ -3,7 +3,7 @@ package com.tuptup.speech.tts
 import android.content.Context
 import android.util.Log
 import com.tuptup.speech.data.Settings
-import com.tuptup.speech.sso.SsoManager
+import com.tuptup.speech.device.DeviceAuth
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import okhttp3.MediaType.Companion.toMediaType
@@ -34,7 +34,7 @@ class DoubaoTtsEngine(private val ctx: Context) {
 
     companion object {
         private const val TAG = "DoubaoTTS"
-        private const val WORKER_BASE = "https://zhibo.tuptup.top"
+        private const val WORKER_BASE = "https://kuai-zhibo.pages.dev"
 
         /** 5 款直播带货向音色 → 豆包 3.0 官方音色 ID（与 Worker 白名单一致） */
         data class Voice(val sid: Int, val name: String, val gender: String, val speaker: String, val voice3: String)
@@ -65,14 +65,14 @@ class DoubaoTtsEngine(private val ctx: Context) {
     }
 
     /** SSO 已登录才算可用 */
-    val configured: Boolean get() = SsoManager.isLoggedIn(ctx)
+    val configured: Boolean get() = DeviceAuth.isLoggedIn(ctx)
     val version: String get() = "3.0"
 
     /** 合成到 outFile：成功 null，失败错误信息 */
     suspend fun synthesize(text: String, sid: Int, outFile: File, useClone: Boolean = false): String? =
         withContext(Dispatchers.IO) {
-            val token = SsoManager.accessToken(ctx)
-                ?: return@withContext "未登录 SSO：请先在设置里登录"
+            val token = DeviceAuth.ensureToken(ctx)?.token
+                ?: return@withContext "设备注册失败：请检查网络后重试"
             val vid = if (useClone) settings.doubaoCloneSpeaker else (voice(sid)?.voice3 ?: VOICES.first().voice3)
             if (useClone && vid.isBlank()) return@withContext "未配置克隆音色 ID"
 
@@ -111,7 +111,7 @@ class DoubaoTtsEngine(private val ctx: Context) {
 
     /** 声音复刻：上传参考音频到 Worker，返回 speaker_id（S_xxx） */
     suspend fun cloneVoice(audioFile: File): String? = withContext(Dispatchers.IO) {
-        val token = SsoManager.accessToken(ctx) ?: return@withContext null
+        val token = DeviceAuth.ensureToken(ctx)?.token ?: return@withContext null
         val b64 = android.util.Base64.encodeToString(audioFile.readBytes(), android.util.Base64.NO_WRAP)
         val body = JSONObject().apply {
             put("audioBase64", b64)

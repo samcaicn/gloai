@@ -63,7 +63,7 @@ public final class AndroidPermissionChecker implements Checker<LinkCheckResult>,
     private final void a(LinkCheckPermissionParams linkCheckPermissionParams) {
         Activity activity = (Activity) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(i.a((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(linkCheckPermissionParams.getA(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite")), "com.byted.broadcast.lite"), Activity.class, "com.byted.broadcast.lite");
         if (activity != null) {
-            glide.b a2 = glide.a(activity).a((Runnable) ZeusTransformUtils.preCheckCast(new a(this, activity, linkCheckPermissionParams), Runnable.class, "com.byted.broadcast.lite"));
+            f.b a2 = f.a(activity).a((Runnable) ZeusTransformUtils.preCheckCast(new a(this, activity, linkCheckPermissionParams), Runnable.class, "com.byted.broadcast.lite"));
             com.bytedance.android.livesdk.ad.b_.f fVar = (com.bytedance.android.livesdk.ad.b_.f) ZeusTransformUtils.preCheckCast(new b(this, activity, linkCheckPermissionParams), com.bytedance.android.livesdk.ad.b_.f.class, "com.byted.broadcast.lite");
             e eVar = (e) ZeusTransformUtils.preCheckCast(new c(this, activity, linkCheckPermissionParams), e.class, "com.byted.broadcast.lite");
             String[] a3 = a(linkCheckPermissionParams.getD() == 1);

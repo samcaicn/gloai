@@ -67,18 +67,18 @@ public class f extends a {
     private boolean n = true;
     private LongSparseArray<String> p = new LongSparseArray<>();
     private LongSparseArray<String> q = new LongSparseArray<>();
-    private glide.a r = new glide.a() { // from class: com.bytedance.android.livesdk.gift.platform.airdropgift.dialog.a.f.1
+    private f.a r = new f.a() { // from class: com.bytedance.android.livesdk.gift.platform.airdropgift.dialog.a.f.1
         @Override // com.bytedance.android.livesdk.gift.platform.core.manager.f.a
         public void a(List<Prop> list) {
-            glide.a(glide.this, (List) ZeusTransformUtils.wrapperContextForParams(list, List.class, "com.byted.broadcast.lite"));
+            f.a(f.this, (List) ZeusTransformUtils.wrapperContextForParams(list, List.class, "com.byted.broadcast.lite"));
         }
 
         @Override // com.bytedance.android.livesdk.gift.platform.core.manager.f.a
         public void a() {
-            if (glide.this.b != null) {
-                glide.this.b.e(true);
+            if (f.this.b != null) {
+                f.this.b.e(true);
             }
-            glide.this.b();
+            f.this.b();
         }
     };
 
@@ -201,18 +201,18 @@ public class f extends a {
         if (this.o == null) {
             this.o = new com.bytedance.android.live.gift.e() { // from class: com.bytedance.android.livesdk.gift.platform.airdropgift.dialog.a.f.2
                 public void a(List<GiftPage> list) {
-                    glide.a(glide.this, (List) ZeusTransformUtils.wrapperContextForParams(list, List.class, "com.byted.broadcast.lite"), true);
-                    if (glide.this.b != null) {
-                        glide.this.b.d(true);
+                    f.a(f.this, (List) ZeusTransformUtils.wrapperContextForParams(list, List.class, "com.byted.broadcast.lite"), true);
+                    if (f.this.b != null) {
+                        f.this.b.d(true);
                     }
-                    glide.this.b();
+                    f.this.b();
                 }
 
                 public void a() {
-                    if (glide.this.b != null) {
-                        glide.this.b.d(true);
+                    if (f.this.b != null) {
+                        f.this.b.d(true);
                     }
-                    glide.this.b();
+                    f.this.b();
                 }
             };
         }
@@ -382,7 +382,7 @@ public class f extends a {
             }
             this.l = this.a.f();
             if (ZeusTransformUtils.instanceOf(b, com.bytedance.android.livesdk.gift.platform.business.dialog.ui.a.a.class) && ZeusTransformUtils.instanceOf(b.y(), com.bytedance.android.livesdk.gift.model.c.class)) {
-                return a((com.bytedance.android.livesdk.gift.model.c) ZeusTransformUtils.preCheckCast(b.y(), com.bytedance.android.livesdk.gift.model.c.class, "com.byted.broadcast.lite"), glide.pageType, i, ((com.bytedance.android.livesdk.gift.platform.business.dialog.ui.a.a) ZeusTransformUtils.preCheckCast(b, com.bytedance.android.livesdk.gift.platform.business.dialog.ui.a.a.class, "com.byted.broadcast.lite")).h());
+                return a((com.bytedance.android.livesdk.gift.model.c) ZeusTransformUtils.preCheckCast(b.y(), com.bytedance.android.livesdk.gift.model.c.class, "com.byted.broadcast.lite"), f.pageType, i, ((com.bytedance.android.livesdk.gift.platform.business.dialog.ui.a.a) ZeusTransformUtils.preCheckCast(b, com.bytedance.android.livesdk.gift.platform.business.dialog.ui.a.a.class, "com.byted.broadcast.lite")).h());
             }
             if (ZeusTransformUtils.instanceOf(b, com.bytedance.android.livesdk.gift.platform.business.dialog.ui.a.g.class) && ZeusTransformUtils.instanceOf(b.y(), Prop.class)) {
                 com.bytedance.android.livesdk.gift.platform.business.dialog.ui.a.g gVar = (com.bytedance.android.livesdk.gift.platform.business.dialog.ui.a.g) ZeusTransformUtils.preCheckCast(b, com.bytedance.android.livesdk.gift.platform.business.dialog.ui.a.g.class, "com.byted.broadcast.lite");
@@ -440,15 +440,15 @@ public class f extends a {
         final long j2 = id;
         compositeDisposable.add(propApi.sendProp(j, j2, i, user != null ? user.getId() : "", m, 0, prop.isAwemeFreeGift).compose(com.bytedance.android.live.core.rxutils.j.a()).subscribe(new Consumer() { // from class: com.bytedance.android.livesdk.gift.platform.airdropgift.dialog.a.-$$Lambda$f$u0s_48X3_yl8sK3FLbC3ARbL1co
             public final void accept(Object obj) {
-                glide.this.a(prop, id, uptimeMillis, (com.bytedance.android.live.network.response.d) obj);
+                f.this.a(prop, id, uptimeMillis, (com.bytedance.android.live.network.response.d) obj);
             }
         }, new Consumer() { // from class: com.bytedance.android.livesdk.gift.platform.airdropgift.dialog.a.-$$Lambda$f$5VH5Kpk0Cigh7PraA_3IA_xprQ0
             public final void accept(Object obj) {
-                glide.this.a(prop, j2, (Throwable) obj);
+                f.this.a(prop, j2, (Throwable) obj);
             }
         }, new Action() { // from class: com.bytedance.android.livesdk.gift.platform.airdropgift.dialog.a.-$$Lambda$f$8cTsGvm-nBO6wdCyk42Z7SVPW3w
             public final void run() {
-                glide.this.o();
+                f.this.o();
             }
         }));
         if (z) {
@@ -526,15 +526,15 @@ public class f extends a {
         User user = this.l;
         compositeDisposable.add(giftRetrofitApi.send(d, id, user != null ? user.getId() : IHostAction.IBeautyValueChangeService.GENDER_MALE, i2, i3, i4, id, a(aVar3)).compose(com.bytedance.android.live.core.rxutils.j.a()).subscribe(new Consumer() { // from class: com.bytedance.android.livesdk.gift.platform.airdropgift.dialog.a.-$$Lambda$f$1LRofM2iNCsvPrcjQt1EWPiX_1o
             public final void accept(Object obj) {
-                glide.this.a(d, id, uptimeMillis, i, aVar3, cVar, (com.bytedance.android.live.network.response.d) obj);
+                f.this.a(d, id, uptimeMillis, i, aVar3, cVar, (com.bytedance.android.live.network.response.d) obj);
             }
         }, new Consumer() { // from class: com.bytedance.android.livesdk.gift.platform.airdropgift.dialog.a.-$$Lambda$f$EDDzcl8-NyL-PTwC1AdJ7eY61Kw
             public final void accept(Object obj) {
-                glide.this.a(d, id, aVar3, cVar, (Throwable) obj);
+                f.this.a(d, id, aVar3, cVar, (Throwable) obj);
             }
         }, new Action() { // from class: com.bytedance.android.livesdk.gift.platform.airdropgift.dialog.a.-$$Lambda$f$tSaGavCwF-eN6aTczO1rvrvzt3Q
             public final void run() {
-                glide.this.n();
+                f.this.n();
             }
         }));
         com.bytedance.android.livesdk.gift.platform.airdropgift.a.a.a(aVar3);
@@ -679,7 +679,7 @@ public class f extends a {
             interfaceC0117a.a(exc, new Runnable() { // from class: com.bytedance.android.livesdk.gift.platform.airdropgift.dialog.a.-$$Lambda$f$ohzttAkKEpG_N_Q74m2KbTsiB2s
                 @Override // java.lang.Runnable
                 public final void run() {
-                    glide.this.m();
+                    f.this.m();
                 }
             });
         }
@@ -735,7 +735,7 @@ public class f extends a {
                 new j.a((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), 1).b(aVar.j()).a(2, ZeusTransformUtils.mapRes(R.string.ttlive_ok, "string", "ttlive_ok"), new DialogInterface.OnClickListener() { // from class: com.bytedance.android.livesdk.gift.platform.airdropgift.dialog.a.-$$Lambda$f$7NtJRIfeO6TRpM7FgNwPuu1dIZo
                     @Override // android.content.DialogInterface.OnClickListener
                     public final void onClick(DialogInterface dialogInterface, int i) {
-                        glide.a(dialogInterface, i);
+                        f.a(dialogInterface, i);
                     }
                 }).b();
                 Set<Long> set = (Set) ZeusTransformUtils.preCheckCast(com.bytedance.android.livesdk.ao.b.J.getValue(), Set.class, "com.byted.broadcast.lite");

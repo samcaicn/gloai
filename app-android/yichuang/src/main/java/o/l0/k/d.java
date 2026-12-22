@@ -369,7 +369,7 @@ public final class d implements Closeable {
 
     /* compiled from: Http2Connection.java */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_12_035.dex */
-    public class l extends o.l0.d implements glide.b {
+    public class l extends o.l0.d implements f.b {
         public final o.l0.k.f b;
 
         /* compiled from: Http2Connection.java */

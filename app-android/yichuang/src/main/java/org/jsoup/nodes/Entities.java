@@ -190,7 +190,7 @@ public class Entities {
                 }
             } else {
                 String str2 = new String(Character.toChars(codePointAt));
-                if (glide.canEncode(str2)) {
+                if (f.canEncode(str2)) {
                     appendable.append(str2);
                 } else {
                     b(appendable, h, codePointAt);

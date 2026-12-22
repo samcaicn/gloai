@@ -18,9 +18,9 @@ import com.luxin.yichuang.adapter.JbAdapter;
 import com.luxin.yichuang.bean.PtVipBean;
 import com.six.common.net.base.BaseObjectResponse;
 import com.six.common.net.base.BaseObserver;
-import glide.i_.a.a.a.g.d;
-import glide.w_.a.f.f_;
-import glide.w_.a.m.c;
+import f.i_.a.a.a.g.d;
+import f.w_.a.f.f_;
+import f.w_.a.m.c;
 import java.util.ArrayList;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
@@ -63,7 +63,7 @@ public class JbPop extends Dialog implements View.OnClickListener {
             if (JbPop.this.a == null) {
                 return;
             }
-            glide.w_.a.m.b.f("提交成功");
+            f.w_.a.m.b.f("提交成功");
             JbPop.this.dismiss();
         }
 
@@ -112,7 +112,7 @@ public class JbPop extends Dialog implements View.OnClickListener {
             }
             PtVipBean ptVipBean = new PtVipBean();
             ptVipBean.setKey123("shouye_jiaocheng");
-            glide.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).h1(ptVipBean), new b(false));
+            f.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).h1(ptVipBean), new b(false));
         }
     }
 

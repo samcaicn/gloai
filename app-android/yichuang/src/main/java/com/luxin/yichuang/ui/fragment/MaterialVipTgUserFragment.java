@@ -40,7 +40,7 @@ public class MaterialVipTgUserFragment extends BaseFragment {
     public boolean k = false;
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class a implements glide.i_.a.a.a.g.b {
+    public class a implements f.i_.a.a.a.g.b {
         public a() {
         }
 
@@ -49,7 +49,7 @@ public class MaterialVipTgUserFragment extends BaseFragment {
             if (view.getId() != 2131363886) {
                 return;
             }
-            if (glide.w_.a.b.b.n()) {
+            if (f.w_.a.b.b.n()) {
                 ScTgBuyActivity.B0(MaterialVipTgUserFragment.this.e(), (int) tgScMainBean.getId(), tgScMainBean.getType());
             } else {
                 LoginActivity.i0(MaterialVipTgUserFragment.this.e(), 3);
@@ -176,10 +176,10 @@ public class MaterialVipTgUserFragment extends BaseFragment {
                         arrayList.add(tgScMainBean);
                     }
                 } else if (MaterialVipTgUserFragment.this.g == 3) {
-                    if (glide.w_.a.m.e.v(tgScMainBean.getUrl())) {
+                    if (f.w_.a.m.e.v(tgScMainBean.getUrl())) {
                         arrayList.add(tgScMainBean);
                     }
-                } else if (MaterialVipTgUserFragment.this.g == 4 && !glide.w_.a.m.e.v(tgScMainBean.getUrl())) {
+                } else if (MaterialVipTgUserFragment.this.g == 4 && !f.w_.a.m.e.v(tgScMainBean.getUrl())) {
                     arrayList.add(tgScMainBean);
                 }
             }
@@ -267,17 +267,17 @@ public class MaterialVipTgUserFragment extends BaseFragment {
         tgScRequest.setUserId(this.l);
         int i = this.g;
         if (i == 0) {
-            glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).I1(tgScRequest).f(b()), new c());
+            f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).I1(tgScRequest).f(b()), new c());
             return;
         }
         if (i == 1) {
-            glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).r0(tgScRequest).f(b()), new d());
+            f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).r0(tgScRequest).f(b()), new d());
             return;
         }
         if (i == 2) {
-            glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).z2(tgScRequest).f(b()), new e());
+            f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).z2(tgScRequest).f(b()), new e());
         } else if (i == 3 || i == 4 || i == 5) {
-            glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).A1(tgScRequest).f(b()), new f());
+            f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).A1(tgScRequest).f(b()), new f());
         }
     }
 

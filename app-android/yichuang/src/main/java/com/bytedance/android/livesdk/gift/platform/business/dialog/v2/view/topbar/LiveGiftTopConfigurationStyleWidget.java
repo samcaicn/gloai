@@ -139,7 +139,7 @@ public class LiveGiftTopConfigurationStyleWidget extends LiveRecyclableWidget im
             }
             this.k = 0L;
         }
-        if (!ZeusTransformUtils.instanceOf(gVar2, GiftStateMachineConfig.a.f.class) || !((Boolean) ZeusTransformUtils.preCheckCast(com.bytedance.android.livesdk.gift.util.a.c().b(GiftConfigKey.KEY_GIFT_DIALOG_NEW_GROUP, true), Boolean.class, "com.byted.broadcast.lite")).booleanValue() || (d = glide.d()) == null || this.k == d.s()) {
+        if (!ZeusTransformUtils.instanceOf(gVar2, GiftStateMachineConfig.a.f.class) || !((Boolean) ZeusTransformUtils.preCheckCast(com.bytedance.android.livesdk.gift.util.a.c().b(GiftConfigKey.KEY_GIFT_DIALOG_NEW_GROUP, true), Boolean.class, "com.byted.broadcast.lite")).booleanValue() || (d = f.d()) == null || this.k == d.s()) {
             return;
         }
         this.k = d.s();

@@ -15,7 +15,7 @@ import java.lang.reflect.Proxy;
 
 @Keep
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_12_035.dex */
-public abstract class PluginService extends Service implements glide.a0.a.y.a {
+public abstract class PluginService extends Service implements f.a0.a.y.a {
     private static final String TAG = "PluginService";
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_12_035.dex */
@@ -39,7 +39,7 @@ public abstract class PluginService extends Service implements glide.a0.a.y.a {
         }
     }
 
-    @Override // glide.a0.a.y.a
+    @Override // f.a0.a.y.a
     public void attach(Plugin plugin) {
         attachBaseContext(ZeusTransformUtils.wrapperContext2Application(Zeus.getAppApplication(), plugin.mPkgName));
         try {

@@ -20,9 +20,9 @@ public class a extends d implements com.bytedance.sdk.open.douyin.a_.a {
 
     @Override // com.bytedance.sdk.open.douyin.a_.a
     public boolean a(int i) {
-        Iterator<f> it = glide.a((Context) ZeusTransformUtils.preCheckCast(this.b.get(), Context.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), a.EnumC0095a.AUTO).iterator();
+        Iterator<f> it = f.a((Context) ZeusTransformUtils.preCheckCast(this.b.get(), Context.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), a.EnumC0095a.AUTO).iterator();
         while (it.hasNext()) {
-            if (((f) ZeusTransformUtils.preCheckCast(it.next(), glide.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).a(5, com.bytedance.sdk.open.aweme.b.a.a(i))) {
+            if (((f) ZeusTransformUtils.preCheckCast(it.next(), f.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).a(5, com.bytedance.sdk.open.aweme.b.a.a(i))) {
                 return true;
             }
         }

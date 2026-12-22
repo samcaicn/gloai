@@ -50,7 +50,7 @@ public class LiteavSystemInfo {
     private static final com.tencent.liteav.base.util.p<String> sAppPackageName = new com.tencent.liteav.base.util.p<>(o.a());
     private static final com.tencent.liteav.base.util.p<String> sAppName = new com.tencent.liteav.base.util.p<>(d.a());
     private static final com.tencent.liteav.base.util.p<String> sAppVersion = new com.tencent.liteav.base.util.p<>(e.a());
-    private static final com.tencent.liteav.base.util.p<String> sUUID = new com.tencent.liteav.base.util.p<>(glide.a());
+    private static final com.tencent.liteav.base.util.p<String> sUUID = new com.tencent.liteav.base.util.p<>(f.a());
     private static final com.tencent.liteav.base.util.p<Boolean> sIsAppBackground = new com.tencent.liteav.base.util.p<>(g.a());
     private static AtomicBoolean sIsGettingMemoryUsage = new AtomicBoolean(false);
     private static AtomicInteger sLastMemoryUsage = new AtomicInteger(0);

@@ -52,7 +52,7 @@ public class a {
             str2 = uri.getAuthority();
         }
         String pluginProcessNameByAuthority = contentProviderManager.getPluginProcessNameByAuthority(str2);
-        String a = glide.a0.a.u.a.a(pluginProcessNameByAuthority, str, uri);
+        String a = f.a0.a.u.a.a(pluginProcessNameByAuthority, str, uri);
         String encodeToString = TextUtils.isEmpty(a) ? "" : Base64.encodeToString(a.getBytes(), 10);
         return Uri.parse("content://" + ContentProviderManager.getInstance().getSystemProviderInfoMap().get(pluginProcessNameByAuthority).b + File.separator + "proxy?provider_params=" + encodeToString);
     }

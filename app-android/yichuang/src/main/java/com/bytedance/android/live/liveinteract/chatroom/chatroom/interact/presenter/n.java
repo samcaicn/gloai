@@ -749,7 +749,7 @@ public class n extends com.bytedance.android.livesdk.chatroom.presenter.n<a> imp
             int i3 = ((cb) ZeusTransformUtils.preCheckCast(bVar2, cb.class, "com.byted.broadcast.lite")).a;
             if (i3 != 1) {
                 if (i3 == 0) {
-                    new glide.a((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(((a) ZeusTransformUtils.preCheckCast(getViewInterface(), a.class, "com.byted.broadcast.lite")).getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite")).d(((cb) ZeusTransformUtils.preCheckCast(bVar2, cb.class, "com.byted.broadcast.lite")).b).a(an.a(ZeusTransformUtils.mapRes(R.string.ttlive_cancel, "string", "ttlive_cancel")), new DialogInterface.OnClickListener() { // from class: com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.g.-$$Lambda$n$RlwlK72-D_Hrsv5EPa3sLQ_TFtQ
+                    new f.a((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(((a) ZeusTransformUtils.preCheckCast(getViewInterface(), a.class, "com.byted.broadcast.lite")).getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite")).d(((cb) ZeusTransformUtils.preCheckCast(bVar2, cb.class, "com.byted.broadcast.lite")).b).a(an.a(ZeusTransformUtils.mapRes(R.string.ttlive_cancel, "string", "ttlive_cancel")), new DialogInterface.OnClickListener() { // from class: com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.g.-$$Lambda$n$RlwlK72-D_Hrsv5EPa3sLQ_TFtQ
                         @Override // android.content.DialogInterface.OnClickListener
                         public final void onClick(DialogInterface dialogInterface, int i4) {
                             n.b(dialogInterface, i4);

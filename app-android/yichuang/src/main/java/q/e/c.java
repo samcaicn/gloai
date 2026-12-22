@@ -24,7 +24,7 @@ public final class c {
     public static String e;
 
     static {
-        glide.c("slf4j.detectLoggerNameMismatch");
+        f.c("slf4j.detectLoggerNameMismatch");
         d = new String[]{"1.6", "1.7"};
         e = "org/slf4j/impl/StaticLoggerBinder.class";
     }
@@ -48,9 +48,9 @@ public final class c {
         } catch (NoClassDefFoundError e3) {
             if (l(e3.getMessage())) {
                 a = 4;
-                glide.a("Failed to load class \"org.slf4j.impl.StaticLoggerBinder\".");
-                glide.a("Defaulting to no-operation (NOP) logger implementation");
-                glide.a("See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.");
+                f.a("Failed to load class \"org.slf4j.impl.StaticLoggerBinder\".");
+                f.a("Defaulting to no-operation (NOP) logger implementation");
+                f.a("See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.");
                 return;
             }
             e(e3);
@@ -59,9 +59,9 @@ public final class c {
             String message = e4.getMessage();
             if (message != null && message.contains("org.slf4j.impl.StaticLoggerBinder.getSingleton()")) {
                 a = 2;
-                glide.a("slf4j-api 1.6.x (or later) is incompatible with this binding.");
-                glide.a("Your binding is version 1.5.5 or earlier.");
-                glide.a("Upgrade your binding to version 1.6.x.");
+                f.a("slf4j-api 1.6.x (or later) is incompatible with this binding.");
+                f.a("Your binding is version 1.5.5 or earlier.");
+                f.a("Upgrade your binding to version 1.6.x.");
             }
             throw e4;
         }
@@ -79,22 +79,22 @@ public final class c {
     }
 
     public static void c(int i2) {
-        glide.a("A number (" + i2 + ") of logging calls during the initialization phase have been intercepted and are");
-        glide.a("now being replayed. These are subject to the filtering rules of the underlying logging system.");
-        glide.a("See also http://www.slf4j.org/codes.html#replay");
+        f.a("A number (" + i2 + ") of logging calls during the initialization phase have been intercepted and are");
+        f.a("now being replayed. These are subject to the filtering rules of the underlying logging system.");
+        f.a("See also http://www.slf4j.org/codes.html#replay");
     }
 
     public static void d() {
-        glide.a("The following set of substitute loggers may have been accessed");
-        glide.a("during the initialization phase. Logging calls during this");
-        glide.a("phase were not honored. However, subsequent logging calls to these");
-        glide.a("loggers will work as normally expected.");
-        glide.a("See also http://www.slf4j.org/codes.html#substituteLogger");
+        f.a("The following set of substitute loggers may have been accessed");
+        f.a("during the initialization phase. Logging calls during this");
+        f.a("phase were not honored. However, subsequent logging calls to these");
+        f.a("loggers will work as normally expected.");
+        f.a("See also http://www.slf4j.org/codes.html#substituteLogger");
     }
 
     public static void e(Throwable th) {
         a = 2;
-        glide.b("Failed to instantiate SLF4J LoggerFactory", th);
+        f.b("Failed to instantiate SLF4J LoggerFactory", th);
     }
 
     public static Set<URL> f() {
@@ -111,7 +111,7 @@ public final class c {
                 linkedHashSet.add(resources.nextElement());
             }
         } catch (IOException e2) {
-            glide.b("Error getting resources from path", e2);
+            f.b("Error getting resources from path", e2);
         }
         return linkedHashSet;
     }
@@ -159,7 +159,7 @@ public final class c {
     }
 
     public static boolean k() {
-        String d2 = glide.d("java.vendor.url");
+        String d2 = f.d("java.vendor.url");
         if (d2 == null) {
             return false;
         }
@@ -212,7 +212,7 @@ public final class c {
                 a2.g(cVar);
                 return;
             } else {
-                glide.a(name);
+                f.a(name);
                 return;
             }
         }
@@ -223,17 +223,17 @@ public final class c {
         if (set == null || !j(set)) {
             return;
         }
-        glide.a("Actual binding is of type [" + q.e.f.b_.c().b() + "]");
+        f.a("Actual binding is of type [" + q.e.f.b_.c().b() + "]");
     }
 
     public static void q(Set<URL> set) {
         if (j(set)) {
-            glide.a("Class path contains multiple SLF4J bindings.");
+            f.a("Class path contains multiple SLF4J bindings.");
             Iterator<URL> it = set.iterator();
             while (it.hasNext()) {
-                glide.a("Found binding in [" + it.next() + "]");
+                f.a("Found binding in [" + it.next() + "]");
             }
-            glide.a("See http://www.slf4j.org/codes.html#multiple_bindings for an explanation.");
+            f.a("See http://www.slf4j.org/codes.html#multiple_bindings for an explanation.");
         }
     }
 
@@ -249,11 +249,11 @@ public final class c {
             if (z) {
                 return;
             }
-            glide.a("The requested version " + str + " by your slf4j binding is not compatible with " + Arrays.asList(d).toString());
-            glide.a("See http://www.slf4j.org/codes.html#version_mismatch for further details.");
+            f.a("The requested version " + str + " by your slf4j binding is not compatible with " + Arrays.asList(d).toString());
+            f.a("See http://www.slf4j.org/codes.html#version_mismatch for further details.");
         } catch (NoSuchFieldError unused) {
         } catch (Throwable th) {
-            glide.b("Unexpected problem occured during version sanity check", th);
+            f.b("Unexpected problem occured during version sanity check", th);
         }
     }
 }

@@ -371,7 +371,7 @@ public final class ToolbarBubble implements IToolbarBubble<IconBubbleCommand> {
         Function1 function1 = (Function1) ZeusTransformUtils.preCheckCast(new d(this, textView, bVar, bVar2, iconBubbleCommand, imageView, findViewById, iToolbarBubbleCallback2, inflate, duration), Function1.class, "com.byted.broadcast.lite");
         Function0 function0 = (Function0) ZeusTransformUtils.preCheckCast(new e(this, bVar, bVar2, function1), Function0.class, "com.byted.broadcast.lite");
         ImageModel f = iconBubbleCommand.getF();
-        if (f != null && glide.isValid()) {
+        if (f != null && f.isValid()) {
             com.bytedance.android.livesdk.chatroom.utils.l.a((View) ZeusTransformUtils.preCheckCast(textView, View.class, "com.byted.broadcast.lite"), iconBubbleCommand.getF(), com.bytedance.android.live.uikit.c.b.a((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(com.bytedance.android.live.core.utils.an.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite")), (l.a) ZeusTransformUtils.preCheckCast(new c(this, function1, function0), l.a.class, "com.byted.broadcast.lite"));
         } else {
             function0.invoke();

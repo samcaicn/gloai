@@ -179,7 +179,7 @@ public final class LiveGiftBottomWidgetV1 extends Widget implements View.OnClick
         SettingKey<String> settingKey2 = LiveConfigSettingKeys.LIVE_GOLDEN_BEAN_TASK_SCHEMA;
         l.b(settingKey2, "LiveConfigSettingKeys.LIVE_GOLDEN_BEAN_TASK_SCHEMA");
         this.w = (String) ZeusTransformUtils.preCheckCast(settingKey2.getValue(), String.class, "com.byted.broadcast.lite");
-        this.x = kotlin.h.a((Function0) ZeusTransformUtils.preCheckCast(glide.a, Function0.class, "com.byted.broadcast.lite"));
+        this.x = kotlin.h.a((Function0) ZeusTransformUtils.preCheckCast(f.a, Function0.class, "com.byted.broadcast.lite"));
     }
 
     public /* synthetic */ void onChanged(Object obj) {

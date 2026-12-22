@@ -152,7 +152,7 @@ public final class c {
                 return new c(this.b, null);
             }
             com.bytedance.sdk.component.a.b.d f = this.b.f();
-            if (glide.a() || a(this.b)) {
+            if (f.a() || a(this.b)) {
                 return new c(this.b, null);
             }
             com.bytedance.sdk.component.a.b.d l = this.c.l();
@@ -161,13 +161,13 @@ public final class c {
             }
             long d = d();
             long c = c();
-            if (glide.c() != -1) {
-                c = Math.min(c, TimeUnit.SECONDS.toMillis(glide.c()));
+            if (f.c() != -1) {
+                c = Math.min(c, TimeUnit.SECONDS.toMillis(f.c()));
             }
             long j = 0;
-            long millis = glide.h() != -1 ? TimeUnit.SECONDS.toMillis(glide.h()) : 0L;
-            if (!l.f() && glide.g() != -1) {
-                j = TimeUnit.SECONDS.toMillis(glide.g());
+            long millis = f.h() != -1 ? TimeUnit.SECONDS.toMillis(f.h()) : 0L;
+            if (!l.f() && f.g() != -1) {
+                j = TimeUnit.SECONDS.toMillis(f.g());
             }
             if (!l.a()) {
                 long j2 = millis + d;

@@ -1,16 +1,16 @@
 package com.ss.ttm.player;
 
 import android.content.Context;
+import android.media.MediaPlayer;
 import android.net.Uri;
 import android.os.Build;
 import android.view.Surface;
 import android.view.SurfaceHolder;
+import com.ss.ttm.player.MediaPlayer;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.io.FileDescriptor;
 import java.io.IOException;
 import java.util.Map;
-import android.media.MediaPlayer;
-import com.ss.ttm.player.MediaPlayer;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_0_035.dex */
 public class OSPlayerClient extends MediaPlayerClient {

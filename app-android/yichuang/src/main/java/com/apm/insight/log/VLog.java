@@ -60,7 +60,7 @@ public class VLog {
     public static List<String> getLogFiles(long j, long j2) {
         ArrayList arrayList = new ArrayList();
         try {
-            File[] a2 = glide.a((String) null, (String) null, j * 1000, j2 * 1000);
+            File[] a2 = f.a((String) null, (String) null, j * 1000, j2 * 1000);
             for (File file : a2) {
                 arrayList.add(file.getAbsolutePath());
             }
@@ -72,7 +72,7 @@ public class VLog {
     public static List<String> getLogFiles(boolean z, long j, long j2, int i) {
         ArrayList arrayList = new ArrayList();
         try {
-            for (File file : glide.a(z, j * 1000, j2 * 1000, i)) {
+            for (File file : f.a(z, j * 1000, j2 * 1000, i)) {
                 arrayList.add(file.getAbsolutePath());
             }
         } catch (Exception unused) {

@@ -555,7 +555,7 @@ public class Element extends m {
     }
 
     public Element k1(String str) {
-        Element element = new Element(glide.q(str, n.b(this).j()), k());
+        Element element = new Element(f.q(str, n.b(this).j()), k());
         j1(element);
         return element;
     }
@@ -653,7 +653,7 @@ public class Element extends m {
     }
 
     public Element u0(String str) {
-        Element element = new Element(glide.q(str, n.b(this).j()), k());
+        Element element = new Element(f.q(str, n.b(this).j()), k());
         s0(element);
         return element;
     }
@@ -694,7 +694,7 @@ public class Element extends m {
 
     public Element x1(String str) {
         q.b.b.e.j(str, "tagName");
-        this.d = glide.q(str, n.b(this).j());
+        this.d = f.q(str, n.b(this).j());
         return this;
     }
 

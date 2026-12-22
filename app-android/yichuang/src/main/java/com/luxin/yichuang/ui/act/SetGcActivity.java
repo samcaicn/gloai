@@ -27,15 +27,15 @@ import com.luxin.yichuang.service.ControllerService;
 import com.luxin.yichuang.template.db.entity.SoundEffectEntity;
 import com.six.common.app.CommonApp;
 import com.six.common.base.BaseActivity;
-import glide.r_.a.d.p;
-import glide.r_.a.d.r;
-import glide.r_.a.n.g.q;
-import glide.r_.a.p.a0;
-import glide.r_.a.p.u;
-import glide.t_.a.f;
-import glide.w_.a.f.h_.l;
-import glide.w_.a.f.h_.m;
-import glide.w_.a.m.e;
+import f.r_.a.d.p;
+import f.r_.a.d.r;
+import f.r_.a.n.g.q;
+import f.r_.a.p.a0;
+import f.r_.a.p.u;
+import f.t_.a.f;
+import f.w_.a.f.h_.l;
+import f.w_.a.f.h_.m;
+import f.w_.a.m.e;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -85,7 +85,7 @@ public class SetGcActivity extends BaseActivity {
     public TextView tvZtGc;
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class a implements glide.i_.a.a.a.g.b {
+    public class a implements f.i_.a.a.a.g.b {
         public a() {
         }
 
@@ -129,7 +129,7 @@ public class SetGcActivity extends BaseActivity {
             @Override // java.lang.Runnable
             public void run() {
                 SetGcActivity.this.o();
-                glide.w_.a.m.b.f("歌词下载成功");
+                f.w_.a.m.b.f("歌词下载成功");
                 var r0 = SetGcActivity.this;
                 r0.l();
                 if (!TextUtils.equals(r0.getExternalFilesDir("gc").getAbsolutePath() + File.separator + "slgc.lrc", SetGcActivity.this.j.getSoundEffectLyricPath())) {
@@ -137,14 +137,14 @@ public class SetGcActivity extends BaseActivity {
                 }
                 List<SoundEffectEntity> e = q.b().e();
                 SetGcActivity.this.L('s' + new Gson().toJson(e));
-                if (glide.r_.a.n.e.a().equals(SetGcActivity.this.j.getId())) {
-                    glide.r_.a.n.e.d = b.this.a;
+                if (f.r_.a.n.e.a().equals(SetGcActivity.this.j.getId())) {
+                    f.r_.a.n.e.d = b.this.a;
                     q.a.a.c.c().l(new r());
                 }
                 SetGcActivity.this.j.setSoundEffectLyricPath(b.this.a);
                 q.b().h(SetGcActivity.this.j);
                 q.a.a.c.c().l(new p("sound_effect_refresh"));
-                glide.w_.a.b.c.i().e(SetGcActivity.class);
+                f.w_.a.b.c.i().e(SetGcActivity.class);
             }
         }
 
@@ -156,7 +156,7 @@ public class SetGcActivity extends BaseActivity {
             @Override // java.lang.Runnable
             public void run() {
                 SetGcActivity.this.o();
-                glide.w_.a.m.b.f("歌词下载失败");
+                f.w_.a.m.b.f("歌词下载失败");
             }
         }
 
@@ -173,7 +173,7 @@ public class SetGcActivity extends BaseActivity {
         }
 
         /* JADX WARN: Type inference failed for: r3v2, types: [android.content.Context, com.six.common.base.BaseActivity, com.luxin.yichuang.ui.act.SetGcActivity] */
-        @Override // glide.w_.a.f.h_.l
+        @Override // f.w_.a.f.h_.l
         public void onError(Throwable th) {
             super.onError(th);
             SetGcActivity setGcActivity = SetGcActivity.this;
@@ -181,17 +181,17 @@ public class SetGcActivity extends BaseActivity {
                 return;
             }
             setGcActivity.m().post(new c());
-            glide.b("onFail:" + th);
+            f.b("onFail:" + th);
             var r3 = SetGcActivity.this;
             r3.l();
             if (a0.a(r3)) {
                 return;
             }
-            glide.w_.a.m.b.f("下载失败！请在网络通畅的情况下重试。");
+            f.w_.a.m.b.f("下载失败！请在网络通畅的情况下重试。");
         }
 
-        @Override // glide.w_.a.f.h_.l
-        public void onNext(glide.w_.a.f.h_.e eVar) {
+        @Override // f.w_.a.f.h_.l
+        public void onNext(f.w_.a.f.h_.e eVar) {
             super.onNext(eVar);
             if (SetGcActivity.this.recyclerView == null || eVar.c() <= 0) {
                 return;
@@ -257,20 +257,20 @@ public class SetGcActivity extends BaseActivity {
                     while (it.hasNext()) {
                         Element first = ((Element) it.next()).N0("tGequ").first();
                         String mVar = first.toString();
-                        glide.w_.a.m.a.b("aaat", "tGequ.toString()" + first.toString());
+                        f.w_.a.m.a.b("aaat", "tGequ.toString()" + first.toString());
                         int indexOf = mVar.indexOf("geci/") + 5;
                         int indexOf2 = mVar.indexOf(".htm");
-                        glide.w_.a.m.a.b("aaat", "idStartIndex:" + indexOf);
-                        glide.w_.a.m.a.b("aaat", "idEndIndex:" + indexOf2);
+                        f.w_.a.m.a.b("aaat", "idStartIndex:" + indexOf);
+                        f.w_.a.m.a.b("aaat", "idEndIndex:" + indexOf2);
                         String substring = mVar.substring(indexOf, indexOf2);
-                        glide.w_.a.m.a.b("aaat", "id:" + substring);
+                        f.w_.a.m.a.b("aaat", "id:" + substring);
                         if (mVar.contains("<font")) {
                             String substring2 = mVar.substring(mVar.indexOf("<font"));
-                            glide.w_.a.m.a.b("aaat", "font:" + substring2);
+                            f.w_.a.m.a.b("aaat", "font:" + substring2);
                             String substring3 = substring2.substring(0, substring2.indexOf(">") + 1);
-                            glide.w_.a.m.a.b("aaat", "fonta:" + substring3);
+                            f.w_.a.m.a.b("aaat", "fonta:" + substring3);
                             String replace = substring2.replace(substring3, "").replace("</font>", "").replace("amp;", "").replace("</a>", "");
-                            glide.w_.a.m.a.b("aaat", "gcTitle:" + replace);
+                            f.w_.a.m.a.b("aaat", "gcTitle:" + replace);
                             SearchGcBean searchGcBean = new SearchGcBean();
                             searchGcBean.setGcTitle(replace);
                             searchGcBean.setGcDownloadUrl("https://www.8lrc.com/downlrc.php?id=" + substring);
@@ -319,7 +319,7 @@ public class SetGcActivity extends BaseActivity {
     public final void I(String str, String str2) {
         C("正在下载歌词，请稍后...");
         File file = new File(str);
-        glide.w_.a.m.c.e(str);
+        f.w_.a.m.c.e(str);
         m.j().s(file);
         m.j().r(str2, new b(str));
     }
@@ -328,7 +328,7 @@ public class SetGcActivity extends BaseActivity {
         y(200);
         String obj = this.etSearch.getText().toString();
         if (TextUtils.isEmpty(obj)) {
-            glide.w_.a.m.b.f("请输入歌曲名称");
+            f.w_.a.m.b.f("请输入歌曲名称");
         } else {
             C("正在搜索，请稍后..");
             new c(obj).start();

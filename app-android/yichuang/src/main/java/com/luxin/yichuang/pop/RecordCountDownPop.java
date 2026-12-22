@@ -10,7 +10,7 @@ import butterknife.ButterKnife;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.luxin.yichuang.R;
 import com.luxin.yichuang.adapter.RecordCountDownAdapter;
-import glide.i_.a.a.a.g.d;
+import f.i_.a.a.a.g.d;
 import java.util.ArrayList;
 import java.util.List;
 import razerdp.basepopup.BasePopupWindow;

@@ -13,8 +13,8 @@ import butterknife.ButterKnife;
 import butterknife.Unbinder;
 import com.six.common.R;
 import com.trello.rxlifecycle2.components.support.RxFragment;
-import glide.w_.a.b.c;
-import glide.z_.a.b;
+import f.w_.a.b.c;
+import f.z_.a.b;
 import q.a.a.l;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
@@ -124,7 +124,7 @@ public abstract class BaseFragment extends RxFragment {
                 View findViewById = this.f307f.findViewById(R.id.view_state_bar_bg);
                 this.e = findViewById;
                 if (findViewById != null) {
-                    findViewById.getLayoutParams().height = glide.w_.a.m.c.z();
+                    findViewById.getLayoutParams().height = f.w_.a.m.c.z();
                 }
             }
         }

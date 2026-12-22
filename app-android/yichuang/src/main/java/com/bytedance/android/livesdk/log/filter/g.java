@@ -10,7 +10,7 @@ import java.util.Map;
 public class g extends a<f> {
     @Override // com.bytedance.android.livesdk.log.filter.a, com.bytedance.android.livesdk.log.filter.i
     public /* synthetic */ void a(Map map, Object obj) {
-        a((Map<String, String>) ZeusTransformUtils.wrapperContextForParams(map, Map.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), (f) ZeusTransformUtils.preCheckCast(obj, glide.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
+        a((Map<String, String>) ZeusTransformUtils.wrapperContextForParams(map, Map.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), (f) ZeusTransformUtils.preCheckCast(obj, f.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
     }
 
     public void a(Map<String, String> map, f fVar) {

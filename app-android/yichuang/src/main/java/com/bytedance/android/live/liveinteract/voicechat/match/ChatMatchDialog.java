@@ -1273,7 +1273,7 @@ public final class ChatMatchDialog extends LiveDialogFragment {
             window.setBackgroundDrawable((Drawable) ZeusTransformUtils.preCheckCast(new ColorDrawable(0), Drawable.class, "com.byted.broadcast.lite"));
             window.setGravity(80);
         }
-        setBottomSheetSlideProcessor((g.c) ZeusTransformUtils.preCheckCast(glide.a, g.c.class, "com.byted.broadcast.lite"));
+        setBottomSheetSlideProcessor((g.c) ZeusTransformUtils.preCheckCast(f.a, g.c.class, "com.byted.broadcast.lite"));
     }
 
     /* JADX INFO: Access modifiers changed from: private */

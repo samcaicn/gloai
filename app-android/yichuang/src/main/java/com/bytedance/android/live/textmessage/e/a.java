@@ -87,8 +87,8 @@ public class a extends com.ss.android.ugc.live.async_pre_layout_view.provider.Ab
             Paint paint = new Paint();
             f = paint;
             paint.setColor(-1);
-            glide.setStyle(Paint.Style.FILL_AND_STROKE);
-            glide.setTypeface(Typeface.create(Typeface.SANS_SERIF, 1));
+            f.setStyle(Paint.Style.FILL_AND_STROKE);
+            f.setTypeface(Typeface.create(Typeface.SANS_SERIF, 1));
         }
         if (g == null) {
             Paint paint2 = new Paint();
@@ -366,15 +366,15 @@ public class a extends com.ss.android.ugc.live.async_pre_layout_view.provider.Ab
     public void a(String str, int i, Bitmap bitmap, Bitmap bitmap2) {
         float width = bitmap.getWidth();
         float height = bitmap.getHeight();
-        glide.setTextSize(0.53f * height);
-        glide.setColor(i);
-        float measureText = glide.measureText(str);
+        f.setTextSize(0.53f * height);
+        f.setColor(i);
+        float measureText = f.measureText(str);
         float f2 = width - height;
         if (measureText > f2) {
             measureText = f2;
         }
         Canvas canvas = new Canvas(bitmap2);
-        Paint.FontMetrics fontMetrics = glide.getFontMetrics();
+        Paint.FontMetrics fontMetrics = f.getFontMetrics();
         canvas.drawText(str, height + ((f2 - measureText) / 2.0f), ((height - (fontMetrics.descent - fontMetrics.ascent)) / 2.0f) + Math.abs(fontMetrics.ascent), f);
     }
 

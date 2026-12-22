@@ -22,7 +22,7 @@ public class q {
         public static final b f = e.j;
         public static final b g = d.j;
         public static final b h = k.j;
-        public static final b i = glide.j_;
+        public static final b i = f.j_;
 
         Matrix a(Matrix matrix, Rect rect, int i2, int i3, float f2, float f3);
     }

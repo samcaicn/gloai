@@ -738,8 +738,8 @@ public class c extends LiveDialogFragment implements View.OnClickListener, i {
         int a = this.H.a(doodleTemplate.getId());
         if (a != -1) {
             RecyclerView.ViewHolder findViewHolderForAdapterPosition2 = this.E.findViewHolderForAdapterPosition(a);
-            if (ZeusTransformUtils.instanceOf(findViewHolderForAdapterPosition2, glide.class)) {
-                ((f) ZeusTransformUtils.preCheckCast(findViewHolderForAdapterPosition2, glide.class, "com.byted.broadcast.lite")).a(z);
+            if (ZeusTransformUtils.instanceOf(findViewHolderForAdapterPosition2, f.class)) {
+                ((f) ZeusTransformUtils.preCheckCast(findViewHolderForAdapterPosition2, f.class, "com.byted.broadcast.lite")).a(z);
                 a(doodleTemplate);
                 if (z) {
                     a(false);

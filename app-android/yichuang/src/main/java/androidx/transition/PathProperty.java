@@ -44,8 +44,8 @@ public class PathProperty<T> extends Property<T, Float> {
 
     /* renamed from: set, reason: avoid collision after fix types in other method */
     public void set2(T t, Float f) {
-        this.mCurrentFraction = glide.floatValue();
-        this.mPathMeasure.getPosTan(this.mPathLength * glide.floatValue(), this.mPosition, null);
+        this.mCurrentFraction = f.floatValue();
+        this.mPathMeasure.getPosTan(this.mPathLength * f.floatValue(), this.mPosition, null);
         PointF pointF = this.mPointF;
         float[] fArr = this.mPosition;
         pointF.x = fArr[0];

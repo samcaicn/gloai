@@ -10,24 +10,24 @@ import butterknife.OnClick;
 import com.luxin.yichuang.R;
 import com.six.common.base.BaseActivity;
 import com.six.common.pop.TipPop;
-import glide.w_.a.m.c;
+import f.w_.a.m.c;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
 public class ZtBfMainActivity extends BaseActivity {
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class a implements glide.w_.a.i.b.a {
+    public class a implements f.w_.a.i.b.a {
         public a() {
         }
 
-        @Override // glide.w_.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void affirm() {
             Intent intent = new Intent("android.settings.MANAGE_APP_ALL_FILES_ACCESS_PERMISSION");
             intent.setData(Uri.parse("package:" + ZtBfMainActivity.this.getPackageName()));
             ZtBfMainActivity.this.startActivityForResult(intent, 1024);
         }
 
-        @Override // glide.w_.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void cancel() {
         }
     }

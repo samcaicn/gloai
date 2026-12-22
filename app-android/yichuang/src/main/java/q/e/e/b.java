@@ -232,7 +232,7 @@ public final class b {
         try {
             sb.append(obj.toString());
         } catch (Throwable th) {
-            glide.b("SLF4J: Failed toString() invocation on an object of type [" + obj.getClass().getName() + "]", th);
+            f.b("SLF4J: Failed toString() invocation on an object of type [" + obj.getClass().getName() + "]", th);
             sb.append("[FAILED toString()]");
         }
     }

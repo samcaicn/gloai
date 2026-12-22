@@ -23,12 +23,12 @@ import com.luxin.yichuang.template.db.entity.PendantCustomEntity;
 import com.luxin.yichuang.template.db.entity.PendantNetEntity;
 import com.six.common.base.BaseFragment;
 import com.six.common.view.NoDataView;
-import glide.i_.a.a.a.g.d;
-import glide.r_.a.d.f;
-import glide.r_.a.g.e;
-import glide.r_.a.n.g.m;
-import glide.r_.a.n.g.n;
-import glide.r_.a.n.g.o;
+import f.i_.a.a.a.g.d;
+import f.r_.a.d.f;
+import f.r_.a.g.e;
+import f.r_.a.n.g.m;
+import f.r_.a.n.g.n;
+import f.r_.a.n.g.o;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -72,24 +72,24 @@ public class AddPendantMyFragment extends BaseFragment {
         public void onItemClick(@NonNull BaseQuickAdapter<?, ?> baseQuickAdapter, @NonNull View view, int i) {
             AddPendantBean addPendantBean = (AddPendantBean) AddPendantMyFragment.this.j.getItem(i);
             PendantBean.ListDTO listDTO = addPendantBean.getListDTO();
-            if (listDTO != null && listDTO.getVip() == 1 && !glide.w_.a.b.b.s()) {
+            if (listDTO != null && listDTO.getVip() == 1 && !f.w_.a.b.b.s()) {
                 e.d(e.l0);
                 return;
             }
-            if (listDTO != null && listDTO.getVip() == 5 && !glide.w_.a.b.b.t()) {
+            if (listDTO != null && listDTO.getVip() == 5 && !f.w_.a.b.b.t()) {
                 e.d(e.m0);
                 return;
             }
-            if (glide.r_.a.n.b.d(addPendantBean)) {
-                glide.r_.a.n.b.g(addPendantBean);
+            if (f.r_.a.n.b.d(addPendantBean)) {
+                f.r_.a.n.b.g(addPendantBean);
                 if (AddPendantMyFragment.this.l) {
-                    glide.r_.a.n.b.c.clear();
+                    f.r_.a.n.b.c.clear();
                 }
             } else {
                 if (AddPendantMyFragment.this.l) {
-                    glide.r_.a.n.b.c.clear();
+                    f.r_.a.n.b.c.clear();
                 }
-                glide.r_.a.n.b.a(addPendantBean);
+                f.r_.a.n.b.a(addPendantBean);
             }
             q.a.a.c.c().l(new f());
         }
@@ -199,7 +199,7 @@ public class AddPendantMyFragment extends BaseFragment {
             } else {
                 PendantClassifyEntity d = m.b().d(this.i, 0);
                 if (d != null && !TextUtils.isEmpty(d.getPendantClassifyListIdsJson())) {
-                    Gson c2 = glide.w_.a.m.f.c();
+                    Gson c2 = f.w_.a.m.f.c();
                     List list = (List) c2.fromJson(d.getPendantClassifyListIdsJson(), new c(this).getType());
                     boolean z2 = false;
                     for (Long l : new ArrayList(list)) {
@@ -241,7 +241,7 @@ public class AddPendantMyFragment extends BaseFragment {
             for (PendantNetEntity pendantNetEntity : o.a().c()) {
                 AddPendantBean addPendantBean2 = new AddPendantBean();
                 addPendantBean2.setPendantBeanName(pendantNetEntity.getPendantName());
-                addPendantBean2.setListDTO((PendantBean.ListDTO) glide.w_.a.m.f.c().fromJson(pendantNetEntity.getPendantJson(), PendantBean.ListDTO.class));
+                addPendantBean2.setListDTO((PendantBean.ListDTO) f.w_.a.m.f.c().fromJson(pendantNetEntity.getPendantJson(), PendantBean.ListDTO.class));
                 arrayList.add(addPendantBean2);
             }
         }

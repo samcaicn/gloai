@@ -20,11 +20,11 @@ import com.luxin.yichuang.adapter.FenShenAdapter;
 import com.luxin.yichuang.app.MyApp;
 import com.luxin.yichuang.service.ControllerService;
 import com.luxin.yichuang.template.db.entity.FenShenEntity;
-import glide.i_.a.a.a.g.d;
-import glide.r_.a.d.j;
-import glide.r_.a.d.w;
-import glide.r_.a.n.g.g;
-import glide.w_.a.m.f;
+import f.i_.a.a.a.g.d;
+import f.r_.a.d.j;
+import f.r_.a.d.w;
+import f.r_.a.n.g.g;
+import f.w_.a.m.f;
 import java.util.ArrayList;
 import java.util.List;
 import q.a.a.c;
@@ -51,13 +51,13 @@ public class ControllerFenShenView extends LinearLayout {
             int fenShenType = fenShenEntity.getFenShenType();
             boolean z = false;
             boolean z2 = fenShenType == 7 || fenShenType == 9;
-            if (!glide.w_.a.b.b.a) {
-                if (!glide.w_.a.b.b.d || (fenShenType != 3 && fenShenType != 4 && fenShenType != 6 && fenShenType != 7)) {
+            if (!f.w_.a.b.b.a) {
+                if (!f.w_.a.b.b.d || (fenShenType != 3 && fenShenType != 4 && fenShenType != 6 && fenShenType != 7)) {
                     z = true;
                 }
                 if (z) {
                     if (z2) {
-                        if (!glide.w_.a.b.b.f416f) {
+                        if (!f.w_.a.b.b.f416f) {
                             c.c().l(new j("分身功能需要直播端账号开通SVIP才可以使用！"));
                             return;
                         }
@@ -72,7 +72,7 @@ public class ControllerFenShenView extends LinearLayout {
                 ControllerFenShenView.this.c("Q");
                 return;
             }
-            ControllerFenShenView.this.c('Q' + glide.a(fenShenEntity));
+            ControllerFenShenView.this.c('Q' + f.a(fenShenEntity));
         }
     }
 
@@ -96,7 +96,7 @@ public class ControllerFenShenView extends LinearLayout {
     public void setLiveCmdEvent(w wVar) {
         String c = wVar.c();
         if (wVar.d() == 24 && !TextUtils.isEmpty(c)) {
-            List list = (List) glide.c().fromJson(c, new b(this).getType());
+            List list = (List) f.c().fromJson(c, new b(this).getType());
             this.a.clear();
             FenShenEntity fenShenEntity = new FenShenEntity();
             fenShenEntity.setFenShenName(g.c().d());
@@ -109,7 +109,7 @@ public class ControllerFenShenView extends LinearLayout {
             if (TextUtils.isEmpty(c)) {
                 this.b.c(null);
             } else {
-                this.b.c((FenShenEntity) glide.c().fromJson(c, FenShenEntity.class));
+                this.b.c((FenShenEntity) f.c().fromJson(c, FenShenEntity.class));
             }
             this.b.notifyDataSetChanged();
         }

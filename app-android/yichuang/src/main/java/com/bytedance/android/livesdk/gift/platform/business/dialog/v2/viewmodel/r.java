@@ -172,7 +172,7 @@ public class r extends ViewModel implements b.a<com.bytedance.android.livesdk.gi
     public boolean b(com.bytedance.android.live.core.utils.a.a<Boolean> aVar, final int i) {
         final com.bytedance.android.livesdk.gift.platform.business.dialog.ui.a.b<?> d;
         final com.bytedance.android.live.core.utils.a.a aVar2 = (com.bytedance.android.live.core.utils.a.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.bytedance.android.live.core.utils.a.a.class, "com.byted.broadcast.lite");
-        if (com.bytedance.android.livesdk.gift.util.a.b() == null || (d = glide.d()) == null) {
+        if (com.bytedance.android.livesdk.gift.util.a.b() == null || (d = f.d()) == null) {
             return false;
         }
         Iterator<IGiftDialogInterceptor> it = com.bytedance.android.livesdk.gift.util.a.b().g().iterator();

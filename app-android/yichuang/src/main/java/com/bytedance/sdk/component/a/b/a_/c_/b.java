@@ -31,7 +31,7 @@ public final class b implements t {
         g.a(a3);
         gVar.h().a(gVar.call(), a3);
         aa.a aVar2 = null;
-        if (glide.c(a3.b()) && a3.d() != null) {
+        if (f.c(a3.b()) && a3.d() != null) {
             if ("100-continue".equalsIgnoreCase(a3.a("Expect"))) {
                 g.a();
                 gVar.h().e(gVar.call());
@@ -45,7 +45,7 @@ public final class b implements t {
                 a4.close();
                 gVar.h().a(gVar.call(), aVar3.a);
             } else if (!cVar.d()) {
-                glide.d();
+                f.d();
             }
         }
         g.b();
@@ -53,7 +53,7 @@ public final class b implements t {
             gVar.h().e(gVar.call());
             aVar2 = g.a(false);
         }
-        aa a5 = aVar2.a(a3).a(glide.b().c()).a(currentTimeMillis).b(System.currentTimeMillis()).a();
+        aa a5 = aVar2.a(a3).a(f.b().c()).a(currentTimeMillis).b(System.currentTimeMillis()).a();
         gVar.h().a(gVar.call(), a5);
         int c = a5.c();
         if (this.a && c == 101) {
@@ -62,7 +62,7 @@ public final class b implements t {
             a2 = a5.i().a(g.a(a5)).a();
         }
         if ("close".equalsIgnoreCase(a2.a().a("Connection")) || "close".equalsIgnoreCase(a2.a("Connection"))) {
-            glide.d();
+            f.d();
         }
         if ((c != 204 && c != 205) || a2.h().b() <= 0) {
             return a2;

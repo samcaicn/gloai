@@ -279,7 +279,7 @@ public class b extends Dialog implements View.OnClickListener, WeakHandler.IHand
 
     private void a(final long j, final long j2, int i) {
         final long uptimeMillis = SystemClock.uptimeMillis();
-        Prop a2 = glide.a().a(j2);
+        Prop a2 = f.a().a(j2);
         if (a2 == null) {
             return;
         }

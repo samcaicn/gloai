@@ -17,8 +17,8 @@ import l.p.l;
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_17_035.dex */
 public class StringsKt__StringsKt extends l {
     public static final a<String> A(final CharSequence charSequence, String[] strArr, boolean z, int i) {
-        glide.f(charSequence, "$this$splitToSequence");
-        glide.f(strArr, "delimiters");
+        f.f(charSequence, "$this$splitToSequence");
+        f.f(strArr, "delimiters");
         return l.o.f.d(y(charSequence, strArr, 0, z, i, 2, null), new Function1<c, String>() { // from class: kotlin.text.StringsKt__StringsKt$splitToSequence$1
             /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
             {
@@ -27,7 +27,7 @@ public class StringsKt__StringsKt extends l {
 
             @Override // kotlin.jvm.functions.Function1
             public final String invoke(c cVar) {
-                glide.f(cVar, "it");
+                f.f(cVar, "it");
                 return StringsKt__StringsKt.C(charSequence, cVar);
             }
         });
@@ -44,14 +44,14 @@ public class StringsKt__StringsKt extends l {
     }
 
     public static final String C(CharSequence charSequence, c cVar) {
-        glide.f(charSequence, "$this$substring");
-        glide.f(cVar, "range");
+        f.f(charSequence, "$this$substring");
+        f.f(cVar, "range");
         return charSequence.subSequence(cVar.g().intValue(), cVar.f().intValue() + 1).toString();
     }
 
     public static final boolean k(CharSequence charSequence, CharSequence charSequence2, boolean z) {
-        glide.f(charSequence, "$this$contains");
-        glide.f(charSequence2, "other");
+        f.f(charSequence, "$this$contains");
+        f.f(charSequence2, "other");
         if (charSequence2 instanceof String) {
             if (t(charSequence, (String) charSequence2, 0, z, 2, null) >= 0) {
                 return true;
@@ -144,12 +144,12 @@ public class StringsKt__StringsKt extends l {
     }
 
     public static final int n(CharSequence charSequence) {
-        glide.f(charSequence, "$this$lastIndex");
+        f.f(charSequence, "$this$lastIndex");
         return charSequence.length() - 1;
     }
 
     public static final int o(CharSequence charSequence, char c, int i, boolean z) {
-        glide.f(charSequence, "$this$indexOf");
+        f.f(charSequence, "$this$indexOf");
         if (!z && (charSequence instanceof String)) {
             return ((String) charSequence).indexOf(c, i);
         }
@@ -157,8 +157,8 @@ public class StringsKt__StringsKt extends l {
     }
 
     public static final int p(CharSequence charSequence, String str, int i, boolean z) {
-        glide.f(charSequence, "$this$indexOf");
-        glide.f(str, "string");
+        f.f(charSequence, "$this$indexOf");
+        f.f(str, "string");
         if (!z && (charSequence instanceof String)) {
             return ((String) charSequence).indexOf(str, i);
         }
@@ -236,8 +236,8 @@ public class StringsKt__StringsKt extends l {
 
     public static final int u(CharSequence charSequence, char[] cArr, int i, boolean z) {
         boolean z2;
-        glide.f(charSequence, "$this$indexOfAny");
-        glide.f(cArr, "chars");
+        f.f(charSequence, "$this$indexOfAny");
+        f.f(cArr, "chars");
         if (!z && cArr.length == 1 && (charSequence instanceof String)) {
             return ((String) charSequence).indexOf(l.i.f.j(cArr), i);
         }
@@ -272,8 +272,8 @@ public class StringsKt__StringsKt extends l {
     }
 
     public static final int v(CharSequence charSequence, String str, int i, boolean z) {
-        glide.f(charSequence, "$this$lastIndexOf");
-        glide.f(str, "string");
+        f.f(charSequence, "$this$lastIndexOf");
+        f.f(str, "string");
         if (!z && (charSequence instanceof String)) {
             return ((String) charSequence).lastIndexOf(str, i);
         }
@@ -305,7 +305,7 @@ public class StringsKt__StringsKt extends l {
 
                 public final Pair<Integer, Integer> invoke(CharSequence charSequence2, int i3) {
                     Pair m;
-                    glide.f(charSequence2, "$receiver");
+                    f.f(charSequence2, "$receiver");
                     m = StringsKt__StringsKt.m(charSequence2, c, i3, z, false);
                     if (m != null) {
                         return l.f.a(m.getFirst(), Integer.valueOf(((String) m.getSecond()).length()));
@@ -331,8 +331,8 @@ public class StringsKt__StringsKt extends l {
     }
 
     public static final boolean z(CharSequence charSequence, int i, CharSequence charSequence2, int i2, int i3, boolean z) {
-        glide.f(charSequence, "$this$regionMatchesImpl");
-        glide.f(charSequence2, "other");
+        f.f(charSequence, "$this$regionMatchesImpl");
+        f.f(charSequence2, "other");
         if (i2 < 0 || i < 0 || i > charSequence.length() - i3 || i2 > charSequence2.length() - i3) {
             return false;
         }

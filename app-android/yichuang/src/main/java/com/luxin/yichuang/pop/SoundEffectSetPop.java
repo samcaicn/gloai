@@ -10,7 +10,7 @@ import butterknife.ButterKnife;
 import butterknife.OnClick;
 import com.luxin.yichuang.R;
 import com.luxin.yichuang.template.db.entity.SoundEffectEntity;
-import glide.w_.a.b.b;
+import f.w_.a.b.b;
 import java.io.File;
 import razerdp.basepopup.BasePopupWindow;
 

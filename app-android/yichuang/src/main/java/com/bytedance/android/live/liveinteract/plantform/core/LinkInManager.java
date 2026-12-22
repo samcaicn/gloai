@@ -90,7 +90,7 @@ public final class LinkInManager {
 
         public final void a(com.bytedance.android.live.network.response.d<f> dVar) {
             f fVar;
-            if (dVar != null && (fVar = (f) ZeusTransformUtils.preCheckCast(dVar.data, glide.class, "com.byted.broadcast.lite")) != null) {
+            if (dVar != null && (fVar = (f) ZeusTransformUtils.preCheckCast(dVar.data, f.class, "com.byted.broadcast.lite")) != null) {
                 LinkInManager.this.c.bc = fVar.a;
             }
             Iterator it = LinkInManager.this.b.iterator();

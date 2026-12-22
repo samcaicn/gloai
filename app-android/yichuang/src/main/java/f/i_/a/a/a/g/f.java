@@ -1,0 +1,11 @@
+package f.i_.a.a.a.g;
+
+import android.view.View;
+import androidx.annotation.NonNull;
+import com.chad.library.adapter.base.BaseQuickAdapter;
+
+/* compiled from: OnItemLongClickListener.java */
+/* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_11_035.dex */
+public interface f {
+    boolean a(@NonNull BaseQuickAdapter baseQuickAdapter, @NonNull View view, int i);
+}

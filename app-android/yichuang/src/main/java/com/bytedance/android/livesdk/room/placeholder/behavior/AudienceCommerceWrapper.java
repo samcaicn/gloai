@@ -89,7 +89,7 @@ public final class AudienceCommerceWrapper extends ExternalButtonBehaviorWrapper
         if (view2 == null) {
             l.c("itemView");
         }
-        glide.a(view2, an.a(ZeusTransformUtils.mapRes(R.string.ttlive_toolbar_commerce_more, "string", "ttlive_toolbar_commerce_more")), true);
+        f.a(view2, an.a(ZeusTransformUtils.mapRes(R.string.ttlive_toolbar_commerce_more, "string", "ttlive_toolbar_commerce_more")), true);
     }
 
     private final void a() {

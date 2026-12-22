@@ -8,8 +8,8 @@ import android.app.FragmentManager;
 import android.content.Intent;
 import android.os.Bundle;
 import android.util.SparseBooleanArray;
-import glide.o_.a.c;
-import glide.o_.a.d;
+import f.o_.a.c;
+import f.o_.a.d;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -20,22 +20,22 @@ public final class PermissionFragment extends Fragment {
     public static SparseBooleanArray d = new SparseBooleanArray();
     public boolean a;
     public boolean b;
-    public glide.o_.a.a c;
+    public f.o_.a.a c;
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class a implements glide.o_.a.a {
+    public class a implements f.o_.a.a {
         public final /* synthetic */ ArrayList a;
 
         public a(ArrayList arrayList) {
             this.a = arrayList;
         }
 
-        @Override // glide.o_.a.a
+        @Override // f.o_.a.a
         public void a(List<String> list, boolean z) {
             PermissionFragment.this.requestPermissions((String[]) this.a.toArray(new String[r4.size() - 1]), PermissionFragment.this.getArguments().getInt("request_code"));
         }
 
-        @Override // glide.o_.a.a
+        @Override // f.o_.a.a
         public void b(List<String> list, boolean z) {
             if (z && PermissionFragment.this.isAdded()) {
                 PermissionFragment.this.requestPermissions((String[]) this.a.toArray(new String[r4.size() - 1]), PermissionFragment.this.getArguments().getInt("request_code"));
@@ -63,7 +63,7 @@ public final class PermissionFragment extends Fragment {
         fragmentManager.beginTransaction().add(fragment, fragment.toString()).commitAllowingStateLoss();
     }
 
-    public static void b(Activity activity, ArrayList<String> arrayList, glide.o_.a.a aVar) {
+    public static void b(Activity activity, ArrayList<String> arrayList, f.o_.a.a aVar) {
         int j;
         PermissionFragment permissionFragment = new PermissionFragment(aVar);
         Bundle bundle = new Bundle();
@@ -159,7 +159,7 @@ public final class PermissionFragment extends Fragment {
         if (i != getArguments().getInt("request_code")) {
             return;
         }
-        glide.o_.a.a aVar = this.c;
+        f.o_.a.a aVar = this.c;
         this.c = null;
         if (aVar == null) {
             return;
@@ -205,7 +205,7 @@ public final class PermissionFragment extends Fragment {
         }
     }
 
-    public PermissionFragment(glide.o_.a.a aVar) {
+    public PermissionFragment(f.o_.a.a aVar) {
         this.c = aVar;
     }
 }

@@ -6,9 +6,9 @@ import android.text.TextUtils;
 import com.google.gson.annotations.SerializedName;
 import com.luxin.yichuang.app.MyApp;
 import com.luxin.yichuang.template.db.entity.BgBean;
-import glide.w_.a.b.a;
-import glide.w_.a.m.c;
-import glide.w_.a.m.f;
+import f.w_.a.b.a;
+import f.w_.a.m.c;
+import f.w_.a.m.f;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -591,7 +591,7 @@ public class MaterialHotListBean {
                 String sb2 = sb.toString();
                 String str3 = str + str2 + "foreground" + str2;
                 String str4 = MyApp.q().getExternalFilesDir("pendant").getAbsolutePath() + str2;
-                BgBean bgBean = (BgBean) glide.b(this.bgBeanJson, BgBean.class);
+                BgBean bgBean = (BgBean) f.b(this.bgBeanJson, BgBean.class);
                 File file = new File(bgBean.getBgPath());
                 String q2 = c.q(bgBean.getDownloadUrl());
                 if (!file.isFile() || !bgBean.getBgPath().contains(q2)) {
@@ -615,7 +615,7 @@ public class MaterialHotListBean {
                         }
                     }
                 }
-                this.bgBeanJson = glide.a(bgBean);
+                this.bgBeanJson = f.a(bgBean);
             }
             return this.bgBeanJson;
         }

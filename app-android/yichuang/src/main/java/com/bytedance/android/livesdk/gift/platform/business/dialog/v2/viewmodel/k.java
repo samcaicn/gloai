@@ -73,7 +73,7 @@ public class k extends a {
     private boolean n = true;
     private LongSparseArray<String> p = new LongSparseArray<>();
     private LongSparseArray<String> q = new LongSparseArray<>();
-    private glide.a r = new glide.a() { // from class: com.bytedance.android.livesdk.gift.platform.business.dialog.v2.a.k.1
+    private f.a r = new f.a() { // from class: com.bytedance.android.livesdk.gift.platform.business.dialog.v2.a.k.1
         @Override // com.bytedance.android.livesdk.gift.platform.core.manager.f.a
         public void a(List<Prop> list) {
             k.a(k.this, (List) ZeusTransformUtils.wrapperContextForParams(list, List.class, "com.byted.broadcast.lite"));
@@ -97,7 +97,7 @@ public class k extends a {
     }
 
     public k() {
-        glide.a().a(this.r);
+        f.a().a(this.r);
         k();
     }
 
@@ -152,7 +152,7 @@ public class k extends a {
         this.n = true;
         com.bytedance.ies.sdk.widgets.a aVar = this.k;
         Room room = aVar != null ? (Room) ZeusTransformUtils.preCheckCast(aVar.b("data_room", (Object) null), Room.class, "com.byted.broadcast.lite") : null;
-        glide.a().b(room != null ? room.getId() : 0L);
+        f.a().b(room != null ? room.getId() : 0L);
     }
 
     private void a(List<Prop> list) {
@@ -633,7 +633,7 @@ public class k extends a {
             }
         }
         if (jVar.m > 0) {
-            jVar.u = glide.a().a(jVar.m);
+            jVar.u = f.a().a(jVar.m);
             if (jVar.u != null) {
                 jVar.a(jVar.u.gift.d());
                 if (!Lists.isEmpty(jVar.o)) {
@@ -666,7 +666,7 @@ public class k extends a {
             long id = room != null ? room.getId() : 0L;
             if (jVar.o != null && !jVar.o.isEmpty()) {
                 this.n = false;
-                glide.a().a(jVar.o);
+                f.a().a(jVar.o);
                 this.b.e();
             }
             ((IUserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IUserService.class), IUserService.class, "com.byted.broadcast.lite")).user().a(true);
@@ -902,7 +902,7 @@ public class k extends a {
 
     @Override // com.bytedance.android.livesdk.gift.platform.business.dialog.v2.viewmodel.a
     public void onCleared() {
-        glide.a().b(this.r);
+        f.a().b(this.r);
         this.k = null;
         this.m = null;
         this.o = null;

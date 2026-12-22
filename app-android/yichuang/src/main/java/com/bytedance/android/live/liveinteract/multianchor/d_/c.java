@@ -150,7 +150,7 @@ public class c extends a.b implements View.OnClickListener {
             e.a(this.u);
             AnchorLinkUserCenter f = i.f.a().f();
             this.s = f;
-            glide.a((b.b) this.v);
+            f.a((b.b) this.v);
         }
         this.f = AnimationUtils.loadAnimation((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), ZeusTransformUtils.mapRes(R.anim.ttlive_anchor_link_beinvited_avatar, "anim", "ttlive_anchor_link_beinvited_avatar"));
         this.g = AnimationUtils.loadAnimation((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), ZeusTransformUtils.mapRes(R.anim.ttlive_anchor_link_beinvited_avatar_out, "anim", "ttlive_anchor_link_beinvited_avatar_out"));

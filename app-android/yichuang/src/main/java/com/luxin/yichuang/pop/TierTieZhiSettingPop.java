@@ -20,8 +20,8 @@ import com.luxin.yichuang.R;
 import com.luxin.yichuang.adapter.TransitionsAdapter;
 import com.luxin.yichuang.template.db.entity.PendantCustomEntity;
 import com.luxin.yichuang.view.PendantView;
-import glide.r_.a.d.p;
-import glide.r_.a.d.w0;
+import f.r_.a.d.p;
+import f.r_.a.d.w0;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -182,12 +182,12 @@ public class TierTieZhiSettingPop extends BasePopupWindow implements SeekBar.OnS
         public void onClick(View view) {
             String str = (String) view.getTag();
             if (TextUtils.isEmpty(str)) {
-                glide.w_.a.m.b.f("请输入时长");
+                f.w_.a.m.b.f("请输入时长");
                 return;
             }
             float parseFloat = Float.parseFloat(str);
             if (parseFloat > 30.0f) {
-                glide.w_.a.m.b.f("最多输入30秒");
+                f.w_.a.m.b.f("最多输入30秒");
                 return;
             }
             TierTieZhiSettingPop.this.tvTime.setText(parseFloat + "秒");
@@ -211,12 +211,12 @@ public class TierTieZhiSettingPop extends BasePopupWindow implements SeekBar.OnS
         public void onClick(View view) {
             String str = (String) view.getTag();
             if (TextUtils.isEmpty(str)) {
-                glide.w_.a.m.b.f("请输入时长");
+                f.w_.a.m.b.f("请输入时长");
                 return;
             }
             float parseFloat = Float.parseFloat(str);
             if (parseFloat > 30.0f) {
-                glide.w_.a.m.b.f("最多输入30秒");
+                f.w_.a.m.b.f("最多输入30秒");
                 return;
             }
             TierTieZhiSettingPop.this.tvDelayedShowTime.setText(parseFloat + "秒");
@@ -230,7 +230,7 @@ public class TierTieZhiSettingPop extends BasePopupWindow implements SeekBar.OnS
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class e implements glide.i_.a.a.a.g.b {
+    public class e implements f.i_.a.a.a.g.b {
         public final /* synthetic */ List a;
 
         public e(List list) {
@@ -303,9 +303,9 @@ public class TierTieZhiSettingPop extends BasePopupWindow implements SeekBar.OnS
 
         @Override // android.widget.SeekBar.OnSeekBarChangeListener
         public void onStopTrackingTouch(SeekBar seekBar) {
-            if (!glide.w_.a.b.b.w()) {
+            if (!f.w_.a.b.b.w()) {
                 TierTieZhiSettingPop.this.sbAlpha.setProgress(0);
-                glide.r_.a.g.e.d(glide.r_.a.g.e.Y);
+                f.r_.a.g.e.d(f.r_.a.g.e.Y);
                 return;
             }
             int progress = seekBar.getProgress();
@@ -510,8 +510,8 @@ public class TierTieZhiSettingPop extends BasePopupWindow implements SeekBar.OnS
                 locusSetTimeDialog.i("请输入贴纸动画速度时长");
                 return;
             case R.id.tv_delayed_show_time_set /* 2131364691 */:
-                if (!glide.w_.a.b.b.x()) {
-                    glide.r_.a.g.e.d(glide.r_.a.g.e.a0);
+                if (!f.w_.a.b.b.x()) {
+                    f.r_.a.g.e.d(f.r_.a.g.e.a0);
                     return;
                 }
                 LocusSetTimeDialog locusSetTimeDialog2 = new LocusSetTimeDialog(i());
@@ -540,7 +540,7 @@ public class TierTieZhiSettingPop extends BasePopupWindow implements SeekBar.OnS
                     if (pendantView != null) {
                         pendantView.B(this.k);
                     }
-                    glide.w_.a.m.b.f("已切换为展示完后隐藏，您在下次使用此挂件时会按照当前设置生效");
+                    f.w_.a.m.b.f("已切换为展示完后隐藏，您在下次使用此挂件时会按照当前设置生效");
                     return;
                 }
                 return;
@@ -553,7 +553,7 @@ public class TierTieZhiSettingPop extends BasePopupWindow implements SeekBar.OnS
                     if (pendantView2 != null) {
                         pendantView2.B(this.k);
                     }
-                    glide.w_.a.m.b.f("已切换为一直展示，您在下次使用此挂件时会按照当前设置生效");
+                    f.w_.a.m.b.f("已切换为一直展示，您在下次使用此挂件时会按照当前设置生效");
                     return;
                 }
                 return;
@@ -566,7 +566,7 @@ public class TierTieZhiSettingPop extends BasePopupWindow implements SeekBar.OnS
                     if (pendantView3 != null) {
                         pendantView3.B(this.k);
                     }
-                    glide.w_.a.m.b.f("已切换为展示完后暂停，您在下次使用此挂件时会按照当前设置生效");
+                    f.w_.a.m.b.f("已切换为展示完后暂停，您在下次使用此挂件时会按照当前设置生效");
                     return;
                 }
                 return;
@@ -628,7 +628,7 @@ public class TierTieZhiSettingPop extends BasePopupWindow implements SeekBar.OnS
                     if (pendantView7 != null) {
                         pendantView7.A(this.k);
                     }
-                    glide.w_.a.m.b.f("已切换为自动播放，您在下次使用此挂件时会按照当前设置生效");
+                    f.w_.a.m.b.f("已切换为自动播放，您在下次使用此挂件时会按照当前设置生效");
                     return;
                 }
                 return;
@@ -641,7 +641,7 @@ public class TierTieZhiSettingPop extends BasePopupWindow implements SeekBar.OnS
                     if (pendantView8 != null) {
                         pendantView8.A(this.k);
                     }
-                    glide.w_.a.m.b.f("已切换为手动播放，您在下次使用此挂件时会按照当前设置生效");
+                    f.w_.a.m.b.f("已切换为手动播放，您在下次使用此挂件时会按照当前设置生效");
                     return;
                 }
                 return;

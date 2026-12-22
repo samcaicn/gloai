@@ -191,7 +191,7 @@ public final class ClearScreenWaterMarkWidget extends LiveRecyclableWidget {
         } else if (num != null && num.intValue() == 2) {
             e();
         }
-        this.a.add(com.bytedance.android.livesdk.ak.a.a().a(com.bytedance.android.livesdk.chatroom.event.f.class).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new e(), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(glide.a, Consumer.class, "com.byted.broadcast.lite")));
+        this.a.add(com.bytedance.android.livesdk.ak.a.a().a(com.bytedance.android.livesdk.chatroom.event.f.class).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new e(), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(f.a, Consumer.class, "com.byted.broadcast.lite")));
     }
 
     /* JADX INFO: Access modifiers changed from: private */

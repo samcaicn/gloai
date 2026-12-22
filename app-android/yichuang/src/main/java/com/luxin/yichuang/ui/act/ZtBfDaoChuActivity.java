@@ -20,8 +20,8 @@ import com.luxin.yichuang.template.db.entity.BgBean;
 import com.luxin.yichuang.template.db.entity.TemplateEntity;
 import com.six.common.base.BaseActivity;
 import com.six.common.pop.TipPop;
-import glide.r_.a.n.g.s;
-import glide.w_.a.m.j;
+import f.r_.a.n.g.s;
+import f.w_.a.m.j;
 import java.io.File;
 import java.io.FileFilter;
 import java.util.ArrayList;
@@ -110,7 +110,7 @@ public class ZtBfDaoChuActivity extends BaseActivity {
             public void run() {
                 TextView textView = ZtBfDaoChuActivity.this.tvZtSize;
                 if (textView != null) {
-                    textView.setText(glide.w_.a.m.e.a(this.a));
+                    textView.setText(f.w_.a.m.e.a(this.a));
                 }
             }
         }
@@ -149,7 +149,7 @@ public class ZtBfDaoChuActivity extends BaseActivity {
                 if (r6 == 0) goto L10d
                 java.lang.Object r6 = r3.next()
                 com.luxin.yichuang.template.db.entity.TemplateEntity r6 = (com.luxin.yichuang.template.db.entity.TemplateEntity) r6
-                com.google.gson.Gson r7 = glide.w_.a.m.f.c()
+                com.google.gson.Gson r7 = f.w_.a.m.f.c()
                 java.lang.String r6 = r6.getBgBeanJson()
                 com.luxin.yichuang.ui.act.ZtBfDaoChuActivity$a$a r8 = new com.luxin.yichuang.ui.act.ZtBfDaoChuActivity$a$a
                 r8.<init>(r12)
@@ -214,7 +214,7 @@ public class ZtBfDaoChuActivity extends BaseActivity {
                 if (r8 == 0) goto L54
                 java.lang.Object r8 = r7.next()
                 com.luxin.yichuang.template.db.entity.BgBean$RelevancePendantBean r8 = (com.luxin.yichuang.template.db.entity.BgBean.RelevancePendantBean) r8
-                glide.r_.a.n.g.n r9 = glide.r_.a.n.g.n.c()
+                f.r_.a.n.g.n r9 = f.r_.a.n.g.n.c()
                 long r10 = r8.getId()
                 com.luxin.yichuang.template.db.entity.PendantCustomEntity r9 = r9.i(r10)
                 if (r9 == 0) goto Lf5
@@ -352,7 +352,7 @@ public class ZtBfDaoChuActivity extends BaseActivity {
             linearLayout.setVisibility(8);
             ZtBfDaoChuActivity.this.llBfSuccess.setVisibility(8);
             ZtBfDaoChuActivity.this.llBfFail.setVisibility(0);
-            glide.w_.a.m.b.f("数据导出失败");
+            f.w_.a.m.b.f("数据导出失败");
         }
     }
 
@@ -368,7 +368,7 @@ public class ZtBfDaoChuActivity extends BaseActivity {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class f implements glide.w_.a.i.b.a {
+    public class f implements f.w_.a.i.b.a {
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
         public class a extends Thread {
@@ -386,14 +386,14 @@ public class ZtBfDaoChuActivity extends BaseActivity {
         public f() {
         }
 
-        @Override // glide.w_.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void affirm() {
             ZtBfDaoChuActivity.this.r = true;
             ZtBfDaoChuActivity.this.C("正在停止备份，请稍后...");
             new a().start();
         }
 
-        @Override // glide.w_.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void cancel() {
         }
     }
@@ -432,7 +432,7 @@ public class ZtBfDaoChuActivity extends BaseActivity {
     }
 
     public final void b0() {
-        glide.w_.a.m.a.b("aaae", "开始导出");
+        f.w_.a.m.a.b("aaae", "开始导出");
         this.r = false;
         this.llZtBfIng.setVisibility(0);
         this.ivBfIng1.setVisibility(8);
@@ -470,8 +470,8 @@ public class ZtBfDaoChuActivity extends BaseActivity {
                     aVar.a();
                     this.p = null;
                 }
-                glide.w_.a.m.e.e(e0());
-                glide.w_.a.m.e.e(e0() + ".zip");
+                f.w_.a.m.e.e(e0());
+                f.w_.a.m.e.e(e0() + ".zip");
             } catch (Exception e2) {
                 e2.printStackTrace();
             }
@@ -497,8 +497,8 @@ public class ZtBfDaoChuActivity extends BaseActivity {
                     break;
                 }
                 File file = listFiles[i];
-                glide.w_.a.m.a.b("aaae", "FileName:" + glide.w_.a.m.e.j(file.getPath()));
-                if (TextUtils.equals(glide.w_.a.m.e.j(file.getPath()), this.k)) {
+                f.w_.a.m.a.b("aaae", "FileName:" + f.w_.a.m.e.j(file.getPath()));
+                if (TextUtils.equals(f.w_.a.m.e.j(file.getPath()), this.k)) {
                     this.l++;
                     this.k = ("主题备份_易创_" + j.i(System.currentTimeMillis())) + "_" + this.l;
                     f0();
@@ -507,7 +507,7 @@ public class ZtBfDaoChuActivity extends BaseActivity {
                 i++;
             }
         }
-        glide.w_.a.m.a.b("aaae", "bfFileName:" + this.k);
+        f.w_.a.m.a.b("aaae", "bfFileName:" + this.k);
     }
 
     public void g0() {
@@ -538,7 +538,7 @@ public class ZtBfDaoChuActivity extends BaseActivity {
     public void onClick(View view) {
         switch (view.getId()) {
             case R.id.fl_bf_copy_path /* 2131362146 */:
-                glide.w_.a.m.c.b(e0());
+                f.w_.a.m.c.b(e0());
                 return;
             case R.id.tv_again_bf /* 2131364304 */:
             case R.id.tv_start_bf /* 2131365410 */:
@@ -595,6 +595,6 @@ public class ZtBfDaoChuActivity extends BaseActivity {
         if (integerArrayListExtra == null) {
             this.s = new ArrayList();
         }
-        glide.w_.a.m.a.b("aaae", "selZtList.size():" + this.s.size());
+        f.w_.a.m.a.b("aaae", "selZtList.size():" + this.s.size());
     }
 }

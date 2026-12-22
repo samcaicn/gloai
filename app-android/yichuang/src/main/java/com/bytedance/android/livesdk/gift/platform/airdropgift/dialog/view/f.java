@@ -24,7 +24,7 @@ public class f extends g<com.bytedance.android.livesdk.gift.platform.business.di
         view.setOnClickListener(new View.OnClickListener() { // from class: com.bytedance.android.livesdk.gift.platform.airdropgift.dialog.view.-$$Lambda$7nx7QXayujAcL2Qh7eXHWTQs8o8
             @Override // android.view.View.OnClickListener
             public final void onClick(View view2) {
-                glide.this.b(view2);
+                f.this.b(view2);
             }
         });
     }

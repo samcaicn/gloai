@@ -20,10 +20,10 @@ import com.luxin.yichuang.ui.act.HomeVideoPlayActivity2;
 import com.six.common.base.BaseActivity;
 import com.six.common.net.base.BaseObjectResponse;
 import com.six.common.net.base.BaseObserver;
-import glide.g_.a.e;
-import glide.g_.a.n.h.h;
-import glide.w_.a.f.f_;
-import glide.w_.a.m.g;
+import f.g_.a.e;
+import f.g_.a.n.h.h;
+import f.w_.a.f.f_;
+import f.w_.a.m.g;
 import razerdp.basepopup.BasePopupWindow;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
@@ -74,7 +74,7 @@ public class HomeVideoShareInfoPop extends BasePopupWindow {
                 return;
             }
             HomeVideoShareInfoPop.this.tvVideoTitle.setText(data.getTitle());
-            glide.g_.a.b.t(HomeVideoShareInfoPop.this.i()).t(data.getCover()).A0(HomeVideoShareInfoPop.this.ivVideoCover);
+            f.g_.a.b.t(HomeVideoShareInfoPop.this.i()).t(data.getCover()).A0(HomeVideoShareInfoPop.this.ivVideoCover);
             HomeVideoShareInfoPop.this.ivBg.setImageResource(R.drawable.icon_home_video_share_pop);
             HomeVideoShareInfoPop.this.tvVideoTitle.setVisibility(0);
             HomeVideoShareInfoPop.this.ivVideoCover.setVisibility(0);
@@ -92,7 +92,7 @@ public class HomeVideoShareInfoPop extends BasePopupWindow {
         }
 
         /* renamed from: h, reason: merged with bridge method [inline-methods] */
-        public void b(@NonNull Bitmap bitmap, @Nullable glide.g_.a.n.i.b<? super Bitmap> bVar) {
+        public void b(@NonNull Bitmap bitmap, @Nullable f.g_.a.n.i.b<? super Bitmap> bVar) {
             if (HomeVideoShareInfoPop.this.o()) {
                 return;
             }
@@ -109,8 +109,8 @@ public class HomeVideoShareInfoPop extends BasePopupWindow {
         P(true);
         T(false);
         Q(context.getResources().getColor(2131099698));
-        glide.g_.a.b.t(i()).k().E0(Integer.valueOf(R.drawable.gif_home_video_click_xx)).A0(this.ivAnim);
-        glide.r_.a.p.g.b(this.flSkipVideo);
+        f.g_.a.b.t(i()).k().E0(Integer.valueOf(R.drawable.gif_home_video_click_xx)).A0(this.ivAnim);
+        f.r_.a.p.g.b(this.flSkipVideo);
     }
 
     public View b() {
@@ -126,7 +126,7 @@ public class HomeVideoShareInfoPop extends BasePopupWindow {
 
     public synchronized void g0(String str) {
         if (!TextUtils.isEmpty(str)) {
-            e i = glide.g_.a.b.t(i()).i();
+            e i = f.g_.a.b.t(i()).i();
             i.G0(str);
             i.x0(new b());
         }
@@ -150,7 +150,7 @@ public class HomeVideoShareInfoPop extends BasePopupWindow {
             LinkPromotionRequest linkPromotionRequest = new LinkPromotionRequest();
             linkPromotionRequest.setId(this.k);
             this.m = true;
-            glide.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).W0(linkPromotionRequest).f(((BaseActivity) i()).k()), new a());
+            f.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).W0(linkPromotionRequest).f(((BaseActivity) i()).k()), new a());
         } catch (Exception e) {
             e.printStackTrace();
         }

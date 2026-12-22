@@ -28,9 +28,9 @@ import com.six.common.base.BaseActivity;
 import com.six.common.net.base.BaseObjectResponse;
 import com.six.common.net.base.BaseObserver;
 import com.six.common.pop.TipPop;
-import glide.r_.a.d.o0;
-import glide.r_.a.d.p0;
-import glide.r_.a.p.a0;
+import f.r_.a.d.o0;
+import f.r_.a.d.p0;
+import f.r_.a.p.a0;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -54,7 +54,7 @@ public class TaibenEditActivity extends BaseActivity {
     public LinearLayout llPureTaiben;
     public int m;
     public int n;
-    public glide.n_.a.g o;
+    public f.n_.a.g o;
 
     @BindView(R.id.recycler_view)
     public RecyclerView recyclerView;
@@ -112,14 +112,14 @@ public class TaibenEditActivity extends BaseActivity {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class c implements glide.i_.a.a.a.g.b {
+    public class c implements f.i_.a.a.a.g.b {
         public c() {
         }
 
         public void a(@NonNull BaseQuickAdapter baseQuickAdapter, @NonNull View view, int i) {
             switch (view.getId()) {
                 case R.id.et_content /* 2131362098 */:
-                    glide.w_.a.m.a.c("内容");
+                    f.w_.a.m.a.c("内容");
                     return;
                 case 2131362404:
                     TaibenEditActivity.this.Q(i);
@@ -161,16 +161,16 @@ public class TaibenEditActivity extends BaseActivity {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class e implements glide.w_.a.i.b.a {
+    public class e implements f.w_.a.i.b.a {
         public e() {
         }
 
-        @Override // glide.w_.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void affirm() {
             TaibenEditActivity.this.etTaibenContent.setText("");
         }
 
-        @Override // glide.w_.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void cancel() {
         }
     }
@@ -182,14 +182,14 @@ public class TaibenEditActivity extends BaseActivity {
 
         @Override // com.six.common.net.base.BaseObserver
         public void a(int i, String str) {
-            glide.w_.a.m.b.f("" + str);
+            f.w_.a.m.b.f("" + str);
         }
 
         @Override // com.six.common.net.base.BaseObserver
         public void d(String str, BaseObjectResponse<Integer> baseObjectResponse) {
-            glide.w_.a.m.a.c("TAIBEN_RECENTLY_EDIT_ID:" + baseObjectResponse.getData());
-            glide.w_.a.m.b.f("保存成功！");
-            glide.w_.a.m.i.k("taiben_recently_edit_id", baseObjectResponse.getData().intValue());
+            f.w_.a.m.a.c("TAIBEN_RECENTLY_EDIT_ID:" + baseObjectResponse.getData());
+            f.w_.a.m.b.f("保存成功！");
+            f.w_.a.m.i.k("taiben_recently_edit_id", baseObjectResponse.getData().intValue());
             TaibenEditActivity.this.finish();
             q.a.a.c.c().l(new p0());
         }
@@ -200,16 +200,16 @@ public class TaibenEditActivity extends BaseActivity {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class g implements glide.w_.a.i.b.a {
+    public class g implements f.w_.a.i.b.a {
         public g() {
         }
 
-        @Override // glide.w_.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void affirm() {
             TaibenEditActivity.this.finish();
         }
 
-        @Override // glide.w_.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void cancel() {
         }
     }
@@ -246,14 +246,14 @@ public class TaibenEditActivity extends BaseActivity {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class i implements glide.w_.a.i.b.a {
+    public class i implements f.w_.a.i.b.a {
         public final /* synthetic */ int a;
 
         public i(int i) {
             this.a = i;
         }
 
-        @Override // glide.w_.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void affirm() {
             TaibenEditActivity.this.h.remove(this.a);
             TaibenEditActivity.this.i.notifyDataSetChanged();
@@ -263,7 +263,7 @@ public class TaibenEditActivity extends BaseActivity {
             TaibenEditActivity.this.rlAddScript.setVisibility(0);
         }
 
-        @Override // glide.w_.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void cancel() {
         }
     }
@@ -282,7 +282,7 @@ public class TaibenEditActivity extends BaseActivity {
             boolean z;
             if (this.a - (spanned.length() - (i4 - i3)) <= 0) {
                 z = true;
-                glide.w_.a.m.b.f("超出字数限制");
+                f.w_.a.m.b.f("超出字数限制");
             } else {
                 z = false;
             }
@@ -290,7 +290,7 @@ public class TaibenEditActivity extends BaseActivity {
             if (filter != null) {
                 String charSequence2 = filter.toString();
                 if (charSequence2.length() < i2 - i && !charSequence2.contains("'") && !z) {
-                    glide.w_.a.m.b.f("超出字数限制");
+                    f.w_.a.m.b.f("超出字数限制");
                 }
             }
             return filter;
@@ -324,14 +324,14 @@ public class TaibenEditActivity extends BaseActivity {
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    public glide.n_.a.g M() {
-        glide.n_.a.g e0 = glide.n_.a.g.e0(this);
+    public f.n_.a.g M() {
+        f.n_.a.g e0 = f.n_.a.g.e0(this);
         this.o = e0;
         return e0;
     }
 
     public final void N() {
-        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).b1(this.g), new f());
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).b1(this.g), new f());
     }
 
     /* JADX WARN: Multi-variable type inference failed */
@@ -348,7 +348,7 @@ public class TaibenEditActivity extends BaseActivity {
     /* JADX WARN: Multi-variable type inference failed */
     public final void Q(int i2) {
         if (i2 == 0 && this.h.size() == 1) {
-            glide.w_.a.m.b.f("请至少保留一个话术分组");
+            f.w_.a.m.b.f("请至少保留一个话术分组");
             return;
         }
         TipPop tipPop = new TipPop(this);
@@ -396,11 +396,11 @@ public class TaibenEditActivity extends BaseActivity {
             case R.id.tv_save_taiben /* 2131365291 */:
                 l();
                 if (!a0.a(this)) {
-                    glide.w_.a.m.b.f("请在网络畅通的情况下使用该功能。");
+                    f.w_.a.m.b.f("请在网络畅通的情况下使用该功能。");
                     return;
                 }
                 if (TextUtils.isEmpty(this.etTaibenTitle.getText())) {
-                    glide.w_.a.m.b.f("请输入提词标题");
+                    f.w_.a.m.b.f("请输入提词标题");
                     z = true;
                 } else {
                     z = false;
@@ -412,7 +412,7 @@ public class TaibenEditActivity extends BaseActivity {
                     }
                     for (int i2 = 0; i2 < this.h.size(); i2++) {
                         if (TextUtils.isEmpty(this.h.get(i2).getContent()) || TextUtils.isEmpty(this.h.get(i2).getWordsName())) {
-                            glide.w_.a.m.b.f("请输入类型名、正文内容");
+                            f.w_.a.m.b.f("请输入类型名、正文内容");
                             this.i.k(i2);
                             this.i.notifyItemChanged(i2);
                             z = true;
@@ -421,7 +421,7 @@ public class TaibenEditActivity extends BaseActivity {
                     this.g.setScriptList(this.h);
                 } else {
                     if (TextUtils.isEmpty(this.etTaibenContent.getText().toString())) {
-                        glide.w_.a.m.b.f("请输入正文内容");
+                        f.w_.a.m.b.f("请输入正文内容");
                     } else {
                         z2 = z;
                     }
@@ -439,14 +439,14 @@ public class TaibenEditActivity extends BaseActivity {
                     this.g.setId(0);
                 }
                 this.g.setTitle(this.etTaibenTitle.getText().toString());
-                this.g.setUserId(Integer.parseInt(glide.w_.a.b.b.i()));
+                this.g.setUserId(Integer.parseInt(f.w_.a.b.b.i()));
                 N();
                 return;
             case R.id.tv_zt /* 2131365718 */:
                 l();
-                String o = glide.w_.a.m.c.o(this);
+                String o = f.w_.a.m.c.o(this);
                 if (TextUtils.isEmpty(o)) {
-                    glide.w_.a.m.b.f("未获取到粘贴板内容");
+                    f.w_.a.m.b.f("未获取到粘贴板内容");
                     return;
                 } else {
                     this.etTaibenContent.setText(o);
@@ -496,7 +496,7 @@ public class TaibenEditActivity extends BaseActivity {
 
     @Override // com.six.common.base.BaseActivity
     public void q() {
-        glide.n_.a.g M = M();
+        f.n_.a.g M = M();
         M.J(true);
         M.B();
         z();

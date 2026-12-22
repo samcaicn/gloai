@@ -1,9 +1,9 @@
 package com.iflytek.sparkchain.core.media.record;
 
+import com.iflytek.sparkchain.core.media.record.PcmRecorder;
 import com.iflytek.sparkchain.media.RecorderHelper;
 import com.iflytek.sparkchain.media.SimplePlayerHelper;
 import com.iflytek.sparkchain.media.player.SimplePlayer;
-import com.iflytek.sparkchain.core.media.record.PcmRecorder;
 import com.iflytek.sparkchain.media.record.PcmRecorder;
 
 @Deprecated

@@ -188,7 +188,7 @@ public class LynxModuleManager {
                     n f;
                     if (LynxModuleManager.this.b != null && ZeusTransformUtils.instanceOf(LynxModuleManager.this.b, j.class) && (f = ((j) ZeusTransformUtils.preCheckCast(LynxModuleManager.this.b, j.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).f()) != null) {
                         LLog.c("LynxModuleManager", "lynx invoke onLynxViewAndJSRuntimeDestroy");
-                        glide.h();
+                        f.h();
                     }
                     LynxModuleManager.this.b = ZeusTransformUtils.wrapperContext((Object) null, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
                 }

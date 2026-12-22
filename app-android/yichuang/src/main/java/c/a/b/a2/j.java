@@ -8,7 +8,7 @@ import java.util.concurrent.Executor;
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_11_035.dex */
 public final /* synthetic */ class j implements Runnable {
     public final /* synthetic */ Executor a;
-    public final /* synthetic */ glide.m_.b.a.a.a b;
+    public final /* synthetic */ f.m_.b.a.a.a b;
 
     /* renamed from: c, reason: collision with root package name */
     public final /* synthetic */ CallbackToFutureAdapter.Completer f26c;
@@ -16,7 +16,7 @@ public final /* synthetic */ class j implements Runnable {
     /* renamed from: d, reason: collision with root package name */
     public final /* synthetic */ long f27d;
 
-    public /* synthetic */ j(Executor executor, glide.m_.b.a.a.a aVar, CallbackToFutureAdapter.Completer completer, long j) {
+    public /* synthetic */ j(Executor executor, f.m_.b.a.a.a aVar, CallbackToFutureAdapter.Completer completer, long j) {
         this.a = executor;
         this.b = aVar;
         this.f26c = completer;

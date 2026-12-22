@@ -204,7 +204,7 @@ public class FollowGuideWidget extends RoomWidget implements View.OnClickListene
 
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ com.bytedance.android.livesdk.user.b a(Boolean bool) {
-        return ((b.b) ZeusTransformUtils.preCheckCast(((b.b) ZeusTransformUtils.preCheckCast(((b.b) ZeusTransformUtils.preCheckCast(((b.b) ZeusTransformUtils.preCheckCast(((b.b) ZeusTransformUtils.preCheckCast(((b.a) ZeusTransformUtils.preCheckCast(glide.n().a(this.b.author().getId()), b.a.class, "com.byted.broadcast.lite")).c(this.b.getRequestId()), b.b.class, "com.byted.broadcast.lite")).d("live_detail"), b.b.class, "com.byted.broadcast.lite")).e("live"), b.b.class, "com.byted.broadcast.lite")).a(this.b.getId()), b.b.class, "com.byted.broadcast.lite")).a(bool.booleanValue()), b.b.class, "com.byted.broadcast.lite")).c();
+        return ((b.b) ZeusTransformUtils.preCheckCast(((b.b) ZeusTransformUtils.preCheckCast(((b.b) ZeusTransformUtils.preCheckCast(((b.b) ZeusTransformUtils.preCheckCast(((b.b) ZeusTransformUtils.preCheckCast(((b.a) ZeusTransformUtils.preCheckCast(f.n().a(this.b.author().getId()), b.a.class, "com.byted.broadcast.lite")).c(this.b.getRequestId()), b.b.class, "com.byted.broadcast.lite")).d("live_detail"), b.b.class, "com.byted.broadcast.lite")).e("live"), b.b.class, "com.byted.broadcast.lite")).a(this.b.getId()), b.b.class, "com.byted.broadcast.lite")).a(bool.booleanValue()), b.b.class, "com.byted.broadcast.lite")).c();
     }
 
     private void c() {

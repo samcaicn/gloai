@@ -3,8 +3,8 @@ package com.lansosdk.svga.proto;
 import com.squareup.wire.FieldEncoding;
 import com.squareup.wire.Message;
 import com.squareup.wire.ProtoAdapter;
-import glide.x_.a.c;
-import glide.x_.a.d;
+import f.x_.a.c;
+import f.x_.a.d;
 import okio.ByteString;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
@@ -140,7 +140,7 @@ public final class MovieParams extends Message<MovieParams, a> {
             return false;
         }
         MovieParams movieParams = (MovieParams) obj;
-        return unknownFields().equals(movieParams.unknownFields()) && glide.x_.a.g.a.d(this.viewBoxWidth, movieParams.viewBoxWidth) && glide.x_.a.g.a.d(this.viewBoxHeight, movieParams.viewBoxHeight) && glide.x_.a.g.a.d(this.fps, movieParams.fps) && glide.x_.a.g.a.d(this.frames, movieParams.frames);
+        return unknownFields().equals(movieParams.unknownFields()) && f.x_.a.g.a.d(this.viewBoxWidth, movieParams.viewBoxWidth) && f.x_.a.g.a.d(this.viewBoxHeight, movieParams.viewBoxHeight) && f.x_.a.g.a.d(this.fps, movieParams.fps) && f.x_.a.g.a.d(this.frames, movieParams.frames);
     }
 
     public int hashCode() {

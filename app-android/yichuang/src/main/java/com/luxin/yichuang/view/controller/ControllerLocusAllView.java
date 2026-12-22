@@ -23,11 +23,11 @@ import com.luxin.yichuang.adapter.LocusAllAdapter;
 import com.luxin.yichuang.app.MyApp;
 import com.luxin.yichuang.service.ControllerService;
 import com.luxin.yichuang.template.db.entity.LocusEntity;
-import glide.r_.a.d.j;
-import glide.r_.a.d.w;
-import glide.r_.a.n.g.k;
-import glide.r_.a.p.e0;
-import glide.w_.a.m.f;
+import f.r_.a.d.j;
+import f.r_.a.d.w;
+import f.r_.a.n.g.k;
+import f.r_.a.p.e0;
+import f.w_.a.m.f;
 import java.util.ArrayList;
 import java.util.List;
 import q.a.a.c;
@@ -53,7 +53,7 @@ public class ControllerLocusAllView extends FrameLayout {
     public TextView tvTcTitle;
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class a implements glide.i_.a.a.a.g.b {
+    public class a implements f.i_.a.a.a.g.b {
         public a() {
         }
 
@@ -170,7 +170,7 @@ public class ControllerLocusAllView extends FrameLayout {
         int d = wVar.d();
         if (d == 36 && !TextUtils.isEmpty(c)) {
             this.d.clear();
-            List list = (List) glide.c().fromJson(c, new b(this).getType());
+            List list = (List) f.c().fromJson(c, new b(this).getType());
             if (list != null && list.size() > 0) {
                 this.d.addAll(list);
                 ArrayList arrayList = new ArrayList();

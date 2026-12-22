@@ -24,9 +24,9 @@ import com.luxin.yichuang.view.VideoView4;
 import com.luxin.yichuang.view.XLinearLayoutManager;
 import com.six.common.app.CommonApp;
 import com.six.common.base.BaseActivity;
-import glide.r_.a.n.g.s;
-import glide.r_.a.p.c0;
-import glide.w_.a.m.j;
+import f.r_.a.n.g.s;
+import f.r_.a.p.c0;
+import f.w_.a.m.j;
 import java.io.File;
 import java.io.FileFilter;
 import java.util.ArrayList;
@@ -85,37 +85,37 @@ public class ShareZtActivity extends BaseActivity {
             }
             if (i != 0) {
                 if (i == 1) {
-                    glide.w_.a.m.a.b("aaat", "SCROLL_STATE_DRAGGING_正在被外部拖拽");
+                    f.w_.a.m.a.b("aaat", "SCROLL_STATE_DRAGGING_正在被外部拖拽");
                     return;
                 } else {
                     if (i != 2) {
                         return;
                     }
-                    glide.w_.a.m.a.b("aaat", "SCROLL_STATE_SETTLING_自动滚动开始");
+                    f.w_.a.m.a.b("aaat", "SCROLL_STATE_SETTLING_自动滚动开始");
                     return;
                 }
             }
-            glide.w_.a.m.a.b("aaat", "SCROLL_STATE_IDLE_停止滚动");
+            f.w_.a.m.a.b("aaat", "SCROLL_STATE_IDLE_停止滚动");
             if (ShareZtActivity.this.i != null) {
                 ShareZtActivity.this.i.removeAllViews();
                 ShareZtActivity.this.i = null;
             }
             int findFirstVisibleItemPosition = this.a.findFirstVisibleItemPosition();
             int findLastVisibleItemPosition = this.a.findLastVisibleItemPosition();
-            glide.w_.a.m.a.b("aaac", "firstItemPosition:" + findFirstVisibleItemPosition);
-            glide.w_.a.m.a.b("aaac", "lastItemPosition:" + findLastVisibleItemPosition);
+            f.w_.a.m.a.b("aaac", "firstItemPosition:" + findFirstVisibleItemPosition);
+            f.w_.a.m.a.b("aaac", "lastItemPosition:" + findLastVisibleItemPosition);
             int i2 = (findLastVisibleItemPosition - findFirstVisibleItemPosition) + 1;
-            glide.w_.a.m.a.b("aaac", "childCount:" + i2);
+            f.w_.a.m.a.b("aaac", "childCount:" + i2);
             int i3 = (i2 / 2) + findFirstVisibleItemPosition;
             if (findFirstVisibleItemPosition != findLastVisibleItemPosition) {
                 findFirstVisibleItemPosition = i3;
             }
-            glide.w_.a.m.a.b("aaac", "centerPosition:" + i2);
+            f.w_.a.m.a.b("aaac", "centerPosition:" + i2);
             if (ShareZtActivity.this.h.getData().size() < findFirstVisibleItemPosition) {
                 return;
             }
             BgBean bgBean = (BgBean) ShareZtActivity.this.h.getItem(findFirstVisibleItemPosition);
-            if (glide.w_.a.m.e.v(bgBean.getBgPath())) {
+            if (f.w_.a.m.e.v(bgBean.getBgPath())) {
                 FrameLayout frameLayout = (FrameLayout) ShareZtActivity.this.h.getViewByPosition(findFirstVisibleItemPosition, R.id.fl_videoPlayView);
                 ShareZtActivity.this.i = frameLayout;
                 if (frameLayout != null) {
@@ -126,7 +126,7 @@ public class ShareZtActivity extends BaseActivity {
                     videoView4.setQp(true);
                     videoView4.setVideoPath(bgBean.getBgPath());
                     ShareZtActivity.this.i.addView(videoView4);
-                    glide.w_.a.m.a.b("aaac", "mflVideoPlayView.addView:" + bgBean.getBgPath());
+                    f.w_.a.m.a.b("aaac", "mflVideoPlayView.addView:" + bgBean.getBgPath());
                 }
             }
         }
@@ -194,7 +194,7 @@ public class ShareZtActivity extends BaseActivity {
                     r0.l();
                     c0.e(r0, ShareZtActivity.this.l, this.a);
                 } else {
-                    glide.w_.a.m.b.f("场景组分享zip文件保存成功");
+                    f.w_.a.m.b.f("场景组分享zip文件保存成功");
                 }
                 ShareZtActivity.this.V();
                 return;
@@ -205,9 +205,9 @@ public class ShareZtActivity extends BaseActivity {
             HashMap hashMap = new HashMap();
             ShareZtActivity.this.U();
             String T = ShareZtActivity.this.T();
-            glide.w_.a.m.c.f(T);
+            f.w_.a.m.c.f(T);
             List<BgBean> list = (List) new Gson().fromJson(this.c.getBgBeanJson(), new a(this).getType());
-            float x = glide.w_.a.m.c.x();
+            float x = f.w_.a.m.c.x();
             if (list.size() > 0) {
                 var r6 = ShareZtActivity.this;
                 r6.l();
@@ -217,7 +217,7 @@ public class ShareZtActivity extends BaseActivity {
                     String bgPath = bgBean.getBgPath();
                     bgBean.setYunJinDownloadJson(bgBean.getYunJinEntityJson());
                     bgBean.setFenShenDownloadJson(bgBean.getFenShenJson());
-                    bgBean.setScreenWidth(glide.w_.a.m.c.y());
+                    bgBean.setScreenWidth(f.w_.a.m.c.y());
                     bgBean.setScreenHeight(x);
                     String str = (String) hashMap.get(bgPath);
                     if (!TextUtils.isEmpty(str)) {
@@ -225,7 +225,7 @@ public class ShareZtActivity extends BaseActivity {
                     } else {
                         String name = new File(bgPath).getName();
                         if (bgPath.contains(absolutePath) || !bgPath.contains(absolutePath2) || bgPath.contains("material/jie_ping")) {
-                            name = glide.w_.a.b.b.i() + "_" + name;
+                            name = f.w_.a.b.b.i() + "_" + name;
                         }
                         StringBuilder sb = new StringBuilder();
                         sb.append(this.d);
@@ -234,13 +234,13 @@ public class ShareZtActivity extends BaseActivity {
                         sb.append(name);
                         bgBean.setDownloadUrl(sb.toString());
                         String str3 = T + str2 + name;
-                        glide.w_.a.m.e.x(new File(bgPath), new File(str3));
+                        f.w_.a.m.e.x(new File(bgPath), new File(str3));
                         hashMap.put(bgPath, str3);
                     }
                     List<BgBean.RelevancePendantBean> relevancePendantBeanList = bgBean.getRelevancePendantBeanList();
                     if (relevancePendantBeanList != null && relevancePendantBeanList.size() > 0) {
                         for (BgBean.RelevancePendantBean relevancePendantBean : relevancePendantBeanList) {
-                            relevancePendantBean.setScreenWidth(glide.w_.a.m.c.y());
+                            relevancePendantBean.setScreenWidth(f.w_.a.m.c.y());
                             relevancePendantBean.setScreenHeight(x);
                             String pendantBgPath = relevancePendantBean.getPendantBgPath();
                             String str4 = (String) hashMap.get(pendantBgPath);
@@ -248,9 +248,9 @@ public class ShareZtActivity extends BaseActivity {
                                 relevancePendantBean.setDownloadUrl(str4);
                             } else {
                                 String name2 = new File(pendantBgPath).getName();
-                                glide.w_.a.m.a.b("aaxx", "pendantPath:" + pendantBgPath);
+                                f.w_.a.m.a.b("aaxx", "pendantPath:" + pendantBgPath);
                                 if (!pendantBgPath.contains(absolutePath2) || pendantBgPath.contains("xc_cp_")) {
-                                    name2 = glide.w_.a.b.b.i() + "_" + name2;
+                                    name2 = f.w_.a.b.b.i() + "_" + name2;
                                 }
                                 StringBuilder sb2 = new StringBuilder();
                                 sb2.append(this.d);
@@ -258,19 +258,19 @@ public class ShareZtActivity extends BaseActivity {
                                 sb2.append(str5);
                                 sb2.append(name2);
                                 relevancePendantBean.setDownloadUrl(sb2.toString());
-                                glide.w_.a.m.e.x(new File(pendantBgPath), new File(T + str5 + name2));
+                                f.w_.a.m.e.x(new File(pendantBgPath), new File(T + str5 + name2));
                             }
                         }
                     }
                 }
             }
-            this.c.setBgBeanJson(glide.w_.a.m.f.a(list));
-            this.c.setUserId(glide.w_.a.b.b.i());
+            this.c.setBgBeanJson(f.w_.a.m.f.a(list));
+            this.c.setUserId(f.w_.a.b.b.i());
             LiveThemeBean liveThemeBean = new LiveThemeBean(Parcel.obtain());
             liveThemeBean.setName(this.e);
-            liveThemeBean.setThemejson(glide.w_.a.m.f.a(this.c));
+            liveThemeBean.setThemejson(f.w_.a.m.f.a(this.c));
             liveThemeBean.setId(99999);
-            ShareZtActivity.this.Y(T + File.separator + "ztJson.txt", glide.w_.a.m.f.a(liveThemeBean));
+            ShareZtActivity.this.Y(T + File.separator + "ztJson.txt", f.w_.a.m.f.a(liveThemeBean));
             try {
                 ShareZtActivity.this.l = T + ".zip";
                 if (ShareZtActivity.this.p != null) {
@@ -297,13 +297,13 @@ public class ShareZtActivity extends BaseActivity {
                 mVar.q(1);
                 ShareZtActivity.this.p.c(T, mVar);
                 this.b.o();
-                glide.w_.a.m.e.e(T);
+                f.w_.a.m.e.e(T);
                 if (!TextUtils.isEmpty(this.a)) {
                     var r02 = ShareZtActivity.this;
                     r02.l();
                     c0.e(r02, ShareZtActivity.this.l, this.a);
                 } else {
-                    glide.w_.a.m.b.f("场景组分享zip文件保存成功");
+                    f.w_.a.m.b.f("场景组分享zip文件保存成功");
                 }
                 ShareZtActivity.this.V();
                 ShareZtActivity.this.o();
@@ -343,8 +343,8 @@ public class ShareZtActivity extends BaseActivity {
                     break;
                 }
                 File file = listFiles[i];
-                glide.w_.a.m.a.b("aaae", "FileName:" + glide.w_.a.m.e.j(file.getPath()));
-                if (TextUtils.equals(glide.w_.a.m.e.j(file.getPath()), this.j)) {
+                f.w_.a.m.a.b("aaae", "FileName:" + f.w_.a.m.e.j(file.getPath()));
+                if (TextUtils.equals(f.w_.a.m.e.j(file.getPath()), this.j)) {
                     this.k++;
                     this.j = (this.g.getTemplateName() + "_" + j.i(System.currentTimeMillis())) + "_" + this.k;
                     U();
@@ -353,7 +353,7 @@ public class ShareZtActivity extends BaseActivity {
                 i++;
             }
         }
-        glide.w_.a.m.a.b("aaae", "bfFileName:" + this.j);
+        f.w_.a.m.a.b("aaae", "bfFileName:" + this.j);
     }
 
     public final void V() {
@@ -362,7 +362,7 @@ public class ShareZtActivity extends BaseActivity {
     public void W(TemplateEntity templateEntity, String str) {
         l();
         String str2 = templateEntity.getTemplateName() + "_" + System.currentTimeMillis();
-        new f(str, this, templateEntity, glide.w_.a.b.a.h + File.separator + str2, str2).start();
+        new f(str, this, templateEntity, f.w_.a.b.a.h + File.separator + str2, str2).start();
     }
 
     /* JADX WARN: Removed duplicated region for block: B:23:0x003b A[EXC_TOP_SPLITTER, SYNTHETIC] */
@@ -374,7 +374,7 @@ public class ShareZtActivity extends BaseActivity {
     public final void Y(java.lang.String r4, java.lang.String r5) {
         /*
             r3 = this;
-            glide.w_.a.m.c.e(r4)
+            f.w_.a.m.c.e(r4)
             java.io.File r0 = new java.io.File
             r0.<init>(r4)
             r4 = 0
@@ -385,7 +385,7 @@ public class ShareZtActivity extends BaseActivity {
             r1.write(r4)     // Catch: java.lang.Exception -> L21 java.lang.Throwable -> L38
             java.lang.String r4 = "aaat"
             java.lang.String r5 = "写入txt成功"
-            glide.w_.a.m.a.b(r4, r5)     // Catch: java.lang.Exception -> L21 java.lang.Throwable -> L38
+            f.w_.a.m.a.b(r4, r5)     // Catch: java.lang.Exception -> L21 java.lang.Throwable -> L38
             r1.close()     // Catch: java.lang.Exception -> L33
             goto L37
         L21:
@@ -452,7 +452,7 @@ public class ShareZtActivity extends BaseActivity {
         if (this.m) {
             return;
         }
-        glide.w_.a.m.e.e(this.l);
+        f.w_.a.m.e.e(this.l);
     }
 
     @Override // com.six.common.base.BaseActivity
@@ -466,7 +466,7 @@ public class ShareZtActivity extends BaseActivity {
         TemplateEntity B = s.i().B(Long.valueOf(this.n));
         this.g = B;
         if (B != null) {
-            List<BgBean> list = (List) glide.w_.a.m.f.c().fromJson(this.g.getBgBeanJson(), new a(this).getType());
+            List<BgBean> list = (List) f.w_.a.m.f.c().fromJson(this.g.getBgBeanJson(), new a(this).getType());
             ArrayList arrayList = new ArrayList();
             l();
             String absolutePath = getExternalFilesDir("bg_file").getAbsolutePath();
@@ -474,7 +474,7 @@ public class ShareZtActivity extends BaseActivity {
             for (BgBean bgBean : list) {
                 String bgPath = bgBean.getBgPath();
                 boolean z = true;
-                boolean z2 = (bgPath.contains(absolutePath) || !bgPath.contains(absolutePath2) || bgPath.contains("material/jie_ping") || bgPath.contains(glide.w_.a.b.b.i())) ? false : true;
+                boolean z2 = (bgPath.contains(absolutePath) || !bgPath.contains(absolutePath2) || bgPath.contains("material/jie_ping") || bgPath.contains(f.w_.a.b.b.i())) ? false : true;
                 Iterator<BgBean.RelevancePendantBean> it = bgBean.getRelevancePendantBeanList().iterator();
                 while (true) {
                     if (!it.hasNext()) {
@@ -482,7 +482,7 @@ public class ShareZtActivity extends BaseActivity {
                         break;
                     }
                     String pendantBgPath = it.next().getPendantBgPath();
-                    if (pendantBgPath.contains(absolutePath2) && !pendantBgPath.contains("xc_cp_") && !pendantBgPath.contains(glide.w_.a.b.b.i())) {
+                    if (pendantBgPath.contains(absolutePath2) && !pendantBgPath.contains("xc_cp_") && !pendantBgPath.contains(f.w_.a.b.b.i())) {
                         break;
                     }
                 }
@@ -490,7 +490,7 @@ public class ShareZtActivity extends BaseActivity {
                     arrayList.add(bgBean);
                 }
             }
-            this.g.setBgBeanJson(glide.w_.a.m.f.a(arrayList));
+            this.g.setBgBeanJson(f.w_.a.m.f.a(arrayList));
         }
         this.e.setTitle("分享自定义场景组模板");
         this.e.f(8);
@@ -509,7 +509,7 @@ public class ShareZtActivity extends BaseActivity {
                 }
             }
         }
-        this.tvInfo.setText(str + "\n文件大小：" + glide.w_.a.m.e.a(j) + "\n场景数量：" + list2.size());
+        this.tvInfo.setText(str + "\n文件大小：" + f.w_.a.m.e.a(j) + "\n场景数量：" + list2.size());
         this.h = new ShareZtBgAdapter(list2);
         new PagerSnapHelper().attachToRecyclerView(this.rvBg);
         this.rvBg.addOnScrollListener(new c(xLinearLayoutManager));

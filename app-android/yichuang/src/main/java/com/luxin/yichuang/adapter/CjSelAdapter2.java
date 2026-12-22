@@ -9,8 +9,8 @@ import com.luxin.yichuang.template.db.entity.BgBean;
 import com.luxin.yichuang.template.db.entity.TemplateEntity;
 import com.six.common.app.CommonApp;
 import com.six.common.base.BaseRecyclerAdapter;
-import glide.g_.a.b;
-import glide.g_.a.e;
+import f.g_.a.b;
+import f.g_.a.e;
 import java.util.List;
 import java.util.Objects;
 
@@ -48,22 +48,22 @@ public class CjSelAdapter2 extends BaseRecyclerAdapter<BgBean> {
         }
         TemplateEntity templateEntity2 = this.b;
         if (templateEntity2 != null) {
-            if (templateEntity2.getServiceId() > 100000 && this.b.getZtType() != 1 && !glide.w_.a.b.b.v() && !glide.w_.a.b.b.g) {
+            if (templateEntity2.getServiceId() > 100000 && this.b.getZtType() != 1 && !f.w_.a.b.b.v() && !f.w_.a.b.b.g) {
                 imageView2.setImageResource(R.drawable.icon_td_sc_ty);
                 imageView2.setVisibility(0);
             }
-            if (this.b.getServiceId() != 99999 || glide.w_.a.b.b.s()) {
+            if (this.b.getServiceId() != 99999 || f.w_.a.b.b.s()) {
                 return;
             }
             imageView2.setImageResource(R.drawable.icon_dao_ru_ty);
             long currentTimeMillis = System.currentTimeMillis() - this.b.getCreateTime();
-            if (glide.w_.a.b.b.r()) {
-                if (((float) currentTimeMillis) / 8.64E7f > glide.w_.a.b.b.h * 1.0f) {
+            if (f.w_.a.b.b.r()) {
+                if (((float) currentTimeMillis) / 8.64E7f > f.w_.a.b.b.h * 1.0f) {
                     imageView2.setVisibility(0);
                 }
-            } else if (!glide.w_.a.b.b.v()) {
+            } else if (!f.w_.a.b.b.v()) {
                 imageView2.setVisibility(0);
-            } else if (((float) currentTimeMillis) / 8.64E7f > glide.w_.a.b.b.i * 1.0f) {
+            } else if (((float) currentTimeMillis) / 8.64E7f > f.w_.a.b.b.i * 1.0f) {
                 imageView2.setVisibility(0);
             }
         }

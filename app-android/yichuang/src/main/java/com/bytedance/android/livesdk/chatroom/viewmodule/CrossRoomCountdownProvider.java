@@ -39,7 +39,7 @@ public final class CrossRoomCountdownProvider {
         Long d2;
         kotlin.jvm.internal.l.d(str, "roomId");
         a.a f = com.bytedance.android.livesdk.slideuptip.SlideTaskManager.a.f();
-        if (f != null && glide.a()) {
+        if (f != null && f.a()) {
             if (!com.bytedance.android.livesdk.slideuptip.SlideTaskManager.a.c() || com.bytedance.android.livesdk.slideuptip.SlideTaskManager.a.d()) {
                 long j = b;
                 if (j > 0) {
@@ -50,11 +50,11 @@ public final class CrossRoomCountdownProvider {
             if (b > 0) {
                 com.bytedance.android.livesdk.slideuptip.SlideTaskManager.a.d(true);
                 if (b - System.currentTimeMillis() > 0) {
-                    au.a("本次下滑直播间已减" + glide.e() + "s时长哦");
+                    au.a("本次下滑直播间已减" + f.e() + "s时长哦");
                     Map map = (Map) ZeusTransformUtils.preCheckCast(new LinkedHashMap(), Map.class, "com.byted.broadcast.lite");
-                    map.put("duration", String.valueOf(glide.e()));
+                    map.put("duration", String.valueOf(f.e()));
                     com.bytedance.android.livesdk.slideuptip.SlideTaskManager.a.a("tobsdk_livesdk_minus_time_result", map);
-                    b = b - (glide.e() * ((long) 1000));
+                    b = b - (f.e() * ((long) 1000));
                 }
                 return Long.valueOf(b);
             }
@@ -143,7 +143,7 @@ public final class CrossRoomCountdownProvider {
 
         public final long c() {
             a.a f = com.bytedance.android.livesdk.slideuptip.SlideTaskManager.a.f();
-            if (f == null || !glide.b()) {
+            if (f == null || !f.b()) {
                 Long l = (Long) ZeusTransformUtils.preCheckCast(s.d((Iterable) ZeusTransformUtils.preCheckCast(CrossRoomCountdownProvider.c.values(), Iterable.class, "com.byted.broadcast.lite")), Long.class, "com.byted.broadcast.lite");
                 long longValue = l != null ? l.longValue() : 0L;
                 return longValue > 604800000 ? longValue - System.currentTimeMillis() : longValue;

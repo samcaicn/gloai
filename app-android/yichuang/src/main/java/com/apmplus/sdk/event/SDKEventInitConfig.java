@@ -106,8 +106,8 @@ public class SDKEventInitConfig {
         private Context f;
         private String g;
         private String h;
-        private List<String> i = glide.a_;
-        private List<String> j = glide.b_;
+        private List<String> i = f.a_;
+        private List<String> j = f.b_;
         private SDKEventIDynamicParams k;
 
         Builder() {
@@ -155,8 +155,8 @@ public class SDKEventInitConfig {
 
         public Builder defaultReportDomain(String str) {
             if (!TextUtils.isEmpty(str)) {
-                this.i = a(str, glide.a, "https://apmplus.volces.com");
-                this.j = a(str, glide.b, "https://apmplus.volces.com");
+                this.i = a(str, f.a, "https://apmplus.volces.com");
+                this.j = a(str, f.b, "https://apmplus.volces.com");
             }
             return this;
         }

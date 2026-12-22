@@ -13,9 +13,9 @@ import com.luxin.yichuang.bean.LiveThemeBean;
 import com.luxin.yichuang.template.db.entity.BgBean;
 import com.luxin.yichuang.template.db.entity.TemplateEntity;
 import com.six.common.base.BaseRecyclerAdapter;
-import glide.g_.a.b;
-import glide.g_.a.n.e;
-import glide.t_.a.f;
+import f.g_.a.b;
+import f.g_.a.n.e;
+import f.t_.a.f;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -36,7 +36,7 @@ public class TemplateManageAdapter extends BaseRecyclerAdapter<TemplateEntity> {
     }
 
     public void a(boolean z) {
-        glide.b("isCheckAll:" + z);
+        f.b("isCheckAll:" + z);
         Iterator it = getData().iterator();
         while (it.hasNext()) {
             ((TemplateEntity) it.next()).setCheck(z);

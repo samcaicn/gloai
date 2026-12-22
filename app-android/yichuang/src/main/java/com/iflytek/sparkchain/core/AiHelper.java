@@ -11,16 +11,16 @@ import com.iflytek.sparkchain.core.AiUrl;
 import com.iflytek.sparkchain.core.JniCallback;
 import com.iflytek.sparkchain.core.media.player.PcmPlayer;
 import com.iflytek.sparkchain.core.media.record.IFlyAudioManager;
+import com.iflytek.sparkchain.core.media.record.PcmRecorder;
 import com.iflytek.sparkchain.media.PcmPlayerHelper;
 import com.iflytek.sparkchain.media.RecorderHelper;
+import com.iflytek.sparkchain.media.record.PcmRecorder;
 import com.iflytek.sparkchain.media.speech.SpeechError;
 import java.nio.ByteBuffer;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicBoolean;
-import com.iflytek.sparkchain.core.media.record.PcmRecorder;
-import com.iflytek.sparkchain.media.record.PcmRecorder;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_16_035.dex */
 public class AiHelper extends BaseLibrary implements AiAbilityApi {

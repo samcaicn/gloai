@@ -11,11 +11,11 @@ import androidx.annotation.Nullable;
 import com.six.common.base.BaseActivity;
 import com.tencent.mm.opensdk.openapi.IWXAPI;
 import com.tencent.mm.opensdk.openapi.WXAPIFactory;
-import glide.t_.a.f;
-import glide.w_.a.b.c;
+import f.t_.a.f;
+import f.t_.a.h;
+import f.w_.a.b.c;
+import f.w_.a.m.h;
 import java.util.List;
-import glide.t.a.h;
-import glide.w.a.m.h;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
 public class CommonApp extends Application {
@@ -44,7 +44,7 @@ public class CommonApp extends Application {
         @Override // android.app.Application.ActivityLifecycleCallbacks
         public void onActivityDestroyed(Activity activity) {
             CommonApp.this.h(activity);
-            glide.w_.a.m.a.c("onActivityDestroyed");
+            f.w_.a.m.a.c("onActivityDestroyed");
         }
 
         @Override // android.app.Application.ActivityLifecycleCallbacks
@@ -62,7 +62,7 @@ public class CommonApp extends Application {
         @Override // android.app.Application.ActivityLifecycleCallbacks
         public void onActivityStarted(Activity activity) {
             if (CommonApp.this.f64479a == 0) {
-                glide.b("后台切换到前台");
+                f.b("后台切换到前台");
                 BaseActivity baseActivity = (BaseActivity) c.i().j();
                 if (baseActivity != null) {
                     baseActivity.x();
@@ -76,7 +76,7 @@ public class CommonApp extends Application {
         public void onActivityStopped(Activity activity) {
             CommonApp.c(CommonApp.this);
             if (CommonApp.this.f64479a == 0) {
-                glide.b("已进入后台运行");
+                f.b("已进入后台运行");
                 BaseActivity baseActivity = (BaseActivity) c.i().j();
                 if (baseActivity != null) {
                     baseActivity.w();
@@ -87,12 +87,12 @@ public class CommonApp extends Application {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class b extends glide.t_.a.a {
-        public b(CommonApp commonApp, glide.t_.a.b bVar) {
+    public class b extends f.t_.a.a {
+        public b(CommonApp commonApp, f.t_.a.b bVar) {
             super(bVar);
         }
 
-        @Override // glide.t_.a.c
+        @Override // f.t_.a.c
         public boolean b(int i2, @Nullable String str) {
             return false;
         }
@@ -123,14 +123,14 @@ public class CommonApp extends Application {
             return;
         }
         h.e(this);
-        IWXAPI createWXAPI = WXAPIFactory.createWXAPI(this, glide.w_.a.b.a.f81389k, false);
+        IWXAPI createWXAPI = WXAPIFactory.createWXAPI(this, f.w_.a.b.a.f81389k, false);
         f64478d = createWXAPI;
-        createWXAPI.registerApp(glide.w_.a.b.a.f81389k);
-        h.b k2 = glide.t_.a.h.k();
+        createWXAPI.registerApp(f.w_.a.b.a.f81389k);
+        h.b k2 = f.t_.a.h.k();
         k2.c(false);
         k2.b(1);
         k2.d("Logger");
-        glide.a(new b(this, k2.a()));
+        f.a(new b(this, k2.a()));
     }
 
     public String f(Context context, int i2) {
@@ -159,17 +159,17 @@ public class CommonApp extends Application {
     public void onCreate() {
         super.onCreate();
         f64477c = this;
-        glide.w_.a.m.c.D(this);
-        glide.w_.a.m.b.c(this);
+        f.w_.a.m.c.D(this);
+        f.w_.a.m.b.c(this);
         String f2 = f(this, Process.myPid());
         this.f64480b = f2;
         if (!TextUtils.isEmpty(f2) && this.f64480b.equals(getPackageName())) {
             registerActivityLifecycleCallbacks(new a());
         }
-        if (glide.w_.a.b.b.l()) {
+        if (f.w_.a.b.b.l()) {
             d();
         } else {
-            glide.w_.a.l.a.c(this);
+            f.w_.a.l.a.c(this);
         }
     }
 }

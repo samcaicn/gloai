@@ -10,10 +10,10 @@ import android.os.ResultReceiver;
 import com.volcengine.zeus.Zeus;
 import com.volcengine.zeus.util.FieldUtils;
 import com.volcengine.zeus.util.MethodUtils;
-import glide.a0.a.h;
-import glide.a0.a.k.e;
-import glide.a0.a.z.j;
-import glide.a0.a.z.k;
+import f.a0.a.h;
+import f.a0.a.k.e;
+import f.a0.a.z.j;
+import f.a0.a.z.k;
 import java.io.File;
 import java.io.FileDescriptor;
 import java.lang.reflect.Field;
@@ -81,7 +81,7 @@ public final class e implements e.c {
         obtain2.recycle();
     }
 
-    @Override // glide.a0.a.k.e.c
+    @Override // f.a0.a.k.e.c
     public final boolean a(String str, int i2) {
         boolean z;
         IBinder asBinder;
@@ -104,7 +104,7 @@ public final class e implements e.c {
             } catch (Exception unused) {
             }
             String packageName = Zeus.getAppApplication().getPackageName();
-            String b3 = glide.a0.a.k.b.b();
+            String b3 = f.a0.a.k.b.b();
             int i3 = Build.VERSION.SDK_INT;
             if (i3 == 30) {
                 if (b != null && packageName != null && l2 != null && b3 != null) {
@@ -115,7 +115,7 @@ public final class e implements e.c {
             }
         }
         String l3 = h.d.l(str, i2);
-        String str2 = h.d.o(str, i2) + File.separator + glide.a0.a.k.b.c(l3);
+        String str2 = h.d.o(str, i2) + File.separator + f.a0.a.k.b.c(l3);
         int i4 = 1;
         while (true) {
             if (i4 > 3) {
@@ -123,7 +123,7 @@ public final class e implements e.c {
                 break;
             }
             c(new String[]{"compile", "-m", "speed", "-f", "--secondary-dex", Zeus.getAppApplication().getPackageName()});
-            if (glide.a0.a.k.b.f(str2)) {
+            if (f.a0.a.k.b.f(str2)) {
                 z = true;
                 break;
             }

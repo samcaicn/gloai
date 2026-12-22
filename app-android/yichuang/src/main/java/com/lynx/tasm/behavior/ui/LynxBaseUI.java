@@ -1080,7 +1080,7 @@ public abstract class LynxBaseUI implements com.lynx.tasm.behavior.a_.a, g {
             this.mClipToRadius = aVar2.b();
         } else if (type == ReadableType.String) {
             String f = aVar2.f();
-            this.mClipToRadius = glide.equalsIgnoreCase("true") || glide.equalsIgnoreCase("yes");
+            this.mClipToRadius = f.equalsIgnoreCase("true") || f.equalsIgnoreCase("yes");
         }
     }
 

@@ -15,12 +15,12 @@ import com.luxin.yichuang.net.requestBean.LinkPromotionRequest;
 import com.six.common.base.BaseActivity;
 import com.six.common.net.base.BaseObjectResponse;
 import com.six.common.net.base.BaseObserver;
-import glide.g_.a.b;
-import glide.g_.a.e;
-import glide.g_.a.j.k.h;
-import glide.g_.a.n.d;
-import glide.g_.a.n.h.j;
-import glide.w_.a.f.f_;
+import f.g_.a.b;
+import f.g_.a.e;
+import f.g_.a.j.k.h;
+import f.g_.a.n.d;
+import f.g_.a.n.h.j;
+import f.w_.a.f.f_;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
 public class UseTipsActivity extends BaseActivity {
@@ -84,7 +84,7 @@ public class UseTipsActivity extends BaseActivity {
     public void p() {
         LinkPromotionRequest linkPromotionRequest = new LinkPromotionRequest();
         linkPromotionRequest.setKey("tips");
-        glide.a(((glide.r_.a.h.d.a) glide.w_.a.f.e_.a().b(glide.r_.a.h.d.a_.class)).n2(linkPromotionRequest).f(k()), new a());
+        f.a(((f.r_.a.h.d.a) f.w_.a.f.e_.a().b(f.r_.a.h.d.a_.class)).n2(linkPromotionRequest).f(k()), new a());
     }
 
     @Override // com.six.common.base.BaseActivity

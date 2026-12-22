@@ -28,7 +28,7 @@ public class a {
     }
 
     static /* synthetic */ f a(a aVar, f fVar) {
-        f fVar2 = (f) ZeusTransformUtils.wrapperContextForParams(fVar, glide.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+        f fVar2 = (f) ZeusTransformUtils.wrapperContextForParams(fVar, f.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         aVar.h = fVar2;
         return fVar2;
     }
@@ -82,7 +82,7 @@ public class a {
         private com.bytedance.sdk.component.log.impl.a_.e h;
 
         public C0091a a(f fVar) {
-            this.g = (f) ZeusTransformUtils.wrapperContextForParams(fVar, glide.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+            this.g = (f) ZeusTransformUtils.wrapperContextForParams(fVar, f.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
             return this;
         }
 

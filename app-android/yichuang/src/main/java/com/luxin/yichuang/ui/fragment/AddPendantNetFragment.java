@@ -25,7 +25,7 @@ import com.six.common.base.BaseFragment;
 import com.six.common.net.base.BaseObjectResponse;
 import com.six.common.net.base.BaseObserver;
 import com.six.common.view.NoDataView;
-import glide.r_.a.d.f;
+import f.r_.a.d.f;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -107,7 +107,7 @@ public class AddPendantNetFragment extends BaseFragment {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class c implements glide.i_.a.a.a.g.d {
+    public class c implements f.i_.a.a.a.g.d {
         public c() {
         }
 
@@ -121,25 +121,25 @@ public class AddPendantNetFragment extends BaseFragment {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class d implements glide.i_.a.a.a.g.d {
+    public class d implements f.i_.a.a.a.g.d {
         public d() {
         }
 
         public void onItemClick(@NonNull BaseQuickAdapter<?, ?> baseQuickAdapter, @NonNull View view, int i) {
             AddPendantBean addPendantBean = (AddPendantBean) AddPendantNetFragment.this.k.getItem(i);
             PendantBean.ListDTO listDTO = addPendantBean.getListDTO();
-            if (listDTO != null && listDTO.getVip() == 1 && !glide.w_.a.b.b.s()) {
-                glide.r_.a.g.e.d(glide.r_.a.g.e.l0);
+            if (listDTO != null && listDTO.getVip() == 1 && !f.w_.a.b.b.s()) {
+                f.r_.a.g.e.d(f.r_.a.g.e.l0);
                 return;
             }
-            if (listDTO != null && listDTO.getVip() == 5 && !glide.w_.a.b.b.t()) {
-                glide.r_.a.g.e.d(glide.r_.a.g.e.m0);
+            if (listDTO != null && listDTO.getVip() == 5 && !f.w_.a.b.b.t()) {
+                f.r_.a.g.e.d(f.r_.a.g.e.m0);
                 return;
             }
-            if (glide.r_.a.n.b.d(addPendantBean)) {
-                glide.r_.a.n.b.g(addPendantBean);
+            if (f.r_.a.n.b.d(addPendantBean)) {
+                f.r_.a.n.b.g(addPendantBean);
             } else {
-                glide.r_.a.n.b.a(addPendantBean);
+                f.r_.a.n.b.a(addPendantBean);
             }
             q.a.a.c.c().l(new f());
         }
@@ -207,7 +207,7 @@ public class AddPendantNetFragment extends BaseFragment {
     }
 
     public final void u() {
-        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).C2().f(b()), new e());
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).C2().f(b()), new e());
     }
 
     public final void v(List<PendantBeanTitle> list) {
@@ -245,6 +245,6 @@ public class AddPendantNetFragment extends BaseFragment {
         String obj = this.editSearch.getText().toString();
         CommonRequest commonRequest = new CommonRequest();
         commonRequest.setName(obj);
-        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).C(commonRequest).f(b()), new b());
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).C(commonRequest).f(b()), new b());
     }
 }

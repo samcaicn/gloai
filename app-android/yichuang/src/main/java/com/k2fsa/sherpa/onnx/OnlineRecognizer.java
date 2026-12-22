@@ -27,7 +27,7 @@ public final class OnlineRecognizer {
     }
 
     public OnlineRecognizer(AssetManager assetManager, OnlineRecognizerConfig onlineRecognizerConfig) {
-        glide.e(onlineRecognizerConfig, "config");
+        f.e(onlineRecognizerConfig, "config");
         this.config = onlineRecognizerConfig;
         this.ptr = assetManager != null ? newFromAsset(assetManager, onlineRecognizerConfig) : newFromFile(onlineRecognizerConfig);
     }
@@ -62,12 +62,12 @@ public final class OnlineRecognizer {
     private final native void reset(long j, long j2);
 
     public final OnlineStream createStream(String str) {
-        glide.e(str, "hotwords");
+        f.e(str, "hotwords");
         return new OnlineStream(createStream(this.ptr, str));
     }
 
     public final void decode(OnlineStream onlineStream) {
-        glide.e(onlineStream, "stream");
+        f.e(onlineStream, "stream");
         decode(this.ptr, onlineStream.getPtr());
     }
 
@@ -84,24 +84,24 @@ public final class OnlineRecognizer {
     }
 
     public final OnlineRecognizerResult getResult(OnlineStream onlineStream) {
-        glide.e(onlineStream, "stream");
+        f.e(onlineStream, "stream");
         Object[] result = getResult(this.ptr, onlineStream.getPtr());
         Object obj = result[0];
-        glide.d(obj, "null cannot be cast to non-null type kotlin.String");
+        f.d(obj, "null cannot be cast to non-null type kotlin.String");
         Object obj2 = result[1];
-        glide.d(obj2, "null cannot be cast to non-null type kotlin.Array<kotlin.String>");
+        f.d(obj2, "null cannot be cast to non-null type kotlin.Array<kotlin.String>");
         Object obj3 = result[2];
-        glide.d(obj3, "null cannot be cast to non-null type kotlin.FloatArray");
+        f.d(obj3, "null cannot be cast to non-null type kotlin.FloatArray");
         return new OnlineRecognizerResult((String) obj, (String[]) obj2, (float[]) obj3);
     }
 
     public final boolean isEndpoint(OnlineStream onlineStream) {
-        glide.e(onlineStream, "stream");
+        f.e(onlineStream, "stream");
         return isEndpoint(this.ptr, onlineStream.getPtr());
     }
 
     public final boolean isReady(OnlineStream onlineStream) {
-        glide.e(onlineStream, "stream");
+        f.e(onlineStream, "stream");
         return isReady(this.ptr, onlineStream.getPtr());
     }
 
@@ -110,7 +110,7 @@ public final class OnlineRecognizer {
     }
 
     public final void reset(OnlineStream onlineStream) {
-        glide.e(onlineStream, "stream");
+        f.e(onlineStream, "stream");
         reset(this.ptr, onlineStream.getPtr());
     }
 }

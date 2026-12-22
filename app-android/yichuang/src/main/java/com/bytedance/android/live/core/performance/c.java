@@ -61,7 +61,7 @@ public class c {
 
     public static void a(a aVar) {
         if (f3393a) {
-            glide.put(aVar.name(), Long.valueOf(SystemClock.elapsedRealtime()));
+            f.put(aVar.name(), Long.valueOf(SystemClock.elapsedRealtime()));
         }
     }
 
@@ -72,19 +72,19 @@ public class c {
     }
 
     public static void a(a aVar, HashMap<String, String> hashMap) {
-        if (f3393a && glide.containsKey(aVar.name())) {
+        if (f3393a && f.containsKey(aVar.name())) {
             g.put(aVar.name(), Long.valueOf(SystemClock.elapsedRealtime()));
             a(aVar.name(), hashMap);
         }
     }
 
     private static void a(String str, HashMap<String, String> hashMap) {
-        if (g.containsKey(str) && glide.containsKey(str)) {
-            long longValue = ((Long) ZeusTransformUtils.preCheckCast(g.get(str), Long.class, "com.byted.broadcast.lite")).longValue() - ((Long) ZeusTransformUtils.preCheckCast(glide.get(str), Long.class, "com.byted.broadcast.lite")).longValue();
+        if (g.containsKey(str) && f.containsKey(str)) {
+            long longValue = ((Long) ZeusTransformUtils.preCheckCast(g.get(str), Long.class, "com.byted.broadcast.lite")).longValue() - ((Long) ZeusTransformUtils.preCheckCast(f.get(str), Long.class, "com.byted.broadcast.lite")).longValue();
             String json = hashMap != null ? GsonHelper.get().toJson(hashMap) : "";
             Logger.d("TimeCostUtil", str + "->" + longValue + ":" + json);
             g.remove(str);
-            glide.remove(str);
+            f.remove(str);
             a(str, longValue, json);
         }
     }
@@ -96,7 +96,7 @@ public class c {
         if (!TextUtils.isEmpty(str2)) {
             a(jSONObject, "extra", str2);
         }
-        glide.b(a(str), 0, jSONObject);
+        f.b(a(str), 0, jSONObject);
     }
 
     public static String a(String str) {

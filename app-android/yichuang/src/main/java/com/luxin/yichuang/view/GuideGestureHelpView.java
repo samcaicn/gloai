@@ -11,9 +11,9 @@ import butterknife.BindView;
 import butterknife.ButterKnife;
 import com.luxin.yichuang.R;
 import com.meicam.sdk.NvsMakeupEffectInfo;
-import glide.r_.a.r.c;
-import glide.w_.a.m.a;
-import glide.w_.a.m.b;
+import f.r_.a.r.c;
+import f.w_.a.m.a;
+import f.w_.a.m.b;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
 public class GuideGestureHelpView extends RelativeLayout {

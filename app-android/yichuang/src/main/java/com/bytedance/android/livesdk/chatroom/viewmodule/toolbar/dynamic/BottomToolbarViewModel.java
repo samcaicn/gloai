@@ -389,7 +389,7 @@ public final class BottomToolbarViewModel extends ViewModel implements com.ss.ug
         l.b(value2, "LiveConfigSettingKeys.LI…ADD_RX_CRASH_UPLOAD.value");
         if (((Boolean) ZeusTransformUtils.preCheckCast(value2, Boolean.class, "com.byted.broadcast.lite")).booleanValue()) {
             NewToolbarDataManager newToolbarDataManager = this.d;
-            if (newToolbarDataManager != null && (a3 = newToolbarDataManager.a()) != null && (subscribe2 = a3.subscribe((Consumer) ZeusTransformUtils.preCheckCast(new e(), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(glide.a, Consumer.class, "com.byted.broadcast.lite"))) != null) {
+            if (newToolbarDataManager != null && (a3 = newToolbarDataManager.a()) != null && (subscribe2 = a3.subscribe((Consumer) ZeusTransformUtils.preCheckCast(new e(), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(f.a, Consumer.class, "com.byted.broadcast.lite"))) != null) {
                 com.bytedance.android.live.core.rxutils.k.a(subscribe2, this.e);
             }
         } else {

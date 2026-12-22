@@ -25,10 +25,10 @@ import com.luxin.yichuang.template.db.entity.FenShenEntity;
 import com.luxin.yichuang.view.langsong.LSOSegmentLiveTest;
 import com.six.common.app.CommonApp;
 import com.six.common.pop.TipPop;
-import glide.a_.c_.d0;
-import glide.a_.c_.m1;
-import glide.a_.c_.v0;
-import glide.r_.a.p.x;
+import f.a_.c_.d0;
+import f.a_.c_.m1;
+import f.a_.c_.v0;
+import f.r_.a.p.x;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -52,7 +52,7 @@ public class FenShenPop extends BasePopupWindow {
     @BindView(R.id.recyclerView)
     public RecyclerView recyclerView;
     public m1 s;
-    public glide.r_.a.g.d t;
+    public f.r_.a.g.d t;
     public FenShenEntity u;
     public BgBean v;
     public FenShenEntity w;
@@ -60,32 +60,32 @@ public class FenShenPop extends BasePopupWindow {
     public int y;
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class a implements glide.i_.a.a.a.g.b {
+    public class a implements f.i_.a.a.a.g.b {
 
         /* renamed from: com.luxin.yichuang.pop.FenShenPop$a$a, reason: collision with other inner class name */
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-        public class C0001a implements glide.w_.a.i.b.a {
+        public class C0001a implements f.w_.a.i.b.a {
             public final /* synthetic */ FenShenEntity a;
 
             public C0001a(FenShenEntity fenShenEntity) {
                 this.a = fenShenEntity;
             }
 
-            @Override // glide.w_.a.i.b.a
+            @Override // f.w_.a.i.b.a
             public void affirm() {
                 FenShenEntity b = FenShenPop.this.l.b();
                 if (b != null && b.getId().equals(this.a.getId())) {
                     FenShenPop.this.l.c(null);
                     FenShenPop.this.G0();
                 }
-                glide.r_.a.n.g.g.c().a(this.a);
+                f.r_.a.n.g.g.c().a(this.a);
                 FenShenPop.this.l.getData().remove(this.a);
                 FenShenPop.this.l.notifyDataSetChanged();
                 FenShenPop fenShenPop = FenShenPop.this;
                 fenShenPop.K0(fenShenPop.v);
             }
 
-            @Override // glide.w_.a.i.b.a
+            @Override // f.w_.a.i.b.a
             public void cancel() {
             }
         }
@@ -120,13 +120,13 @@ public class FenShenPop extends BasePopupWindow {
                 return;
             }
             if (fenShenEntity.getId() == null) {
-                if (TextUtils.equals(fenShenEntity.getFenShenName(), glide.r_.a.n.g.g.c().d())) {
+                if (TextUtils.equals(fenShenEntity.getFenShenName(), f.r_.a.n.g.g.c().d())) {
                     FenShenPop.this.l.c(null);
                     FenShenPop.this.G0();
                     FenShenPop.this.l.notifyDataSetChanged();
                     return;
-                } else if (!glide.w_.a.b.b.s()) {
-                    glide.r_.a.g.e.d(glide.r_.a.g.e.k0);
+                } else if (!f.w_.a.b.b.s()) {
+                    f.r_.a.g.e.d(f.r_.a.g.e.k0);
                     return;
                 } else {
                     FenShenPop.this.llRootView.setVisibility(8);
@@ -137,16 +137,16 @@ public class FenShenPop extends BasePopupWindow {
             int fenShenType = fenShenEntity.getFenShenType();
             boolean z = true;
             boolean z2 = fenShenType == 7 || fenShenType == 9;
-            if (!glide.w_.a.b.b.s()) {
-                if (glide.w_.a.b.b.o() && (fenShenType == 3 || fenShenType == 4 || fenShenType == 6 || fenShenType == 7)) {
+            if (!f.w_.a.b.b.s()) {
+                if (f.w_.a.b.b.o() && (fenShenType == 3 || fenShenType == 4 || fenShenType == 6 || fenShenType == 7)) {
                     z = false;
                 }
                 if (z) {
                     if (!z2) {
-                        glide.r_.a.g.e.d(glide.r_.a.g.e.k0);
+                        f.r_.a.g.e.d(f.r_.a.g.e.k0);
                         return;
-                    } else if (!glide.w_.a.b.b.f416f) {
-                        glide.r_.a.g.e.d(glide.r_.a.g.e.k0);
+                    } else if (!f.w_.a.b.b.f416f) {
+                        f.r_.a.g.e.d(f.r_.a.g.e.k0);
                         return;
                     }
                 }
@@ -342,7 +342,7 @@ public class FenShenPop extends BasePopupWindow {
 
         public void a(m1 m1Var) {
             FenShenPop.this.q = m1Var;
-            glide.w_.a.m.a.b("aaat", "fenShenZSLayer2_onSuccess");
+            f.w_.a.m.a.b("aaat", "fenShenZSLayer2_onSuccess");
             FenShenPop.this.A0(this.a);
         }
 
@@ -360,7 +360,7 @@ public class FenShenPop extends BasePopupWindow {
 
         public void a(m1 m1Var) {
             FenShenPop.this.r = m1Var;
-            glide.w_.a.m.a.b("aaat", "fenShenZSLayer3_onSuccess");
+            f.w_.a.m.a.b("aaat", "fenShenZSLayer3_onSuccess");
             FenShenPop.this.A0(this.a);
         }
 
@@ -378,7 +378,7 @@ public class FenShenPop extends BasePopupWindow {
 
         public void a(m1 m1Var) {
             FenShenPop.this.s = m1Var;
-            glide.w_.a.m.a.b("aaat", "fenShenZSLayer4_onSuccess");
+            f.w_.a.m.a.b("aaat", "fenShenZSLayer4_onSuccess");
             FenShenPop.this.A0(this.a);
         }
 
@@ -404,7 +404,7 @@ public class FenShenPop extends BasePopupWindow {
             this.a.clear();
             this.a.add(this.b);
             this.a.add(this.c);
-            this.a.addAll(glide.r_.a.n.g.g.c().g());
+            this.a.addAll(f.r_.a.n.g.g.c().g());
             if (z) {
                 FenShenPop.this.l.c((FenShenEntity) this.a.get(r0.size() - 1));
                 FenShenPop.this.l.notifyDataSetChanged();
@@ -475,7 +475,7 @@ public class FenShenPop extends BasePopupWindow {
                 FenShenPop.this.q = null;
                 FenShenPop.this.r = null;
                 FenShenPop.this.s = null;
-                glide.w_.a.m.a.b("aaat", "234分身已全部删除_releaseLayer：");
+                f.w_.a.m.a.b("aaat", "234分身已全部删除_releaseLayer：");
                 FenShenPop.this.t.h1();
                 q qVar = this.c;
                 if (qVar != null) {
@@ -698,7 +698,7 @@ public class FenShenPop extends BasePopupWindow {
         int i2 = 1;
         U(true);
         String str3 = "三重幻影";
-        if (glide.r_.a.n.g.g.c().g().size() == 0) {
+        if (f.r_.a.n.g.g.c().g().size() == 0) {
             ArrayList arrayList = new ArrayList();
             arrayList.add("三胞胎1");
             arrayList.add("三胞胎2");
@@ -728,11 +728,11 @@ public class FenShenPop extends BasePopupWindow {
                 it = it2;
             }
             str = str3;
-            glide.r_.a.n.g.g.c().f(arrayList2);
+            f.r_.a.n.g.g.c().f(arrayList2);
         } else {
             str = "三重幻影";
         }
-        if (glide.r_.a.n.g.g.c().h(12) == null) {
+        if (f.r_.a.n.g.g.c().h(12) == null) {
             ArrayList<String> arrayList3 = new ArrayList();
             arrayList3.add("三胞胎2");
             arrayList3.add("五胞胎1");
@@ -744,18 +744,18 @@ public class FenShenPop extends BasePopupWindow {
                 fenShenEntity2.setFenShenType(F0(str6));
                 arrayList4.add(fenShenEntity2);
             }
-            glide.r_.a.n.g.g.c().f(arrayList4);
-            FenShenEntity h2 = glide.r_.a.n.g.g.c().h(9);
+            f.r_.a.n.g.g.c().f(arrayList4);
+            FenShenEntity h2 = f.r_.a.n.g.g.c().h(9);
             if (h2 != null) {
                 h2.setFenShenName("三胞胎1");
-                glide.r_.a.n.g.g.c().j(h2);
+                f.r_.a.n.g.g.c().j(h2);
             }
-            FenShenEntity h3 = glide.r_.a.n.g.g.c().h(2);
+            FenShenEntity h3 = f.r_.a.n.g.g.c().h(2);
             if (h3 != null) {
                 h3.setFenShenName("双胞胎");
-                glide.r_.a.n.g.g.c().j(h3);
+                f.r_.a.n.g.g.c().j(h3);
             }
-            for (FenShenEntity fenShenEntity3 : glide.r_.a.n.g.g.c().g()) {
+            for (FenShenEntity fenShenEntity3 : f.r_.a.n.g.g.c().g()) {
                 if (fenShenEntity3.getFenShenType() != 8) {
                     String fenShenName = fenShenEntity3.getFenShenName();
                     fenShenName.hashCode();
@@ -885,19 +885,19 @@ public class FenShenPop extends BasePopupWindow {
                             fenShenEntity3.setPx(12);
                             break;
                     }
-                    glide.r_.a.n.g.g.c().j(fenShenEntity3);
+                    f.r_.a.n.g.g.c().j(fenShenEntity3);
                     str = str2;
                 }
             }
         }
         ArrayList arrayList5 = new ArrayList();
         FenShenEntity fenShenEntity4 = new FenShenEntity();
-        fenShenEntity4.setFenShenName(glide.r_.a.n.g.g.c().b());
+        fenShenEntity4.setFenShenName(f.r_.a.n.g.g.c().b());
         FenShenEntity fenShenEntity5 = new FenShenEntity();
-        fenShenEntity5.setFenShenName(glide.r_.a.n.g.g.c().d());
+        fenShenEntity5.setFenShenName(f.r_.a.n.g.g.c().d());
         arrayList5.add(fenShenEntity4);
         arrayList5.add(fenShenEntity5);
-        arrayList5.addAll(glide.r_.a.n.g.g.c().g());
+        arrayList5.addAll(f.r_.a.n.g.g.c().g());
         this.recyclerView.setLayoutManager(new GridLayoutManager(i(), 5));
         FenShenAdapter fenShenAdapter = new FenShenAdapter(arrayList5);
         this.l = fenShenAdapter;
@@ -929,7 +929,7 @@ public class FenShenPop extends BasePopupWindow {
 
     public final synchronized void A0(p pVar) {
         this.y++;
-        glide.w_.a.m.a.b("aaat", "addCall:_yetAddFenShenNum" + this.y + ",needAddFenShenNum:" + this.x);
+        f.w_.a.m.a.b("aaat", "addCall:_yetAddFenShenNum" + this.y + ",needAddFenShenNum:" + this.x);
         if (this.y == this.x && pVar != null) {
             pVar.a();
         }
@@ -968,7 +968,7 @@ public class FenShenPop extends BasePopupWindow {
             fenShenName = "自定分身";
             fenShenEntity.setFenShenName("自定分身");
         }
-        Iterator<FenShenEntity> it = glide.r_.a.n.g.g.c().g().iterator();
+        Iterator<FenShenEntity> it = f.r_.a.n.g.g.c().g().iterator();
         while (it.hasNext()) {
             if (fenShenName.equals(it.next().getFenShenName())) {
                 char[] charArray = fenShenName.toCharArray();
@@ -1027,7 +1027,7 @@ public class FenShenPop extends BasePopupWindow {
             return;
         }
         if (bgBean == null) {
-            q.a.a.c.c().l(new glide.r_.a.d.k(306));
+            q.a.a.c.c().l(new f.r_.a.d.k(306));
         }
         m1 cameraLayer = this.o.getCameraLayer();
         if (cameraLayer != null) {
@@ -1214,10 +1214,10 @@ public class FenShenPop extends BasePopupWindow {
 
     public void K0(BgBean bgBean) {
         this.v = bgBean;
-        List<FenShenEntity> g2 = glide.r_.a.n.g.g.c().g();
+        List<FenShenEntity> g2 = f.r_.a.n.g.g.c().g();
         ArrayList arrayList = new ArrayList();
         if (bgBean != null && !TextUtils.isEmpty(bgBean.getFenShenJson())) {
-            FenShenEntity fenShenEntity = (FenShenEntity) glide.w_.a.m.f.c().fromJson(bgBean.getFenShenJson(), FenShenEntity.class);
+            FenShenEntity fenShenEntity = (FenShenEntity) f.w_.a.m.f.c().fromJson(bgBean.getFenShenJson(), FenShenEntity.class);
             FenShenEntity fenShenEntity2 = null;
             Iterator<FenShenEntity> it = g2.iterator();
             while (true) {
@@ -1235,12 +1235,12 @@ public class FenShenPop extends BasePopupWindow {
             }
         }
         arrayList.addAll(g2);
-        L0('P' + glide.w_.a.m.f.a(arrayList));
+        L0('P' + f.w_.a.m.f.a(arrayList));
         if (this.w == null) {
             L0("Q");
             return;
         }
-        L0('Q' + glide.w_.a.m.f.a(this.w));
+        L0('Q' + f.w_.a.m.f.a(this.w));
     }
 
     public synchronized void L0(String str) {
@@ -1297,7 +1297,7 @@ public class FenShenPop extends BasePopupWindow {
         float f10;
         FenShenEntity fenShenEntity2;
         this.w = fenShenEntity;
-        L0('Q' + glide.w_.a.m.f.a(this.w));
+        L0('Q' + f.w_.a.m.f.a(this.w));
         m1 m1Var = this.p;
         if (m1Var != null) {
             m1Var.G0(true);
@@ -1307,8 +1307,8 @@ public class FenShenPop extends BasePopupWindow {
                 float H = cameraLayer.H();
                 float O = cameraLayer.O();
                 float P = cameraLayer.P();
-                float y = glide.w_.a.m.c.y();
-                float f11 = glide.r_.a.g.a.b;
+                float y = f.w_.a.m.c.y();
+                float f11 = f.r_.a.g.a.b;
                 if (this.t.q0()) {
                     this.t.d0();
                 }
@@ -1452,19 +1452,19 @@ public class FenShenPop extends BasePopupWindow {
                             float copyRxY = fenShenEntity.getCopyRxY();
                             float copyRxWidth = fenShenEntity.getCopyRxWidth();
                             float copyRxHeight = fenShenEntity.getCopyRxHeight();
-                            if (glide.r_.a.g.a.a) {
+                            if (f.r_.a.g.a.a) {
                                 f6 = rxHeight;
                                 f7 = copyRxX;
                                 f8 = copyRxY;
                                 f9 = copyRxWidth;
                                 f10 = copyRxHeight;
                             } else {
-                                List<Float> c2 = glide.r_.a.g.a.c(y, f11, glide.r_.a.g.a.c, glide.r_.a.g.a.d, rxX, rxY, true);
+                                List<Float> c2 = f.r_.a.g.a.c(y, f11, f.r_.a.g.a.c, f.r_.a.g.a.d, rxX, rxY, true);
                                 float floatValue = c2.get(1).floatValue();
                                 float floatValue2 = c2.get(2).floatValue();
                                 rxWidth *= c2.get(0).floatValue();
                                 float floatValue3 = rxHeight * c2.get(0).floatValue();
-                                List<Float> c3 = glide.r_.a.g.a.c(y, f11, glide.r_.a.g.a.c, glide.r_.a.g.a.d, copyRxX, copyRxY, true);
+                                List<Float> c3 = f.r_.a.g.a.c(y, f11, f.r_.a.g.a.c, f.r_.a.g.a.d, copyRxX, copyRxY, true);
                                 float floatValue4 = c3.get(1).floatValue();
                                 float floatValue5 = c3.get(2).floatValue();
                                 float floatValue6 = copyRxWidth * c3.get(0).floatValue();
@@ -1486,16 +1486,16 @@ public class FenShenPop extends BasePopupWindow {
                             if (fenShenEntity.getFollowRxType() == 1) {
                                 this.p.w0("");
                             }
-                            glide.w_.a.m.a.b("aaae", "rxWidth:" + rxWidth);
-                            glide.w_.a.m.a.b("aaae", "rxHeight:" + f6);
-                            glide.w_.a.m.a.b("aaae", "rxX:" + rxX);
-                            glide.w_.a.m.a.b("aaae", "rxY:" + rxY);
-                            glide.w_.a.m.a.b("aaae", "fenShenEntity.getRxAlpha():" + fenShenEntity.getRxAlpha());
-                            glide.w_.a.m.a.b("aaae", "copyRxWidth:" + f9);
-                            glide.w_.a.m.a.b("aaae", "copyRxHeight:" + f10);
-                            glide.w_.a.m.a.b("aaae", "copyRxX:" + f7);
-                            glide.w_.a.m.a.b("aaae", "copyRxY:" + f8);
-                            glide.w_.a.m.a.b("aaae", "fenShenEntity.getCopyRxAlpha():" + fenShenEntity.getCopyRxAlpha());
+                            f.w_.a.m.a.b("aaae", "rxWidth:" + rxWidth);
+                            f.w_.a.m.a.b("aaae", "rxHeight:" + f6);
+                            f.w_.a.m.a.b("aaae", "rxX:" + rxX);
+                            f.w_.a.m.a.b("aaae", "rxY:" + rxY);
+                            f.w_.a.m.a.b("aaae", "fenShenEntity.getRxAlpha():" + fenShenEntity.getRxAlpha());
+                            f.w_.a.m.a.b("aaae", "copyRxWidth:" + f9);
+                            f.w_.a.m.a.b("aaae", "copyRxHeight:" + f10);
+                            f.w_.a.m.a.b("aaae", "copyRxX:" + f7);
+                            f.w_.a.m.a.b("aaae", "copyRxY:" + f8);
+                            f.w_.a.m.a.b("aaae", "fenShenEntity.getCopyRxAlpha():" + fenShenEntity.getCopyRxAlpha());
                             f2 = f4;
                             f3 = f5;
                             M0(cameraLayer, I, H, f3, f2);
@@ -1579,7 +1579,7 @@ public class FenShenPop extends BasePopupWindow {
         }
     }
 
-    public void Q0(glide.r_.a.g.d dVar) {
+    public void Q0(f.r_.a.g.d dVar) {
         this.t = dVar;
     }
 
@@ -1603,7 +1603,7 @@ public class FenShenPop extends BasePopupWindow {
     public void onClick(View view) {
         int id = view.getId();
         if (id == 2131364779) {
-            glide.r_.a.h.c.a(glide.r_.a.h.c.i);
+            f.r_.a.h.c.a(f.r_.a.h.c.i);
         } else {
             if (id != 2131364787) {
                 return;

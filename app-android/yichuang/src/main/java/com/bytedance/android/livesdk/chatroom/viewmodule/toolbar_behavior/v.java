@@ -82,7 +82,7 @@ public class v implements a.b, n.b {
 
     @Override // android.view.View.OnClickListener
     public void onClick(View view) {
-        if (this.j && !glide.a().c()) {
+        if (this.j && !f.a().c()) {
             if (!((IUserService) ZeusTransformUtils.preCheckCast(e.a(IUserService.class), IUserService.class, "com.byted.broadcast.lite")).user().d()) {
                 this.i = TTLiveSDKContext.getHostService().g().a((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(view.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), LoginParams.a().setSource("record").build()).observeOn(AndroidSchedulers.mainThread()).subscribe(new Consumer() { // from class: com.bytedance.android.livesdk.chatroom.viewmodule.d.-$$Lambda$v$sig0qHVA9ThbCLunqAwaaWKn9N4
                     public final void accept(Object obj) {

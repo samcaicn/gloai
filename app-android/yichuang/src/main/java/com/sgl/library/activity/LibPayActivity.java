@@ -25,7 +25,7 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-public class LibPayActivity extends glide.v_.a.b.a implements View.OnClickListener, AdapterView.OnItemClickListener, glide.v_.a.g.b.b {
+public class LibPayActivity extends f.v_.a.b.a implements View.OnClickListener, AdapterView.OnItemClickListener, f.v_.a.g.b.b {
 
     /* renamed from: f, reason: collision with root package name */
     public String f304f = "PAYSDK_PayActivity";
@@ -38,9 +38,9 @@ public class LibPayActivity extends glide.v_.a.b.a implements View.OnClickListen
     public String m;
     public int n;
     public double o;
-    public glide.v_.a.c.a<glide.v_.a.g.a> p;
-    public List<glide.v_.a.g.a> q;
-    public glide.v_.a.g.b.a r;
+    public f.v_.a.c.a<f.v_.a.g.a> p;
+    public List<f.v_.a.g.a> q;
+    public f.v_.a.g.b.a r;
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
     public class a implements PayLibTitleBar.a {
@@ -55,14 +55,14 @@ public class LibPayActivity extends glide.v_.a.b.a implements View.OnClickListen
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class b extends glide.v_.a.c.a<glide.v_.a.g.a> {
+    public class b extends f.v_.a.c.a<f.v_.a.g.a> {
         public b(Context context, List list, int i) {
             super(context, list, i);
         }
 
-        @Override // glide.v_.a.c.a
+        @Override // f.v_.a.c.a
         /* renamed from: c, reason: merged with bridge method [inline-methods] */
-        public void a(int i, glide.v_.a.c.a<glide.v_.a.g.a>.C0229a c0229a, glide.v_.a.g.a aVar) {
+        public void a(int i, f.v_.a.c.a<f.v_.a.g.a>.C0229a c0229a, f.v_.a.g.a aVar) {
             ImageView imageView = (ImageView) c0229a.a(R.id.iv_icon);
             ImageView imageView2 = (ImageView) c0229a.a(R.id.iv_tuijian);
             ImageView imageView3 = (ImageView) c0229a.a(R.id.iv_select);
@@ -77,7 +77,7 @@ public class LibPayActivity extends glide.v_.a.b.a implements View.OnClickListen
                     LibPayActivity libPayActivity2 = LibPayActivity.this;
                     libPayActivity2.F(libPayActivity2.o, aVar.c());
                 }
-                glide.v_.a.h.b.a(LibPayActivity.this.f304f, "select item:::" + aVar.b());
+                f.v_.a.h.b.a(LibPayActivity.this.f304f, "select item:::" + aVar.b());
             } else {
                 imageView3.setBackgroundResource(R.mipmap.pay_way_unselected);
             }
@@ -96,7 +96,7 @@ public class LibPayActivity extends glide.v_.a.b.a implements View.OnClickListen
 
     /* JADX WARN: Multi-variable type inference failed */
     public final void A() {
-        String stringExtra = getIntent().getStringExtra(glide.v_.a.e.a.b);
+        String stringExtra = getIntent().getStringExtra(f.v_.a.e.a.b);
         Log.e(this.f304f, ": " + stringExtra);
         try {
             JSONObject j = this.r.j(stringExtra);
@@ -134,8 +134,8 @@ public class LibPayActivity extends glide.v_.a.b.a implements View.OnClickListen
     /* JADX WARN: Multi-variable type inference failed */
     public final void D(String str) {
         Intent intent = new Intent();
-        intent.putExtra(glide.v_.a.e.a.l, str);
-        setResult(glide.v_.a.e.a.k, intent);
+        intent.putExtra(f.v_.a.e.a.l, str);
+        setResult(f.v_.a.e.a.k, intent);
     }
 
     public final void E(double d, String str) {
@@ -170,8 +170,8 @@ public class LibPayActivity extends glide.v_.a.b.a implements View.OnClickListen
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    @Override // glide.v_.a.g.b.b
-    public void g(List<glide.v_.a.g.a> list, int i) {
+    @Override // f.v_.a.g.b.b
+    public void g(List<f.v_.a.g.a> list, int i) {
         if (list.isEmpty()) {
             Toast.makeText((Context) this, (CharSequence) getString(R.string.show_toast_fail), 0).show();
             return;
@@ -181,28 +181,28 @@ public class LibPayActivity extends glide.v_.a.b.a implements View.OnClickListen
         this.p.notifyDataSetChanged();
     }
 
-    @Override // glide.v_.a.g.b.b
+    @Override // f.v_.a.g.b.b
     public void h(String str) {
         j();
-        if (glide.v_.a.e.a.n.equals(this.m) && str != null) {
+        if (f.v_.a.e.a.n.equals(this.m) && str != null) {
             r(str, this.r.i().toString());
             return;
         }
-        if (glide.v_.a.e.a.o.equals(this.m) && str != null) {
+        if (f.v_.a.e.a.o.equals(this.m) && str != null) {
             Intent intent = new Intent(this.b, (Class<?>) LibH5PayActivity.class);
-            intent.putExtra(glide.v_.a.e.a.c, str);
-            startActivityForResult(intent, glide.v_.a.e.a.d);
+            intent.putExtra(f.v_.a.e.a.c, str);
+            startActivityForResult(intent, f.v_.a.e.a.d);
             return;
         }
-        glide.v_.a.e.a.p.equals(this.m);
+        f.v_.a.e.a.p.equals(this.m);
     }
 
     /* JADX WARN: Multi-variable type inference failed */
     public void onActivityResult(int i, int i2, @Nullable Intent intent) {
         super/*androidx.fragment.app.FragmentActivity*/.onActivityResult(i, i2, intent);
-        if (i == glide.v_.a.e.a.d) {
-            glide.v_.a.h.b.a(this.f304f, "=resultCode==" + i2);
-            if (i2 == glide.v_.a.e.a.e || i2 == glide.v_.a.e.a.f413f) {
+        if (i == f.v_.a.e.a.d) {
+            f.v_.a.h.b.a(this.f304f, "=resultCode==" + i2);
+            if (i2 == f.v_.a.e.a.e || i2 == f.v_.a.e.a.f413f) {
                 D(this.r.i().toString());
                 finish();
             }
@@ -214,8 +214,8 @@ public class LibPayActivity extends glide.v_.a.b.a implements View.OnClickListen
     public void onClick(View view) {
         if (view.getId() == R.id.btn_pay) {
             JSONObject i = this.r.i();
-            if (!glide.v_.a.e.a.n.equals(this.m) && i != null && i.optBoolean(glide.v_.a.e.a.j, false)) {
-                D(glide.v_.a.e.a.i);
+            if (!f.v_.a.e.a.n.equals(this.m) && i != null && i.optBoolean(f.v_.a.e.a.j, false)) {
+                D(f.v_.a.e.a.i);
                 finish();
             } else {
                 m(getString(R.string.show_progress));
@@ -225,11 +225,11 @@ public class LibPayActivity extends glide.v_.a.b.a implements View.OnClickListen
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    @Override // glide.v_.a.b.a, com.sgl.library.activity.LibBaseActivity
+    @Override // f.v_.a.b.a, com.sgl.library.activity.LibBaseActivity
     public void onCreate(Bundle bundle) {
         super.onCreate(bundle);
         setContentView(R.layout.activity_libpay);
-        this.r = new glide.v_.a.g.b.a(this, this);
+        this.r = new f.v_.a.g.b.a(this, this);
         l();
         B();
         A();
@@ -237,10 +237,10 @@ public class LibPayActivity extends glide.v_.a.b.a implements View.OnClickListen
         this.r.h();
     }
 
-    @Override // glide.v_.a.b.a, com.sgl.library.activity.LibBaseActivity
+    @Override // f.v_.a.b.a, com.sgl.library.activity.LibBaseActivity
     public void onDestroy() {
         super.onDestroy();
-        glide.v_.a.g.b.a aVar = this.r;
+        f.v_.a.g.b.a aVar = this.r;
         if (aVar != null) {
             aVar.l();
             this.r = null;
@@ -263,15 +263,15 @@ public class LibPayActivity extends glide.v_.a.b.a implements View.OnClickListen
         return super.onKeyDown(i, keyEvent);
     }
 
-    @Override // glide.v_.a.b.a
+    @Override // f.v_.a.b.a
     public void s() {
-        D(glide.v_.a.e.a.h);
+        D(f.v_.a.e.a.h);
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    @Override // glide.v_.a.b.a
+    @Override // f.v_.a.b.a
     public void t() {
-        D(glide.v_.a.e.a.g);
+        D(f.v_.a.e.a.g);
         finish();
     }
 }

@@ -16,8 +16,8 @@ import com.luxin.yichuang.pop.LoginSetMmTipPop;
 import com.six.common.base.BaseActivity;
 import com.six.common.net.base.BaseObjectResponse;
 import com.six.common.net.base.BaseObserver;
-import glide.w_.a.f.f_;
-import glide.w_.a.m.i;
+import f.w_.a.f.f_;
+import f.w_.a.m.i;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
 public class LoginSetMmActivity extends BaseActivity {
@@ -84,15 +84,15 @@ public class LoginSetMmActivity extends BaseActivity {
 
         @Override // com.six.common.net.base.BaseObserver
         public void a(int i, String str) {
-            glide.w_.a.m.a.c("onError:" + str);
-            glide.w_.a.m.b.f(str);
+            f.w_.a.m.a.c("onError:" + str);
+            f.w_.a.m.b.f(str);
         }
 
         /* JADX WARN: Type inference failed for: r1v5, types: [android.content.Context, com.six.common.base.BaseActivity, com.luxin.yichuang.ui.act.LoginSetMmActivity] */
         @Override // com.six.common.net.base.BaseObserver
         public void d(String str, BaseObjectResponse<String> baseObjectResponse) {
-            glide.w_.a.m.b.f(baseObjectResponse.getData());
-            glide.w_.a.b.b.K(LoginSetMmActivity.this.h);
+            f.w_.a.m.b.f(baseObjectResponse.getData());
+            f.w_.a.b.b.K(LoginSetMmActivity.this.h);
             var r1 = LoginSetMmActivity.this;
             r1.l();
             LoginSetMmOkActivity.F(r1);
@@ -105,47 +105,47 @@ public class LoginSetMmActivity extends BaseActivity {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class d implements glide.w_.a.i.b.a {
+    public class d implements f.w_.a.i.b.a {
         public d() {
         }
 
         /* JADX WARN: Type inference failed for: r0v5, types: [android.content.Context, com.six.common.base.BaseActivity, com.luxin.yichuang.ui.act.LoginSetMmActivity] */
-        @Override // glide.w_.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void affirm() {
             i.j("is_show_set_mm", true);
-            if (!glide.w_.a.b.c.i().b(ShareZtDaoRuActivity.class)) {
+            if (!f.w_.a.b.c.i().b(ShareZtDaoRuActivity.class)) {
                 var r0 = LoginSetMmActivity.this;
                 r0.l();
                 MainActivity.C1(r0);
             }
-            q.a.a.c.c().l(new glide.w_.a.d.e(2));
+            q.a.a.c.c().l(new f.w_.a.d.e(2));
             LoginSetMmActivity.this.finish();
         }
 
-        @Override // glide.w_.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void cancel() {
         }
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class e implements glide.w_.a.i.b.a {
+    public class e implements f.w_.a.i.b.a {
         public e() {
         }
 
         /* JADX WARN: Type inference failed for: r0v5, types: [android.content.Context, com.six.common.base.BaseActivity, com.luxin.yichuang.ui.act.LoginSetMmActivity] */
-        @Override // glide.w_.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void affirm() {
             i.j("is_show_set_mm", true);
-            if (!glide.w_.a.b.c.i().b(ShareZtDaoRuActivity.class)) {
+            if (!f.w_.a.b.c.i().b(ShareZtDaoRuActivity.class)) {
                 var r0 = LoginSetMmActivity.this;
                 r0.l();
                 MainActivity.C1(r0);
             }
-            q.a.a.c.c().l(new glide.w_.a.d.e(2));
+            q.a.a.c.c().l(new f.w_.a.d.e(2));
             LoginSetMmActivity.this.finish();
         }
 
-        @Override // glide.w_.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void cancel() {
         }
     }
@@ -192,13 +192,13 @@ public class LoginSetMmActivity extends BaseActivity {
         if (id != 2131365577) {
             return;
         }
-        if (glide.w_.a.m.c.H(this.g) && !TextUtils.equals(this.g, this.h)) {
+        if (f.w_.a.m.c.H(this.g) && !TextUtils.equals(this.g, this.h)) {
             this.tvMmNoYz.setVisibility(0);
-            glide.w_.a.m.b.f("两次密码输入不一致");
+            f.w_.a.m.b.f("两次密码输入不一致");
         } else {
             SYLoginRequest sYLoginRequest = new SYLoginRequest();
             sYLoginRequest.setPwd(this.h);
-            glide.a(((glide.r_.a.h.d.a) glide.w_.a.f.e_.a().b(glide.r_.a.h.d.a_.class)).M2(sYLoginRequest), new c());
+            f.a(((f.r_.a.h.d.a) f.w_.a.f.e_.a().b(f.r_.a.h.d.a_.class)).M2(sYLoginRequest), new c());
         }
     }
 
@@ -209,7 +209,7 @@ public class LoginSetMmActivity extends BaseActivity {
     @Override // com.six.common.base.BaseActivity
     public void q() {
         this.tvMmNoYz.setVisibility(8);
-        this.tvPhone.setText(glide.w_.a.b.b.g());
+        this.tvPhone.setText(f.w_.a.b.b.g());
         this.etNewMm.addTextChangedListener(new a());
         this.etConfirmNewMm.addTextChangedListener(new b());
     }

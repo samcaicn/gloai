@@ -51,7 +51,7 @@ public class f implements Interceptor {
 
     public static f a() {
         if (c == null) {
-            synchronized (glide.class) {
+            synchronized (f.class) {
                 if (c == null) {
                     c = new f();
                 }

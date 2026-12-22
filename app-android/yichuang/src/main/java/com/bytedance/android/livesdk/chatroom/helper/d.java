@@ -169,7 +169,7 @@ public class d extends com.bytedance.android.live.core.monitor.a {
             d();
             e();
             this.d.put("duration", String.valueOf(a2));
-            glide.a("ttlive_enter_room_duration_all", 0, a2, this.e);
+            f.a("ttlive_enter_room_duration_all", 0, a2, this.e);
             h.a().a("livesdk_enter_room_duration", this.d, new Object[0]);
             c();
         }

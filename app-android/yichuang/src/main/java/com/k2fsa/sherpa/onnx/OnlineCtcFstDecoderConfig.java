@@ -15,7 +15,7 @@ public final class OnlineCtcFstDecoderConfig {
     }
 
     public OnlineCtcFstDecoderConfig(String str, int i2) {
-        glide.e(str, "graph");
+        f.e(str, "graph");
         this.graph = str;
         this.maxActive = i2;
     }
@@ -43,7 +43,7 @@ public final class OnlineCtcFstDecoderConfig {
     }
 
     public final OnlineCtcFstDecoderConfig copy(String str, int i2) {
-        glide.e(str, "graph");
+        f.e(str, "graph");
         return new OnlineCtcFstDecoderConfig(str, i2);
     }
 
@@ -55,7 +55,7 @@ public final class OnlineCtcFstDecoderConfig {
             return false;
         }
         OnlineCtcFstDecoderConfig onlineCtcFstDecoderConfig = (OnlineCtcFstDecoderConfig) obj;
-        return glide.a(this.graph, onlineCtcFstDecoderConfig.graph) && this.maxActive == onlineCtcFstDecoderConfig.maxActive;
+        return f.a(this.graph, onlineCtcFstDecoderConfig.graph) && this.maxActive == onlineCtcFstDecoderConfig.maxActive;
     }
 
     public final String getGraph() {
@@ -71,7 +71,7 @@ public final class OnlineCtcFstDecoderConfig {
     }
 
     public final void setGraph(String str) {
-        glide.e(str, "<set-?>");
+        f.e(str, "<set-?>");
         this.graph = str;
     }
 

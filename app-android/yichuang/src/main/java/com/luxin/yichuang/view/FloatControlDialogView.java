@@ -347,30 +347,30 @@ public class FloatControlDialogView extends FrameLayout {
             boolean z5 = baseObjectResponse.getData().getVipType2() == 6;
             boolean z6 = baseObjectResponse.getData().getIsTimeOut() == 0;
             boolean z7 = baseObjectResponse.getData().getTiYanOut() == 0;
-            glide.w_.a.b.b.a = z;
-            glide.w_.a.b.b.b = z2;
-            glide.w_.a.b.b.c = z4;
-            glide.w_.a.b.b.d = z5;
-            glide.w_.a.b.b.e = z3;
-            glide.w_.a.b.b.f416f = z6;
-            glide.w_.a.b.b.g = z7;
-            glide.w_.a.b.b.h = baseObjectResponse.getData().getDaoruTimeOutTy();
-            glide.w_.a.b.b.i = baseObjectResponse.getData().getDaoruTimeOutPt();
+            f.w_.a.b.b.a = z;
+            f.w_.a.b.b.b = z2;
+            f.w_.a.b.b.c = z4;
+            f.w_.a.b.b.d = z5;
+            f.w_.a.b.b.e = z3;
+            f.w_.a.b.b.f416f = z6;
+            f.w_.a.b.b.g = z7;
+            f.w_.a.b.b.h = baseObjectResponse.getData().getDaoruTimeOutTy();
+            f.w_.a.b.b.i = baseObjectResponse.getData().getDaoruTimeOutPt();
             int i = this.d;
             if (i != 3) {
                 if (i == 12) {
                     if (z || z4 || z2 || z3 || z5) {
                         FloatControlDialogView.this.n(i);
                     } else {
-                        q.a.a.c.c().l(new glide.r_.a.d.j("滚动字幕需要直播端账号开通SVIP才可以操作！"));
+                        q.a.a.c.c().l(new f.r_.a.d.j("滚动字幕需要直播端账号开通SVIP才可以操作！"));
                     }
                 }
             } else if (z || z4 || z6) {
                 FloatControlDialogView.this.n(i);
             } else {
-                q.a.a.c.c().l(new glide.r_.a.d.j("音乐音效功能限时体验已到期！需在直播端账号开通SVIP才可以使用！"));
+                q.a.a.c.c().l(new f.r_.a.d.j("音乐音效功能限时体验已到期！需在直播端账号开通SVIP才可以使用！"));
             }
-            glide.w_.a.m.a.b("aaat", "遥控端请求，是否超级会员：" + z + "，是否特供会员：" + z4 + "，是否特惠会员：" + z2 + "，是否特邀会员：" + z3 + "，是否在体验期：" + z6);
+            f.w_.a.m.a.b("aaat", "遥控端请求，是否超级会员：" + z + "，是否特供会员：" + z4 + "，是否特惠会员：" + z2 + "，是否特邀会员：" + z3 + "，是否在体验期：" + z6);
         }
 
         @Override // com.six.common.net.base.BaseObserver
@@ -391,9 +391,9 @@ public class FloatControlDialogView extends FrameLayout {
 
             @Override // android.view.View.OnClickListener
             public void onClick(View view) {
-                glide.r_.a.p.e0.a(view.getContext(), 90);
+                f.r_.a.p.e0.a(view.getContext(), 90);
                 this.a.setTemporarySelected(true);
-                FloatControlDialogView.this.A('m' + glide.w_.a.m.f.a(this.a));
+                FloatControlDialogView.this.A('m' + f.w_.a.m.f.a(this.a));
                 q.a.a.c.c().l(this.a);
             }
         }
@@ -404,19 +404,19 @@ public class FloatControlDialogView extends FrameLayout {
 
         /* renamed from: a, reason: merged with bridge method [inline-methods] */
         public void convert(BaseViewHolder baseViewHolder, BgBean.ProductBean productBean) {
-            glide.g_.a.b.u(FloatControlDialogView.this.a).t(productBean.getForegroundThumbnailUrl()).Z(R.drawable.ic_float_loading).i(R.drawable.ic_float_loading).A0((ImageView) baseViewHolder.getView(R.id.iv_img));
+            f.g_.a.b.u(FloatControlDialogView.this.a).t(productBean.getForegroundThumbnailUrl()).Z(R.drawable.ic_float_loading).i(R.drawable.ic_float_loading).A0((ImageView) baseViewHolder.getView(R.id.iv_img));
             baseViewHolder.setText(R.id.tv_bottom_name, productBean.getName());
             baseViewHolder.getView(R.id.ll_item_container).setOnClickListener(new a(productBean));
         }
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class b implements glide.i_.a.a.a.g.b {
+    public class b implements f.i_.a.a.a.g.b {
         public b() {
         }
 
         public void a(@NonNull BaseQuickAdapter baseQuickAdapter, @NonNull View view, int i) {
-            glide.r_.a.p.e0.a(FloatControlDialogView.this.a, 90);
+            f.r_.a.p.e0.a(FloatControlDialogView.this.a, 90);
             PendantClassifyEntity pendantClassifyEntity = (PendantClassifyEntity) FloatControlDialogView.this.E.get(i);
             if (pendantClassifyEntity.isSel()) {
                 return;
@@ -443,9 +443,9 @@ public class FloatControlDialogView extends FrameLayout {
 
             @Override // android.view.View.OnClickListener
             public void onClick(View view) {
-                glide.r_.a.p.e0.a(view.getContext(), 90);
+                f.r_.a.p.e0.a(view.getContext(), 90);
                 this.a.setTemporarySelected(true);
-                FloatControlDialogView.this.A('m' + glide.w_.a.m.f.a(this.a));
+                FloatControlDialogView.this.A('m' + f.w_.a.m.f.a(this.a));
                 q.a.a.c.c().l(this.a);
             }
         }
@@ -460,7 +460,7 @@ public class FloatControlDialogView extends FrameLayout {
             baseViewHolder.getView(R.id.tv_bg_name).setVisibility(0);
             baseViewHolder.setText(R.id.tv_theme_name, "场景组:" + productBean.getThemeName());
             baseViewHolder.setText(R.id.tv_bg_name, "背景:" + productBean.getBgName());
-            glide.g_.a.b.u(FloatControlDialogView.this.a).t(productBean.getForegroundThumbnailUrl()).Z(R.drawable.ic_float_loading).i(R.drawable.ic_float_loading).A0((ImageView) baseViewHolder.getView(R.id.iv_img));
+            f.g_.a.b.u(FloatControlDialogView.this.a).t(productBean.getForegroundThumbnailUrl()).Z(R.drawable.ic_float_loading).i(R.drawable.ic_float_loading).A0((ImageView) baseViewHolder.getView(R.id.iv_img));
             baseViewHolder.setText(R.id.tv_bottom_name, productBean.getName());
             baseViewHolder.getView(R.id.ll_item_container).setOnClickListener(new a(productBean));
         }
@@ -488,9 +488,9 @@ public class FloatControlDialogView extends FrameLayout {
                 if (this.a.isSel()) {
                     return;
                 }
-                glide.r_.a.p.e0.a(FloatControlDialogView.this.a, 90);
+                f.r_.a.p.e0.a(FloatControlDialogView.this.a, 90);
                 this.a.setTier(FloatControlDialogView.this.I);
-                glide.r_.a.p.n.W().A0(this.a);
+                f.r_.a.p.n.W().A0(this.a);
                 FloatControlDialogView.this.tvBtnClassifyClose.performClick();
             }
         }
@@ -502,7 +502,7 @@ public class FloatControlDialogView extends FrameLayout {
         /* renamed from: a, reason: merged with bridge method [inline-methods] */
         public void convert(BaseViewHolder baseViewHolder, PendantCustomEntity pendantCustomEntity) {
             baseViewHolder.setText(R.id.tv_bottom_name, pendantCustomEntity.getPendantName());
-            glide.g_.a.b.u(FloatControlDialogView.this.a).t(pendantCustomEntity.getThumbnailUrl()).Z(R.drawable.ic_float_loading).i(R.drawable.ic_float_loading).A0((NiceImageView) baseViewHolder.getView(R.id.iv_img));
+            f.g_.a.b.u(FloatControlDialogView.this.a).t(pendantCustomEntity.getThumbnailUrl()).Z(R.drawable.ic_float_loading).i(R.drawable.ic_float_loading).A0((NiceImageView) baseViewHolder.getView(R.id.iv_img));
             if (pendantCustomEntity.isSel()) {
                 baseViewHolder.getView(2131362730).setVisibility(0);
             } else {
@@ -531,12 +531,12 @@ public class FloatControlDialogView extends FrameLayout {
 
             @Override // android.view.View.OnClickListener
             public void onClick(View view) {
-                glide.r_.a.p.e0.a(FloatControlDialogView.this.a, 90);
+                f.r_.a.p.e0.a(FloatControlDialogView.this.a, 90);
                 if (FloatControlDialogView.this.v == 3) {
                     FloatControlDialogView.this.D("挂件最多使用3个");
                     return;
                 }
-                FloatControlDialogView.this.A(5 + glide.w_.a.m.f.a(this.a));
+                FloatControlDialogView.this.A(5 + f.w_.a.m.f.a(this.a));
             }
         }
 
@@ -548,7 +548,7 @@ public class FloatControlDialogView extends FrameLayout {
         public void convert(BaseViewHolder baseViewHolder, PendantCustomEntity pendantCustomEntity) {
             baseViewHolder.getView(R.id.tv_top_name).setVisibility(8);
             baseViewHolder.setText(R.id.tv_bottom_name, pendantCustomEntity.getPendantName());
-            glide.g_.a.b.u(FloatControlDialogView.this.a).t(pendantCustomEntity.getThumbnailUrl()).Z(R.drawable.ic_float_loading).i(R.drawable.ic_float_loading).A0((NiceImageView) baseViewHolder.getView(R.id.iv_img));
+            f.g_.a.b.u(FloatControlDialogView.this.a).t(pendantCustomEntity.getThumbnailUrl()).Z(R.drawable.ic_float_loading).i(R.drawable.ic_float_loading).A0((NiceImageView) baseViewHolder.getView(R.id.iv_img));
             baseViewHolder.getView(R.id.ll_item_container).setOnClickListener(new a(pendantCustomEntity));
         }
     }
@@ -572,12 +572,12 @@ public class FloatControlDialogView extends FrameLayout {
 
             @Override // android.view.View.OnClickListener
             public void onClick(View view) {
-                glide.r_.a.p.e0.a(FloatControlDialogView.this.a, 90);
+                f.r_.a.p.e0.a(FloatControlDialogView.this.a, 90);
                 if (!this.a.isSel() && FloatControlDialogView.this.w.size() >= 3) {
                     FloatControlDialogView.this.D("挂件最多使用3个");
                     return;
                 }
-                FloatControlDialogView.this.A(5 + glide.w_.a.m.f.a(this.a));
+                FloatControlDialogView.this.A(5 + f.w_.a.m.f.a(this.a));
             }
         }
 
@@ -589,7 +589,7 @@ public class FloatControlDialogView extends FrameLayout {
         public void convert(BaseViewHolder baseViewHolder, PendantCustomEntity pendantCustomEntity) {
             baseViewHolder.getView(R.id.tv_top_name).setVisibility(8);
             baseViewHolder.setText(R.id.tv_bottom_name, pendantCustomEntity.getPendantName());
-            glide.g_.a.b.u(FloatControlDialogView.this.a).t(pendantCustomEntity.getThumbnailUrl()).Z(R.drawable.ic_float_loading).i(R.drawable.ic_float_loading).A0((NiceImageView) baseViewHolder.getView(R.id.iv_img));
+            f.g_.a.b.u(FloatControlDialogView.this.a).t(pendantCustomEntity.getThumbnailUrl()).Z(R.drawable.ic_float_loading).i(R.drawable.ic_float_loading).A0((NiceImageView) baseViewHolder.getView(R.id.iv_img));
             if (pendantCustomEntity.isSel()) {
                 baseViewHolder.getView(2131362730).setVisibility(0);
             } else {
@@ -618,11 +618,11 @@ public class FloatControlDialogView extends FrameLayout {
 
             @Override // android.view.View.OnClickListener
             public void onClick(View view) {
-                glide.r_.a.p.e0.a(FloatControlDialogView.this.a, 90);
+                f.r_.a.p.e0.a(FloatControlDialogView.this.a, 90);
                 TemplateEntity templateEntity = new TemplateEntity();
                 templateEntity.setId(this.a.getId());
                 templateEntity.setTemplateName(this.a.getTemplateName());
-                FloatControlDialogView.this.A('h' + glide.w_.a.m.f.a(templateEntity));
+                FloatControlDialogView.this.A('h' + f.w_.a.m.f.a(templateEntity));
             }
         }
 
@@ -634,7 +634,7 @@ public class FloatControlDialogView extends FrameLayout {
         public void convert(BaseViewHolder baseViewHolder, TemplateEntity templateEntity) {
             baseViewHolder.getView(R.id.tv_top_name).setVisibility(8);
             baseViewHolder.setText(R.id.tv_bottom_name, templateEntity.getTemplateName());
-            glide.g_.a.b.u(FloatControlDialogView.this.a).t(templateEntity.getTemplateThumbnailUrl()).Z(R.drawable.ic_float_loading).i(R.drawable.ic_float_loading).A0((NiceImageView) baseViewHolder.getView(R.id.iv_img));
+            f.g_.a.b.u(FloatControlDialogView.this.a).t(templateEntity.getTemplateThumbnailUrl()).Z(R.drawable.ic_float_loading).i(R.drawable.ic_float_loading).A0((NiceImageView) baseViewHolder.getView(R.id.iv_img));
             baseViewHolder.getView(R.id.ll_item_container).setOnClickListener(new a(templateEntity));
         }
     }
@@ -658,11 +658,11 @@ public class FloatControlDialogView extends FrameLayout {
 
             @Override // android.view.View.OnClickListener
             public void onClick(View view) {
-                glide.r_.a.p.e0.a(FloatControlDialogView.this.a, 90);
+                f.r_.a.p.e0.a(FloatControlDialogView.this.a, 90);
                 TemplateEntity templateEntity = new TemplateEntity();
                 templateEntity.setId(this.a.getId());
                 templateEntity.setTemplateName(this.a.getTemplateName());
-                FloatControlDialogView.this.A('h' + glide.w_.a.m.f.a(templateEntity));
+                FloatControlDialogView.this.A('h' + f.w_.a.m.f.a(templateEntity));
             }
         }
 
@@ -674,7 +674,7 @@ public class FloatControlDialogView extends FrameLayout {
         public void convert(BaseViewHolder baseViewHolder, TemplateEntity templateEntity) {
             baseViewHolder.getView(R.id.tv_top_name).setVisibility(8);
             baseViewHolder.setText(R.id.tv_bottom_name, templateEntity.getTemplateName());
-            glide.g_.a.b.u(FloatControlDialogView.this.a).t(templateEntity.getTemplateThumbnailUrl()).Z(R.drawable.ic_float_loading).i(R.drawable.ic_float_loading).A0((NiceImageView) baseViewHolder.getView(R.id.iv_img));
+            f.g_.a.b.u(FloatControlDialogView.this.a).t(templateEntity.getTemplateThumbnailUrl()).Z(R.drawable.ic_float_loading).i(R.drawable.ic_float_loading).A0((NiceImageView) baseViewHolder.getView(R.id.iv_img));
             baseViewHolder.getView(R.id.ll_item_container).setOnClickListener(new a(templateEntity));
         }
     }
@@ -870,7 +870,7 @@ public class FloatControlDialogView extends FrameLayout {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class w implements glide.i_.a.a.a.g.b {
+    public class w implements f.i_.a.a.a.g.b {
         public w() {
         }
 
@@ -896,8 +896,8 @@ public class FloatControlDialogView extends FrameLayout {
 
             @Override // android.view.View.OnClickListener
             public void onClick(View view) {
-                glide.r_.a.p.e0.a(FloatControlDialogView.this.a, 90);
-                FloatControlDialogView.this.A('i' + glide.w_.a.m.f.a(this.a));
+                f.r_.a.p.e0.a(FloatControlDialogView.this.a, 90);
+                FloatControlDialogView.this.A('i' + f.w_.a.m.f.a(this.a));
             }
         }
 
@@ -910,7 +910,7 @@ public class FloatControlDialogView extends FrameLayout {
             baseViewHolder.getView(R.id.tv_top_name).setVisibility(0);
             baseViewHolder.setText(R.id.tv_top_name, bgBean.getThemeName());
             baseViewHolder.setText(R.id.tv_bottom_name, bgBean.getBgName());
-            glide.g_.a.b.u(FloatControlDialogView.this.a).t(bgBean.getBgThumbnailUrl()).A0((NiceImageView) baseViewHolder.getView(R.id.iv_img));
+            f.g_.a.b.u(FloatControlDialogView.this.a).t(bgBean.getBgThumbnailUrl()).A0((NiceImageView) baseViewHolder.getView(R.id.iv_img));
             baseViewHolder.getView(R.id.ll_item_container).setOnClickListener(new a(bgBean));
         }
     }
@@ -928,8 +928,8 @@ public class FloatControlDialogView extends FrameLayout {
 
             @Override // android.view.View.OnClickListener
             public void onClick(View view) {
-                glide.r_.a.p.e0.a(FloatControlDialogView.this.a, 90);
-                FloatControlDialogView.this.A('i' + glide.w_.a.m.f.a(this.a));
+                f.r_.a.p.e0.a(FloatControlDialogView.this.a, 90);
+                FloatControlDialogView.this.A('i' + f.w_.a.m.f.a(this.a));
             }
         }
 
@@ -942,7 +942,7 @@ public class FloatControlDialogView extends FrameLayout {
             baseViewHolder.getView(R.id.tv_top_name).setVisibility(0);
             baseViewHolder.setText(R.id.tv_top_name, bgBean.getThemeName());
             baseViewHolder.setText(R.id.tv_bottom_name, bgBean.getBgName());
-            glide.g_.a.b.u(FloatControlDialogView.this.a).t(bgBean.getBgThumbnailUrl()).Z(R.drawable.ic_float_loading).i(R.drawable.ic_float_loading).A0((NiceImageView) baseViewHolder.getView(R.id.iv_img));
+            f.g_.a.b.u(FloatControlDialogView.this.a).t(bgBean.getBgThumbnailUrl()).Z(R.drawable.ic_float_loading).i(R.drawable.ic_float_loading).A0((NiceImageView) baseViewHolder.getView(R.id.iv_img));
             baseViewHolder.getView(R.id.ll_item_container).setOnClickListener(new a(bgBean));
         }
     }
@@ -960,8 +960,8 @@ public class FloatControlDialogView extends FrameLayout {
 
             @Override // android.view.View.OnClickListener
             public void onClick(View view) {
-                glide.r_.a.p.e0.a(view.getContext(), 90);
-                FloatControlDialogView.this.A('m' + glide.w_.a.m.f.a(this.a));
+                f.r_.a.p.e0.a(view.getContext(), 90);
+                FloatControlDialogView.this.A('m' + f.w_.a.m.f.a(this.a));
                 q.a.a.c.c().l(this.a);
             }
         }
@@ -972,7 +972,7 @@ public class FloatControlDialogView extends FrameLayout {
 
         /* renamed from: a, reason: merged with bridge method [inline-methods] */
         public void convert(BaseViewHolder baseViewHolder, BgBean.ProductBean productBean) {
-            glide.g_.a.b.u(FloatControlDialogView.this.a).t(productBean.getForegroundThumbnailUrl()).Z(R.drawable.ic_float_loading).i(R.drawable.ic_float_loading).A0((ImageView) baseViewHolder.getView(R.id.iv_img));
+            f.g_.a.b.u(FloatControlDialogView.this.a).t(productBean.getForegroundThumbnailUrl()).Z(R.drawable.ic_float_loading).i(R.drawable.ic_float_loading).A0((ImageView) baseViewHolder.getView(R.id.iv_img));
             baseViewHolder.setText(R.id.tv_bottom_name, productBean.getName());
             baseViewHolder.getView(R.id.ll_item_container).setOnClickListener(new a(productBean));
         }
@@ -1037,10 +1037,10 @@ public class FloatControlDialogView extends FrameLayout {
         }
         int i3 = 0;
         try {
-            i3 = Integer.parseInt(glide.w_.a.b.b.e());
+            i3 = Integer.parseInt(f.w_.a.b.b.e());
         } catch (Exception unused) {
         }
-        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).B2(i3), new a(i2));
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).B2(i3), new a(i2));
     }
 
     public void F() {
@@ -1063,7 +1063,7 @@ public class FloatControlDialogView extends FrameLayout {
     }
 
     @q.a.a.l(threadMode = ThreadMode.MAIN)
-    public void LiveCmdEvent(glide.r_.a.d.w wVar) {
+    public void LiveCmdEvent(f.r_.a.d.w wVar) {
         this.floatVoiceView.setLiveCmdEvent(wVar);
         this.controllerYunJinView.setLiveCmdEvent(wVar);
         this.controllerRxTsView.setLiveCmdEvent(wVar);
@@ -1076,7 +1076,7 @@ public class FloatControlDialogView extends FrameLayout {
                         if (d2 != 5) {
                             if (d2 != 6) {
                                 if (d2 == 7) {
-                                    List<SoundEffectEntity> list = (List) glide.w_.a.m.f.c().fromJson(c2, new l(this).getType());
+                                    List<SoundEffectEntity> list = (List) f.w_.a.m.f.c().fromJson(c2, new l(this).getType());
                                     this.x.clear();
                                     for (SoundEffectEntity soundEffectEntity : list) {
                                         if (soundEffectEntity.getSoundEffectType() == 0) {
@@ -1086,7 +1086,7 @@ public class FloatControlDialogView extends FrameLayout {
                                     this.J.notifyDataSetChanged();
                                 } else if (d2 != 9) {
                                     if (d2 == 12 && !TextUtils.isEmpty(c2)) {
-                                        List list2 = (List) glide.w_.a.m.f.c().fromJson(c2, new n(this).getType());
+                                        List list2 = (List) f.w_.a.m.f.c().fromJson(c2, new n(this).getType());
                                         if (list2 == null) {
                                             list2 = new ArrayList();
                                         }
@@ -1100,39 +1100,39 @@ public class FloatControlDialogView extends FrameLayout {
                                         x(this.F);
                                     }
                                 } else if (!TextUtils.isEmpty(c2)) {
-                                    List list3 = (List) glide.w_.a.m.f.c().fromJson(c2, new m(this).getType());
+                                    List list3 = (List) f.w_.a.m.f.c().fromJson(c2, new m(this).getType());
                                     this.z.clear();
                                     this.z.addAll(list3);
                                     this.A.notifyDataSetChanged();
                                 }
                             } else if (!TextUtils.isEmpty(c2)) {
-                                List list4 = (List) glide.w_.a.m.f.c().fromJson(c2, new j(this).getType());
+                                List list4 = (List) f.w_.a.m.f.c().fromJson(c2, new j(this).getType());
                                 this.l.clear();
                                 this.l.addAll(list4);
                                 this.b.notifyDataSetChanged();
                                 this.i.notifyDataSetChanged();
                             }
                         } else if (!TextUtils.isEmpty(c2)) {
-                            List list5 = (List) glide.w_.a.m.f.c().fromJson(c2, new i(this).getType());
+                            List list5 = (List) f.w_.a.m.f.c().fromJson(c2, new i(this).getType());
                             this.k.clear();
                             this.k.addAll(list5);
                             this.c.notifyDataSetChanged();
                             this.j.notifyDataSetChanged();
                         }
                     } else if (!TextUtils.isEmpty(c2)) {
-                        List<TemplateEntity> list6 = (List) glide.w_.a.m.f.c().fromJson(c2, new f(this).getType());
+                        List<TemplateEntity> list6 = (List) f.w_.a.m.f.c().fromJson(c2, new f(this).getType());
                         this.q.clear();
                         this.q.addAll(list6);
                         F();
                         this.r.clear();
                         Iterator it = list6.iterator();
                         while (it.hasNext()) {
-                            this.r.addAll((List) glide.w_.a.m.f.c().fromJson(((TemplateEntity) it.next()).getBgBeanJson(), new g(this).getType()));
+                            this.r.addAll((List) f.w_.a.m.f.c().fromJson(((TemplateEntity) it.next()).getBgBeanJson(), new g(this).getType()));
                         }
                         k();
                         this.t.clear();
                         for (TemplateEntity templateEntity : list6) {
-                            for (BgBean bgBean : (List) glide.w_.a.m.f.c().fromJson(templateEntity.getBgBeanJson(), new h(this).getType())) {
+                            for (BgBean bgBean : (List) f.w_.a.m.f.c().fromJson(templateEntity.getBgBeanJson(), new h(this).getType())) {
                                 List<BgBean.ProductBean> productBeanList = bgBean.getProductBeanList();
                                 if (productBeanList != null && productBeanList.size() > 0) {
                                     this.t.addAll(productBeanList);
@@ -1148,12 +1148,12 @@ public class FloatControlDialogView extends FrameLayout {
                     }
                 } else if (!TextUtils.isEmpty(c2)) {
                     this.m.clear();
-                    this.m.addAll((Collection) glide.w_.a.m.f.c().fromJson(c2, new e(this).getType()));
+                    this.m.addAll((Collection) f.w_.a.m.f.c().fromJson(c2, new e(this).getType()));
                     this.d.notifyDataSetChanged();
                 }
             } else if (!TextUtils.isEmpty(c2)) {
                 this.s.clear();
-                this.s.addAll((Collection) glide.w_.a.m.f.c().fromJson(c2, new d(this).getType()));
+                this.s.addAll((Collection) f.w_.a.m.f.c().fromJson(c2, new d(this).getType()));
                 if (this.s.size() > 0) {
                     this.s.remove(0);
                 }
@@ -1269,12 +1269,12 @@ public class FloatControlDialogView extends FrameLayout {
 
     public void m() {
         setVisibility(8);
-        glide.r_.a.p.n.W().S0(false);
+        f.r_.a.p.n.W().S0(false);
         this.vDialogBg.setVisibility(8);
     }
 
     public final void n(int i2) {
-        glide.r_.a.p.n.W().S0(true);
+        f.r_.a.p.n.W().S0(true);
         this.vDialogBg.setVisibility(0);
         setVisibility(0);
         this.h = i2;
@@ -1337,7 +1337,7 @@ public class FloatControlDialogView extends FrameLayout {
                 return;
             case 13:
                 this.floatVoiceView.setVisibility(0);
-                this.floatVoiceView.setIsIos(glide.r_.a.p.n.W().n0());
+                this.floatVoiceView.setIsIos(f.r_.a.p.n.W().n0());
                 return;
             case 14:
                 this.controllerYunJinView.setVisibility(0);
@@ -1381,7 +1381,7 @@ public class FloatControlDialogView extends FrameLayout {
     @OnClick({R.id.tv_btn_prompt_close, R.id.tv_btn_prompt_text_size_bigger, R.id.tv_btn_prompt_text_size_nomal, R.id.ll_btn_bg_sound_switch, R.id.tv_btn_classify_close, R.id.ll_btn_sound_effect_stop, R.id.ll_btn_foreground_sound_switch, R.id.iv_foreground_sound_add, R.id.iv_foreground_sound_sub, R.id.tv_btn_foreground_sound_change_close, R.id.tv_btn_change_foreground_close, R.id.tv_btn_foreground_close, R.id.v_dialog_bg, R.id.iv_bg_sound_switch, R.id.iv_bg_sound_add, R.id.iv_bg_sound_sub, R.id.tv_btn_bg_sound_change_tips_close, R.id.tv_btn_bg_sound_change_close, R.id.tv_btn_track_close, R.id.ll_search_tab_theme, R.id.ll_search_tab_bg, R.id.ll_search_tab_pendant, R.id.tv_btn_search_close, R.id.tv_btn_sound_effect_close})
     public void onClick(View view) {
         if (view.getId() != 2131365743) {
-            glide.r_.a.p.e0.a(this.a, 90);
+            f.r_.a.p.e0.a(this.a, 90);
         }
         switch (view.getId()) {
             case R.id.iv_bg_sound_add /* 2131362376 */:
@@ -1455,7 +1455,7 @@ public class FloatControlDialogView extends FrameLayout {
 
     public void p() {
         setVisibility(8);
-        glide.r_.a.p.n.W().S0(false);
+        f.r_.a.p.n.W().S0(false);
         this.vDialogBg.setVisibility(8);
     }
 
@@ -1660,7 +1660,7 @@ public class FloatControlDialogView extends FrameLayout {
         if (i2 == 0) {
             this.G.addAll(this.s);
         } else {
-            List list = (List) glide.w_.a.m.f.c().fromJson(this.E.get(i2).getPendantClassifyListIdsJson(), new c(this).getType());
+            List list = (List) f.w_.a.m.f.c().fromJson(this.E.get(i2).getPendantClassifyListIdsJson(), new c(this).getType());
             if (list != null && list.size() > 0) {
                 for (int i3 = 0; i3 < list.size(); i3++) {
                     int i4 = 0;

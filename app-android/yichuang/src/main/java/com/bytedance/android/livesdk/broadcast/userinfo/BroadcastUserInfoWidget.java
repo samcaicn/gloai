@@ -278,7 +278,7 @@ public final class BroadcastUserInfoWidget extends BaseUserInfoWidget implements
     }
 
     private final String b(long j) {
-        f a2 = glide.a();
+        f a2 = f.a();
         l.b(a2, "TrialBroadcastHelper.getInstance()");
         return a2.b() ? "-" : j.f(j);
     }

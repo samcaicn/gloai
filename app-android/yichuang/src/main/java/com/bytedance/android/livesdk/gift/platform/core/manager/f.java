@@ -36,7 +36,7 @@ public class f {
 
     public static synchronized f a() {
         f fVar;
-        synchronized (glide.class) {
+        synchronized (f.class) {
             if (a == null) {
                 a = new f();
             }
@@ -84,15 +84,15 @@ public class f {
         final long uptimeMillis = SystemClock.uptimeMillis();
         ((PropApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(PropApi.class), PropApi.class, "com.byted.broadcast.lite")).getPropList(j).compose(j.a()).subscribe(new Consumer() { // from class: com.bytedance.android.livesdk.gift.platform.core.manager.-$$Lambda$f$rWTD7eX7j4H65OOOAwLTnVwgCfc
             public final void accept(Object obj) {
-                glide.this.a(uptimeMillis, (com.bytedance.android.live.network.response.d) obj);
+                f.this.a(uptimeMillis, (com.bytedance.android.live.network.response.d) obj);
             }
         }, new Consumer() { // from class: com.bytedance.android.livesdk.gift.platform.core.manager.-$$Lambda$f$-ZebnpHxJPWH30vAOTKprgcj_gs
             public final void accept(Object obj) {
-                glide.this.a((Throwable) obj);
+                f.this.a((Throwable) obj);
             }
         }, new Action() { // from class: com.bytedance.android.livesdk.gift.platform.core.manager.-$$Lambda$f$3UMDCigEC-vAG1OeJLNILQEdfdE
             public final void run() {
-                glide.this.e();
+                f.this.e();
             }
         });
     }

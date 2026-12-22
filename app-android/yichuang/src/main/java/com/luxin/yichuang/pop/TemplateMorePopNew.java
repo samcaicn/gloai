@@ -33,11 +33,11 @@ import com.six.common.net.base.BaseObjectResponse;
 import com.six.common.net.base.BaseObserver;
 import com.six.common.pop.TipPop;
 import com.six.common.view.NiceImageView;
-import glide.r_.a.d.i0;
-import glide.r_.a.d.q0;
-import glide.r_.a.d.r0;
-import glide.r_.a.d.z;
-import glide.w_.a.f.d_;
+import f.r_.a.d.i0;
+import f.r_.a.d.q0;
+import f.r_.a.d.r0;
+import f.r_.a.d.z;
+import f.w_.a.f.d_;
 import java.io.File;
 import java.text.DecimalFormat;
 import java.util.ArrayList;
@@ -170,7 +170,7 @@ public class TemplateMorePopNew extends BasePopupWindow {
             } else {
                 TemplateMorePopNew.this.tvBtnUpdateTheme.setVisibility(4);
                 TemplateMorePopNew.this.tvYp.setVisibility(8);
-                glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).J(), new C0016a());
+                f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).J(), new C0016a());
             }
         }
 
@@ -269,12 +269,12 @@ public class TemplateMorePopNew extends BasePopupWindow {
 
         @Override // com.six.common.net.base.BaseObserver
         public void a(int i, String str) {
-            glide.w_.a.m.b.f("校验失败");
+            f.w_.a.m.b.f("校验失败");
         }
 
         @Override // com.six.common.net.base.BaseObserver
         public void d(String str, BaseObjectResponse<List<String>> baseObjectResponse) {
-            glide.w_.a.m.a.b("aapp", "判断downloadUrl是否存在完成：" + System.currentTimeMillis());
+            f.w_.a.m.a.b("aapp", "判断downloadUrl是否存在完成：" + System.currentTimeMillis());
             List<String> data = baseObjectResponse.getData();
             if (data.size() > 0) {
                 for (String str2 : data) {
@@ -304,21 +304,21 @@ public class TemplateMorePopNew extends BasePopupWindow {
                     }
                 }
             }
-            this.f73f.setBgBeanJson(glide.w_.a.m.f.a(this.d));
+            this.f73f.setBgBeanJson(f.w_.a.m.f.a(this.d));
             if (TemplateMorePopNew.this.n == 2) {
-                glide.w_.a.m.a.b("aaat", "surplusMb:" + TemplateMorePopNew.this.q);
-                glide.w_.a.m.a.b("aaat", "updateOldMb:" + TemplateMorePopNew.this.r);
+                f.w_.a.m.a.b("aaat", "surplusMb:" + TemplateMorePopNew.this.q);
+                f.w_.a.m.a.b("aaat", "updateOldMb:" + TemplateMorePopNew.this.r);
                 double d = (double) ((((float) TemplateMorePopNew.this.p) / 1024.0f) / 1024.0f);
-                glide.w_.a.m.a.b("aaat", "upZtSize:" + d);
+                f.w_.a.m.a.b("aaat", "upZtSize:" + d);
                 if (d > TemplateMorePopNew.this.q + TemplateMorePopNew.this.r) {
                     YpUpTipPop ypUpTipPop = new YpUpTipPop(TemplateMorePopNew.this.i());
                     ypUpTipPop.k0(TemplateMorePopNew.this.l);
                     ypUpTipPop.j0(TemplateMorePopNew.this.p);
-                    String str3 = "当前上传场景组大小为" + glide.w_.a.m.e.a(TemplateMorePopNew.this.p) + "，剩余可用空间大小为" + TemplateMorePopNew.this.q + "MB";
+                    String str3 = "当前上传场景组大小为" + f.w_.a.m.e.a(TemplateMorePopNew.this.p) + "，剩余可用空间大小为" + TemplateMorePopNew.this.q + "MB";
                     if (TemplateMorePopNew.this.r > 0.0d) {
                         DecimalFormat decimalFormat = new DecimalFormat("#.00");
                         double d2 = d - TemplateMorePopNew.this.r;
-                        glide.w_.a.m.a.b("aaat", "updateAddSize:" + decimalFormat.format(d2));
+                        f.w_.a.m.a.b("aaat", "updateAddSize:" + decimalFormat.format(d2));
                         str3 = "当前更新场景组新增大小为" + decimalFormat.format(d2) + "，剩余可用空间大小为" + TemplateMorePopNew.this.q + "MB";
                     }
                     ypUpTipPop.l0("剩余空间不足");
@@ -333,7 +333,7 @@ public class TemplateMorePopNew extends BasePopupWindow {
                     YpUpTipPop ypUpTipPop2 = new YpUpTipPop(TemplateMorePopNew.this.i());
                     ypUpTipPop2.k0(TemplateMorePopNew.this.l);
                     ypUpTipPop2.j0(TemplateMorePopNew.this.p);
-                    ypUpTipPop2.g0("当前场景组大小为" + glide.w_.a.m.e.a(TemplateMorePopNew.this.p) + "，超过单个场景组大小1.2G上传限制，建议分为多个场景组上传");
+                    ypUpTipPop2.g0("当前场景组大小为" + f.w_.a.m.e.a(TemplateMorePopNew.this.p) + "，超过单个场景组大小1.2G上传限制，建议分为多个场景组上传");
                     ypUpTipPop2.e0();
                     ypUpTipPop2.f0("知道了");
                     ypUpTipPop2.i0(new b(this));
@@ -385,7 +385,7 @@ public class TemplateMorePopNew extends BasePopupWindow {
             this.a = list;
         }
 
-        @Override // glide.w_.a.f.d_.b
+        @Override // f.w_.a.f.d_.b
         public void onProgress(int i) {
             TemplateMorePopNew.this.tvBgCountsDesc.post(new a(i));
         }
@@ -421,7 +421,7 @@ public class TemplateMorePopNew extends BasePopupWindow {
         public void a(int i, String str) {
             this.h.add(this.d);
             this.e.remove(this.d);
-            glide.w_.a.m.a.f("testaaa", "剩余" + this.e.size());
+            f.w_.a.m.a.f("testaaa", "剩余" + this.e.size());
             if (this.e.size() == 0) {
                 TemplateMorePopNew.this.J0(this.h, this.f74f, this.g);
             } else {
@@ -431,7 +431,7 @@ public class TemplateMorePopNew extends BasePopupWindow {
 
         @Override // com.six.common.net.base.BaseObserver
         public void d(String str, BaseObjectResponse<String> baseObjectResponse) {
-            glide.w_.a.m.a.f("testaaa", "走进了onSuccessHaveData");
+            f.w_.a.m.a.f("testaaa", "走进了onSuccessHaveData");
             String data = baseObjectResponse.getData();
             Object obj = this.d;
             if (obj instanceof BgBean) {
@@ -443,7 +443,7 @@ public class TemplateMorePopNew extends BasePopupWindow {
             }
             this.e.remove(this.d);
             if (TemplateMorePopNew.this.t) {
-                TemplateEntity B = glide.r_.a.n.g.s.i().B(this.f74f.getId());
+                TemplateEntity B = f.r_.a.n.g.s.i().B(this.f74f.getId());
                 List list = (List) new Gson().fromJson(B.getBgBeanJson(), new a(this).getType());
                 ArrayList arrayList = new ArrayList(list);
                 for (int i = 0; i < arrayList.size(); i++) {
@@ -460,15 +460,15 @@ public class TemplateMorePopNew extends BasePopupWindow {
                         }
                     }
                 }
-                B.setBgBeanJson(glide.w_.a.m.f.a(list));
+                B.setBgBeanJson(f.w_.a.m.f.a(list));
                 TemplateMorePopNew.this.l = B;
-                glide.r_.a.n.g.s.i().H(B);
+                f.r_.a.n.g.s.i().H(B);
             }
-            glide.w_.a.m.a.f("testaaa", "剩余" + this.e.size());
+            f.w_.a.m.a.f("testaaa", "剩余" + this.e.size());
             if (this.e.size() != 0) {
                 TemplateMorePopNew.this.K0(this.e, this.f74f, this.g);
             } else {
-                this.f74f.setBgBeanJson(glide.w_.a.m.f.a(this.g));
+                this.f74f.setBgBeanJson(f.w_.a.m.f.a(this.g));
                 TemplateMorePopNew.this.J0(this.h, this.f74f, this.g);
             }
         }
@@ -477,7 +477,7 @@ public class TemplateMorePopNew extends BasePopupWindow {
         public void e(String str) {
             this.h.add(this.d);
             this.e.remove(this.d);
-            glide.w_.a.m.a.f("testaaa", "剩余" + this.e.size());
+            f.w_.a.m.a.f("testaaa", "剩余" + this.e.size());
             if (this.e.size() == 0) {
                 TemplateMorePopNew.this.J0(this.h, this.f74f, this.g);
             } else {
@@ -516,7 +516,7 @@ public class TemplateMorePopNew extends BasePopupWindow {
         public void a(int i, String str) {
             this.h.add(this.d);
             this.e.remove(this.d);
-            glide.w_.a.m.a.f("testaaa", "剩余" + this.e.size());
+            f.w_.a.m.a.f("testaaa", "剩余" + this.e.size());
             if (this.e.size() == 0) {
                 TemplateMorePopNew.this.J0(this.h, this.f75f, this.g);
             } else {
@@ -526,7 +526,7 @@ public class TemplateMorePopNew extends BasePopupWindow {
 
         @Override // com.six.common.net.base.BaseObserver
         public void d(String str, BaseObjectResponse<String> baseObjectResponse) {
-            glide.w_.a.m.a.f("testaaa", "走进了onSuccessHaveData");
+            f.w_.a.m.a.f("testaaa", "走进了onSuccessHaveData");
             String data = baseObjectResponse.getData();
             Object obj = this.d;
             if (obj instanceof BgBean) {
@@ -538,7 +538,7 @@ public class TemplateMorePopNew extends BasePopupWindow {
             }
             this.e.remove(this.d);
             if (TemplateMorePopNew.this.t) {
-                TemplateEntity B = glide.r_.a.n.g.s.i().B(this.f75f.getId());
+                TemplateEntity B = f.r_.a.n.g.s.i().B(this.f75f.getId());
                 List list = (List) new Gson().fromJson(B.getBgBeanJson(), new a(this).getType());
                 ArrayList arrayList = new ArrayList(list);
                 for (int i = 0; i < arrayList.size(); i++) {
@@ -555,16 +555,16 @@ public class TemplateMorePopNew extends BasePopupWindow {
                         }
                     }
                 }
-                B.setBgBeanJson(glide.w_.a.m.f.a(list));
+                B.setBgBeanJson(f.w_.a.m.f.a(list));
                 TemplateMorePopNew.this.l = B;
-                glide.r_.a.n.g.s.i().H(B);
+                f.r_.a.n.g.s.i().H(B);
             }
-            glide.w_.a.m.a.f("testaaa", "剩余" + this.e.size());
-            glide.w_.a.m.a.b("aapp", "上传文件完成：" + System.currentTimeMillis());
+            f.w_.a.m.a.f("testaaa", "剩余" + this.e.size());
+            f.w_.a.m.a.b("aapp", "上传文件完成：" + System.currentTimeMillis());
             if (this.e.size() != 0) {
                 TemplateMorePopNew.this.K0(this.e, this.f75f, this.g);
             } else {
-                this.f75f.setBgBeanJson(glide.w_.a.m.f.a(this.g));
+                this.f75f.setBgBeanJson(f.w_.a.m.f.a(this.g));
                 TemplateMorePopNew.this.J0(this.h, this.f75f, this.g);
             }
         }
@@ -573,7 +573,7 @@ public class TemplateMorePopNew extends BasePopupWindow {
         public void e(String str) {
             this.h.add(this.d);
             this.e.remove(this.d);
-            glide.w_.a.m.a.f("testaaa", "剩余" + this.e.size());
+            f.w_.a.m.a.f("testaaa", "剩余" + this.e.size());
             if (this.e.size() == 0) {
                 TemplateMorePopNew.this.J0(this.h, this.f75f, this.g);
             } else {
@@ -583,7 +583,7 @@ public class TemplateMorePopNew extends BasePopupWindow {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class g implements glide.w_.a.i.b.a {
+    public class g implements f.w_.a.i.b.a {
         public final /* synthetic */ List a;
         public final /* synthetic */ TemplateEntity b;
         public final /* synthetic */ List c;
@@ -595,20 +595,20 @@ public class TemplateMorePopNew extends BasePopupWindow {
 
             @Override // com.six.common.net.base.BaseObserver
             public void a(int i, String str) {
-                glide.w_.a.m.a.f("testaaa", "onError=" + str);
+                f.w_.a.m.a.f("testaaa", "onError=" + str);
             }
 
             @Override // com.six.common.net.base.BaseObserver
             public void d(String str, BaseObjectResponse<String> baseObjectResponse) {
-                TemplateEntity templateEntity = (TemplateEntity) glide.w_.a.m.f.b(baseObjectResponse.getData(), TemplateEntity.class);
-                glide.w_.a.m.a.f("testaaa", "data.getServiceId()=" + templateEntity.getServiceId());
+                TemplateEntity templateEntity = (TemplateEntity) f.w_.a.m.f.b(baseObjectResponse.getData(), TemplateEntity.class);
+                f.w_.a.m.a.f("testaaa", "data.getServiceId()=" + templateEntity.getServiceId());
                 g gVar = g.this;
                 TemplateMorePopNew.this.L0(templateEntity, gVar.b);
             }
 
             @Override // com.six.common.net.base.BaseObserver
             public void e(String str) {
-                glide.w_.a.m.a.f("testaaa", "onSuccessNoData=" + str);
+                f.w_.a.m.a.f("testaaa", "onSuccessNoData=" + str);
             }
         }
 
@@ -622,16 +622,16 @@ public class TemplateMorePopNew extends BasePopupWindow {
         public class c extends BaseObserver<BaseObjectResponse<String>> {
 
             /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-            public class a implements glide.w_.a.i.b.a {
+            public class a implements f.w_.a.i.b.a {
                 public a() {
                 }
 
-                @Override // glide.w_.a.i.b.a
+                @Override // f.w_.a.i.b.a
                 public void affirm() {
                     CloudDiskActivity.e0(TemplateMorePopNew.this.i());
                 }
 
-                @Override // glide.w_.a.i.b.a
+                @Override // f.w_.a.i.b.a
                 public void cancel() {
                 }
             }
@@ -641,7 +641,7 @@ public class TemplateMorePopNew extends BasePopupWindow {
 
             @Override // com.six.common.net.base.BaseObserver
             public void a(int i, String str) {
-                glide.w_.a.m.a.f("testaaa", "onError=" + str);
+                f.w_.a.m.a.f("testaaa", "onError=" + str);
             }
 
             @Override // com.six.common.net.base.BaseObserver
@@ -657,8 +657,8 @@ public class TemplateMorePopNew extends BasePopupWindow {
                 }
                 q.a.a.c.c().l(new z(1));
                 SpannableString spannableString = new SpannableString("请前往【我的】页面-点击【团队素材管理】查看/管理 您已上传的团队素材");
-                ForegroundColorSpan foregroundColorSpan = new ForegroundColorSpan(glide.w_.a.m.c.p(2131099732));
-                ForegroundColorSpan foregroundColorSpan2 = new ForegroundColorSpan(glide.w_.a.m.c.p(2131099732));
+                ForegroundColorSpan foregroundColorSpan = new ForegroundColorSpan(f.w_.a.m.c.p(2131099732));
+                ForegroundColorSpan foregroundColorSpan2 = new ForegroundColorSpan(f.w_.a.m.c.p(2131099732));
                 spannableString.setSpan(foregroundColorSpan, 3, 7, 17);
                 spannableString.setSpan(foregroundColorSpan2, 12, 20, 17);
                 TipPop tipPop2 = new TipPop(TemplateMorePopNew.this.i());
@@ -668,8 +668,8 @@ public class TemplateMorePopNew extends BasePopupWindow {
                 tipPop2.i0("管理团队素材");
                 tipPop2.p0(new a());
                 tipPop2.a0();
-                TemplateEntity templateEntity = (TemplateEntity) glide.w_.a.m.f.b(baseObjectResponse.getData(), TemplateEntity.class);
-                glide.w_.a.m.a.f("testaaa", "data.getServiceId()=" + templateEntity.getServiceId());
+                TemplateEntity templateEntity = (TemplateEntity) f.w_.a.m.f.b(baseObjectResponse.getData(), TemplateEntity.class);
+                f.w_.a.m.a.f("testaaa", "data.getServiceId()=" + templateEntity.getServiceId());
                 g gVar = g.this;
                 TemplateMorePopNew.this.L0(templateEntity, gVar.b);
                 if (TemplateMorePopNew.this.w != null) {
@@ -679,7 +679,7 @@ public class TemplateMorePopNew extends BasePopupWindow {
 
             @Override // com.six.common.net.base.BaseObserver
             public void e(String str) {
-                glide.w_.a.m.a.f("testaaa", "onSuccessNoData=" + str);
+                f.w_.a.m.a.f("testaaa", "onSuccessNoData=" + str);
             }
         }
 
@@ -689,17 +689,17 @@ public class TemplateMorePopNew extends BasePopupWindow {
             this.c = list2;
         }
 
-        @Override // glide.w_.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void affirm() {
             TemplateMorePopNew.this.K0(this.a, this.b, this.c);
         }
 
-        @Override // glide.w_.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void cancel() {
-            glide.w_.a.m.a.f("testhehe", "走了上传场景组");
-            glide.t_.a.f.f("testupdate").d("上传的场景组json为" + glide.w_.a.m.f.a(this.b), new Object[0]);
+            f.w_.a.m.a.f("testhehe", "走了上传场景组");
+            f.t_.a.f.f("testupdate").d("上传的场景组json为" + f.w_.a.m.f.a(this.b), new Object[0]);
             if (TemplateMorePopNew.this.n == 1) {
-                glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).o(this.b), new a());
+                f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).o(this.b), new a());
                 return;
             }
             List list = (List) new Gson().fromJson(this.b.getBgBeanJson(), new b(this).getType());
@@ -707,10 +707,10 @@ public class TemplateMorePopNew extends BasePopupWindow {
             while (it.hasNext()) {
                 ((BgBean) it.next()).setProtect(TemplateMorePopNew.this.x);
             }
-            glide.w_.a.m.a.b("aaau", "mIsProtect:" + TemplateMorePopNew.this.x);
-            this.b.setBgBeanJson(glide.w_.a.m.f.a(list));
+            f.w_.a.m.a.b("aaau", "mIsProtect:" + TemplateMorePopNew.this.x);
+            this.b.setBgBeanJson(f.w_.a.m.f.a(list));
             this.b.setAuth(TemplateMorePopNew.this.o);
-            glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).J1(this.b), new c());
+            f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).J1(this.b), new c());
         }
     }
 
@@ -724,18 +724,18 @@ public class TemplateMorePopNew extends BasePopupWindow {
 
         @Override // com.six.common.net.base.BaseObserver
         public void a(int i, String str) {
-            glide.w_.a.m.b.f("服务器异常" + str);
+            f.w_.a.m.b.f("服务器异常" + str);
         }
 
         @Override // com.six.common.net.base.BaseObserver
         public void d(String str, BaseObjectResponse<String> baseObjectResponse) {
-            TemplateMorePopNew.this.L0((TemplateEntity) glide.w_.a.m.f.b(baseObjectResponse.getData(), TemplateEntity.class), this.d);
-            glide.w_.a.m.b.f("场景组上传成功!");
+            TemplateMorePopNew.this.L0((TemplateEntity) f.w_.a.m.f.b(baseObjectResponse.getData(), TemplateEntity.class), this.d);
+            f.w_.a.m.b.f("场景组上传成功!");
         }
 
         @Override // com.six.common.net.base.BaseObserver
         public void e(String str) {
-            glide.w_.a.m.b.f("场景组上传成功!");
+            f.w_.a.m.b.f("场景组上传成功!");
         }
     }
 
@@ -750,16 +750,16 @@ public class TemplateMorePopNew extends BasePopupWindow {
         public final /* synthetic */ TemplateEntity d;
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-        public class a implements glide.w_.a.i.b.a {
+        public class a implements f.w_.a.i.b.a {
             public a() {
             }
 
-            @Override // glide.w_.a.i.b.a
+            @Override // f.w_.a.i.b.a
             public void affirm() {
                 CloudDiskActivity.e0(TemplateMorePopNew.this.i());
             }
 
-            @Override // glide.w_.a.i.b.a
+            @Override // f.w_.a.i.b.a
             public void cancel() {
             }
         }
@@ -770,12 +770,12 @@ public class TemplateMorePopNew extends BasePopupWindow {
 
         @Override // com.six.common.net.base.BaseObserver
         public void a(int i, String str) {
-            glide.w_.a.m.a.f("testaaa", "onError=" + str);
+            f.w_.a.m.a.f("testaaa", "onError=" + str);
         }
 
         @Override // com.six.common.net.base.BaseObserver
         public void d(String str, BaseObjectResponse<String> baseObjectResponse) {
-            glide.w_.a.m.a.b("aapp", "上传文件完成后_提交数据成功：" + System.currentTimeMillis());
+            f.w_.a.m.a.b("aapp", "上传文件完成后_提交数据成功：" + System.currentTimeMillis());
             if (TextUtils.equals(baseObjectResponse.getData(), "1")) {
                 TipPop tipPop = new TipPop(TemplateMorePopNew.this.i());
                 tipPop.l0("云盘服务器已经存在同名场景组，请修改场景组名称后重新上传");
@@ -787,8 +787,8 @@ public class TemplateMorePopNew extends BasePopupWindow {
             }
             q.a.a.c.c().l(new z(1));
             SpannableString spannableString = new SpannableString("请前往【我的】页面-点击【团队素材管理】查看/管理 您已上传的团队素材");
-            ForegroundColorSpan foregroundColorSpan = new ForegroundColorSpan(glide.w_.a.m.c.p(2131099732));
-            ForegroundColorSpan foregroundColorSpan2 = new ForegroundColorSpan(glide.w_.a.m.c.p(2131099732));
+            ForegroundColorSpan foregroundColorSpan = new ForegroundColorSpan(f.w_.a.m.c.p(2131099732));
+            ForegroundColorSpan foregroundColorSpan2 = new ForegroundColorSpan(f.w_.a.m.c.p(2131099732));
             spannableString.setSpan(foregroundColorSpan, 3, 7, 17);
             spannableString.setSpan(foregroundColorSpan2, 12, 20, 17);
             TipPop tipPop2 = new TipPop(TemplateMorePopNew.this.i());
@@ -798,8 +798,8 @@ public class TemplateMorePopNew extends BasePopupWindow {
             tipPop2.i0("管理团队素材");
             tipPop2.p0(new a());
             tipPop2.a0();
-            TemplateEntity templateEntity = (TemplateEntity) glide.w_.a.m.f.b(baseObjectResponse.getData(), TemplateEntity.class);
-            glide.w_.a.m.a.f("testaaa", "data.getServiceId()=" + templateEntity.getServiceId());
+            TemplateEntity templateEntity = (TemplateEntity) f.w_.a.m.f.b(baseObjectResponse.getData(), TemplateEntity.class);
+            f.w_.a.m.a.f("testaaa", "data.getServiceId()=" + templateEntity.getServiceId());
             TemplateMorePopNew.this.L0(templateEntity, this.d);
             if (TemplateMorePopNew.this.w != null) {
                 TemplateMorePopNew.this.w.a();
@@ -808,7 +808,7 @@ public class TemplateMorePopNew extends BasePopupWindow {
 
         @Override // com.six.common.net.base.BaseObserver
         public void e(String str) {
-            glide.w_.a.m.a.f("testaaa", "onSuccessNoData=" + str);
+            f.w_.a.m.a.f("testaaa", "onSuccessNoData=" + str);
         }
     }
 
@@ -862,7 +862,7 @@ public class TemplateMorePopNew extends BasePopupWindow {
         public void d(String str, BaseObjectResponse<TdScLimitBean> baseObjectResponse) {
             TemplateMorePopNew.this.q = baseObjectResponse.getData().getSize();
             TemplateMorePopNew.this.r = baseObjectResponse.getData().getTopicSize();
-            List<BgBean> list = (List) glide.w_.a.m.f.c().fromJson(TemplateMorePopNew.this.l.getBgBeanJson(), new a(this).getType());
+            List<BgBean> list = (List) f.w_.a.m.f.c().fromJson(TemplateMorePopNew.this.l.getBgBeanJson(), new a(this).getType());
             ArrayList arrayList = new ArrayList();
             String absolutePath = TemplateMorePopNew.this.i().getExternalFilesDir("bg_file").getAbsolutePath();
             String absolutePath2 = CommonApp.e().getExternalFilesDir(null).getAbsolutePath();
@@ -870,7 +870,7 @@ public class TemplateMorePopNew extends BasePopupWindow {
                 boolean z = false;
                 String bgPath = bgBean.getBgPath();
                 boolean z2 = true;
-                if (!bgPath.contains(absolutePath) && bgPath.contains(absolutePath2) && !bgPath.contains("material/jie_ping") && !bgPath.contains(glide.w_.a.b.b.i())) {
+                if (!bgPath.contains(absolutePath) && bgPath.contains(absolutePath2) && !bgPath.contains("material/jie_ping") && !bgPath.contains(f.w_.a.b.b.i())) {
                     z = true;
                 }
                 Iterator<BgBean.RelevancePendantBean> it = bgBean.getRelevancePendantBeanList().iterator();
@@ -880,7 +880,7 @@ public class TemplateMorePopNew extends BasePopupWindow {
                         break;
                     }
                     String pendantBgPath = it.next().getPendantBgPath();
-                    if (pendantBgPath.contains(absolutePath2) && !pendantBgPath.contains("xc_cp_") && !pendantBgPath.contains(glide.w_.a.b.b.i())) {
+                    if (pendantBgPath.contains(absolutePath2) && !pendantBgPath.contains("xc_cp_") && !pendantBgPath.contains(f.w_.a.b.b.i())) {
                         break;
                     }
                 }
@@ -888,7 +888,7 @@ public class TemplateMorePopNew extends BasePopupWindow {
                     arrayList.add(bgBean);
                 }
             }
-            TemplateMorePopNew.this.l.setBgBeanJson(glide.w_.a.m.f.a(arrayList));
+            TemplateMorePopNew.this.l.setBgBeanJson(f.w_.a.m.f.a(arrayList));
             TemplateMorePopNew templateMorePopNew = TemplateMorePopNew.this;
             templateMorePopNew.M0(templateMorePopNew.l);
         }
@@ -906,27 +906,27 @@ public class TemplateMorePopNew extends BasePopupWindow {
         @Override // android.widget.CompoundButton.OnCheckedChangeListener
         public void onCheckedChanged(CompoundButton compoundButton, boolean z) {
             if (compoundButton.isPressed()) {
-                if (!glide.w_.a.b.b.x() && !glide.w_.a.b.b.f416f) {
-                    glide.r_.a.g.e.b();
+                if (!f.w_.a.b.b.x() && !f.w_.a.b.b.f416f) {
+                    f.r_.a.g.e.b();
                     TemplateMorePopNew.this.switchThemeAutoPlay.setChecked(false);
                     return;
                 }
-                TemplateEntity B = glide.r_.a.n.g.s.i().B(TemplateMorePopNew.this.l.getId());
+                TemplateEntity B = f.r_.a.n.g.s.i().B(TemplateMorePopNew.this.l.getId());
                 B.setTemplateCarouselSwitch(z);
-                glide.r_.a.n.g.s.i().H(B);
+                f.r_.a.n.g.s.i().H(B);
                 TemplateMorePopNew.this.l = B;
                 TemplateMorePopNew.this.tvThemeAutoPlayState.setText(z ? "已打开" : "已关闭");
                 q0 q0Var = new q0();
                 q0Var.h(TemplateMorePopNew.this.l);
                 q0Var.e(5);
                 q.a.a.c.c().l(q0Var);
-                q.a.a.c.c().l(new glide.r_.a.d.k(370));
+                q.a.a.c.c().l(new f.r_.a.d.k(370));
             }
         }
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class q implements glide.w_.a.i.b.a {
+    public class q implements f.w_.a.i.b.a {
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
         public class a extends Thread {
@@ -956,27 +956,27 @@ public class TemplateMorePopNew extends BasePopupWindow {
 
             @Override // java.lang.Thread, java.lang.Runnable
             public void run() {
-                TemplateEntity templateEntity = (TemplateEntity) glide.w_.a.m.f.b(glide.w_.a.m.f.a(TemplateMorePopNew.this.l), TemplateEntity.class);
-                List<TemplateEntity> m = glide.r_.a.n.g.s.i().m();
+                TemplateEntity templateEntity = (TemplateEntity) f.w_.a.m.f.b(f.w_.a.m.f.a(TemplateMorePopNew.this.l), TemplateEntity.class);
+                List<TemplateEntity> m = f.r_.a.n.g.s.i().m();
                 templateEntity.setCreateTime(System.currentTimeMillis());
                 templateEntity.setTemplateName(TemplateMorePopNew.this.l.getTemplateName() + "_复制");
                 TemplateMorePopNew.this.A0(templateEntity, m);
                 templateEntity.setId(null);
-                List<BgBean> list = (List) glide.w_.a.m.f.c().fromJson(templateEntity.getBgBeanJson(), new C0018a(this).getType());
+                List<BgBean> list = (List) f.w_.a.m.f.c().fromJson(templateEntity.getBgBeanJson(), new C0018a(this).getType());
                 int i = 0;
                 int i2 = 0;
                 for (BgBean bgBean : list) {
                     File externalFilesDir = CommonApp.e().getExternalFilesDir("bg_file");
                     long currentTimeMillis = System.currentTimeMillis() + i2;
                     i2 += 10;
-                    if (glide.r_.a.n.c.m(bgBean.getBgPath())) {
+                    if (f.r_.a.n.c.m(bgBean.getBgPath())) {
                         String str = externalFilesDir + File.separator + currentTimeMillis + "." + bgBean.getBgPath().split("\\.")[r10.length - 1];
-                        glide.w_.a.m.e.x(new File(bgBean.getBgPath()), new File(str));
+                        f.w_.a.m.e.x(new File(bgBean.getBgPath()), new File(str));
                         bgBean.setBgPath(str);
                         bgBean.setCreteTime(currentTimeMillis);
                     }
                 }
-                templateEntity.setBgBeanJson(glide.w_.a.m.f.a(list));
+                templateEntity.setBgBeanJson(f.w_.a.m.f.a(list));
                 templateEntity.setTemplateIsSel(false);
                 int i3 = 0;
                 while (true) {
@@ -997,18 +997,18 @@ public class TemplateMorePopNew extends BasePopupWindow {
                     i++;
                     it.next().setTemplateOrder(i);
                 }
-                glide.r_.a.n.g.s.i().l(m);
-                glide.r_.a.p.z.h(templateEntity);
+                f.r_.a.n.g.s.i().l(m);
+                f.r_.a.p.z.h(templateEntity);
                 TemplateMorePopNew.this.m.m().post(new b());
                 TemplateMorePopNew.this.m.o();
-                glide.w_.a.m.b.f("复制成功");
+                f.w_.a.m.b.f("复制成功");
             }
         }
 
         public q() {
         }
 
-        @Override // glide.w_.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void affirm() {
             TemplateMorePopNew.this.m.C("正在复制场景组，请稍后...");
             TemplateMorePopNew.this.m.y(200);
@@ -1016,7 +1016,7 @@ public class TemplateMorePopNew extends BasePopupWindow {
             new a().start();
         }
 
-        @Override // glide.w_.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void cancel() {
         }
     }
@@ -1028,16 +1028,16 @@ public class TemplateMorePopNew extends BasePopupWindow {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class s implements glide.w_.a.i.b.a {
+    public class s implements f.w_.a.i.b.a {
         public s() {
         }
 
-        @Override // glide.w_.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void affirm() {
             ScTgSelActivity.R(TemplateMorePopNew.this.i(), "不可分享", TemplateMorePopNew.this.l.getId().longValue());
         }
 
-        @Override // glide.w_.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void cancel() {
         }
     }
@@ -1058,17 +1058,17 @@ public class TemplateMorePopNew extends BasePopupWindow {
             String str2;
             String str3 = (String) view.getTag();
             if (TextUtils.isEmpty(str3)) {
-                glide.w_.a.m.b.f("请输入时长");
+                f.w_.a.m.b.f("请输入时长");
                 return;
             }
             long parseFloat = TextUtils.equals("按素材时长", str3) ? -1L : Float.parseFloat(str3) * 1000.0f;
             if (parseFloat == this.a && this.b == TemplateMorePopNew.this.l.getLoopType()) {
                 return;
             }
-            TemplateEntity B = glide.r_.a.n.g.s.i().B(TemplateMorePopNew.this.l.getId());
+            TemplateEntity B = f.r_.a.n.g.s.i().B(TemplateMorePopNew.this.l.getId());
             B.setLoopTime(parseFloat);
             B.setLoopType(TemplateMorePopNew.this.l.getLoopType());
-            glide.r_.a.n.g.s.i().H(B);
+            f.r_.a.n.g.s.i().H(B);
             TemplateMorePopNew.this.l = B;
             int loopTime = (int) (TemplateMorePopNew.this.l.getLoopTime() / 1000);
             if (loopTime > 0) {
@@ -1096,16 +1096,16 @@ public class TemplateMorePopNew extends BasePopupWindow {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class v implements glide.w_.a.i.b.a {
+    public class v implements f.w_.a.i.b.a {
         public v() {
         }
 
-        @Override // glide.w_.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void affirm() {
             ScTgSelActivity.R(TemplateMorePopNew.this.i(), "不可上传", TemplateMorePopNew.this.l.getId().longValue());
         }
 
-        @Override // glide.w_.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void cancel() {
         }
     }
@@ -1129,7 +1129,7 @@ public class TemplateMorePopNew extends BasePopupWindow {
         public void d(String str, BaseObjectResponse<TdScLimitBean> baseObjectResponse) {
             TemplateMorePopNew.this.q = baseObjectResponse.getData().getSize();
             TemplateMorePopNew.this.r = baseObjectResponse.getData().getTopicSize();
-            glide.w_.a.m.a.b("aapp", "isLimit执行完成：" + System.currentTimeMillis());
+            f.w_.a.m.a.b("aapp", "isLimit执行完成：" + System.currentTimeMillis());
             TemplateMorePopNew templateMorePopNew = TemplateMorePopNew.this;
             templateMorePopNew.M0(templateMorePopNew.l);
         }
@@ -1188,14 +1188,14 @@ public class TemplateMorePopNew extends BasePopupWindow {
                     sb.append(c2);
                 }
                 String sb2 = sb.toString();
-                glide.w_.a.m.a.b("aaae", "number:" + sb2);
+                f.w_.a.m.a.b("aaae", "number:" + sb2);
                 if (TextUtils.isEmpty(sb2)) {
                     templateEntity.setTemplateName(templateName + "1");
                 } else {
                     String sb3 = sb.reverse().toString();
                     String replace = templateName.replace(sb3, "");
-                    glide.w_.a.m.a.b("aaae", "number:" + sb3);
-                    glide.w_.a.m.a.b("aaae", "startName:" + replace);
+                    f.w_.a.m.a.b("aaae", "number:" + sb3);
+                    f.w_.a.m.a.b("aaae", "startName:" + replace);
                     templateEntity.setTemplateName(replace + (Integer.parseInt(sb3) + 1));
                 }
                 A0(templateEntity, list);
@@ -1205,7 +1205,7 @@ public class TemplateMorePopNew extends BasePopupWindow {
     }
 
     public void B0() {
-        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).q1(), new a());
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).q1(), new a());
     }
 
     public String C0(String str) {
@@ -1246,7 +1246,7 @@ public class TemplateMorePopNew extends BasePopupWindow {
             this.tvBtnShare.setVisibility(0);
         } else {
             this.tvBtnShare.setVisibility(8);
-            if (TextUtils.equals(templateEntity.getUserId(), glide.w_.a.b.b.i())) {
+            if (TextUtils.equals(templateEntity.getUserId(), f.w_.a.b.b.i())) {
                 this.tvBtnShare.setVisibility(0);
             }
         }
@@ -1259,7 +1259,7 @@ public class TemplateMorePopNew extends BasePopupWindow {
         String str = loopTime > 0 ? "/" + loopTime + "秒" : "";
         this.tvLoopTypeTime.setText(this.l.getLoopType() == 0 ? "顺序换场景" + str : "随机换场景" + str);
         this.tvThemeName.setText(this.l.getTemplateName());
-        List list = (List) glide.w_.a.m.f.c().fromJson(this.l.getBgBeanJson(), new k(this).getType());
+        List list = (List) f.w_.a.m.f.c().fromJson(this.l.getBgBeanJson(), new k(this).getType());
         if (list == null) {
             return;
         }
@@ -1270,16 +1270,16 @@ public class TemplateMorePopNew extends BasePopupWindow {
         this.ivImg4.setImageResource(2131099688);
         for (int i2 = 0; i2 < list.size(); i2++) {
             if (i2 == 0) {
-                glide.g_.a.b.w(this.m).t(((BgBean) list.get(i2)).getBgPath()).A0(this.ivImg1);
+                f.g_.a.b.w(this.m).t(((BgBean) list.get(i2)).getBgPath()).A0(this.ivImg1);
             }
             if (i2 == 1) {
-                glide.g_.a.b.w(this.m).t(((BgBean) list.get(i2)).getBgPath()).A0(this.ivImg2);
+                f.g_.a.b.w(this.m).t(((BgBean) list.get(i2)).getBgPath()).A0(this.ivImg2);
             }
             if (i2 == 2) {
-                glide.g_.a.b.w(this.m).t(((BgBean) list.get(i2)).getBgPath()).A0(this.ivImg3);
+                f.g_.a.b.w(this.m).t(((BgBean) list.get(i2)).getBgPath()).A0(this.ivImg3);
             }
             if (i2 == 3) {
-                glide.g_.a.b.w(this.m).t(((BgBean) list.get(i2)).getBgPath()).A0(this.ivImg4);
+                f.g_.a.b.w(this.m).t(((BgBean) list.get(i2)).getBgPath()).A0(this.ivImg4);
             }
         }
         this.switchThemeAutoPlay.setChecked(this.l.getTemplateCarouselSwitch());
@@ -1296,7 +1296,7 @@ public class TemplateMorePopNew extends BasePopupWindow {
             }
             return;
         }
-        glide.w_.a.m.a.b("aapp", "上传文件完成后_开始提交数据：" + System.currentTimeMillis());
+        f.w_.a.m.a.b("aapp", "上传文件完成后_开始提交数据：" + System.currentTimeMillis());
         this.m.o();
         YpUpProgressPop ypUpProgressPop = this.u;
         if (ypUpProgressPop != null) {
@@ -1314,10 +1314,10 @@ public class TemplateMorePopNew extends BasePopupWindow {
             tipPop.a0();
             return;
         }
-        glide.w_.a.m.a.f("testhehe", "走了上传场景组");
-        glide.t_.a.f.f("testupdate").d("上传的场景组json为" + glide.w_.a.m.f.a(templateEntity), new Object[0]);
+        f.w_.a.m.a.f("testhehe", "走了上传场景组");
+        f.t_.a.f.f("testupdate").d("上传的场景组json为" + f.w_.a.m.f.a(templateEntity), new Object[0]);
         if (this.n == 1) {
-            glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).o(templateEntity), new h(templateEntity));
+            f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).o(templateEntity), new h(templateEntity));
             return;
         }
         List list3 = (List) new Gson().fromJson(templateEntity.getBgBeanJson(), new i(this).getType());
@@ -1325,15 +1325,15 @@ public class TemplateMorePopNew extends BasePopupWindow {
         while (it.hasNext()) {
             ((BgBean) it.next()).setProtect(this.x);
         }
-        glide.w_.a.m.a.b("aaau", "mIsProtect:" + this.x);
-        templateEntity.setBgBeanJson(glide.w_.a.m.f.a(list3));
+        f.w_.a.m.a.b("aaau", "mIsProtect:" + this.x);
+        templateEntity.setBgBeanJson(f.w_.a.m.f.a(list3));
         templateEntity.setAuth(this.o);
-        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).J1(templateEntity), new j(templateEntity));
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).J1(templateEntity), new j(templateEntity));
     }
 
     public void K0(List<Object> list, TemplateEntity templateEntity, List<BgBean> list2) {
         String str;
-        glide.w_.a.m.a.b("aapp", "开始上传文件：" + System.currentTimeMillis());
+        f.w_.a.m.a.b("aapp", "开始上传文件：" + System.currentTimeMillis());
         if (this.t) {
             BaseActivity baseActivity = (BaseActivity) i();
             if (baseActivity != null) {
@@ -1367,25 +1367,25 @@ public class TemplateMorePopNew extends BasePopupWindow {
         }
         File file = new File(str);
         if (file.exists()) {
-            glide.w_.a.f.d dVar = new glide.w_.a.f.d(h0.c(c0.d("multipart/form-data"), file));
+            f.w_.a.f.d dVar = new f.w_.a.f.d(h0.c(c0.d("multipart/form-data"), file));
             dVar.l(new d(list));
             d0.b c2 = d0.b.c("file", file.getName(), dVar);
             if (this.n == 1) {
-                glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.b.a().b(glide.r_.a.h.d.a_.class)).F1(c2, i3, glide.w_.a.b.b.i()), new e(false, obj, list, templateEntity, list2, arrayList));
+                f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.b.a().b(f.r_.a.h.d.a_.class)).F1(c2, i3, f.w_.a.b.b.i()), new e(false, obj, list, templateEntity, list2, arrayList));
                 return;
             } else {
-                glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.b.a().b(glide.r_.a.h.d.a_.class)).H2(c2, i2, glide.w_.a.b.b.i()), new f(false, obj, list, templateEntity, list2, arrayList));
+                f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.b.a().b(f.r_.a.h.d.a_.class)).H2(c2, i2, f.w_.a.b.b.i()), new f(false, obj, list, templateEntity, list2, arrayList));
                 return;
             }
         }
         if ((obj instanceof BgBean.ProductBean) && str.startsWith("http")) {
             ((BgBean.ProductBean) obj).setDownloadUrl(str);
             list.remove(obj);
-            glide.w_.a.m.a.f("testaaa", "剩余" + list.size());
+            f.w_.a.m.a.f("testaaa", "剩余" + list.size());
             if (list.size() != 0) {
                 K0(list, templateEntity, list2);
             } else {
-                templateEntity.setBgBeanJson(glide.w_.a.m.f.a(list2));
+                templateEntity.setBgBeanJson(f.w_.a.m.f.a(list2));
                 J0(arrayList, templateEntity, list2);
             }
         }
@@ -1407,7 +1407,7 @@ public class TemplateMorePopNew extends BasePopupWindow {
             }
             i2++;
         }
-        TemplateEntity B = glide.r_.a.n.g.s.i().B(templateEntity2.getId());
+        TemplateEntity B = f.r_.a.n.g.s.i().B(templateEntity2.getId());
         List list2 = (List) new Gson().fromJson(B.getBgBeanJson(), new n(this).getType());
         ArrayList arrayList = new ArrayList(list2);
         for (int i4 = 0; i4 < arrayList.size(); i4++) {
@@ -1425,10 +1425,10 @@ public class TemplateMorePopNew extends BasePopupWindow {
             }
         }
         B.setServiceId(templateEntity.getServiceId());
-        B.setBgBeanJson(glide.w_.a.m.f.a(list2));
+        B.setBgBeanJson(f.w_.a.m.f.a(list2));
         B.setZtType(0);
-        B.setUserId(glide.w_.a.b.b.i());
-        glide.r_.a.n.g.s.i().H(B);
+        B.setUserId(f.w_.a.b.b.i());
+        f.r_.a.n.g.s.i().H(B);
         this.l = B;
         return B;
     }
@@ -1444,10 +1444,10 @@ public class TemplateMorePopNew extends BasePopupWindow {
         ArrayList arrayList7 = new ArrayList();
         long j2 = 0;
         this.p = 0L;
-        float x2 = glide.w_.a.m.c.x();
+        float x2 = f.w_.a.m.c.x();
         if (list.size() > 0) {
             for (BgBean bgBean : list) {
-                UserBean j3 = glide.w_.a.b.b.j();
+                UserBean j3 = f.w_.a.b.b.j();
                 String name = j3.getName();
                 if (TextUtils.isEmpty(name)) {
                     name = "尾号：" + C0(j3.getPhone());
@@ -1459,7 +1459,7 @@ public class TemplateMorePopNew extends BasePopupWindow {
                 if (bgBean.getBgType() == 1) {
                     bgBean.setBgType(0);
                 }
-                bgBean.setScreenWidth(glide.w_.a.m.c.y());
+                bgBean.setScreenWidth(f.w_.a.m.c.y());
                 bgBean.setScreenHeight(x2);
                 bgBean.setUpdGjAutoShow(2);
                 if (arrayList6.contains(Long.valueOf(bgBean.getServiceId()))) {
@@ -1490,7 +1490,7 @@ public class TemplateMorePopNew extends BasePopupWindow {
                             arrayList2 = arrayList6;
                             arrayList4.add(Long.valueOf(next.getServiceId()));
                         }
-                        next.setScreenWidth(glide.w_.a.m.c.y());
+                        next.setScreenWidth(f.w_.a.m.c.y());
                         next.setScreenHeight(x2);
                         if (TextUtils.isEmpty(next.getDownloadUrl())) {
                             arrayList3.add(next);
@@ -1516,7 +1516,7 @@ public class TemplateMorePopNew extends BasePopupWindow {
                         } else {
                             arrayList8.add(Long.valueOf(relevancePendantBean.getServiceId()));
                         }
-                        relevancePendantBean.setScreenWidth(glide.w_.a.m.c.y());
+                        relevancePendantBean.setScreenWidth(f.w_.a.m.c.y());
                         relevancePendantBean.setScreenHeight(x2);
                         if (TextUtils.isEmpty(relevancePendantBean.getDownloadUrl())) {
                             arrayList3.add(relevancePendantBean);
@@ -1534,10 +1534,10 @@ public class TemplateMorePopNew extends BasePopupWindow {
                 j2 = 0;
             }
         }
-        glide.w_.a.m.a.b("aapp", "开始判断downloadUrl是否存在：" + System.currentTimeMillis());
+        f.w_.a.m.a.b("aapp", "开始判断downloadUrl是否存在：" + System.currentTimeMillis());
         TdScRequest tdScRequest = new TdScRequest();
         tdScRequest.setFiles(arrayList7);
-        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).b0(tdScRequest), new c(list, arrayList3, templateEntity));
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).b0(tdScRequest), new c(list, arrayList3, templateEntity));
     }
 
     public final void N0() {
@@ -1547,7 +1547,7 @@ public class TemplateMorePopNew extends BasePopupWindow {
             M0(this.l);
             return;
         }
-        glide.w_.a.m.a.b("aapp", "开始执行上传逻辑：" + System.currentTimeMillis());
+        f.w_.a.m.a.b("aapp", "开始执行上传逻辑：" + System.currentTimeMillis());
         this.o = 5;
         Iterator<LiveThemeBean> it = this.v.iterator();
         while (true) {
@@ -1574,7 +1574,7 @@ public class TemplateMorePopNew extends BasePopupWindow {
                     tipPop.a0();
                     return;
                 }
-                if (!TextUtils.equals(this.l.getUserId(), glide.w_.a.b.b.i())) {
+                if (!TextUtils.equals(this.l.getUserId(), f.w_.a.b.b.i())) {
                     TipPop tipPop2 = new TipPop(i());
                     if (this.l.getZtType() == 1) {
                         tipPop2.l0("此场景组是购买的投稿素材，只有使用权限，不可以上传分享。");
@@ -1590,7 +1590,7 @@ public class TemplateMorePopNew extends BasePopupWindow {
                     tipPop2.a0();
                     return;
                 }
-            } else if (!TextUtils.equals(this.l.getUserId(), glide.w_.a.b.b.i())) {
+            } else if (!TextUtils.equals(this.l.getUserId(), f.w_.a.b.b.i())) {
                 TipPop tipPop3 = new TipPop(i());
                 tipPop3.l0("此场景组是导入的别人分享的场景组，不是本人原创，只有使用权限，不可以上传分享。");
                 tipPop3.g0();
@@ -1600,12 +1600,12 @@ public class TemplateMorePopNew extends BasePopupWindow {
                 return;
             }
         }
-        List<BgBean> list = (List) glide.w_.a.m.f.c().fromJson(this.l.getBgBeanJson(), new u(this).getType());
+        List<BgBean> list = (List) f.w_.a.m.f.c().fromJson(this.l.getBgBeanJson(), new u(this).getType());
         String absolutePath = i().getExternalFilesDir("bg_file").getAbsolutePath();
         String absolutePath2 = CommonApp.e().getExternalFilesDir(null).getAbsolutePath();
         for (BgBean bgBean : list) {
             String bgPath = bgBean.getBgPath();
-            if (!bgPath.contains(absolutePath) && bgPath.contains(absolutePath2) && !bgPath.contains("material/jie_ping") && !bgPath.contains(glide.w_.a.b.b.i())) {
+            if (!bgPath.contains(absolutePath) && bgPath.contains(absolutePath2) && !bgPath.contains("material/jie_ping") && !bgPath.contains(f.w_.a.b.b.i())) {
                 z = true;
             }
             Iterator<BgBean.RelevancePendantBean> it2 = bgBean.getRelevancePendantBeanList().iterator();
@@ -1614,7 +1614,7 @@ public class TemplateMorePopNew extends BasePopupWindow {
                     break;
                 }
                 String pendantBgPath = it2.next().getPendantBgPath();
-                if (pendantBgPath.contains(absolutePath2) && !pendantBgPath.contains("xc_cp_") && !pendantBgPath.contains(glide.w_.a.b.b.i())) {
+                if (pendantBgPath.contains(absolutePath2) && !pendantBgPath.contains("xc_cp_") && !pendantBgPath.contains(f.w_.a.b.b.i())) {
                     z = true;
                     break;
                 }
@@ -1636,18 +1636,18 @@ public class TemplateMorePopNew extends BasePopupWindow {
         this.r = 0.0d;
         TdScRequest tdScRequest = new TdScRequest();
         tdScRequest.setId(i2);
-        glide.w_.a.m.a.b("aapp", "执行上传后请求是否还能上传_isLimit：" + System.currentTimeMillis());
-        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).G2(tdScRequest), new w());
+        f.w_.a.m.a.b("aapp", "执行上传后请求是否还能上传_isLimit：" + System.currentTimeMillis());
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).G2(tdScRequest), new w());
     }
 
     public void a0() {
         super.a0();
         this.ivLoopVipTag.setVisibility(0);
-        if (!glide.w_.a.b.b.w()) {
+        if (!f.w_.a.b.b.w()) {
             this.ivLoopVipTag.setVisibility(0);
         }
         this.ivLoopVipTag.setImageResource(2131232048);
-        if (glide.w_.a.b.b.x() || !glide.w_.a.b.b.f416f) {
+        if (f.w_.a.b.b.x() || !f.w_.a.b.b.f416f) {
             return;
         }
         this.ivLoopVipTag.setImageResource(R.drawable.icon_new_ty_tag);
@@ -1660,9 +1660,9 @@ public class TemplateMorePopNew extends BasePopupWindow {
     }
 
     @q.a.a.l(threadMode = ThreadMode.MAIN)
-    public void controllerCmdEvent(glide.r_.a.d.k kVar) {
+    public void controllerCmdEvent(f.r_.a.d.k kVar) {
         TemplateEntity B;
-        if (kVar.a() != 351 || (B = glide.r_.a.n.g.s.i().B(this.l.getId())) == null) {
+        if (kVar.a() != 351 || (B = f.r_.a.n.g.s.i().B(this.l.getId())) == null) {
             return;
         }
         I0(B);
@@ -1732,7 +1732,7 @@ public class TemplateMorePopNew extends BasePopupWindow {
         this.r = 0.0d;
         TdScRequest tdScRequest = new TdScRequest();
         tdScRequest.setId(i2);
-        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).G2(tdScRequest), new o());
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).G2(tdScRequest), new o());
     }
 
     public Animation x() {

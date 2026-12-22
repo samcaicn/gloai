@@ -8,13 +8,13 @@ import com.bytedance.applog.forward.EventForwardLoader;
 import com.facebook.b.f;
 import com.facebook.common.internal.k;
 import com.facebook.drawee.a.a;
+import com.facebook.drawee.a.b;
+import com.facebook.drawee.b.b;
 import com.facebook.drawee.f.a_;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.util.HashMap;
 import java.util.concurrent.Executor;
 import javax.annotation.Nullable;
-import com.facebook.drawee.a.b;
-import com.facebook.drawee.b.b;
 
 /* compiled from: AbstractDraweeController.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */
@@ -286,7 +286,7 @@ public abstract class a<T, INFO> implements a.InterfaceC0118a, a.InterfaceC0121a
     }
 
     public void a(@Nullable f fVar) {
-        this.h = (f) ZeusTransformUtils.wrapperContextForParams(fVar, glide.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+        this.h = (f) ZeusTransformUtils.wrapperContextForParams(fVar, f.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
     }
 
     @Override // com.facebook.drawee.g.a
@@ -499,8 +499,8 @@ public abstract class a<T, INFO> implements a.InterfaceC0118a, a.InterfaceC0121a
                 Drawable drawable = this.u;
                 this.t = t;
                 this.u = d;
-                if (ZeusTransformUtils.instanceOf(cVar2, glide.a_.class)) {
-                    k<com.facebook.b.c<T>> k = ((glide.a) ZeusTransformUtils.preCheckCast(cVar2, glide.a_.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).k();
+                if (ZeusTransformUtils.instanceOf(cVar2, f.a_.class)) {
+                    k<com.facebook.b.c<T>> k = ((f.a) ZeusTransformUtils.preCheckCast(cVar2, f.a_.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).k();
                     if (ZeusTransformUtils.instanceOf(k, b.AbstractC0120b.class)) {
                         Object a2 = ((b.AbstractC0120b) ZeusTransformUtils.preCheckCast(k, b.AbstractC0120b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).a();
                         if (this.w == null && a2 != null) {

@@ -215,7 +215,7 @@ public class i {
 
     /* JADX WARN: Failed to find 'out' block for switch in B:5:0x0046. Please report as an issue. */
     public void a(double[] dArr) {
-        double[] dArr2 = glide.get();
+        double[] dArr2 = f.get();
         com.lynx.tasm.utils.g.a(dArr);
         Iterator<String> it = this.e.keySet().iterator();
         while (it.hasNext()) {

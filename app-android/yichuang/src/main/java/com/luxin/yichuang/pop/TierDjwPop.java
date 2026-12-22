@@ -15,10 +15,10 @@ import butterknife.ButterKnife;
 import butterknife.OnClick;
 import com.luxin.yichuang.R;
 import com.luxin.yichuang.template.db.entity.BgBean;
-import glide.r_.a.d.u0;
-import glide.r_.a.n.g.s;
-import glide.r_.a.p.d0;
-import glide.w_.a.m.f;
+import f.r_.a.d.u0;
+import f.r_.a.n.g.s;
+import f.r_.a.p.d0;
+import f.w_.a.m.f;
 import razerdp.basepopup.BasePopupWindow;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
@@ -124,7 +124,7 @@ public class TierDjwPop extends BasePopupWindow {
         public void onCheckedChanged(CompoundButton compoundButton, boolean z) {
             if (compoundButton.isPressed()) {
                 if (!TierDjwPop.this.k) {
-                    glide.w_.a.m.b.f("请先连接多机位后设置");
+                    f.w_.a.m.b.f("请先连接多机位后设置");
                     return;
                 }
                 if (z) {
@@ -194,7 +194,7 @@ public class TierDjwPop extends BasePopupWindow {
         StringBuilder sb = new StringBuilder();
         sb.append("bgBean == null：");
         sb.append(this.m == null);
-        glide.w_.a.m.a.b("aaxx", sb.toString());
+        f.w_.a.m.a.b("aaxx", sb.toString());
         BgBean bgBean = this.m;
         if (bgBean == null) {
             return true;
@@ -224,13 +224,13 @@ public class TierDjwPop extends BasePopupWindow {
 
     public void k0() {
         BgBean bgBean;
-        glide.w_.a.m.a.b("aaat", "saveBg:");
-        if (TextUtils.isEmpty(this.n) || (bgBean = this.m) == null || TextUtils.equals(this.n, glide.a(bgBean))) {
+        f.w_.a.m.a.b("aaat", "saveBg:");
+        if (TextUtils.isEmpty(this.n) || (bgBean = this.m) == null || TextUtils.equals(this.n, f.a(bgBean))) {
             return;
         }
         s.i().F(this.m);
-        glide.w_.a.m.a.b("aaat", "saveBg_ok:");
-        this.n = glide.a(this.m);
+        f.w_.a.m.a.b("aaat", "saveBg_ok:");
+        this.n = f.a(this.m);
         u0 u0Var = new u0();
         u0Var.l(19);
         q.a.a.c.c().l(u0Var);
@@ -256,7 +256,7 @@ public class TierDjwPop extends BasePopupWindow {
     }
 
     public void o0(int i) {
-        glide.w_.a.m.a.b("aaax", "ktMode:" + i);
+        f.w_.a.m.a.b("aaax", "ktMode:" + i);
         this.m.setDjwKtMode(i);
         k0();
         if (i == 0) {
@@ -361,7 +361,7 @@ public class TierDjwPop extends BasePopupWindow {
                 q.a.a.c.c().l(u0Var3);
                 return;
             case R.id.tv_fold /* 2131364787 */:
-                t0((BgBean) glide.b(this.n, BgBean.class));
+                t0((BgBean) f.b(this.n, BgBean.class));
                 f();
                 return;
             case R.id.tv_save_djw_set /* 2131365282 */:
@@ -414,10 +414,10 @@ public class TierDjwPop extends BasePopupWindow {
         u0 u0Var = new u0();
         if (i == 1) {
             u0Var.l(17);
-            glide.w_.a.m.b.f("多机位展示中");
+            f.w_.a.m.b.f("多机位展示中");
         } else {
             u0Var.l(16);
-            glide.w_.a.m.b.f("多机位已隐藏");
+            f.w_.a.m.b.f("多机位已隐藏");
         }
         q.a.a.c.c().l(u0Var);
         this.m.setDjwShowOrHide(i);
@@ -434,7 +434,7 @@ public class TierDjwPop extends BasePopupWindow {
     }
 
     public void t0(BgBean bgBean) {
-        this.n = glide.a(bgBean);
+        this.n = f.a(bgBean);
         n0(bgBean);
         if (TextUtils.isEmpty(this.m.getDjwCutFrameInfo())) {
             this.m.setDjwCut(0);

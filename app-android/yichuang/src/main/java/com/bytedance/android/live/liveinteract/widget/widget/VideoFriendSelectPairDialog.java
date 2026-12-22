@@ -114,7 +114,7 @@ public final class VideoFriendSelectPairDialog extends com.bytedance.android.liv
             a f = VideoFriendSelectPairDialog.this.getF();
             List<com.bytedance.android.live.liveinteract.plantform.model.h> list = ((com.bytedance.android.live.liveinteract.plantform.model.e) ZeusTransformUtils.preCheckCast(dVar.data, com.bytedance.android.live.liveinteract.plantform.model.e.class, "com.byted.broadcast.lite")).a;
             kotlin.jvm.internal.l.b(list, "it.data.users");
-            glide.a(list);
+            f.a(list);
             VideoFriendSelectPairDialog.this.dismiss();
         }
     }

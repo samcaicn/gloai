@@ -33,7 +33,7 @@ public final class e {
             String nextKey = keySetIterator.nextKey();
             ReadableType type = readableMap2.getType(nextKey);
             if (type != null) {
-                switch (glide.f2119a[type.ordinal()]) {
+                switch (f.f2119a[type.ordinal()]) {
                     case 1:
                         jSONObject.put(nextKey, readableMap2.getBoolean(nextKey));
                         break;
@@ -74,7 +74,7 @@ public final class e {
         for (int i = 0; i < size; i++) {
             ReadableType type = readableArray2.getType(i);
             if (type != null) {
-                switch (glide.f2120b[type.ordinal()]) {
+                switch (f.f2120b[type.ordinal()]) {
                     case 1:
                         jSONArray.put(readableArray2.getBoolean(i));
                         break;

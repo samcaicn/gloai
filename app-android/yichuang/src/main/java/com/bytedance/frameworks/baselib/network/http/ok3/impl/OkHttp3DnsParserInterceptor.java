@@ -6,7 +6,7 @@ import com.bytedance.common.utility.Logger;
 import com.bytedance.frameworks.baselib.network.http.ok3.impl.httpdns.DnsResult;
 import com.bytedance.frameworks.baselib.network.http.ok3.impl.httpdns.HttpDns;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
-import glide.o_;
+import f.o_;
 import java.net.InetAddress;
 import java.net.UnknownHostException;
 import java.util.ArrayList;

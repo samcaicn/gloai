@@ -332,7 +332,7 @@ public class j {
             final com.facebook.imagepipeline.k.b a4 = a(this.h, i, i2, i3, i4, i5, i6, fArr2, bVar);
             final com.facebook.imagepipeline.k.b a5 = a(this.f115g, i, i2, i3, i4, i5, i6, fArr2, bVar);
             final com.facebook.drawee.view.b<com.facebook.drawee.e.a> bVar6 = bVar2;
-            glide.a().a(new Runnable() { // from class: com.lynx.tasm.ui.image.j.1
+            f.a().a(new Runnable() { // from class: com.lynx.tasm.ui.image.j.1
                 @Override // java.lang.Runnable
                 public void run() {
                     final com.facebook.drawee.view.b bVar7 = bVar6;
@@ -557,7 +557,7 @@ public class j {
             return;
         }
         final String a2 = this.f114f.a();
-        com.lynx.tasm.behavior.ui.image.a.a(this.c, (String) null, a2, i, i2, (Transformer) null, new glide.a() { // from class: com.lynx.tasm.ui.image.j.2
+        com.lynx.tasm.behavior.ui.image.a.a(this.c, (String) null, a2, i, i2, (Transformer) null, new f.a() { // from class: com.lynx.tasm.ui.image.j.2
             public void a(final Object obj, Throwable th) {
                 try {
                     if (ZeusTransformUtils.instanceOf(obj, com.facebook.common.g.a.class)) {

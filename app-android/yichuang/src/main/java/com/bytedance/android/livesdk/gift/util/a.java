@@ -104,7 +104,7 @@ public final class a {
         q<GiftConfigStore> f;
         GiftConfigStore giftConfigStore;
         GiftContext a = a();
-        return (a == null || (f = a.f()) == null || (giftConfigStore = (GiftConfigStore) ZeusTransformUtils.preCheckCast(glide.c(), GiftConfigStore.class, "com.byted.broadcast.lite")) == null) ? new DefaultConfigFactory().a() : giftConfigStore;
+        return (a == null || (f = a.f()) == null || (giftConfigStore = (GiftConfigStore) ZeusTransformUtils.preCheckCast(f.c(), GiftConfigStore.class, "com.byted.broadcast.lite")) == null) ? new DefaultConfigFactory().a() : giftConfigStore;
     }
 
     public static final GiftStructInfo a(long j) {

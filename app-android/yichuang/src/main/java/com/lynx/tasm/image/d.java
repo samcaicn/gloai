@@ -762,7 +762,7 @@ class d {
     }
 
     private void a(final String str, final int i, final int i2, final int i3, final int i4) {
-        com.lynx.tasm.behavior.ui.image.a.a(this.f26e, (String) null, str, i, i2, (Transformer) null, new glide.a() { // from class: com.lynx.tasm.image.d.2
+        com.lynx.tasm.behavior.ui.image.a.a(this.f26e, (String) null, str, i, i2, (Transformer) null, new f.a() { // from class: com.lynx.tasm.image.d.2
             public void a(Object obj, Throwable th) {
                 com.lynx.d.b convert;
                 com.lynx.b.d c = com.lynx.b.h.c();
@@ -776,7 +776,7 @@ class d {
     }
 
     private void b(final String str, final int i, final int i2, final int i3, final int i4) {
-        com.lynx.tasm.behavior.ui.image.a.a(this.f26e, (String) null, str, i, i2, (Transformer) null, new glide.a() { // from class: com.lynx.tasm.image.d.3
+        com.lynx.tasm.behavior.ui.image.a.a(this.f26e, (String) null, str, i, i2, (Transformer) null, new f.a() { // from class: com.lynx.tasm.image.d.3
             public void a(Object obj, Throwable th) {
                 com.lynx.d.b convert;
                 com.lynx.b.d c = com.lynx.b.h.c();

@@ -22,7 +22,7 @@ import com.six.common.base.BaseActivity;
 import com.six.common.pop.TipPop;
 import com.six.common.view.MyScrollView;
 import com.six.nicevideoplayer.NiceTextureView;
-import glide.w_.a.m.j;
+import f.w_.a.m.j;
 import java.io.IOException;
 import java.util.Timer;
 import java.util.TimerTask;
@@ -137,17 +137,17 @@ public class HelpPlayActivity extends BaseActivity {
     public class c implements IMediaPlayer.OnCompletionListener {
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-        public class a implements glide.w_.a.i.b.a {
+        public class a implements f.w_.a.i.b.a {
             public a() {
             }
 
-            @Override // glide.w_.a.i.b.a
+            @Override // f.w_.a.i.b.a
             public void affirm() {
                 HelpPlayActivity.this.setResult(-1, new Intent());
                 HelpPlayActivity.this.finish();
             }
 
-            @Override // glide.w_.a.i.b.a
+            @Override // f.w_.a.i.b.a
             public void cancel() {
                 HelpPlayActivity.this.X();
             }
@@ -158,7 +158,7 @@ public class HelpPlayActivity extends BaseActivity {
 
         /* JADX WARN: Type inference failed for: r0v4, types: [android.content.Context, com.six.common.base.BaseActivity, com.luxin.yichuang.ui.act.HelpPlayActivity] */
         public void onCompletion(IMediaPlayer iMediaPlayer) {
-            glide.w_.a.m.a.c("onCompletion");
+            f.w_.a.m.a.c("onCompletion");
             if (HelpPlayActivity.this.j != null) {
                 HelpPlayActivity.this.j.cancel();
                 HelpPlayActivity.this.j = null;
@@ -188,7 +188,7 @@ public class HelpPlayActivity extends BaseActivity {
         }
 
         public boolean onError(IMediaPlayer iMediaPlayer, int i, int i2) {
-            glide.w_.a.m.a.c("onError");
+            f.w_.a.m.a.c("onError");
             return true;
         }
     }
@@ -230,12 +230,12 @@ public class HelpPlayActivity extends BaseActivity {
         @Override // android.widget.SeekBar.OnSeekBarChangeListener
         public void onStartTrackingTouch(SeekBar seekBar) {
             HelpPlayActivity.this.k = true;
-            glide.w_.a.m.a.c("onStartTrackingTouch");
+            f.w_.a.m.a.c("onStartTrackingTouch");
         }
 
         @Override // android.widget.SeekBar.OnSeekBarChangeListener
         public void onStopTrackingTouch(SeekBar seekBar) {
-            glide.w_.a.m.a.c("onStopTrackingTouch");
+            f.w_.a.m.a.c("onStopTrackingTouch");
             HelpPlayActivity.this.k = false;
             HelpPlayActivity.this.g.seekTo(seekBar.getProgress());
             HelpPlayActivity helpPlayActivity = HelpPlayActivity.this;
@@ -402,7 +402,7 @@ public class HelpPlayActivity extends BaseActivity {
     @Override // com.six.common.base.BaseActivity
     public void q() {
         this.e.setTitle(this.o);
-        glide.w_.a.m.a.a("videoPath:" + this.m);
+        f.w_.a.m.a.a("videoPath:" + this.m);
         z();
         if (!TextUtils.isEmpty(this.t)) {
             if (this.t.equals("点击查看分成详情")) {
@@ -411,11 +411,11 @@ public class HelpPlayActivity extends BaseActivity {
                 this.tvBtnSecondLevelShareAwardDetail.setVisibility(8);
             }
         }
-        if (!glide.w_.a.m.e.v(this.m)) {
+        if (!f.w_.a.m.e.v(this.m)) {
             this.rlVideo.setVisibility(8);
             this.scrollView.setVisibility(0);
             l();
-            glide.g_.a.b.w(this).t(this.m).Y(Integer.MIN_VALUE, Integer.MIN_VALUE).k(DecodeFormat.PREFER_RGB_565).A0(this.ivHelpImg);
+            f.g_.a.b.w(this).t(this.m).Y(Integer.MIN_VALUE, Integer.MIN_VALUE).k(DecodeFormat.PREFER_RGB_565).A0(this.ivHelpImg);
             return;
         }
         this.rlVideo.setVisibility(0);
@@ -428,7 +428,7 @@ public class HelpPlayActivity extends BaseActivity {
         this.rlSurface.addView(this.q, new LinearLayout.LayoutParams(-1, -1));
         try {
             String str = this.m;
-            if (!glide.w_.a.m.e.q(str)) {
+            if (!f.w_.a.m.e.q(str)) {
                 str = MyApp.r().j(this.m);
             }
             this.g.setDataSource(str);

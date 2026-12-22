@@ -20,7 +20,7 @@ import com.luxin.yichuang.R;
 import com.luxin.yichuang.app.MyApp;
 import com.six.common.base.BaseActivity;
 import com.six.nicevideoplayer.NiceTextureView;
-import glide.w_.a.m.j;
+import f.w_.a.m.j;
 import java.io.File;
 import java.io.IOException;
 import java.util.Timer;
@@ -117,7 +117,7 @@ public class VideoPlayActivity extends BaseActivity {
 
         @Override // android.media.MediaPlayer.OnCompletionListener
         public void onCompletion(MediaPlayer mediaPlayer) {
-            glide.w_.a.m.a.c("onCompletion");
+            f.w_.a.m.a.c("onCompletion");
             if (VideoPlayActivity.this.j != null) {
                 VideoPlayActivity.this.j.cancel();
                 VideoPlayActivity.this.j = null;
@@ -138,7 +138,7 @@ public class VideoPlayActivity extends BaseActivity {
 
         @Override // android.media.MediaPlayer.OnErrorListener
         public boolean onError(MediaPlayer mediaPlayer, int i, int i2) {
-            glide.w_.a.m.a.c("onError");
+            f.w_.a.m.a.c("onError");
             return true;
         }
     }
@@ -182,12 +182,12 @@ public class VideoPlayActivity extends BaseActivity {
         @Override // android.widget.SeekBar.OnSeekBarChangeListener
         public void onStartTrackingTouch(SeekBar seekBar) {
             VideoPlayActivity.this.k = true;
-            glide.w_.a.m.a.c("onStartTrackingTouch");
+            f.w_.a.m.a.c("onStartTrackingTouch");
         }
 
         @Override // android.widget.SeekBar.OnSeekBarChangeListener
         public void onStopTrackingTouch(SeekBar seekBar) {
-            glide.w_.a.m.a.c("onStopTrackingTouch");
+            f.w_.a.m.a.c("onStopTrackingTouch");
             VideoPlayActivity.this.k = false;
             VideoPlayActivity.this.g.seekTo(seekBar.getProgress());
             VideoPlayActivity.this.tvInitTime.setText(j.j(r4.g.getCurrentPosition()));
@@ -269,9 +269,9 @@ public class VideoPlayActivity extends BaseActivity {
         }
         if (this.h) {
             if (this.r != 0 && this.g != null) {
-                glide.w_.a.m.a.d("aaat", "currentPosition:" + this.r);
+                f.w_.a.m.a.d("aaat", "currentPosition:" + this.r);
                 this.g.seekTo((int) this.r);
-                glide.w_.a.m.a.d("aaat", "mediaPlayer.seekTo((int) currentPosition):");
+                f.w_.a.m.a.d("aaat", "mediaPlayer.seekTo((int) currentPosition):");
                 this.r = 0L;
             }
             this.g.start();
@@ -358,11 +358,11 @@ public class VideoPlayActivity extends BaseActivity {
                 V();
                 this.k = true;
                 long currentPosition = this.g.getCurrentPosition() + 5000;
-                glide.w_.a.m.a.c("seekToTime:" + currentPosition);
+                f.w_.a.m.a.c("seekToTime:" + currentPosition);
                 int i2 = (int) currentPosition;
                 this.g.seekTo(i2);
                 this.seekBarTime.setProgress(i2);
-                glide.t_.a.f.b("time:" + (System.currentTimeMillis() - currentTimeMillis));
+                f.t_.a.f.b("time:" + (System.currentTimeMillis() - currentTimeMillis));
                 return;
             default:
                 return;
@@ -425,7 +425,7 @@ public class VideoPlayActivity extends BaseActivity {
         super.v(intent);
         this.m = intent.getStringExtra("videoPath");
         this.r = intent.getLongExtra("currentPosition", 0L);
-        glide.w_.a.m.a.a("videoPath:" + this.m);
-        glide.w_.a.m.a.a("currentPosition:" + this.r);
+        f.w_.a.m.a.a("videoPath:" + this.m);
+        f.w_.a.m.a.a("currentPosition:" + this.r);
     }
 }

@@ -14,7 +14,7 @@ public class a implements com.ss.ugc.live.b.a.c_.a {
     private Map<Long, C0053a> c;
 
     public a(f fVar) {
-        f fVar2 = (f) ZeusTransformUtils.wrapperContextForParams(fVar, glide.class, "com.byted.broadcast.lite");
+        f fVar2 = (f) ZeusTransformUtils.wrapperContextForParams(fVar, f.class, "com.byted.broadcast.lite");
         this.b = new c(512);
         this.c = new c(512);
         this.a = fVar2;

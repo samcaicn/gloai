@@ -337,7 +337,7 @@ public final class CameraTalkRoomNewFeedView extends FrameLayout implements IInt
             long optLong = appData.optLong("timestamp");
             if (optLong != this.i && appData.has("ver")) {
                 this.i = optLong;
-                SeiAppData b2 = glide.b(appData);
+                SeiAppData b2 = f.b(appData);
                 l.b(b2, "createSei(appData)");
                 a(b2);
             }

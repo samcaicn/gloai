@@ -24,9 +24,9 @@ import com.six.common.bean.UserBean;
 import com.six.common.net.base.BaseObjectResponse;
 import com.six.common.net.base.BaseObserver;
 import com.six.common.view.NoDataView;
-import glide.g_.a.e;
-import glide.w_.a.f.f_;
-import glide.w_.a.m.j;
+import f.g_.a.e;
+import f.w_.a.f.f_;
+import f.w_.a.m.j;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -124,7 +124,7 @@ public class OrderActivity extends BaseActivity {
     public View viewKdNumberLine;
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class a implements glide.i_.a.a.a.g.b {
+    public class a implements f.i_.a.a.a.g.b {
         public a() {
         }
 
@@ -197,7 +197,7 @@ public class OrderActivity extends BaseActivity {
 
         @Override // com.six.common.net.base.BaseObserver
         public void a(int i, String str) {
-            glide.w_.a.m.b.f(str);
+            f.w_.a.m.b.f(str);
         }
 
         @Override // com.six.common.net.base.BaseObserver
@@ -246,11 +246,11 @@ public class OrderActivity extends BaseActivity {
     public final void K(String str) {
         LinkPromotionRequest linkPromotionRequest = new LinkPromotionRequest();
         linkPromotionRequest.setOrderNo(str);
-        glide.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).d2(linkPromotionRequest).f(k()), new c(false));
+        f.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).d2(linkPromotionRequest).f(k()), new c(false));
     }
 
     public final void L() {
-        glide.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).x1().f(j()), new b(false));
+        f.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).x1().f(j()), new b(false));
     }
 
     public final void M(OrderBean orderBean) {
@@ -286,7 +286,7 @@ public class OrderActivity extends BaseActivity {
             this.tvKdNumberCopy.setVisibility(0);
         }
         l();
-        glide.g_.a.b.w(this).t(orderBean.getIcon()).i(2131232369).Z(2131232369).A0(this.ivCover);
+        f.g_.a.b.w(this).t(orderBean.getIcon()).i(2131232369).Z(2131232369).A0(this.ivCover);
         this.tvGoodsInfoText.setText(orderBean.getGoods());
         String str = orderBean.getPrice() + "";
         this.tvGoodsPrice.setText(str);
@@ -332,7 +332,7 @@ public class OrderActivity extends BaseActivity {
                 if (TextUtils.isEmpty(charSequence)) {
                     return;
                 }
-                glide.w_.a.m.c.b(charSequence);
+                f.w_.a.m.c.b(charSequence);
                 return;
             case R.id.tv_look_material_flow /* 2131365013 */:
             case R.id.tv_skip_wl /* 2131365400 */:
@@ -349,7 +349,7 @@ public class OrderActivity extends BaseActivity {
                 if (TextUtils.isEmpty(charSequence2)) {
                     return;
                 }
-                glide.w_.a.m.c.b(charSequence2);
+                f.w_.a.m.c.b(charSequence2);
                 return;
             default:
                 return;
@@ -377,7 +377,7 @@ public class OrderActivity extends BaseActivity {
             K(this.i);
         }
         this.ivVipType.setImageResource(R.drawable.icon_vip_no);
-        UserBean j = glide.w_.a.b.b.j();
+        UserBean j = f.w_.a.b.b.j();
         if (j.getVipStatus() != 1) {
             if (j.getVipType2() == 1) {
                 this.ivVipType.setImageResource(R.drawable.icon_vip_th);
@@ -405,7 +405,7 @@ public class OrderActivity extends BaseActivity {
             }
         }
         l();
-        e i = glide.g_.a.b.w(this).i().Z(R.drawable.icon_default_user_head).i(R.drawable.icon_default_user_head);
+        e i = f.g_.a.b.w(this).i().Z(R.drawable.icon_default_user_head).i(R.drawable.icon_default_user_head);
         i.G0(j.getHeadImage());
         i.A0(this.ivUserHead);
         RecyclerView recyclerView = this.rvOrder;

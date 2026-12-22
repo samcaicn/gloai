@@ -47,7 +47,7 @@ public final class LiveRecordPublishProgressWidget extends LiveRecyclableWidget 
 
     public void onChange(ILiveRecordService.PublishStatus status, int progress) {
         l.d(status, "status");
-        int i = glide.a[status.ordinal()];
+        int i = f.a[status.ordinal()];
         if (i == 1) {
             b();
         } else if (i == 2) {
@@ -63,7 +63,7 @@ public final class LiveRecordPublishProgressWidget extends LiveRecyclableWidget 
 
     public void onChange(ILiveRecordService.RecordStatus status) {
         l.d(status, "status");
-        if (glide.b[status.ordinal()] == 1) {
+        if (f.b[status.ordinal()] == 1) {
             TextView textView = this.b;
             if (textView != null) {
                 textView.setVisibility(8);

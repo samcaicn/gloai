@@ -21,10 +21,10 @@ import com.luxin.yichuang.view.langsong.LSOSegmentLiveTest;
 import com.luxin.yichuang.zb.view.DoubleClickViewGroup;
 import com.six.common.app.CommonApp;
 import com.six.common.base.BaseActivity;
-import glide.r_.a.g.e;
-import glide.r_.a.n.g.s;
-import glide.r_.a.n.g.v;
-import glide.w_.a.m.f;
+import f.r_.a.g.e;
+import f.r_.a.n.g.s;
+import f.r_.a.n.g.v;
+import f.w_.a.m.f;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -46,7 +46,7 @@ public class YunJinPop extends BasePopupWindow {
     public RecyclerView recyclerView;
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class a implements glide.i_.a.a.a.g.b {
+    public class a implements f.i_.a.a.a.g.b {
         public a() {
         }
 
@@ -68,7 +68,7 @@ public class YunJinPop extends BasePopupWindow {
                 return;
             }
             boolean z = true;
-            if (!glide.w_.a.b.b.s() && (!TextUtils.equals(v.e().c(), YunJinPop.this.o.getYunJinName()) || !glide.w_.a.b.b.f416f)) {
+            if (!f.w_.a.b.b.s() && (!TextUtils.equals(v.e().c(), YunJinPop.this.o.getYunJinName()) || !f.w_.a.b.b.f416f)) {
                 z = false;
             }
             if (!z) {
@@ -100,7 +100,7 @@ public class YunJinPop extends BasePopupWindow {
                 if (YunJinPop.this.p == null) {
                     YunJinPop.this.o0("O");
                 } else {
-                    YunJinPop.this.o0('O' + glide.a(YunJinPop.this.p));
+                    YunJinPop.this.o0('O' + f.a(YunJinPop.this.p));
                 }
                 YunJinPop.this.m.notifyDataSetChanged();
             }
@@ -139,12 +139,12 @@ public class YunJinPop extends BasePopupWindow {
             YunJinPop.this.m.notifyDataSetChanged();
             YunJinPop.this.llRootView.setVisibility(0);
             if (YunJinPop.this.o != null && YunJinPop.this.n != null && !TextUtils.isEmpty(YunJinPop.this.n.getYunJinEntityJson())) {
-                YunJinEntity yunJinEntity4 = (YunJinEntity) glide.c().fromJson(YunJinPop.this.n.getYunJinEntityJson(), YunJinEntity.class);
+                YunJinEntity yunJinEntity4 = (YunJinEntity) f.c().fromJson(YunJinPop.this.n.getYunJinEntityJson(), YunJinEntity.class);
                 if (YunJinPop.this.o.getCreateTime() == yunJinEntity4.getCreateTime() && YunJinPop.this.o.getId().equals(yunJinEntity4.getId())) {
                     yunJinEntity = YunJinPop.this.o;
                 }
                 if (yunJinEntity != null && (!TextUtils.equals(yunJinEntity4.getYunJinListJson(), yunJinEntity.getYunJinListJson()) || !TextUtils.equals(yunJinEntity4.getYunJinSelListJson(), yunJinEntity.getYunJinSelListJson()) || !TextUtils.equals(yunJinEntity4.getYunJinName(), yunJinEntity.getYunJinName()) || yunJinEntity4.getIsOpenLoop() != yunJinEntity.getIsOpenLoop())) {
-                    YunJinPop.this.n.setYunJinEntityJson(glide.a(yunJinEntity));
+                    YunJinPop.this.n.setYunJinEntityJson(f.a(yunJinEntity));
                     s.i().F(YunJinPop.this.n);
                 }
             }
@@ -224,7 +224,7 @@ public class YunJinPop extends BasePopupWindow {
         if (id == 2131364787) {
             f();
         } else if (id == 2131364870) {
-            glide.r_.a.h.c.a(glide.r_.a.h.c.h);
+            f.r_.a.h.c.a(f.r_.a.h.c.h);
         } else {
             if (id != 2131365682) {
                 return;
@@ -239,7 +239,7 @@ public class YunJinPop extends BasePopupWindow {
         List<YunJinEntity> i = v.e().i();
         ArrayList arrayList = new ArrayList();
         if (bgBean != null && !TextUtils.isEmpty(bgBean.getYunJinEntityJson())) {
-            YunJinEntity yunJinEntity = (YunJinEntity) glide.c().fromJson(bgBean.getYunJinEntityJson(), YunJinEntity.class);
+            YunJinEntity yunJinEntity = (YunJinEntity) f.c().fromJson(bgBean.getYunJinEntityJson(), YunJinEntity.class);
             YunJinEntity yunJinEntity2 = null;
             Iterator<YunJinEntity> it = i.iterator();
             while (true) {
@@ -257,12 +257,12 @@ public class YunJinPop extends BasePopupWindow {
             }
         }
         arrayList.addAll(i);
-        o0('N' + glide.a(arrayList));
+        o0('N' + f.a(arrayList));
         if (this.p == null) {
             o0("O");
             return;
         }
-        o0('O' + glide.a(this.p));
+        o0('O' + f.a(this.p));
     }
 
     public void q0(DoubleClickViewGroup doubleClickViewGroup) {

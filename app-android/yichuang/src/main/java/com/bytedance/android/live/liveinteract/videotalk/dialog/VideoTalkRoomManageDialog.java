@@ -576,9 +576,9 @@ public final class VideoTalkRoomManageDialog extends c implements View.OnClickLi
         }
         Context context = (Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite");
         l.b(context, "context");
-        glide.a d = new glide.a(context).d(a);
+        f.a d = new f.a(context).d(a);
         l.b(a4, "rBtText");
-        glide.a b = d.b(a4, onClickListener);
+        f.a b = d.b(a4, onClickListener);
         l.b(a5, "lBtText");
         b.a(a5, (DialogInterface.OnClickListener) ZeusTransformUtils.preCheckCast(new DialogInterface.OnClickListener() { // from class: com.bytedance.android.live.liveinteract.videotalk.dialog.VideoTalkRoomManageDialog$wannaDisconnect$4
             @Override // android.content.DialogInterface.OnClickListener

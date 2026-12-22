@@ -134,7 +134,7 @@ public final class LiveGameControlFloatWindow extends IFloatStateListenerAdapter
         this.j = floatWindowStateMachine;
         com.bytedance.android.livesdk.broadcast.floatwindow.game.window.f fVar = new com.bytedance.android.livesdk.broadcast.floatwindow.game.window.f(context2, aVar2);
         this.b = fVar;
-        fVar.setControlViewMenuListener((glide.a) ZeusTransformUtils.preCheckCast(new glide.a(this, context2) { // from class: com.bytedance.android.livesdk.broadcast.floatwindow.game.window.d.1
+        fVar.setControlViewMenuListener((f.a) ZeusTransformUtils.preCheckCast(new f.a(this, context2) { // from class: com.bytedance.android.livesdk.broadcast.floatwindow.game.window.d.1
             final /* synthetic */ LiveGameControlFloatWindow a;
             final /* synthetic */ Context b;
 
@@ -294,7 +294,7 @@ public final class LiveGameControlFloatWindow extends IFloatStateListenerAdapter
             public void a() {
                 this.a.d = true;
             }
-        }, glide.a_.class, "com.byted.broadcast.lite"));
+        }, f.a_.class, "com.byted.broadcast.lite"));
         com.bytedance.android.livesdk.floatwindow.g.a(context2).a((View) ZeusTransformUtils.preCheckCast(fVar, View.class, "com.byted.broadcast.lite")).a("control_view").c(2).a(an.a(com.bytedance.android.livesdk.broadcast.floatwindow.game.window.f.a)).b(an.a(com.bytedance.android.livesdk.broadcast.floatwindow.game.window.f.b)).a(0, 0).a(300, (TimeInterpolator) ZeusTransformUtils.preCheckCast(new AccelerateDecelerateInterpolator(), TimeInterpolator.class, "com.byted.broadcast.lite")).a((com.bytedance.android.livesdk.floatwindow.d) ZeusTransformUtils.preCheckCast(new DummyViewStateListener() { // from class: com.bytedance.android.livesdk.broadcast.floatwindow.game.window.d.2
             @Override // com.bytedance.android.livesdk.floatwindow.DummyViewStateListener, com.bytedance.android.livesdk.floatwindow.d
             public void a(int i, int i2) {

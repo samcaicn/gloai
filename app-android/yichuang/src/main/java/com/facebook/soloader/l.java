@@ -54,8 +54,8 @@ public final class l {
 
     public static String[] a(e eVar) throws IOException {
         e eVar2 = (e) ZeusTransformUtils.wrapperContextForParams(eVar, e.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
-        if (ZeusTransformUtils.instanceOf(eVar2, glide.class)) {
-            return a((f) ZeusTransformUtils.preCheckCast(eVar2, glide.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
+        if (ZeusTransformUtils.instanceOf(eVar2, f.class)) {
+            return a((f) ZeusTransformUtils.preCheckCast(eVar2, f.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
         }
         return b(eVar2);
     }

@@ -15,7 +15,7 @@ import butterknife.BindView;
 import butterknife.ButterKnife;
 import com.luxin.yichuang.R;
 import com.luxin.yichuang.template.db.entity.BgBean;
-import glide.r_.a.d.y;
+import f.r_.a.d.y;
 import java.util.List;
 import q.a.a.c;
 
@@ -77,7 +77,7 @@ public class LocusView extends RelativeLayout {
         @Override // java.lang.Runnable
         public void run() {
             LocusView.this.setX(this.a.getCenterX() - (LocusView.this.llWh.getWidth() / 2.0f));
-            LocusView.this.setY(this.a.getCenterY() - glide.w_.a.m.c.i(10.0f));
+            LocusView.this.setY(this.a.getCenterY() - f.w_.a.m.c.i(10.0f));
         }
     }
 
@@ -193,6 +193,6 @@ public class LocusView extends RelativeLayout {
 
     public void setxy(BgBean.locusAnimBean locusanimbean) {
         setX(locusanimbean.getCenterX() - (this.llWh.getWidth() / 2.0f));
-        setY(locusanimbean.getCenterY() - glide.w_.a.m.c.i(10.0f));
+        setY(locusanimbean.getCenterY() - f.w_.a.m.c.i(10.0f));
     }
 }

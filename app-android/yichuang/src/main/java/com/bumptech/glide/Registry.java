@@ -4,25 +4,25 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.util.Pools;
 import com.bumptech.glide.load.ImageHeaderParser;
-import glide.g_.a.j.g;
-import glide.g_.a.j.h;
-import glide.g_.a.j.k.q;
-import glide.g_.a.j.k.s;
-import glide.g_.a.j.l.n;
-import glide.g_.a.j.l.o;
-import glide.g_.a.j.l.p;
-import glide.g_.a.m.a;
-import glide.g_.a.m.b;
-import glide.g_.a.m.c;
-import glide.g_.a.m.d;
-import glide.g_.a.m.f;
+import f.g_.a.j.g;
+import f.g_.a.j.h;
+import f.g_.a.j.j.e;
+import f.g_.a.j.k.q;
+import f.g_.a.j.k.s;
+import f.g_.a.j.l.n;
+import f.g_.a.j.l.o;
+import f.g_.a.j.l.p;
+import f.g_.a.m.a;
+import f.g_.a.m.b;
+import f.g_.a.m.c;
+import f.g_.a.m.d;
+import f.g_.a.m.e;
+import f.g_.a.m.f;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.Iterator;
 import java.util.List;
-import glide.g.a.j.j.e;
-import glide.g.a.m.e;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_15_035.dex */
 public class Registry {
@@ -30,8 +30,8 @@ public class Registry {
     public final a b;
     public final e c;
     public final f d;
-    public final glide.g_.a.j.j.f e;
-    public final glide.g_.a.j.m.i.f f;
+    public final f.g_.a.j.j.f e;
+    public final f.g_.a.j.m.i.f f;
     public final b g;
     public final d h = new d();
     public final c i = new c();
@@ -81,20 +81,20 @@ public class Registry {
     }
 
     public Registry() {
-        Pools.Pool<List<Throwable>> e = glide.g_.a.p.k.a.e();
+        Pools.Pool<List<Throwable>> e = f.g_.a.p.k.a.e();
         this.j = e;
         this.a = new p(e);
         this.b = new a();
         this.c = new e();
         this.d = new f();
-        this.e = new glide.g_.a.j.j.f();
-        this.f = new glide.g_.a.j.m.i.f();
+        this.e = new f.g_.a.j.j.f();
+        this.f = new f.g_.a.j.m.i.f();
         this.g = new b();
         r(Arrays.asList("Gif", "Bitmap", "BitmapDrawable"));
     }
 
     @NonNull
-    public <Data> Registry a(@NonNull Class<Data> cls, @NonNull glide.g_.a.j.a<Data> aVar) {
+    public <Data> Registry a(@NonNull Class<Data> cls, @NonNull f.g_.a.j.a<Data> aVar) {
         this.b.a(cls, aVar);
         return this;
     }
@@ -124,11 +124,11 @@ public class Registry {
     }
 
     @NonNull
-    public final <Data, TResource, Transcode> List<glide.g_.a.j.k.g<Data, TResource, Transcode>> f(@NonNull Class<Data> cls, @NonNull Class<TResource> cls2, @NonNull Class<Transcode> cls3) {
+    public final <Data, TResource, Transcode> List<f.g_.a.j.k.g<Data, TResource, Transcode>> f(@NonNull Class<Data> cls, @NonNull Class<TResource> cls2, @NonNull Class<Transcode> cls3) {
         ArrayList arrayList = new ArrayList();
         for (Class cls4 : this.c.d(cls, cls2)) {
             for (Class cls5 : this.f.b(cls4, cls3)) {
-                arrayList.add(new glide.g_.a.j.k.g(cls, cls4, cls5, this.c.b(cls, cls4), this.f.a(cls4, cls5), this.j));
+                arrayList.add(new f.g_.a.j.k.g(cls, cls4, cls5, this.c.b(cls, cls4), this.f.a(cls4, cls5), this.j));
             }
         }
         return arrayList;
@@ -150,8 +150,8 @@ public class Registry {
             return null;
         }
         if (a == null) {
-            List<glide.g_.a.j.k.g<Data, TResource, Transcode>> f = f(cls, cls2, cls3);
-            a = glide.isEmpty() ? null : new q<>(cls, cls2, cls3, f, this.j);
+            List<f.g_.a.j.k.g<Data, TResource, Transcode>> f = f(cls, cls2, cls3);
+            a = f.isEmpty() ? null : new q<>(cls, cls2, cls3, f, this.j);
             this.i.d(cls, cls2, cls3, a);
         }
         return a;
@@ -190,13 +190,13 @@ public class Registry {
     }
 
     @NonNull
-    public <X> glide.g_.a.j.j.e<X> l(@NonNull X x) {
+    public <X> f.g_.a.j.j.e<X> l(@NonNull X x) {
         return this.e.a(x);
     }
 
     @NonNull
-    public <X> glide.g_.a.j.a<X> m(@NonNull X x) {
-        glide.g_.a.j.a<X> b = this.b.b(x.getClass());
+    public <X> f.g_.a.j.a<X> m(@NonNull X x) {
+        f.g_.a.j.a<X> b = this.b.b(x.getClass());
         if (b != null) {
             return b;
         }
@@ -220,7 +220,7 @@ public class Registry {
     }
 
     @NonNull
-    public <TResource, Transcode> Registry q(@NonNull Class<TResource> cls, @NonNull Class<Transcode> cls2, @NonNull glide.g_.a.j.m.i.e<TResource, Transcode> eVar) {
+    public <TResource, Transcode> Registry q(@NonNull Class<TResource> cls, @NonNull Class<Transcode> cls2, @NonNull f.g_.a.j.m.i.e<TResource, Transcode> eVar) {
         this.f.c(cls, cls2, eVar);
         return this;
     }

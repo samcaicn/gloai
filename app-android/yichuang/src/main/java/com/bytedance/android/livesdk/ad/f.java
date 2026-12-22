@@ -70,13 +70,13 @@ public class f {
             this.d = new Runnable() { // from class: com.bytedance.android.livesdk.ad.-$$Lambda$f$b$7CCK3nj6D-l8IME4l-2rw11yLgc
                 @Override // java.lang.Runnable
                 public final void run() {
-                    glide.b_.b();
+                    f.b_.b();
                 }
             };
             this.e = new Runnable() { // from class: com.bytedance.android.livesdk.ad.-$$Lambda$f$b$Z10ySAgqEocoDyXv7JzBitHevlw
                 @Override // java.lang.Runnable
                 public final void run() {
-                    glide.b_.a();
+                    f.b_.a();
                 }
             };
             this.f = true;
@@ -105,13 +105,13 @@ public class f {
                 return;
             }
             try {
-                glide.a(new f(this.a), fVar2, eVar2, this.d, this.b, this.c, this.e, strArr);
+                f.a(new f(this.a), fVar2, eVar2, this.d, this.b, this.c, this.e, strArr);
             } catch (Exception e) {
                 if (ZeusTransformUtils.instanceOf(e, IllegalStateException.class) && this.f) {
                     new Handler(Looper.getMainLooper()).post(new Runnable() { // from class: com.bytedance.android.livesdk.ad.-$$Lambda$f$b$CG-Ot3H21U7v3x_H7jA4aqNH3Jk
                         @Override // java.lang.Runnable
                         public final void run() {
-                            glide.b_.this.b(fVar2, strArr);
+                            f.b_.this.b(fVar2, strArr);
                         }
                     });
                     this.f = false;
@@ -167,24 +167,24 @@ public class f {
             new b.a(activity2).a(b(activity2, strArr)).b(a(activity2, strArr)).a(a(activity2), new DialogInterface.OnClickListener() { // from class: com.bytedance.android.livesdk.ad.-$$Lambda$f$a$3IjzzkK9n732EC2ycfNacJ-9Yac
                 @Override // android.content.DialogInterface.OnClickListener
                 public final void onClick(DialogInterface dialogInterface, int i) {
-                    glide.a_.this.a(cVar2, dialogInterface, i);
+                    f.a_.this.a(cVar2, dialogInterface, i);
                 }
             }).b(b(activity2), new DialogInterface.OnClickListener() { // from class: com.bytedance.android.livesdk.ad.-$$Lambda$f$a$hkA4HPuEyoqQlb3fJbt9pT9_40A
                 @Override // android.content.DialogInterface.OnClickListener
                 public final void onClick(DialogInterface dialogInterface, int i) {
-                    glide.a_.a(dialogInterface, i);
+                    f.a_.a(dialogInterface, i);
                 }
             }).a(new DialogInterface.OnKeyListener() { // from class: com.bytedance.android.livesdk.ad.-$$Lambda$f$a$ucbrRFCNURLIHwAJBidQnut847o
                 @Override // android.content.DialogInterface.OnKeyListener
                 public final boolean onKey(DialogInterface dialogInterface, int i, KeyEvent keyEvent) {
                     boolean a;
-                    a = glide.a_.a(dialogInterface, i, keyEvent);
+                    a = f.a_.a(dialogInterface, i, keyEvent);
                     return a;
                 }
             }).a(false).a(new DialogInterface.OnCancelListener() { // from class: com.bytedance.android.livesdk.ad.-$$Lambda$f$a$yGWk-REbNCZrMDPCgp38IedQk8Y
                 @Override // android.content.DialogInterface.OnCancelListener
                 public final void onCancel(DialogInterface dialogInterface) {
-                    glide.a_.this.a(cVar2, dialogInterface);
+                    f.a_.this.a(cVar2, dialogInterface);
                 }
             }).b();
             a();

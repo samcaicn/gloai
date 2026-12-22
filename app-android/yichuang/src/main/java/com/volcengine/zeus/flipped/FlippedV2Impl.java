@@ -2,7 +2,7 @@ package com.volcengine.zeus.flipped;
 
 import android.util.Log;
 import androidx.annotation.Keep;
-import glide.a0.a.n.c;
+import f.a0.a.n.c;
 import java.lang.reflect.Method;
 
 @Keep
@@ -16,7 +16,7 @@ public class FlippedV2Impl implements c {
 
     private native Method getDeclaredMethod(Object obj, String str, Class<?>[] clsArr);
 
-    @Override // glide.a0.a.n.c
+    @Override // f.a0.a.n.c
     public void invokeHiddenApiRestrictions() {
         try {
             Class<?> cls = Class.forName("dalvik.system.VMRuntime");

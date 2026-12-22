@@ -54,7 +54,7 @@ public class LocusSetTimeDialog extends Dialog implements View.OnClickListener {
                 return;
             }
             int i2 = height / 2;
-            glide.w_.a.m.a.b("aaae", "centerPosition:" + LocusSetTimeDialog.this.h);
+            f.w_.a.m.a.b("aaae", "centerPosition:" + LocusSetTimeDialog.this.h);
             if (LocusSetTimeDialog.this.j.findViewByPosition(LocusSetTimeDialog.this.h) != null) {
                 float bottom = r0.getBottom() - (r0.getHeight() / 2.0f);
                 float f2 = i2;
@@ -64,9 +64,9 @@ public class LocusSetTimeDialog extends Dialog implements View.OnClickListener {
                 } else {
                     recyclerView.scrollBy(0, -abs);
                 }
-                glide.w_.a.m.a.b("aaae", "centerY:" + i2);
-                glide.w_.a.m.a.b("aaae", "childCenterY:" + bottom);
-                glide.w_.a.m.a.b("aaae", "distance:" + abs);
+                f.w_.a.m.a.b("aaae", "centerY:" + i2);
+                f.w_.a.m.a.b("aaae", "childCenterY:" + bottom);
+                f.w_.a.m.a.b("aaae", "distance:" + abs);
             }
         }
 
@@ -79,12 +79,12 @@ public class LocusSetTimeDialog extends Dialog implements View.OnClickListener {
             int i3 = height / 2;
             int findFirstVisibleItemPosition = LocusSetTimeDialog.this.j.findFirstVisibleItemPosition();
             int findLastVisibleItemPosition = LocusSetTimeDialog.this.j.findLastVisibleItemPosition();
-            glide.w_.a.m.a.b("aaac", "firstItemPosition:" + findFirstVisibleItemPosition);
-            glide.w_.a.m.a.b("aaac", "lastItemPosition:" + findLastVisibleItemPosition);
+            f.w_.a.m.a.b("aaac", "firstItemPosition:" + findFirstVisibleItemPosition);
+            f.w_.a.m.a.b("aaac", "lastItemPosition:" + findLastVisibleItemPosition);
             int i4 = (findLastVisibleItemPosition - findFirstVisibleItemPosition) + 1;
-            glide.w_.a.m.a.b("aaac", "childCount:" + i4);
+            f.w_.a.m.a.b("aaac", "childCount:" + i4);
             LocusSetTimeDialog.this.h = (i4 / 2) + findFirstVisibleItemPosition;
-            glide.w_.a.m.a.b("aaac", "centerPosition:" + LocusSetTimeDialog.this.h);
+            f.w_.a.m.a.b("aaac", "centerPosition:" + LocusSetTimeDialog.this.h);
             for (int i5 = 0; i5 < i4; i5++) {
                 View findViewByPosition = LocusSetTimeDialog.this.j.findViewByPosition(findFirstVisibleItemPosition + i5);
                 if (findViewByPosition != null) {
@@ -363,7 +363,7 @@ public class LocusSetTimeDialog extends Dialog implements View.OnClickListener {
 
     public void m(String str) {
         int indexOf = this.i.indexOf(str);
-        glide.w_.a.m.a.b("aaat", "time:" + str + ",index:" + indexOf);
+        f.w_.a.m.a.b("aaat", "time:" + str + ",index:" + indexOf);
         if (indexOf <= 1) {
             return;
         }
@@ -427,7 +427,7 @@ public class LocusSetTimeDialog extends Dialog implements View.OnClickListener {
         setContentView(inflate);
         Window window = getWindow();
         WindowManager.LayoutParams attributes = window.getAttributes();
-        attributes.width = glide.w_.a.m.c.y() - glide.w_.a.m.c.i(60.0f);
+        attributes.width = f.w_.a.m.c.y() - f.w_.a.m.c.i(60.0f);
         window.setAttributes(attributes);
         setCanceledOnTouchOutside(false);
         LinearLayoutManager linearLayoutManager = new LinearLayoutManager(getContext());

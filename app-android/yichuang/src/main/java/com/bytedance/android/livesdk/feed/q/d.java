@@ -64,7 +64,7 @@ public class d implements ViewModelProvider.Factory {
         if (cls.isAssignableFrom(h.class)) {
             return new h();
         }
-        if (cls.isAssignableFrom(glide.class)) {
+        if (cls.isAssignableFrom(f.class)) {
             return new f(this.a, this.b.d(), this.h);
         }
         throw new IllegalArgumentException("unknown model " + cls.getName());

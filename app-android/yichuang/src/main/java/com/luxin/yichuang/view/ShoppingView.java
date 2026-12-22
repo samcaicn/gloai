@@ -49,7 +49,7 @@ import com.six.common.net.base.BaseObserver;
 import com.six.common.net.requestBean.paymentVipRequest;
 import com.tencent.mm.opensdk.modelbiz.WXLaunchMiniProgram;
 import com.tencent.mm.opensdk.openapi.IWXAPI;
-import glide.r_.a.p.m;
+import f.r_.a.p.m;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -87,7 +87,7 @@ public class ShoppingView extends LinearLayout {
     @BindView(R.id.fl_send_time)
     public FrameLayout flSendTime;
     public VipProductBean2 g;
-    public final glide.v_.a.g.b.a h;
+    public final f.v_.a.g.b.a h;
     public double i;
 
     @BindView(R.id.iv_cover)
@@ -119,7 +119,7 @@ public class ShoppingView extends LinearLayout {
 
     @BindView(R.id.iv_vip_type3)
     public ImageView ivVipType3;
-    public final List<glide.v_.a.g.a> j;
+    public final List<f.v_.a.g.a> j;
     public String k;
     public String l;
 
@@ -276,7 +276,7 @@ public class ShoppingView extends LinearLayout {
     public boolean z;
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class a implements glide.f_.a_.d.d {
+    public class a implements f.f_.a_.d.d {
         public a() {
         }
 
@@ -292,7 +292,7 @@ public class ShoppingView extends LinearLayout {
             }
             String replace = str.replace("其他", "");
             ShoppingView.this.tvArea.setText(replace);
-            glide.w_.a.m.a.b("aaat", replace);
+            f.w_.a.m.a.b("aaat", replace);
         }
     }
 
@@ -304,7 +304,7 @@ public class ShoppingView extends LinearLayout {
 
         @Override // com.six.common.net.base.BaseObserver
         public void a(int i, String str) {
-            glide.w_.a.m.b.f(str);
+            f.w_.a.m.b.f(str);
         }
 
         @Override // com.six.common.net.base.BaseObserver
@@ -367,7 +367,7 @@ public class ShoppingView extends LinearLayout {
 
         @Override // com.six.common.net.base.BaseObserver
         public void a(int i, String str) {
-            glide.w_.a.m.b.f(str);
+            f.w_.a.m.b.f(str);
         }
 
         @Override // com.six.common.net.base.BaseObserver
@@ -390,15 +390,15 @@ public class ShoppingView extends LinearLayout {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class e implements glide.v_.a.f.c_.a {
+    public class e implements f.v_.a.f.c_.a {
         public e(ShoppingView shoppingView) {
         }
 
-        @Override // glide.v_.a.f.c_.a
+        @Override // f.v_.a.f.c_.a
         public void a(String str) {
         }
 
-        @Override // glide.v_.a.f.c_.a
+        @Override // f.v_.a.f.c_.a
         public void onSuccess(String str) {
         }
     }
@@ -421,10 +421,10 @@ public class ShoppingView extends LinearLayout {
         @Override // com.six.common.net.base.BaseObserver
         public void d(String str, BaseObjectResponse<UserOneBean> baseObjectResponse) {
             UserBean data = baseObjectResponse.getData().getData();
-            if (glide.w_.a.b.b.j().equals(data)) {
+            if (f.w_.a.b.b.j().equals(data)) {
                 return;
             }
-            glide.w_.a.b.b.N(data);
+            f.w_.a.b.b.N(data);
             ShoppingView.this.Y(true);
             if (ShoppingView.this.q != null) {
                 ShoppingView.this.q.c();
@@ -437,7 +437,7 @@ public class ShoppingView extends LinearLayout {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class g implements glide.v_.a.f.c_.b {
+    public class g implements f.v_.a.f.c_.b {
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
         public class a implements Runnable {
@@ -464,7 +464,7 @@ public class ShoppingView extends LinearLayout {
         public g() {
         }
 
-        @Override // glide.v_.a.f.c_.b
+        @Override // f.v_.a.f.c_.b
         public void a(int i, String str) {
             ShoppingView.this.getHandler().post(new a(i, str));
         }
@@ -518,11 +518,11 @@ public class ShoppingView extends LinearLayout {
             int i = this.d;
             if (i != 0) {
                 if (i == 1) {
-                    glide.w_.a.m.b.f("地址添加成功");
+                    f.w_.a.m.b.f("地址添加成功");
                     return;
                 } else {
                     if (i == 2) {
-                        glide.w_.a.m.b.f("地址修改成功");
+                        f.w_.a.m.b.f("地址修改成功");
                         return;
                     }
                     return;
@@ -578,7 +578,7 @@ public class ShoppingView extends LinearLayout {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class k implements glide.i_.a.a.a.g.b {
+    public class k implements f.i_.a.a.a.g.b {
         public k() {
         }
 
@@ -590,7 +590,7 @@ public class ShoppingView extends LinearLayout {
                 ShoppingView shoppingView2 = ShoppingView.this;
                 shoppingView2.d0(shoppingView2.g, false);
             } else if (id == 2131365015 && !TextUtils.isEmpty(ShoppingView.this.g.getOrderJson())) {
-                ShoppingView.this.f0((OrderBean) glide.w_.a.m.f.c().fromJson(ShoppingView.this.g.getOrderJson(), OrderBean.class));
+                ShoppingView.this.f0((OrderBean) f.w_.a.m.f.c().fromJson(ShoppingView.this.g.getOrderJson(), OrderBean.class));
             }
         }
     }
@@ -603,7 +603,7 @@ public class ShoppingView extends LinearLayout {
 
         @Override // com.six.common.net.base.BaseObserver
         public void a(int i, String str) {
-            glide.w_.a.m.b.f(str);
+            f.w_.a.m.b.f(str);
         }
 
         @Override // com.six.common.net.base.BaseObserver
@@ -621,7 +621,7 @@ public class ShoppingView extends LinearLayout {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class m implements glide.i_.a.a.a.g.b {
+    public class m implements f.i_.a.a.a.g.b {
         public m() {
         }
 
@@ -636,15 +636,15 @@ public class ShoppingView extends LinearLayout {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class n implements glide.v_.a.g.b.b {
+    public class n implements f.v_.a.g.b.b {
         public final /* synthetic */ Context a;
 
         public n(Context context) {
             this.a = context;
         }
 
-        @Override // glide.v_.a.g.b.b
-        public void g(List<glide.v_.a.g.a> list, int i) {
+        @Override // f.v_.a.g.b.b
+        public void g(List<f.v_.a.g.a> list, int i) {
             ShoppingView shoppingView = ShoppingView.this;
             if (shoppingView.llSelWxPay == null) {
                 return;
@@ -653,7 +653,7 @@ public class ShoppingView extends LinearLayout {
             ShoppingView.this.j.addAll(list);
             boolean z = false;
             boolean z2 = false;
-            for (glide.v_.a.g.a aVar : ShoppingView.this.j) {
+            for (f.v_.a.g.a aVar : ShoppingView.this.j) {
                 if (aVar.a() == 0) {
                     ShoppingView.this.llSelZfbPay.setVisibility(0);
                     z = true;
@@ -665,7 +665,7 @@ public class ShoppingView extends LinearLayout {
             if (z && z2) {
                 ShoppingView.this.llSelZfbPay.setVisibility(0);
                 ShoppingView.this.llSelWxPay.setVisibility(0);
-                ShoppingView.this.llZf.getLayoutParams().height = glide.w_.a.m.c.i(158.0f);
+                ShoppingView.this.llZf.getLayoutParams().height = f.w_.a.m.c.i(158.0f);
                 ShoppingView.this.llZf.requestLayout();
             } else {
                 if (z) {
@@ -677,7 +677,7 @@ public class ShoppingView extends LinearLayout {
                     ShoppingView.this.llSelWxPay.setVisibility(0);
                     ShoppingView.this.llSelWxPay.performClick();
                 }
-                ShoppingView.this.llZf.getLayoutParams().height = glide.w_.a.m.c.i(115.0f);
+                ShoppingView.this.llZf.getLayoutParams().height = f.w_.a.m.c.i(115.0f);
                 ShoppingView.this.llZf.requestLayout();
             }
             if (ShoppingView.this.m == 0) {
@@ -687,7 +687,7 @@ public class ShoppingView extends LinearLayout {
                     if (!it.hasNext()) {
                         break;
                     }
-                    glide.v_.a.g.a aVar2 = (glide.v_.a.g.a) it.next();
+                    f.v_.a.g.a aVar2 = (f.v_.a.g.a) it.next();
                     if (aVar2.a() == 0) {
                         ShoppingView.this.k = aVar2.b();
                         ShoppingView.this.h.m(str, ShoppingView.this.k);
@@ -700,7 +700,7 @@ public class ShoppingView extends LinearLayout {
                     if (!it2.hasNext()) {
                         break;
                     }
-                    glide.v_.a.g.a aVar3 = (glide.v_.a.g.a) it2.next();
+                    f.v_.a.g.a aVar3 = (f.v_.a.g.a) it2.next();
                     if (aVar3.a() == 1) {
                         String format = new DecimalFormat("0.00").format(((Double.parseDouble(aVar3.c()) / 100.0d) + 1.0d) * ShoppingView.this.i);
                         ShoppingView.this.k = aVar3.b();
@@ -712,20 +712,20 @@ public class ShoppingView extends LinearLayout {
             ShoppingView.this.h.k();
         }
 
-        @Override // glide.v_.a.g.b.b
+        @Override // f.v_.a.g.b.b
         public void h(String str) {
             ShoppingView.this.d.o();
-            if (glide.v_.a.e.a.n.equals(ShoppingView.this.k) && str != null) {
+            if (f.v_.a.e.a.n.equals(ShoppingView.this.k) && str != null) {
                 ShoppingView shoppingView = ShoppingView.this;
                 shoppingView.U(str, shoppingView.h.i().toString());
             } else {
-                if (!glide.v_.a.e.a.o.equals(ShoppingView.this.k) || str == null) {
-                    glide.v_.a.e.a.p.equals(ShoppingView.this.k);
+                if (!f.v_.a.e.a.o.equals(ShoppingView.this.k) || str == null) {
+                    f.v_.a.e.a.p.equals(ShoppingView.this.k);
                     return;
                 }
                 Intent intent = new Intent(this.a, (Class<?>) LibH5PayActivity.class);
-                intent.putExtra(glide.v_.a.e.a.c, str);
-                ShoppingView.this.d.startActivityForResult(intent, glide.v_.a.e.a.d);
+                intent.putExtra(f.v_.a.e.a.c, str);
+                ShoppingView.this.d.startActivityForResult(intent, f.v_.a.e.a.d);
             }
         }
     }
@@ -755,7 +755,7 @@ public class ShoppingView extends LinearLayout {
 
             @Override // java.lang.Runnable
             public void run() {
-                glide.v_.a.d.a aVar = new glide.v_.a.d.a(this.a);
+                f.v_.a.d.a aVar = new f.v_.a.d.a(this.a);
                 aVar.a();
                 String b = aVar.b();
                 if (TextUtils.equals(b, "9000")) {
@@ -765,7 +765,7 @@ public class ShoppingView extends LinearLayout {
                 } else if (!TextUtils.equals(b, "6001")) {
                     ShoppingView.this.V("支付失败");
                 } else {
-                    glide.w_.a.m.b.f("取消支付");
+                    f.w_.a.m.b.f("取消支付");
                     ShoppingView.this.J();
                 }
             }
@@ -814,19 +814,19 @@ public class ShoppingView extends LinearLayout {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class s extends glide.w_.a.g.e {
+    public class s extends f.w_.a.g.e {
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
         public class a implements m.b {
             public a(s sVar) {
             }
 
-            @Override // glide.r_.a.p.m.b
+            @Override // f.r_.a.p.m.b
             public void a(boolean z) {
                 if (z) {
-                    glide.w_.a.m.b.f("二维码保存成功！");
+                    f.w_.a.m.b.f("二维码保存成功！");
                 } else {
-                    glide.w_.a.m.b.f("二维码保存失败！");
+                    f.w_.a.m.b.f("二维码保存失败！");
                 }
             }
         }
@@ -834,9 +834,9 @@ public class ShoppingView extends LinearLayout {
         public s() {
         }
 
-        @Override // glide.w_.a.g.d
+        @Override // f.w_.a.g.d
         public void c() {
-            glide.r_.a.p.m.c(ShoppingView.this.d, ShoppingView.this.w, glide.r_.a.p.m.a() + "客服二维码.png", new a(this));
+            f.r_.a.p.m.c(ShoppingView.this.d, ShoppingView.this.w, f.r_.a.p.m.a() + "客服二维码.png", new a(this));
         }
     }
 
@@ -856,7 +856,7 @@ public class ShoppingView extends LinearLayout {
                 return;
             }
             String value123 = baseObjectResponse.getData().getValue123();
-            glide.w_.a.m.a.b("getConfigNew", "客服_内容：" + value123);
+            f.w_.a.m.a.b("getConfigNew", "客服_内容：" + value123);
             ShoppingView.this.x = value123;
             ShoppingView shoppingView = ShoppingView.this;
             shoppingView.e0(shoppingView.x, true);
@@ -915,7 +915,7 @@ public class ShoppingView extends LinearLayout {
         M(0);
         this.llSelZfbPay.setVisibility(4);
         this.llSelWxPay.setVisibility(4);
-        glide.v_.a.g.b.a aVar = new glide.v_.a.g.b.a(r5, new n(context));
+        f.v_.a.g.b.a aVar = new f.v_.a.g.b.a(r5, new n(context));
         this.h = aVar;
         aVar.h();
         N();
@@ -929,11 +929,11 @@ public class ShoppingView extends LinearLayout {
         linkPromotionRequest.setPhone(str2);
         linkPromotionRequest.setPcc(str3);
         linkPromotionRequest.setAddress(str4);
-        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).z0(linkPromotionRequest).f(this.d.k()), new h());
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).z0(linkPromotionRequest).f(this.d.k()), new h());
     }
 
     public final void J() {
-        glide.v_.a.f.b_.b(this.l, new e(this));
+        f.v_.a.f.b_.b(this.l, new e(this));
     }
 
     public void K() {
@@ -944,7 +944,7 @@ public class ShoppingView extends LinearLayout {
         HashMap hashMap = new HashMap();
         hashMap.put("orderNo", this.r);
         hashMap.put("orderType", this.B);
-        glide.w_.a.f.f_.a(((glide.w_.a.f.g_.a) glide.w_.a.f.e_.a().b(glide.w_.a.f.g_.a.class)).k(hashMap).f(this.d.j()), new c(false));
+        f.w_.a.f.f_.a(((f.w_.a.f.g_.a) f.w_.a.f.e_.a().b(f.w_.a.f.g_.a.class)).k(hashMap).f(this.d.j()), new c(false));
     }
 
     public String L(Context context, String str) {
@@ -965,11 +965,11 @@ public class ShoppingView extends LinearLayout {
     }
 
     public final void M(int i2) {
-        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).q0().f(this.d.k()), new i(i2));
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).q0().f(this.d.k()), new i(i2));
     }
 
     public final void N() {
-        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).D2().f(this.d.j()), new q(false));
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).D2().f(this.d.j()), new q(false));
     }
 
     public void O() {
@@ -992,20 +992,20 @@ public class ShoppingView extends LinearLayout {
 
     public final void Q(String str, String str2) {
         if (TextUtils.isEmpty(str)) {
-            glide.w_.a.m.b.f("业务订单号为空，请重新下单");
+            f.w_.a.m.b.f("业务订单号为空，请重新下单");
             return;
         }
         IWXAPI g2 = CommonApp.g();
         if (g2 == null || !g2.isWXAppInstalled()) {
-            glide.w_.a.m.b.f("请先安装微信");
+            f.w_.a.m.b.f("请先安装微信");
             return;
         }
         WXLaunchMiniProgram.Req req = new WXLaunchMiniProgram.Req();
-        req.userName = glide.w_.a.b.a.m;
+        req.userName = f.w_.a.b.a.m;
         req.path = "pages/huifu-entry/index?orderNo=" + Uri.encode(str) + "&orderType=" + Uri.encode(str2) + "&launchId=" + System.currentTimeMillis();
         req.miniprogramType = 0;
         if (!g2.sendReq(req)) {
-            glide.w_.a.m.b.f("打开微信支付小程序失败，请稍后重试");
+            f.w_.a.m.b.f("打开微信支付小程序失败，请稍后重试");
             return;
         }
         this.r = str;
@@ -1016,10 +1016,10 @@ public class ShoppingView extends LinearLayout {
 
     public void R(int i2, int i3, @Nullable Intent intent) {
         Log.e("aaat", "onActivityResult:" + i2);
-        if (i2 == glide.v_.a.e.a.d) {
+        if (i2 == f.v_.a.e.a.d) {
             this.d.o();
-            if (i3 == glide.v_.a.e.a.e || i3 == glide.v_.a.e.a.f413f) {
-                glide.v_.a.a.f().d(this.h.i().toString(), new g());
+            if (i3 == f.v_.a.e.a.e || i3 == f.v_.a.e.a.f413f) {
+                f.v_.a.a.f().d(this.h.i().toString(), new g());
             }
         }
     }
@@ -1027,11 +1027,11 @@ public class ShoppingView extends LinearLayout {
     public final void S(String str) {
         LinkPromotionRequest linkPromotionRequest = new LinkPromotionRequest();
         linkPromotionRequest.setOrderNo(str);
-        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).d2(linkPromotionRequest).f(this.d.k()), new l(false));
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).d2(linkPromotionRequest).f(this.d.k()), new l(false));
     }
 
     public final void T() {
-        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).x1().f(this.d.j()), new j(false));
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).x1().f(this.d.j()), new j(false));
     }
 
     public void U(String str, String str2) {
@@ -1047,14 +1047,14 @@ public class ShoppingView extends LinearLayout {
         this.tvAgainPayOrLookOrder.setText("重新购买");
         this.llVipType.setVisibility(8);
         this.llPayState.setVisibility(0);
-        glide.w_.a.m.b.f(str);
+        f.w_.a.m.b.f(str);
     }
 
     public final void W(VipProductBean2 vipProductBean2, int i2) {
         LinkPromotionRequest linkPromotionRequest = new LinkPromotionRequest();
         linkPromotionRequest.setItemId(vipProductBean2.getId());
         linkPromotionRequest.setAddId(i2);
-        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).d1(linkPromotionRequest).f(this.d.k()), new d(false, vipProductBean2));
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).d1(linkPromotionRequest).f(this.d.k()), new d(false, vipProductBean2));
     }
 
     public void X() {
@@ -1063,7 +1063,7 @@ public class ShoppingView extends LinearLayout {
             return;
         }
         if (vipProductBean2.getId() == 2000 || this.g.getId() == 2002 || this.g.getId() == 138 || this.g.getId() == 2014) {
-            glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.w_.a.f.e_.a().b(glide.r_.a.h.d.a_.class)).i2().f(this.d.j()), new f(false));
+            f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.w_.a.f.e_.a().b(f.r_.a.h.d.a_.class)).i2().f(this.d.j()), new f(false));
         } else {
             Y(false);
         }
@@ -1071,7 +1071,7 @@ public class ShoppingView extends LinearLayout {
 
     public void Y(boolean z) {
         this.tvShoppingTitle.setText("支付完成");
-        glide.w_.a.m.b.f("支付成功");
+        f.w_.a.m.b.f("支付成功");
         this.ivPayState.setImageResource(R.drawable.icon_shopping_pay_success);
         this.tvPayState.setText("支付成功");
         this.tvBackZbj.setVisibility(0);
@@ -1097,11 +1097,11 @@ public class ShoppingView extends LinearLayout {
             this.d.C("正在支付请稍等...");
             paymentVipRequest paymentviprequest = new paymentVipRequest();
             paymentviprequest.setVipItemId(vipProductBean2.getId());
-            glide.w_.a.f.f_.a(((glide.w_.a.f.g_.a) glide.w_.a.f.e_.a().b(glide.w_.a.f.g_.a.class)).g(paymentviprequest).f(this.d.k()), new b(false));
+            f.w_.a.f.f_.a(((f.w_.a.f.g_.a) f.w_.a.f.e_.a().b(f.w_.a.f.g_.a.class)).g(paymentviprequest).f(this.d.k()), new b(false));
             return;
         }
         if (this.o == null) {
-            glide.w_.a.m.b.f("请先选择收货地址");
+            f.w_.a.m.b.f("请先选择收货地址");
         } else {
             this.d.C("正在支付请稍等...");
             W(vipProductBean2, this.o.getId());
@@ -1176,8 +1176,8 @@ public class ShoppingView extends LinearLayout {
     }
 
     public void b0() {
-        UserBean j2 = glide.w_.a.b.b.j();
-        glide.g_.a.e i2 = glide.g_.a.b.u(getContext()).i().Z(R.drawable.icon_default_user_head).i(R.drawable.icon_default_user_head);
+        UserBean j2 = f.w_.a.b.b.j();
+        f.g_.a.e i2 = f.g_.a.b.u(getContext()).i().Z(R.drawable.icon_default_user_head).i(R.drawable.icon_default_user_head);
         i2.G0(j2.getHeadImage());
         i2.A0(this.ivUserHead);
         this.ivVipType.setImageResource(R.drawable.icon_vip_no);
@@ -1252,15 +1252,15 @@ public class ShoppingView extends LinearLayout {
         if (vipProductBean2 == null) {
             return;
         }
-        if (glide.w_.a.b.b.t()) {
+        if (f.w_.a.b.b.t()) {
             if (vipProductBean2.getId() == 2000 || vipProductBean2.getId() == 2002 || vipProductBean2.getId() == 138 || vipProductBean2.getId() == 2014) {
                 vipProductBean2.setYetBuy(true);
             }
-        } else if (glide.w_.a.b.b.s()) {
+        } else if (f.w_.a.b.b.s()) {
             if (vipProductBean2.getId() == 138 || vipProductBean2.getId() == 2014) {
                 vipProductBean2.setYetBuy(true);
             }
-        } else if (glide.w_.a.b.b.o() && vipProductBean2.getId() == 2014) {
+        } else if (f.w_.a.b.b.o() && vipProductBean2.getId() == 2014) {
             vipProductBean2.setYetBuy(true);
         }
         Iterator<OrderBean> it = this.v.iterator();
@@ -1270,7 +1270,7 @@ public class ShoppingView extends LinearLayout {
             }
             OrderBean next = it.next();
             if (next.getStatus() != -1 && next.getItem_id() == vipProductBean2.getId()) {
-                vipProductBean2.setOrderJson(glide.w_.a.m.f.a(next));
+                vipProductBean2.setOrderJson(f.w_.a.m.f.a(next));
                 break;
             }
         }
@@ -1279,12 +1279,12 @@ public class ShoppingView extends LinearLayout {
         this.rvGods.setVisibility(8);
         this.tvShoppingTitle.setText("购买商品");
         this.llGoodsDetails.setVisibility(0);
-        String k2 = glide.w_.a.m.c.k(vipProductBean2.getPrice() - vipProductBean2.getReduction());
+        String k2 = f.w_.a.m.c.k(vipProductBean2.getPrice() - vipProductBean2.getReduction());
         this.tvBuyGoodsPrice.setText(k2);
         this.tvPayGoodsPrice.setText(k2);
         this.tvGoodsIntroduce.setText(vipProductBean2.getGoods());
-        glide.g_.a.b.u(getContext()).t(vipProductBean2.getIcon()).i(2131232369).Z(2131232369).A0(this.ivGoodsCover);
-        glide.g_.a.b.u(getContext()).t(vipProductBean2.getLaber5()).i(2131232369).Z(2131232369).Y(Integer.MIN_VALUE, Integer.MIN_VALUE).A0(this.ivGoodsDetails);
+        f.g_.a.b.u(getContext()).t(vipProductBean2.getIcon()).i(2131232369).Z(2131232369).A0(this.ivGoodsCover);
+        f.g_.a.b.u(getContext()).t(vipProductBean2.getLaber5()).i(2131232369).Z(2131232369).Y(Integer.MIN_VALUE, Integer.MIN_VALUE).A0(this.ivGoodsDetails);
         this.tvBuyGoods.setVisibility(8);
         this.tvBuyGoodsYet.setVisibility(8);
         if (vipProductBean2.isYetBuy() || !TextUtils.isEmpty(vipProductBean2.getOrderJson())) {
@@ -1297,7 +1297,7 @@ public class ShoppingView extends LinearLayout {
 
     public void e0(String str, boolean z) {
         this.w = str;
-        glide.g_.a.b.u(getContext()).t(str).A0(this.ivQrCode);
+        f.g_.a.b.u(getContext()).t(str).A0(this.ivQrCode);
         if (z) {
             this.tvShoppingTitle.setText("订单客服");
         } else {
@@ -1328,12 +1328,12 @@ public class ShoppingView extends LinearLayout {
             this.tvKdNumberCopy.setVisibility(8);
         } else {
             this.tvKdNumber2.setText(orderBean.getExpress_bill());
-            this.tvSendTime.setText(glide.w_.a.m.j.b(orderBean.getFahuo_date()));
+            this.tvSendTime.setText(f.w_.a.m.j.b(orderBean.getFahuo_date()));
             this.flSendTime.setVisibility(0);
             this.viewKdNumberLine.setVisibility(0);
             this.tvKdNumberCopy.setVisibility(0);
         }
-        glide.g_.a.b.u(getContext()).t(orderBean.getIcon()).i(2131232369).Z(2131232369).A0(this.ivCover);
+        f.g_.a.b.u(getContext()).t(orderBean.getIcon()).i(2131232369).Z(2131232369).A0(this.ivCover);
         this.tvGoodsInfoText.setText(orderBean.getGoods());
         String str = orderBean.getPrice() + "";
         this.tvGoodsPrice.setText(str);
@@ -1347,8 +1347,8 @@ public class ShoppingView extends LinearLayout {
             this.tvPayTypeTransaction.setText("微信交易号");
         }
         this.tvPayTypeTransactionNumber.setText(orderBean.getTran_no());
-        this.tvOrderTime.setText(glide.w_.a.m.j.b(orderBean.getCreate_date()));
-        this.tvPayTime.setText(glide.w_.a.m.j.b(orderBean.getCall_date()));
+        this.tvOrderTime.setText(f.w_.a.m.j.b(orderBean.getCreate_date()));
+        this.tvPayTime.setText(f.w_.a.m.j.b(orderBean.getCall_date()));
         this.tvBuyUserInfo.setText(orderBean.getUser_name() + " " + orderBean.getPhone());
         this.tvBuyUserAddress.setText(orderBean.getAddress());
         this.llOrderInfo.setVisibility(0);
@@ -1362,18 +1362,18 @@ public class ShoppingView extends LinearLayout {
     public final void h0(PayVipBean2 payVipBean2, String str) {
         try {
             JSONObject jSONObject = new JSONObject();
-            jSONObject.put("appid", glide.w_.a.b.a.p);
+            jSONObject.put("appid", f.w_.a.b.a.p);
             jSONObject.put("body", str);
             jSONObject.put("total_fee", payVipBean2.getPrice());
-            glide.w_.a.m.a.e("充值金额 vipMoney = " + payVipBean2.getPrice());
+            f.w_.a.m.a.e("充值金额 vipMoney = " + payVipBean2.getPrice());
             jSONObject.put("out_trade_no", payVipBean2.getOrderNo());
             this.r = payVipBean2.getOrderNo();
             jSONObject.put("notify_url", payVipBean2.getNotifyurl());
-            glide.w_.a.m.a.e("notify_url" + payVipBean2.getNotifyurl());
+            f.w_.a.m.a.e("notify_url" + payVipBean2.getNotifyurl());
             jSONObject.put("package_name", this.d.getPackageName());
-            jSONObject.put("publickey", glide.w_.a.b.a.q);
-            jSONObject.put("privatekey", glide.w_.a.b.a.r);
-            glide.w_.a.m.a.e("pay_json:" + jSONObject.toString());
+            jSONObject.put("publickey", f.w_.a.b.a.q);
+            jSONObject.put("privatekey", f.w_.a.b.a.r);
+            f.w_.a.m.a.e("pay_json:" + jSONObject.toString());
             this.i = Double.parseDouble(this.h.j(jSONObject.toString()).getString("total_fee"));
             this.h.h();
         } catch (Exception e2) {
@@ -1384,18 +1384,18 @@ public class ShoppingView extends LinearLayout {
     public final void i0(PayVipBean payVipBean, String str) {
         try {
             JSONObject jSONObject = new JSONObject();
-            jSONObject.put("appid", glide.w_.a.b.a.p);
+            jSONObject.put("appid", f.w_.a.b.a.p);
             jSONObject.put("body", str);
             jSONObject.put("total_fee", payVipBean.getSumPrice());
-            glide.w_.a.m.a.e("充值金额 vipMoney = " + payVipBean.getSumPrice());
+            f.w_.a.m.a.e("充值金额 vipMoney = " + payVipBean.getSumPrice());
             jSONObject.put("out_trade_no", payVipBean.getOrderNo());
             this.r = payVipBean.getOrderNo();
             jSONObject.put("notify_url", payVipBean.getNotifyurl());
-            glide.w_.a.m.a.e("notify_url" + payVipBean.getNotifyurl());
+            f.w_.a.m.a.e("notify_url" + payVipBean.getNotifyurl());
             jSONObject.put("package_name", this.d.getPackageName());
-            jSONObject.put("publickey", glide.w_.a.b.a.q);
-            jSONObject.put("privatekey", glide.w_.a.b.a.r);
-            glide.w_.a.m.a.e("pay_json:" + jSONObject.toString());
+            jSONObject.put("publickey", f.w_.a.b.a.q);
+            jSONObject.put("privatekey", f.w_.a.b.a.r);
+            f.w_.a.m.a.e("pay_json:" + jSONObject.toString());
             this.i = Double.parseDouble(this.h.j(jSONObject.toString()).getString("total_fee"));
             this.h.h();
         } catch (Exception e2) {
@@ -1443,7 +1443,7 @@ public class ShoppingView extends LinearLayout {
                 }
                 PtVipBean ptVipBean = new PtVipBean();
                 ptVipBean.setKey123("vip_kf");
-                glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).h1(ptVipBean).f(this.d.j()), new t(false));
+                f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).h1(ptVipBean).f(this.d.j()), new t(false));
                 return;
             case R.id.tv_again_pay_or_look_order /* 2131364305 */:
                 if (!TextUtils.equals(this.tvAgainPayOrLookOrder.getText().toString(), "重新购买")) {
@@ -1456,7 +1456,7 @@ public class ShoppingView extends LinearLayout {
                 }
             case R.id.tv_area /* 2131364347 */:
                 O();
-                glide.f_.a_.b_.a aVar = new glide.f_.a_.b_.a(getContext(), new a());
+                f.f_.a_.b_.a aVar = new f.f_.a_.b_.a(getContext(), new a());
                 aVar.h("城市选择");
                 aVar.c(-16777216);
                 aVar.g(-16777216);
@@ -1464,7 +1464,7 @@ public class ShoppingView extends LinearLayout {
                 aVar.e(2.5f);
                 aVar.d(9);
                 aVar.f(false);
-                glide.f_.a_.f.b a2 = aVar.a();
+                f.f_.a_.f.b a2 = aVar.a();
                 a2.z(this.a, this.b, this.c);
                 a2.u();
                 return;
@@ -1480,7 +1480,7 @@ public class ShoppingView extends LinearLayout {
                 if (TextUtils.isEmpty(charSequence)) {
                     return;
                 }
-                glide.w_.a.m.c.b(charSequence);
+                f.w_.a.m.c.b(charSequence);
                 return;
             case R.id.tv_pay_goods /* 2131365129 */:
                 Z(this.g);
@@ -1490,31 +1490,31 @@ public class ShoppingView extends LinearLayout {
                 if (TextUtils.isEmpty(charSequence2)) {
                     return;
                 }
-                glide.w_.a.m.c.b(charSequence2);
+                f.w_.a.m.c.b(charSequence2);
                 return;
             case R.id.tv_save_address /* 2131365281 */:
                 String obj = this.editName.getText().toString();
                 if (TextUtils.isEmpty(obj)) {
-                    glide.w_.a.m.b.f("请输入收货人名称");
+                    f.w_.a.m.b.f("请输入收货人名称");
                     return;
                 }
                 String obj2 = this.editPhone.getText().toString();
                 if (TextUtils.isEmpty(obj2)) {
-                    glide.w_.a.m.b.f("请输入收货人手机号码");
+                    f.w_.a.m.b.f("请输入收货人手机号码");
                     return;
                 }
                 if (obj2.length() != 11) {
-                    glide.w_.a.m.b.f("请输入正确的手机号！");
+                    f.w_.a.m.b.f("请输入正确的手机号！");
                     return;
                 }
                 String charSequence3 = this.tvArea.getText().toString();
                 if (TextUtils.isEmpty(charSequence3)) {
-                    glide.w_.a.m.b.f("请选择收货人区域");
+                    f.w_.a.m.b.f("请选择收货人区域");
                     return;
                 }
                 String obj3 = this.editDetailedAddress.getText().toString();
                 if (TextUtils.isEmpty(charSequence3)) {
-                    glide.w_.a.m.b.f("请输入收货人详细地址");
+                    f.w_.a.m.b.f("请输入收货人详细地址");
                     return;
                 } else {
                     I(obj, obj2, charSequence3, obj3);
@@ -1524,7 +1524,7 @@ public class ShoppingView extends LinearLayout {
                 if (TextUtils.isEmpty(this.w)) {
                     return;
                 }
-                new glide.w_.a.g.c(this.d).b(new s(), "android.permission.WRITE_EXTERNAL_STORAGE");
+                new f.w_.a.g.c(this.d).b(new s(), "android.permission.WRITE_EXTERNAL_STORAGE");
                 return;
             case R.id.tv_shopping_close /* 2131365367 */:
                 if (this.llKfView.getVisibility() == 0) {

@@ -57,8 +57,8 @@ import androidx.lifecycle.Lifecycle;
 import androidx.lifecycle.LifecycleRegistry;
 import com.volcengine.zeus.plugin.Plugin;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
-import glide.a0.a.w.c;
-import glide.a0.a.z.b;
+import f.a0.a.w.c;
+import f.a0.a.z.b;
 import java.io.FileDescriptor;
 import java.io.PrintWriter;
 import java.lang.reflect.Field;
@@ -730,7 +730,7 @@ public abstract class GeneratePluginAppCompatActivity extends AppCompatActivity 
         ZeusTransformUtils.clearConstructorCache();
         this.mProxyActivity.zeusSuperSetContentView(i2);
         ZeusTransformUtils.clearConstructorCache();
-        glide.a0.a.c.c.c(this, findViewById(R.id.content));
+        f.a0.a.c.c.c(this, findViewById(R.id.content));
     }
 
     public void setEnterSharedElementCallback(SharedElementCallback sharedElementCallback) {
@@ -766,7 +766,7 @@ public abstract class GeneratePluginAppCompatActivity extends AppCompatActivity 
     }
 
     @Override // com.volcengine.zeus.activity.IPluginActivity
-    public void setPluginProxyActivity(glide.a0.a.c.b bVar, Plugin plugin) {
+    public void setPluginProxyActivity(f.a0.a.c.b bVar, Plugin plugin) {
         this.mProxyActivity = (GenerateProxyAppCompatActivity) bVar;
         this.mPlugin = plugin;
     }

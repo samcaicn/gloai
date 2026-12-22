@@ -227,7 +227,7 @@ public final class AppLogImp2B implements IAppLogExtend {
 
     private final void initPangleAdLogManager() {
         this.livePangleAdLogDepend = new LivePangleAdLogDepend();
-        com.bytedance.sdk.component.log.impl.a a = new a.a().c(com.bytedance.sdk.component.log.impl.c_.b_.a.c()).a(com.bytedance.sdk.component.log.impl.c_.b_.a.c()).b(com.bytedance.sdk.component.log.impl.c_.b_.a.c()).d(com.bytedance.sdk.component.log.impl.c_.b_.a.c()).a((f) ZeusTransformUtils.preCheckCast(this.livePangleAdLogDepend, glide.class, "com.byted.broadcast.lite")).a(false).a();
+        com.bytedance.sdk.component.log.impl.a a = new a.a().c(com.bytedance.sdk.component.log.impl.c_.b_.a.c()).a(com.bytedance.sdk.component.log.impl.c_.b_.a.c()).b(com.bytedance.sdk.component.log.impl.c_.b_.a.c()).d(com.bytedance.sdk.component.log.impl.c_.b_.a.c()).a((f) ZeusTransformUtils.preCheckCast(this.livePangleAdLogDepend, f.class, "com.byted.broadcast.lite")).a(false).a();
         l.b(a, "AdLogConfig.Builder() //…该接口。\n            .build()");
         b.a(a, (Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(BDLiveSdk.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"));
     }

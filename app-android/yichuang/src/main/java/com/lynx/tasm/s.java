@@ -153,7 +153,7 @@ public class s {
         }
         n f = jVar.f();
         if (f != null) {
-            glide.b(b());
+            f.b(b());
         }
         JavaOnlyArray javaOnlyArray = new JavaOnlyArray();
         javaOnlyArray.pushMap(d());
@@ -168,7 +168,7 @@ public class s {
         }
         n f = jVar.f();
         if (f != null) {
-            glide.a(b(), map2, str);
+            f.a(b(), map2, str);
         }
         JavaOnlyMap d = d();
         JavaOnlyMap javaOnlyMap = new JavaOnlyMap();

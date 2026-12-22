@@ -24,12 +24,12 @@ import com.luxin.yichuang.ui.act.LmZbActivity;
 import com.luxin.yichuang.ui.act.ShootSelSceneActivity;
 import com.six.common.base.BaseFragment;
 import com.six.common.view.NoDataView;
-import glide.r_.a.d.k0;
-import glide.r_.a.d.q0;
-import glide.r_.a.n.g.s;
-import glide.w_.a.g.e;
-import glide.w_.a.m.f;
-import glide.w_.a.m.i;
+import f.r_.a.d.k0;
+import f.r_.a.d.q0;
+import f.r_.a.n.g.s;
+import f.w_.a.g.e;
+import f.w_.a.m.f;
+import f.w_.a.m.i;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -65,7 +65,7 @@ public class LiveThemeSceneFragment extends BaseFragment {
             public C0100a() {
             }
 
-            @Override // glide.w_.a.g.d
+            @Override // f.w_.a.g.d
             public void c() {
                 if (LiveThemeSceneFragment.this.k != 1) {
                     LmZbActivity.o6(LiveThemeSceneFragment.this.e());
@@ -81,12 +81,12 @@ public class LiveThemeSceneFragment extends BaseFragment {
 
         @Override // com.luxin.yichuang.adapter.LiveThemeSceneMainAdapter.c
         public void a() {
-            new glide.w_.a.g.c(LiveThemeSceneFragment.this.e()).b(new C0100a(), "android.permission.WRITE_EXTERNAL_STORAGE", "android.permission.READ_EXTERNAL_STORAGE", "android.permission.RECORD_AUDIO", "android.permission.CAMERA");
+            new f.w_.a.g.c(LiveThemeSceneFragment.this.e()).b(new C0100a(), "android.permission.WRITE_EXTERNAL_STORAGE", "android.permission.READ_EXTERNAL_STORAGE", "android.permission.RECORD_AUDIO", "android.permission.CAMERA");
         }
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class b implements glide.i_.a.a.a.g.d {
+    public class b implements f.i_.a.a.a.g.d {
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
         public class a extends TypeToken<List<BgBean>> {
@@ -100,7 +100,7 @@ public class LiveThemeSceneFragment extends BaseFragment {
             public C0101b() {
             }
 
-            @Override // glide.w_.a.g.d
+            @Override // f.w_.a.g.d
             public void c() {
                 if (LiveThemeSceneFragment.this.k != 1) {
                     LmZbActivity.o6(LiveThemeSceneFragment.this.e());
@@ -118,38 +118,38 @@ public class LiveThemeSceneFragment extends BaseFragment {
             BgBean bgBean = (BgBean) LiveThemeSceneFragment.this.g.getItem(i);
             TemplateEntity B = s.i().B(Long.valueOf(bgBean.getThemeId()));
             if (B != null) {
-                if (B.getServiceId() > 100000 && B.getZtType() != 1 && !glide.w_.a.b.b.v() && !glide.w_.a.b.b.g) {
-                    glide.r_.a.g.e.f(glide.r_.a.g.e.O);
+                if (B.getServiceId() > 100000 && B.getZtType() != 1 && !f.w_.a.b.b.v() && !f.w_.a.b.b.g) {
+                    f.r_.a.g.e.f(f.r_.a.g.e.O);
                     return;
                 } else if (B.getServiceId() == 99999) {
                     long currentTimeMillis = System.currentTimeMillis() - B.getCreateTime();
-                    if (!(glide.w_.a.b.b.s() || (!glide.w_.a.b.b.r() ? !glide.w_.a.b.b.v() || ((float) currentTimeMillis) / 8.64E7f > ((float) glide.w_.a.b.b.i) * 1.0f : ((float) currentTimeMillis) / 8.64E7f > ((float) glide.w_.a.b.b.h) * 1.0f))) {
-                        glide.r_.a.g.e.f(glide.r_.a.g.e.N);
+                    if (!(f.w_.a.b.b.s() || (!f.w_.a.b.b.r() ? !f.w_.a.b.b.v() || ((float) currentTimeMillis) / 8.64E7f > ((float) f.w_.a.b.b.i) * 1.0f : ((float) currentTimeMillis) / 8.64E7f > ((float) f.w_.a.b.b.h) * 1.0f))) {
+                        f.r_.a.g.e.f(f.r_.a.g.e.N);
                         return;
                     }
                 }
             }
-            if (glide.r_.a.n.c.a != 0) {
-                if (!glide.w_.a.b.b.s()) {
-                    glide.r_.a.g.e.d(glide.r_.a.g.e.V);
+            if (f.r_.a.n.c.a != 0) {
+                if (!f.w_.a.b.b.s()) {
+                    f.r_.a.g.e.d(f.r_.a.g.e.V);
                     return;
                 }
-                int i2 = glide.r_.a.n.c.a;
+                int i2 = f.r_.a.n.c.a;
                 if (i2 == 3 || i2 == 4) {
-                    glide.r_.a.n.c.l.clear();
+                    f.r_.a.n.c.l.clear();
                 }
-                AddBgBean f2 = glide.r_.a.n.c.f(bgBean);
+                AddBgBean f2 = f.r_.a.n.c.f(bgBean);
                 if (f2 != null) {
-                    glide.r_.a.n.c.l.remove(f2);
+                    f.r_.a.n.c.l.remove(f2);
                 } else {
                     AddBgBean addBgBean = new AddBgBean();
                     addBgBean.setAddBgOrQgLocalPath(bgBean.getBgPath());
-                    addBgBean.setBgBean((BgBean) glide.c().fromJson(glide.a(bgBean), BgBean.class));
-                    if (!glide.r_.a.n.c.a(addBgBean)) {
+                    addBgBean.setBgBean((BgBean) f.c().fromJson(f.a(bgBean), BgBean.class));
+                    if (!f.r_.a.n.c.a(addBgBean)) {
                         return;
                     }
                 }
-                q.a.a.c.c().l(new glide.r_.a.d.b());
+                q.a.a.c.c().l(new f.r_.a.d.b());
                 return;
             }
             if (B == null) {
@@ -178,11 +178,11 @@ public class LiveThemeSceneFragment extends BaseFragment {
             s.i().H(B);
             i.k("template_quit_sel_bg_index", i3);
             i.l("template_quit_sel_id", B.getId().longValue());
-            if (!glide.r_.a.g.f.a()) {
-                new glide.w_.a.g.c(LiveThemeSceneFragment.this.e()).b(new C0101b(), "android.permission.WRITE_EXTERNAL_STORAGE", "android.permission.READ_EXTERNAL_STORAGE", "android.permission.RECORD_AUDIO", "android.permission.CAMERA");
+            if (!f.r_.a.g.f.a()) {
+                new f.w_.a.g.c(LiveThemeSceneFragment.this.e()).b(new C0101b(), "android.permission.WRITE_EXTERNAL_STORAGE", "android.permission.READ_EXTERNAL_STORAGE", "android.permission.RECORD_AUDIO", "android.permission.CAMERA");
             } else {
                 q.a.a.c.c().l(new k0(B, i3));
-                glide.w_.a.b.c.i().g(ShootSelSceneActivity.class);
+                f.w_.a.b.c.i().g(ShootSelSceneActivity.class);
             }
         }
     }
@@ -244,7 +244,7 @@ public class LiveThemeSceneFragment extends BaseFragment {
         String obj = this.editSearch.getText().toString();
         Iterator<TemplateEntity> it = this.h.iterator();
         while (it.hasNext()) {
-            for (BgBean bgBean : (List) glide.c().fromJson(it.next().getBgBeanJson(), new d(this).getType())) {
+            for (BgBean bgBean : (List) f.c().fromJson(it.next().getBgBeanJson(), new d(this).getType())) {
                 if (bgBean.getBgName().contains(obj)) {
                     this.i.add(bgBean);
                 }

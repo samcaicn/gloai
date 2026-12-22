@@ -131,10 +131,10 @@ public class q {
             if (iLiveCallback2 != null) {
                 iLiveCallback2.onFailed(a.d);
             }
-            glide.a("ttlive_feed_enter_all", 2, jSONObject);
+            f.a("ttlive_feed_enter_all", 2, jSONObject);
             return;
         }
-        glide.a("ttlive_feed_enter_all", 0, jSONObject);
+        f.a("ttlive_feed_enter_all", 0, jSONObject);
         EnterConfig enterConfig = null;
         if (enterForTaskModel != null) {
             enterConfig = new EnterConfig();
@@ -185,8 +185,8 @@ public class q {
             iLiveCallback2.onFailed(a.d);
         }
         com.bytedance.android.live.core.monitor.a.a(jSONObject, "error_msg", th.toString());
-        glide.a("ttlive_feed_enter_all", 1, jSONObject);
-        glide.a("ttlive_feed_enter_error", 1, jSONObject);
+        f.a("ttlive_feed_enter_all", 1, jSONObject);
+        f.a("ttlive_feed_enter_error", 1, jSONObject);
         com.bytedance.android.live.core.b_.a.b("NewFeedStyleEntranceUtils", th);
     }
 

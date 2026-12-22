@@ -335,8 +335,8 @@ public class LivePurePreviewView extends FrameLayout implements a.a, ILivePurePr
             PreviewRoomData f = LivePurePreviewView.this.getF();
             if (f != null) {
                 com.bytedance.android.live.base.b_.a aVar = new com.bytedance.android.live.base.b_.a();
-                aVar.b = glide.ownerOpenId;
-                aVar.a = glide.id;
+                aVar.b = f.ownerOpenId;
+                aVar.a = f.id;
                 aVar.c = true;
                 LivePurePreviewView.this.j = true;
             }

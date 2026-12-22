@@ -1,10 +1,10 @@
 package com.iflytek.sparkchain.media;
 
+import com.iflytek.sparkchain.core.media.record.PcmRecorder;
 import com.iflytek.sparkchain.media.listener.DecibelListener;
+import com.iflytek.sparkchain.media.record.PcmRecorder;
 import com.iflytek.sparkchain.media.record.b;
 import com.iflytek.sparkchain.media.speech.SpeechError;
-import com.iflytek.sparkchain.core.media.record.PcmRecorder;
-import com.iflytek.sparkchain.media.record.PcmRecorder;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_16_035.dex */
 public class RecorderHelper implements MediaRecorderHelper {

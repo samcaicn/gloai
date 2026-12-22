@@ -750,13 +750,13 @@ public class a extends ViewGroup implements NestedScrollingParent, i {
                     a aVar = a.this;
                     gVar.a(aVar, aVar.aj, (int) (a.this.ap * a.this.aj));
                 }
-                if (a.this.ac == null || !ZeusTransformUtils.instanceOf(a.this.at, glide.class)) {
+                if (a.this.ac == null || !ZeusTransformUtils.instanceOf(a.this.at, f.class)) {
                     return;
                 }
                 if (z) {
                     a.this.ac.a_(a.this);
                 }
-                a.this.ac.b((f) ZeusTransformUtils.preCheckCast(a.this.at, glide.class, "com.byted.broadcast.lite"), a.this.aj, (int) (a.this.ap * a.this.aj));
+                a.this.ac.b((f) ZeusTransformUtils.preCheckCast(a.this.at, f.class, "com.byted.broadcast.lite"), a.this.aj, (int) (a.this.ap * a.this.aj));
             }
         };
         a(com.a.a.a.b.b.RefreshReleased);
@@ -769,9 +769,9 @@ public class a extends ViewGroup implements NestedScrollingParent, i {
             int i = this.aj;
             gVar.b(this, i, (int) (this.ap * i));
         }
-        if (this.ac != null && ZeusTransformUtils.instanceOf(this.at, glide.class)) {
+        if (this.ac != null && ZeusTransformUtils.instanceOf(this.at, f.class)) {
             com.a.a.a.g.c cVar = this.ac;
-            f fVar = (f) ZeusTransformUtils.preCheckCast(this.at, glide.class, "com.byted.broadcast.lite");
+            f fVar = (f) ZeusTransformUtils.preCheckCast(this.at, f.class, "com.byted.broadcast.lite");
             int i2 = this.aj;
             cVar.a(fVar, i2, (int) (this.ap * i2));
         }
@@ -1402,12 +1402,12 @@ public class a extends ViewGroup implements NestedScrollingParent, i {
     }
 
     public i a(f fVar) {
-        return a((f) ZeusTransformUtils.wrapperContextForParams(fVar, glide.class, "com.byted.broadcast.lite"), -1, -2);
+        return a((f) ZeusTransformUtils.wrapperContextForParams(fVar, f.class, "com.byted.broadcast.lite"), -1, -2);
     }
 
     public i a(f fVar, int i, int i2) {
         g gVar;
-        f fVar2 = (f) ZeusTransformUtils.wrapperContextForParams(fVar, glide.class, "com.byted.broadcast.lite");
+        f fVar2 = (f) ZeusTransformUtils.wrapperContextForParams(fVar, f.class, "com.byted.broadcast.lite");
         g gVar2 = this.at;
         if (gVar2 != null) {
             super.removeView(gVar2.getView());
@@ -1495,8 +1495,8 @@ public class a extends ViewGroup implements NestedScrollingParent, i {
     }
 
     public f getRefreshHeader() {
-        if (ZeusTransformUtils.instanceOf(this.at, glide.class)) {
-            return (f) ZeusTransformUtils.preCheckCast(this.at, glide.class, "com.byted.broadcast.lite");
+        if (ZeusTransformUtils.instanceOf(this.at, f.class)) {
+            return (f) ZeusTransformUtils.preCheckCast(this.at, f.class, "com.byted.broadcast.lite");
         }
         return null;
     }
@@ -1592,8 +1592,8 @@ public class a extends ViewGroup implements NestedScrollingParent, i {
                     return;
                 }
                 int a2 = a.this.at.a(a.this, z);
-                if (a.this.ac != null && ZeusTransformUtils.instanceOf(a.this.at, glide.class)) {
-                    a.this.ac.a((f) ZeusTransformUtils.preCheckCast(a.this.at, glide.class, "com.byted.broadcast.lite"), z);
+                if (a.this.ac != null && ZeusTransformUtils.instanceOf(a.this.at, f.class)) {
+                    a.this.ac.a((f) ZeusTransformUtils.preCheckCast(a.this.at, f.class, "com.byted.broadcast.lite"), z);
                 }
                 if (a2 < Integer.MAX_VALUE) {
                     if (a.this.n || a.this.af) {

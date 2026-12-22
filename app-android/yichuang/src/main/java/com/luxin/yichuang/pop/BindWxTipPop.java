@@ -10,7 +10,7 @@ import butterknife.OnClick;
 import com.luxin.yichuang.R;
 import com.luxin.yichuang.ui.act.BindWxValidateActivity;
 import com.six.common.bean.UserBean;
-import glide.w_.a.b.b;
+import f.w_.a.b.b;
 import razerdp.basepopup.BasePopupWindow;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
@@ -45,7 +45,7 @@ public class BindWxTipPop extends BasePopupWindow {
         }
         UserBean j = b.j();
         if (!TextUtils.isEmpty(j.getOpenid()) && !TextUtils.isEmpty(j.getWechatNike())) {
-            glide.w_.a.m.b.f("已绑定微信");
+            f.w_.a.m.b.f("已绑定微信");
         } else {
             BindWxValidateActivity.b0(i());
             f();

@@ -25,7 +25,7 @@ public final class b implements a0 {
         long currentTimeMillis = System.currentTimeMillis();
         e.p(S);
         i0.a aVar2 = null;
-        if (glide.b(S.g()) && S.a() != null) {
+        if (f.b(S.g()) && S.a() != null) {
             if ("100-continue".equalsIgnoreCase(S.c(HttpHeaders.Names.EXPECT))) {
                 e.g();
                 e.n();

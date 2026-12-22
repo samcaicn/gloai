@@ -26,12 +26,12 @@ import com.luxin.yichuang.template.db.entity.BgBean;
 import com.luxin.yichuang.template.db.entity.PendantCustomEntity;
 import com.luxin.yichuang.view.LocusView;
 import com.meicam.sdk.NvsMakeupEffectInfo;
-import glide.a_.c_.d0;
-import glide.a_.c_.m1;
-import glide.a_.c_.u;
-import glide.a_.c_.v;
-import glide.a_.c_.v0;
-import glide.a_.c_.y0;
+import f.a_.c_.d0;
+import f.a_.c_.m1;
+import f.a_.c_.u;
+import f.a_.c_.v;
+import f.a_.c_.v0;
+import f.a_.c_.y0;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -117,7 +117,7 @@ public class LSOLayerTouchViewCustom extends View {
     public boolean u;
     public q v;
     public p w;
-    public glide.q_.a.a x;
+    public f.q_.a.a x;
     public o y;
     public Map<String, PendantCustomEntity> z;
 
@@ -135,9 +135,9 @@ public class LSOLayerTouchViewCustom extends View {
 
             @Override // java.util.TimerTask, java.lang.Runnable
             public void run() {
-                glide.w_.a.m.a.b("aaat", "addLayerFrameTimer_执行");
+                f.w_.a.m.a.b("aaat", "addLayerFrameTimer_执行");
                 if (LSOLayerTouchViewCustom.this.C == null) {
-                    glide.w_.a.m.a.b("aaat", "djwLayerFrame == null_循环设置边框:");
+                    f.w_.a.m.a.b("aaat", "djwLayerFrame == null_循环设置边框:");
                     LSOLayerTouchViewCustom.this.x0(this.a);
                 }
             }
@@ -147,7 +147,7 @@ public class LSOLayerTouchViewCustom extends View {
         }
 
         public void a(m1 m1Var) {
-            glide.w_.a.m.a.b("aaat", "addForeGroundLayer_onSuccess:");
+            f.w_.a.m.a.b("aaat", "addForeGroundLayer_onSuccess:");
             if (LSOLayerTouchViewCustom.this.T != null) {
                 LSOLayerTouchViewCustom.this.T.cancel();
                 LSOLayerTouchViewCustom.this.T = null;
@@ -280,11 +280,11 @@ public class LSOLayerTouchViewCustom extends View {
             }
 
             public void onError(String str) {
-                glide.w_.a.m.a.b("aaat", "releaseLayer_onError:：" + str);
+                f.w_.a.m.a.b("aaat", "releaseLayer_onError:：" + str);
             }
 
             public void onSuccess() {
-                glide.w_.a.m.a.b("aaat", "releaseLayer_onSuccess:：");
+                f.w_.a.m.a.b("aaat", "releaseLayer_onSuccess:：");
                 LSOLayerTouchViewCustom lSOLayerTouchViewCustom = LSOLayerTouchViewCustom.this;
                 lSOLayerTouchViewCustom.setIsShowDjwFrame(lSOLayerTouchViewCustom.Q);
             }
@@ -304,35 +304,35 @@ public class LSOLayerTouchViewCustom extends View {
                 LSOLayerTouchViewCustom.this.w.d(m1Var);
             }
             if (LSOLayerTouchViewCustom.this.B != null) {
-                int i3 = glide.w_.a.m.c.i(16.0f);
+                int i3 = f.w_.a.m.c.i(16.0f);
                 double I = LSOLayerTouchViewCustom.this.B.I();
-                double y = glide.w_.a.m.c.y();
+                double y = f.w_.a.m.c.y();
                 if (I < 0.9d * y) {
-                    i3 = glide.w_.a.m.c.i(14.0f);
+                    i3 = f.w_.a.m.c.i(14.0f);
                 }
                 if (I < 0.8d * y) {
-                    i3 = glide.w_.a.m.c.i(12.0f);
+                    i3 = f.w_.a.m.c.i(12.0f);
                 }
                 if (I < 0.7d * y) {
-                    i3 = glide.w_.a.m.c.i(10.0f);
+                    i3 = f.w_.a.m.c.i(10.0f);
                 }
                 if (I < 0.6d * y) {
-                    i3 = glide.w_.a.m.c.i(8.0f);
+                    i3 = f.w_.a.m.c.i(8.0f);
                 }
                 if (I < 0.5d * y) {
-                    i3 = glide.w_.a.m.c.i(6.0f);
+                    i3 = f.w_.a.m.c.i(6.0f);
                 }
                 if (I < 0.4d * y) {
-                    i3 = glide.w_.a.m.c.i(4.0f);
+                    i3 = f.w_.a.m.c.i(4.0f);
                 }
                 if (I < 0.3d * y) {
-                    i3 = glide.w_.a.m.c.i(3.0f);
+                    i3 = f.w_.a.m.c.i(3.0f);
                 }
                 if (I < 0.2d * y) {
-                    i3 = glide.w_.a.m.c.i(2.0f);
+                    i3 = f.w_.a.m.c.i(2.0f);
                 }
                 if (I < y * 0.1d) {
-                    i3 = glide.w_.a.m.c.i(1.0f);
+                    i3 = f.w_.a.m.c.i(1.0f);
                 }
                 LSOLayerTouchViewCustom.this.C.k0(LSOLayerTouchViewCustom.this.B.O(), LSOLayerTouchViewCustom.this.B.P());
                 float f2 = i3;
@@ -346,7 +346,7 @@ public class LSOLayerTouchViewCustom extends View {
                 LSOLayerTouchViewCustom.this.T.cancel();
                 LSOLayerTouchViewCustom.this.T = null;
             }
-            glide.w_.a.m.a.b("aaat", "addForeGroundLayer_onError:：" + str);
+            f.w_.a.m.a.b("aaat", "addForeGroundLayer_onError:：" + str);
             LSOLayerTouchViewCustom.this.A.releaseLayer(this.a, new a());
         }
     }
@@ -613,7 +613,7 @@ public class LSOLayerTouchViewCustom extends View {
             if (LSOLayerTouchViewCustom.q0 && !LSOLayerTouchViewCustom.r0 && LSOLayerTouchViewCustom.this.l) {
                 canvas.drawRect(this.k, this.o);
                 if (!LSOLayerTouchViewCustom.this.e0(this.a) && !LSOLayerTouchViewCustom.this.K) {
-                    boolean z = glide.r_.a.n.d.e;
+                    boolean z = f.r_.a.n.d.e;
                 }
                 if (LSOLayerTouchViewCustom.this.D == null || LSOLayerTouchViewCustom.this.D.hashCode() != this.a.hashCode()) {
                     canvas.drawBitmap(LSOLayerTouchViewCustom.v0, this.c, this.g, (Paint) null);
@@ -670,25 +670,25 @@ public class LSOLayerTouchViewCustom extends View {
             RectF rectF8 = this.k;
             float f14 = rectF8.left;
             float f15 = f14 + (((rectF8.right - f14) - width) / 2.0f);
-            float i3 = rectF8.top + glide.w_.a.m.c.i(8.0f);
+            float i3 = rectF8.top + f.w_.a.m.c.i(8.0f);
             RectF rectF9 = this.k;
             float f16 = rectF9.left;
             float f17 = f16 + (((rectF9.right - f16) - width) / 2.0f) + width;
-            float i4 = rectF9.top + glide.w_.a.m.c.i(8.0f) + (LSOLayerTouchViewCustom.x0.getHeight() * 1.5f);
-            glide.w_.a.m.a.b("ddd", "a:" + f15);
-            glide.w_.a.m.a.b("ddd", "b:" + i3);
-            glide.w_.a.m.a.b("ddd", "c:" + f17);
-            glide.w_.a.m.a.b("ddd", "d:" + i4);
-            glide.w_.a.m.a.b("ddd", "portraitRecordBmp.getWidth():" + LSOLayerTouchViewCustom.x0.getWidth());
-            glide.w_.a.m.a.b("ddd", "portraitRecordBmp.getHeight():" + LSOLayerTouchViewCustom.x0.getHeight());
+            float i4 = rectF9.top + f.w_.a.m.c.i(8.0f) + (LSOLayerTouchViewCustom.x0.getHeight() * 1.5f);
+            f.w_.a.m.a.b("ddd", "a:" + f15);
+            f.w_.a.m.a.b("ddd", "b:" + i3);
+            f.w_.a.m.a.b("ddd", "c:" + f17);
+            f.w_.a.m.a.b("ddd", "d:" + i4);
+            f.w_.a.m.a.b("ddd", "portraitRecordBmp.getWidth():" + LSOLayerTouchViewCustom.x0.getWidth());
+            f.w_.a.m.a.b("ddd", "portraitRecordBmp.getHeight():" + LSOLayerTouchViewCustom.x0.getHeight());
             this.i = new RectF(f15, i3, f17, i4);
             RectF rectF10 = this.k;
             float f18 = rectF10.left;
             float f19 = f18 + (((rectF10.right - f18) - width) / 2.0f);
-            float i5 = (rectF10.bottom - glide.w_.a.m.c.i(8.0f)) - (LSOLayerTouchViewCustom.x0.getHeight() * 1.5f);
+            float i5 = (rectF10.bottom - f.w_.a.m.c.i(8.0f)) - (LSOLayerTouchViewCustom.x0.getHeight() * 1.5f);
             RectF rectF11 = this.k;
             float f20 = rectF11.left;
-            this.j = new RectF(f19, i5, f20 + (((rectF11.right - f20) - width) / 2.0f) + width, rectF11.bottom - glide.w_.a.m.c.i(8.0f));
+            this.j = new RectF(f19, i5, f20 + (((rectF11.right - f20) - width) / 2.0f) + width, rectF11.bottom - f.w_.a.m.c.i(8.0f));
             this.q = new RectF(this.g);
             this.r = new RectF(this.f240f);
             this.s = new RectF(this.e);
@@ -747,35 +747,35 @@ public class LSOLayerTouchViewCustom extends View {
             if (LSOLayerTouchViewCustom.this.C == null || LSOLayerTouchViewCustom.this.B == null) {
                 return;
             }
-            int i = glide.w_.a.m.c.i(16.0f);
+            int i = f.w_.a.m.c.i(16.0f);
             double I = LSOLayerTouchViewCustom.this.B.I();
-            double y = glide.w_.a.m.c.y();
+            double y = f.w_.a.m.c.y();
             if (I < 0.9d * y) {
-                i = glide.w_.a.m.c.i(14.0f);
+                i = f.w_.a.m.c.i(14.0f);
             }
             if (I < 0.8d * y) {
-                i = glide.w_.a.m.c.i(12.0f);
+                i = f.w_.a.m.c.i(12.0f);
             }
             if (I < 0.7d * y) {
-                i = glide.w_.a.m.c.i(10.0f);
+                i = f.w_.a.m.c.i(10.0f);
             }
             if (I < 0.6d * y) {
-                i = glide.w_.a.m.c.i(8.0f);
+                i = f.w_.a.m.c.i(8.0f);
             }
             if (I < 0.5d * y) {
-                i = glide.w_.a.m.c.i(6.0f);
+                i = f.w_.a.m.c.i(6.0f);
             }
             if (I < 0.4d * y) {
-                i = glide.w_.a.m.c.i(4.0f);
+                i = f.w_.a.m.c.i(4.0f);
             }
             if (I < 0.3d * y) {
-                i = glide.w_.a.m.c.i(3.0f);
+                i = f.w_.a.m.c.i(3.0f);
             }
             if (I < 0.2d * y) {
-                i = glide.w_.a.m.c.i(2.0f);
+                i = f.w_.a.m.c.i(2.0f);
             }
             if (I < y * 0.1d) {
-                i = glide.w_.a.m.c.i(1.0f);
+                i = f.w_.a.m.c.i(1.0f);
             }
             LSOLayerTouchViewCustom.this.C.k0(LSOLayerTouchViewCustom.this.B.O(), LSOLayerTouchViewCustom.this.B.P());
             float f2 = i;
@@ -817,7 +817,7 @@ public class LSOLayerTouchViewCustom extends View {
                 }
                 this.R.clear();
                 this.S.clear();
-                for (PendantCustomEntity pendantCustomEntity : glide.r_.a.n.d.f()) {
+                for (PendantCustomEntity pendantCustomEntity : f.r_.a.n.d.f()) {
                     Iterator<m1> it = LSOLayerTouchViewCustom.this.A.getOverLayerList().iterator();
                     while (true) {
                         if (it.hasNext()) {
@@ -958,7 +958,7 @@ public class LSOLayerTouchViewCustom extends View {
                 if (LSOLayerTouchViewCustom.this.H != null) {
                     LSOLayerTouchViewCustom.this.H.k0(LSOLayerTouchViewCustom.this.H.O() + f2, LSOLayerTouchViewCustom.this.H.P() + f3);
                 }
-                for (PendantCustomEntity pendantCustomEntity : glide.r_.a.n.d.f()) {
+                for (PendantCustomEntity pendantCustomEntity : f.r_.a.n.d.f()) {
                     Iterator<m1> it = LSOLayerTouchViewCustom.this.A.getOverLayerList().iterator();
                     while (true) {
                         if (it.hasNext()) {
@@ -992,13 +992,13 @@ public class LSOLayerTouchViewCustom extends View {
             RectF rectF11 = this.k;
             float f2 = rectF11.left;
             float width = f2 + (((rectF11.right - f2) - (LSOLayerTouchViewCustom.x0.getWidth() * 1.5f)) / 2.0f);
-            float i = this.k.top + glide.w_.a.m.c.i(8.0f);
+            float i = this.k.top + f.w_.a.m.c.i(8.0f);
             this.i.offsetTo(width, i);
             this.v.offsetTo(width, i);
             RectF rectF12 = this.k;
             float f3 = rectF12.left;
             float width2 = f3 + (((rectF12.right - f3) - (LSOLayerTouchViewCustom.x0.getWidth() * 1.5f)) / 2.0f);
-            float i2 = (this.k.bottom - glide.w_.a.m.c.i(8.0f)) - (LSOLayerTouchViewCustom.x0.getHeight() * 1.5f);
+            float i2 = (this.k.bottom - f.w_.a.m.c.i(8.0f)) - (LSOLayerTouchViewCustom.x0.getHeight() * 1.5f);
             this.j.offsetTo(width2, i2);
             this.w.offsetTo(width2, i2);
             RectF rectF13 = this.q;
@@ -1038,7 +1038,7 @@ public class LSOLayerTouchViewCustom extends View {
                     if (LSOLayerTouchViewCustom.this.H != null) {
                         LSOLayerTouchViewCustom.this.H.B0(LSOLayerTouchViewCustom.this.H.Q() + f2);
                     }
-                    for (PendantCustomEntity pendantCustomEntity : glide.r_.a.n.d.f()) {
+                    for (PendantCustomEntity pendantCustomEntity : f.r_.a.n.d.f()) {
                         Iterator<m1> it = LSOLayerTouchViewCustom.this.A.getOverLayerList().iterator();
                         while (true) {
                             if (it.hasNext()) {
@@ -1123,7 +1123,7 @@ public class LSOLayerTouchViewCustom extends View {
                         LSOLayerTouchViewCustom.this.H.D0(LSOLayerTouchViewCustom.this.H.S() * f12, LSOLayerTouchViewCustom.this.H.R() * f12);
                         LSOLayerTouchViewCustom.this.H.k0(this.a.O() + (O4 * f12), this.a.P() + (P4 * f12));
                     }
-                    for (PendantCustomEntity pendantCustomEntity : glide.r_.a.n.d.f()) {
+                    for (PendantCustomEntity pendantCustomEntity : f.r_.a.n.d.f()) {
                         Iterator<m1> it = LSOLayerTouchViewCustom.this.A.getOverLayerList().iterator();
                         while (true) {
                             if (it.hasNext()) {
@@ -1242,7 +1242,7 @@ public class LSOLayerTouchViewCustom extends View {
 
     public void U(m1 m1Var) {
         m1 m1Var2;
-        glide.w_.a.m.a.b("aaat", "addDjwLayerFrameOk_isShowDjwFrame:" + this.Q);
+        f.w_.a.m.a.b("aaat", "addDjwLayerFrameOk_isShowDjwFrame:" + this.Q);
         if (!this.Q) {
             m1Var.G0(false);
         } else if (this.S && (m1Var2 = this.B) != null && m1Var2.f0()) {
@@ -1257,20 +1257,20 @@ public class LSOLayerTouchViewCustom extends View {
         float centerY = locusanimbean.getCenterY(false);
         float layerWidth = locusanimbean.getLayerWidth(false);
         float layerHeight = locusanimbean.getLayerHeight(false);
-        glide.w_.a.m.a.b("aaax", "lsoLayer_change16bi9Position_lso_centerX:" + centerX);
-        glide.w_.a.m.a.b("aaax", "lsoLayer_change16bi9Position_lso_centerY:" + centerY);
-        glide.w_.a.m.a.b("aaax", "lsoLayer_change16bi9Position_lso_layerWidth:" + layerWidth);
-        glide.w_.a.m.a.b("aaax", "lsoLayer_change16bi9Position_lso_layerHeight:" + layerHeight);
-        if (!glide.r_.a.g.a.a) {
-            List<Float> c2 = glide.r_.a.g.a.c(glide.w_.a.m.c.y(), glide.w_.a.m.c.x(), glide.r_.a.g.a.c, glide.r_.a.g.a.d, centerX, centerY, true);
+        f.w_.a.m.a.b("aaax", "lsoLayer_change16bi9Position_lso_centerX:" + centerX);
+        f.w_.a.m.a.b("aaax", "lsoLayer_change16bi9Position_lso_centerY:" + centerY);
+        f.w_.a.m.a.b("aaax", "lsoLayer_change16bi9Position_lso_layerWidth:" + layerWidth);
+        f.w_.a.m.a.b("aaax", "lsoLayer_change16bi9Position_lso_layerHeight:" + layerHeight);
+        if (!f.r_.a.g.a.a) {
+            List<Float> c2 = f.r_.a.g.a.c(f.w_.a.m.c.y(), f.w_.a.m.c.x(), f.r_.a.g.a.c, f.r_.a.g.a.d, centerX, centerY, true);
             centerX = c2.get(1).floatValue();
             centerY = c2.get(2).floatValue();
             layerWidth *= c2.get(0).floatValue();
             layerHeight *= c2.get(0).floatValue();
-            glide.w_.a.m.a.b("aaax", "lsoLayer_change16bi9Position_lso_centerX_change:" + centerX);
-            glide.w_.a.m.a.b("aaax", "lsoLayer_change16bi9Position_lso_centerY_change:" + centerY);
-            glide.w_.a.m.a.b("aaax", "lsoLayer_change16bi9Position_lso_layerWidth_change:" + layerWidth);
-            glide.w_.a.m.a.b("aaax", "lsoLayer_change16bi9Position_lso_layerHeight_change:" + layerHeight);
+            f.w_.a.m.a.b("aaax", "lsoLayer_change16bi9Position_lso_centerX_change:" + centerX);
+            f.w_.a.m.a.b("aaax", "lsoLayer_change16bi9Position_lso_centerY_change:" + centerY);
+            f.w_.a.m.a.b("aaax", "lsoLayer_change16bi9Position_lso_layerWidth_change:" + layerWidth);
+            f.w_.a.m.a.b("aaax", "lsoLayer_change16bi9Position_lso_layerHeight_change:" + layerHeight);
         }
         locusanimbean.setCenterX2(centerX);
         locusanimbean.setCenterY2(centerY);
@@ -1317,7 +1317,7 @@ public class LSOLayerTouchViewCustom extends View {
 
     public void a0() {
         if (this.B != null) {
-            glide.w_.a.m.a.b("aaat", "djwIsConnect:" + this.S + ",isShowDjwFrame:" + this.Q + ",djwLayer.isVisibility():" + this.B.f0());
+            f.w_.a.m.a.b("aaat", "djwIsConnect:" + this.S + ",isShowDjwFrame:" + this.Q + ",djwLayer.isVisibility():" + this.B.f0());
             if (!this.S || !this.Q || !this.B.f0()) {
                 if (!this.R) {
                     this.B.t();
@@ -1329,10 +1329,10 @@ public class LSOLayerTouchViewCustom extends View {
                 }
                 return;
             }
-            File externalFilesDir = glide.w_.a.b.c.i().j().getExternalFilesDir("frame_fillet");
+            File externalFilesDir = f.w_.a.b.c.i().j().getExternalFilesDir("frame_fillet");
             File file = new File(externalFilesDir.getAbsolutePath() + "/alpha_corners3.png");
             if (!file.exists()) {
-                glide.w_.a.m.c.a("alpha_corners3.png", "/alpha_corners3.png", externalFilesDir);
+                f.w_.a.m.c.a("alpha_corners3.png", "/alpha_corners3.png", externalFilesDir);
             }
             this.B.r0(BitmapFactory.decodeFile(file.getAbsolutePath()), true);
             m1 m1Var2 = this.C;
@@ -1359,7 +1359,7 @@ public class LSOLayerTouchViewCustom extends View {
 
     public final m1 c0(String str) {
         PendantCustomEntity pendantCustomEntity;
-        Iterator<PendantCustomEntity> it = glide.r_.a.n.d.g().iterator();
+        Iterator<PendantCustomEntity> it = f.r_.a.n.d.g().iterator();
         while (true) {
             if (!it.hasNext()) {
                 pendantCustomEntity = null;
@@ -1416,7 +1416,7 @@ public class LSOLayerTouchViewCustom extends View {
         if (this.L == null || !this.b0) {
             return;
         }
-        List list = (List) glide.w_.a.m.f.c().fromJson(glide.w_.a.m.f.c().toJson(this.L.a2()), new d(this).getType());
+        List list = (List) f.w_.a.m.f.c().fromJson(f.w_.a.m.f.c().toJson(this.L.a2()), new d(this).getType());
         int e2 = this.L.e2();
         if (list != null) {
             for (int i2 = 0; i2 < list.size(); i2++) {
@@ -1460,22 +1460,22 @@ public class LSOLayerTouchViewCustom extends View {
         float P = m1Var.P();
         float I = m1Var.I();
         float H = m1Var.H();
-        glide.w_.a.m.a.b("aaax", "lsoLayer_saveFullScreenPosition_centerX:" + O);
-        glide.w_.a.m.a.b("aaax", "lsoLayer_saveFullScreenPosition_centerY:" + P);
-        glide.w_.a.m.a.b("aaax", "lsoLayer_saveFullScreenPosition_layerWidth:" + I);
-        glide.w_.a.m.a.b("aaax", "lsoLayer_saveFullScreenPosition_layerHeight:" + H);
-        if (!glide.r_.a.g.a.a) {
-            int y = glide.w_.a.m.c.y();
-            if (glide.r_.a.g.a.c > 0.0f) {
-                List<Float> b2 = glide.r_.a.g.a.b(y, glide.r_.a.g.a.b, glide.r_.a.g.a.c, glide.r_.a.g.a.d, O, P);
+        f.w_.a.m.a.b("aaax", "lsoLayer_saveFullScreenPosition_centerX:" + O);
+        f.w_.a.m.a.b("aaax", "lsoLayer_saveFullScreenPosition_centerY:" + P);
+        f.w_.a.m.a.b("aaax", "lsoLayer_saveFullScreenPosition_layerWidth:" + I);
+        f.w_.a.m.a.b("aaax", "lsoLayer_saveFullScreenPosition_layerHeight:" + H);
+        if (!f.r_.a.g.a.a) {
+            int y = f.w_.a.m.c.y();
+            if (f.r_.a.g.a.c > 0.0f) {
+                List<Float> b2 = f.r_.a.g.a.b(y, f.r_.a.g.a.b, f.r_.a.g.a.c, f.r_.a.g.a.d, O, P);
                 O = b2.get(1).floatValue();
                 P = b2.get(2).floatValue();
                 I *= b2.get(0).floatValue();
                 H *= b2.get(0).floatValue();
-                glide.w_.a.m.a.b("aaax", "lsoLayer_saveFullScreenPosition_修改_centerX:" + O);
-                glide.w_.a.m.a.b("aaax", "lsoLayer_saveFullScreenPosition_修改_centerY:" + P);
-                glide.w_.a.m.a.b("aaax", "lsoLayer_saveFullScreenPosition_修改_layerWidth:" + I);
-                glide.w_.a.m.a.b("aaax", "lsoLayer_saveFullScreenPosition_修改_layerHeight:" + H);
+                f.w_.a.m.a.b("aaax", "lsoLayer_saveFullScreenPosition_修改_centerX:" + O);
+                f.w_.a.m.a.b("aaax", "lsoLayer_saveFullScreenPosition_修改_centerY:" + P);
+                f.w_.a.m.a.b("aaax", "lsoLayer_saveFullScreenPosition_修改_layerWidth:" + I);
+                f.w_.a.m.a.b("aaax", "lsoLayer_saveFullScreenPosition_修改_layerHeight:" + H);
             }
         }
         locusanimbean.setCenterX(O);
@@ -1532,7 +1532,7 @@ public class LSOLayerTouchViewCustom extends View {
             this.P = false;
         }
         canvas.drawPath(this.U, this.V);
-        glide.w_.a.m.a.b("aaae", "onDraw111");
+        f.w_.a.m.a.b("aaae", "onDraw111");
     }
 
     @Override // android.view.View
@@ -1713,7 +1713,7 @@ public class LSOLayerTouchViewCustom extends View {
                     }
                 }
             }
-            if (!this.K && !glide.r_.a.n.d.e && i2 == 1) {
+            if (!this.K && !f.r_.a.n.d.e && i2 == 1) {
                 this.l = false;
                 W();
                 this.c = null;
@@ -1957,9 +1957,9 @@ public class LSOLayerTouchViewCustom extends View {
         if (this.R && this.Q) {
             this.Q = false;
         }
-        glide.w_.a.m.a.b("aaat", "setIsShowDjwFrame_isShowDjwFrame:" + z);
+        f.w_.a.m.a.b("aaat", "setIsShowDjwFrame_isShowDjwFrame:" + z);
         if (z && this.C == null) {
-            glide.w_.a.m.a.b("aaat", "addForeGroundLayer:");
+            f.w_.a.m.a.b("aaat", "addForeGroundLayer:");
             this.A.addForeGroundLayer(new a());
         }
     }
@@ -1984,7 +1984,7 @@ public class LSOLayerTouchViewCustom extends View {
         this.e0 = sVar;
     }
 
-    public void setPendantLayerMoveCallback(glide.q_.a.a aVar) {
+    public void setPendantLayerMoveCallback(f.q_.a.a aVar) {
         this.x = aVar;
     }
 
@@ -2210,7 +2210,7 @@ public class LSOLayerTouchViewCustom extends View {
             this.U.reset();
             this.V.setAntiAlias(true);
             this.V.setColor(getResources().getColor(2131099969));
-            this.V.setStrokeWidth(glide.w_.a.m.c.i(3.0f));
+            this.V.setStrokeWidth(f.w_.a.m.c.i(3.0f));
             this.V.setStyle(Paint.Style.STROKE);
             this.W.clear();
             if (this.b0) {
@@ -2229,10 +2229,10 @@ public class LSOLayerTouchViewCustom extends View {
     }
 
     public void x0(m1 m1Var) {
-        File externalFilesDir = glide.w_.a.b.c.i().j().getExternalFilesDir("frame_fillet");
+        File externalFilesDir = f.w_.a.b.c.i().j().getExternalFilesDir("frame_fillet");
         File file = new File(externalFilesDir.getAbsolutePath() + "/img_djw_frame.png");
         if (!file.exists()) {
-            glide.w_.a.m.c.a("img_djw_frame.png", "/img_djw_frame.png", externalFilesDir);
+            f.w_.a.m.c.a("img_djw_frame.png", "/img_djw_frame.png", externalFilesDir);
         }
         m1Var.L0(file.getAbsolutePath(), new g(m1Var));
     }

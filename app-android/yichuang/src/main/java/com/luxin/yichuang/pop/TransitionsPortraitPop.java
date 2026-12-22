@@ -27,10 +27,10 @@ import com.luxin.yichuang.template.db.entity.FenShenEntity;
 import com.luxin.yichuang.view.PendantView;
 import com.luxin.yichuang.zb.ZbSettingConfig;
 import com.six.common.app.CommonApp;
-import glide.r_.a.d.p;
-import glide.r_.a.d.w0;
-import glide.r_.a.d.y;
-import glide.r_.a.n.g.s;
+import f.r_.a.d.p;
+import f.r_.a.d.w0;
+import f.r_.a.d.y;
+import f.r_.a.n.g.s;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Iterator;
@@ -111,7 +111,7 @@ public class TransitionsPortraitPop extends BasePopupWindow {
     public final i z;
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class a implements glide.i_.a.a.a.g.d {
+    public class a implements f.i_.a.a.a.g.d {
         public a() {
         }
 
@@ -130,23 +130,23 @@ public class TransitionsPortraitPop extends BasePopupWindow {
                 int fenShenType = fenShenEntity.getFenShenType();
                 boolean z = false;
                 boolean z2 = fenShenType == 7 || fenShenType == 9;
-                if (!glide.w_.a.b.b.s()) {
-                    if (!glide.w_.a.b.b.o() || (fenShenType != 3 && fenShenType != 4 && fenShenType != 6 && fenShenType != 7)) {
+                if (!f.w_.a.b.b.s()) {
+                    if (!f.w_.a.b.b.o() || (fenShenType != 3 && fenShenType != 4 && fenShenType != 6 && fenShenType != 7)) {
                         z = true;
                     }
                     if (z) {
                         if (z2) {
-                            if (!glide.w_.a.b.b.f416f) {
-                                glide.r_.a.g.e.d(glide.r_.a.g.e.k0);
+                            if (!f.w_.a.b.b.f416f) {
+                                f.r_.a.g.e.d(f.r_.a.g.e.k0);
                                 return;
                             }
                         } else {
-                            glide.r_.a.g.e.d(glide.r_.a.g.e.k0);
+                            f.r_.a.g.e.d(f.r_.a.g.e.k0);
                             return;
                         }
                     }
                 }
-                TransitionsPortraitPop.this.q.setFenShenJson(glide.w_.a.m.f.a(fenShenEntity));
+                TransitionsPortraitPop.this.q.setFenShenJson(f.w_.a.m.f.a(fenShenEntity));
                 s.i().F(TransitionsPortraitPop.this.q);
                 TransitionsPortraitPop.this.t.c(fenShenEntity);
                 TransitionsPortraitPop.this.t.notifyDataSetChanged();
@@ -161,7 +161,7 @@ public class TransitionsPortraitPop extends BasePopupWindow {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class b implements glide.i_.a.a.a.g.b {
+    public class b implements f.i_.a.a.a.g.b {
         public b() {
         }
 
@@ -187,7 +187,7 @@ public class TransitionsPortraitPop extends BasePopupWindow {
                 }
                 return;
             }
-            glide.w_.a.m.b.f("动画效果已禁用，请打开再使用");
+            f.w_.a.m.b.f("动画效果已禁用，请打开再使用");
         }
     }
 
@@ -207,9 +207,9 @@ public class TransitionsPortraitPop extends BasePopupWindow {
 
         @Override // android.widget.SeekBar.OnSeekBarChangeListener
         public void onStopTrackingTouch(SeekBar seekBar) {
-            if (!glide.w_.a.b.b.w()) {
+            if (!f.w_.a.b.b.w()) {
                 TransitionsPortraitPop.this.sbAlpha.setProgress(0);
-                glide.r_.a.g.e.d(glide.r_.a.g.e.X);
+                f.r_.a.g.e.d(f.r_.a.g.e.X);
                 return;
             }
             TransitionsPortraitPop.this.q.setRxAlpha(seekBar.getProgress());
@@ -254,7 +254,7 @@ public class TransitionsPortraitPop extends BasePopupWindow {
             for (int i = 0; i < TransitionsPortraitPop.this.u.size(); i++) {
                 FenShenEntity fenShenEntity = (FenShenEntity) TransitionsPortraitPop.this.u.get(i);
                 if (fenShenEntity.getId() != null && this.a.getId().equals(fenShenEntity.getId()) && this.a.getCreateTime() == fenShenEntity.getCreateTime()) {
-                    glide.w_.a.m.a.b("aaae", "i:" + i);
+                    f.w_.a.m.a.b("aaae", "i:" + i);
                     TransitionsPortraitPop.this.rvFenShen.scrollToPosition(i);
                     return;
                 }
@@ -271,12 +271,12 @@ public class TransitionsPortraitPop extends BasePopupWindow {
         public void onClick(View view) {
             String str = (String) view.getTag();
             if (TextUtils.isEmpty(str)) {
-                glide.w_.a.m.b.f("请输入时长");
+                f.w_.a.m.b.f("请输入时长");
                 return;
             }
             float parseFloat = Float.parseFloat(str);
             if (parseFloat > 30.0f) {
-                glide.w_.a.m.b.f("最多输入30秒");
+                f.w_.a.m.b.f("最多输入30秒");
                 return;
             }
             TransitionsPortraitPop.this.tvDelayedShowTime.setText(parseFloat + "秒");
@@ -295,7 +295,7 @@ public class TransitionsPortraitPop extends BasePopupWindow {
         public void onClick(View view) {
             String str = (String) view.getTag();
             if (TextUtils.isEmpty(str)) {
-                glide.w_.a.m.b.f("请输入时长");
+                f.w_.a.m.b.f("请输入时长");
                 return;
             }
             float parseFloat = Float.parseFloat(str);
@@ -308,7 +308,7 @@ public class TransitionsPortraitPop extends BasePopupWindow {
                 q.a.a.c.c().l(new p("sel_pop_bgbean_refresh"));
                 return;
             }
-            glide.w_.a.m.b.f("最多输入30秒");
+            f.w_.a.m.b.f("最多输入30秒");
         }
     }
 
@@ -351,7 +351,7 @@ public class TransitionsPortraitPop extends BasePopupWindow {
         /* renamed from: a, reason: merged with bridge method [inline-methods] */
         public void onBindViewHolder(@NonNull b bVar, int i) {
             if (((i) TransitionsPortraitPop.this.H.get(i)).c != 0) {
-                glide.g_.a.b.v(bVar.b).r(Integer.valueOf(((i) TransitionsPortraitPop.this.H.get(i)).c)).A0(bVar.b);
+                f.g_.a.b.v(bVar.b).r(Integer.valueOf(((i) TransitionsPortraitPop.this.H.get(i)).c)).A0(bVar.b);
             } else {
                 bVar.b.setImageResource(0);
             }
@@ -429,11 +429,11 @@ public class TransitionsPortraitPop extends BasePopupWindow {
         }
         this.ivDelayedShowVipTag.setVisibility(0);
         this.ivAlphaVipTag.setVisibility(0);
-        if (glide.w_.a.b.b.s()) {
+        if (f.w_.a.b.b.s()) {
             return;
         }
         this.ivDelayedShowVipTag.setVisibility(0);
-        if (glide.w_.a.b.b.o()) {
+        if (f.w_.a.b.b.o()) {
             return;
         }
         this.ivAlphaVipTag.setVisibility(0);
@@ -477,18 +477,18 @@ public class TransitionsPortraitPop extends BasePopupWindow {
         FenShenEntity fenShenEntity;
         if (bgBean != null) {
             this.u.clear();
-            this.u.addAll(glide.r_.a.n.g.g.c().g());
+            this.u.addAll(f.r_.a.n.g.g.c().g());
             this.t.c(null);
-            if (!TextUtils.equals(bgBean.getFenShenDownloadJson(), bgBean.getFenShenJson()) && !TextUtils.isEmpty(bgBean.getFenShenDownloadJson()) && (fenShenEntity = (FenShenEntity) glide.w_.a.m.f.c().fromJson(bgBean.getFenShenDownloadJson(), FenShenEntity.class)) != null && fenShenEntity.getId() != null && fenShenEntity.getFenShenType() == 8) {
-                FenShenEntity i2 = glide.r_.a.n.g.g.c().i(fenShenEntity.getId().longValue());
+            if (!TextUtils.equals(bgBean.getFenShenDownloadJson(), bgBean.getFenShenJson()) && !TextUtils.isEmpty(bgBean.getFenShenDownloadJson()) && (fenShenEntity = (FenShenEntity) f.w_.a.m.f.c().fromJson(bgBean.getFenShenDownloadJson(), FenShenEntity.class)) != null && fenShenEntity.getId() != null && fenShenEntity.getFenShenType() == 8) {
+                FenShenEntity i2 = f.r_.a.n.g.g.c().i(fenShenEntity.getId().longValue());
                 if (!(i2 != null && i2.getCreateTime() == fenShenEntity.getCreateTime())) {
                     this.u.add(0, fenShenEntity);
                 }
             }
             if (!TextUtils.isEmpty(bgBean.getFenShenJson())) {
-                FenShenEntity fenShenEntity2 = (FenShenEntity) glide.w_.a.m.f.c().fromJson(bgBean.getFenShenJson(), FenShenEntity.class);
+                FenShenEntity fenShenEntity2 = (FenShenEntity) f.w_.a.m.f.c().fromJson(bgBean.getFenShenJson(), FenShenEntity.class);
                 if (fenShenEntity2 != null && fenShenEntity2.getId() != null && fenShenEntity2.getFenShenType() == 8) {
-                    FenShenEntity i3 = glide.r_.a.n.g.g.c().i(fenShenEntity2.getId().longValue());
+                    FenShenEntity i3 = f.r_.a.n.g.g.c().i(fenShenEntity2.getId().longValue());
                     if (!(i3 != null && i3.getCreateTime() == fenShenEntity2.getCreateTime())) {
                         this.u.add(0, fenShenEntity2);
                     }
@@ -498,7 +498,7 @@ public class TransitionsPortraitPop extends BasePopupWindow {
                 }
             }
             FenShenEntity fenShenEntity3 = new FenShenEntity();
-            fenShenEntity3.setFenShenName(glide.r_.a.n.g.g.c().d());
+            fenShenEntity3.setFenShenName(f.r_.a.n.g.g.c().d());
             this.u.add(0, fenShenEntity3);
             this.t.notifyDataSetChanged();
             FenShenEntity b2 = this.t.b();
@@ -556,8 +556,8 @@ public class TransitionsPortraitPop extends BasePopupWindow {
                 f();
                 return;
             case R.id.tv_delayed_show_time_set /* 2131364691 */:
-                if (!glide.w_.a.b.b.x()) {
-                    glide.r_.a.g.e.d(glide.r_.a.g.e.Z);
+                if (!f.w_.a.b.b.x()) {
+                    f.r_.a.g.e.d(f.r_.a.g.e.Z);
                     return;
                 }
                 LocusSetTimeDialog locusSetTimeDialog2 = new LocusSetTimeDialog(i());
@@ -611,16 +611,16 @@ public class TransitionsPortraitPop extends BasePopupWindow {
 
     public void q0(BgBean bgBean) {
         FenShenEntity fenShenEntity;
-        List<FenShenEntity> g2 = glide.r_.a.n.g.g.c().g();
+        List<FenShenEntity> g2 = f.r_.a.n.g.g.c().g();
         ArrayList arrayList = new ArrayList();
-        if (bgBean != null && !TextUtils.equals(bgBean.getFenShenDownloadJson(), bgBean.getFenShenJson()) && !TextUtils.isEmpty(bgBean.getFenShenDownloadJson()) && (fenShenEntity = (FenShenEntity) glide.w_.a.m.f.c().fromJson(bgBean.getFenShenDownloadJson(), FenShenEntity.class)) != null && fenShenEntity.getId() != null && fenShenEntity.getFenShenType() == 8) {
-            FenShenEntity i2 = glide.r_.a.n.g.g.c().i(fenShenEntity.getId().longValue());
+        if (bgBean != null && !TextUtils.equals(bgBean.getFenShenDownloadJson(), bgBean.getFenShenJson()) && !TextUtils.isEmpty(bgBean.getFenShenDownloadJson()) && (fenShenEntity = (FenShenEntity) f.w_.a.m.f.c().fromJson(bgBean.getFenShenDownloadJson(), FenShenEntity.class)) != null && fenShenEntity.getId() != null && fenShenEntity.getFenShenType() == 8) {
+            FenShenEntity i2 = f.r_.a.n.g.g.c().i(fenShenEntity.getId().longValue());
             if (!(i2 != null && i2.getCreateTime() == fenShenEntity.getCreateTime())) {
                 arrayList.add(0, fenShenEntity);
             }
         }
         if (bgBean != null && !TextUtils.isEmpty(bgBean.getFenShenJson())) {
-            FenShenEntity fenShenEntity2 = (FenShenEntity) glide.w_.a.m.f.c().fromJson(bgBean.getFenShenJson(), FenShenEntity.class);
+            FenShenEntity fenShenEntity2 = (FenShenEntity) f.w_.a.m.f.c().fromJson(bgBean.getFenShenJson(), FenShenEntity.class);
             if (fenShenEntity2.getFenShenType() == 8) {
                 FenShenEntity fenShenEntity3 = null;
                 Iterator<FenShenEntity> it = g2.iterator();
@@ -640,7 +640,7 @@ public class TransitionsPortraitPop extends BasePopupWindow {
             }
         }
         arrayList.addAll(g2);
-        r0('P' + glide.w_.a.m.f.a(arrayList));
+        r0('P' + f.w_.a.m.f.a(arrayList));
     }
 
     public synchronized void r0(String str) {

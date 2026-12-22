@@ -244,8 +244,8 @@ public abstract class b<T> extends PagedListAdapter<T, RecyclerView.ViewHolder> 
 
     public void e(RecyclerView.ViewHolder viewHolder, int i) {
         a(viewHolder);
-        if (ZeusTransformUtils.instanceOf(viewHolder, glide.class)) {
-            ((f) ZeusTransformUtils.preCheckCast(viewHolder, glide.class, "com.byted.broadcast.lite")).a();
+        if (ZeusTransformUtils.instanceOf(viewHolder, f.class)) {
+            ((f) ZeusTransformUtils.preCheckCast(viewHolder, f.class, "com.byted.broadcast.lite")).a();
         } else if (ZeusTransformUtils.instanceOf(viewHolder, e.class)) {
             ((e) ZeusTransformUtils.preCheckCast(viewHolder, e.class, "com.byted.broadcast.lite")).a(i() || f() == 0);
         }
@@ -271,8 +271,8 @@ public abstract class b<T> extends PagedListAdapter<T, RecyclerView.ViewHolder> 
     public void onViewRecycled(RecyclerView.ViewHolder viewHolder) {
         if (ZeusTransformUtils.instanceOf(viewHolder, com.bytedance.android.live.core.g.a.class)) {
             ((com.bytedance.android.live.core.g.a) ZeusTransformUtils.preCheckCast(viewHolder, com.bytedance.android.live.core.g.a.class, "com.byted.broadcast.lite")).a();
-        } else if (ZeusTransformUtils.instanceOf(viewHolder, glide.class)) {
-            ((f) ZeusTransformUtils.preCheckCast(viewHolder, glide.class, "com.byted.broadcast.lite")).b();
+        } else if (ZeusTransformUtils.instanceOf(viewHolder, f.class)) {
+            ((f) ZeusTransformUtils.preCheckCast(viewHolder, f.class, "com.byted.broadcast.lite")).b();
         } else if (ZeusTransformUtils.instanceOf(viewHolder, e.class)) {
             ((e) ZeusTransformUtils.preCheckCast(viewHolder, e.class, "com.byted.broadcast.lite")).a();
         }

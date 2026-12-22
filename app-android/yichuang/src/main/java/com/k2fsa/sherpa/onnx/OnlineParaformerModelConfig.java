@@ -15,8 +15,8 @@ public final class OnlineParaformerModelConfig {
     }
 
     public OnlineParaformerModelConfig(String str, String str2) {
-        glide.e(str, "encoder");
-        glide.e(str2, "decoder");
+        f.e(str, "encoder");
+        f.e(str2, "decoder");
         this.encoder = str;
         this.decoder = str2;
     }
@@ -44,8 +44,8 @@ public final class OnlineParaformerModelConfig {
     }
 
     public final OnlineParaformerModelConfig copy(String str, String str2) {
-        glide.e(str, "encoder");
-        glide.e(str2, "decoder");
+        f.e(str, "encoder");
+        f.e(str2, "decoder");
         return new OnlineParaformerModelConfig(str, str2);
     }
 
@@ -57,7 +57,7 @@ public final class OnlineParaformerModelConfig {
             return false;
         }
         OnlineParaformerModelConfig onlineParaformerModelConfig = (OnlineParaformerModelConfig) obj;
-        return glide.a(this.encoder, onlineParaformerModelConfig.encoder) && glide.a(this.decoder, onlineParaformerModelConfig.decoder);
+        return f.a(this.encoder, onlineParaformerModelConfig.encoder) && f.a(this.decoder, onlineParaformerModelConfig.decoder);
     }
 
     public final String getDecoder() {
@@ -73,12 +73,12 @@ public final class OnlineParaformerModelConfig {
     }
 
     public final void setDecoder(String str) {
-        glide.e(str, "<set-?>");
+        f.e(str, "<set-?>");
         this.decoder = str;
     }
 
     public final void setEncoder(String str) {
-        glide.e(str, "<set-?>");
+        f.e(str, "<set-?>");
         this.encoder = str;
     }
 

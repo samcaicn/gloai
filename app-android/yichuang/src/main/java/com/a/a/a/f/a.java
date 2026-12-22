@@ -32,7 +32,7 @@ public abstract class a extends RelativeLayout implements g {
         g gVar2 = (g) ZeusTransformUtils.wrapperContextForParams(gVar, g.class, "com.byted.broadcast.lite");
         this.w = view;
         this.y = gVar2;
-        if (ZeusTransformUtils.instanceOf(this, b.class) && ZeusTransformUtils.instanceOf(this.y, glide.class) && this.y.getSpinnerStyle() == c.e) {
+        if (ZeusTransformUtils.instanceOf(this, b.class) && ZeusTransformUtils.instanceOf(this.y, f.class) && this.y.getSpinnerStyle() == c.e) {
             gVar2.getView().setScaleY(-1.0f);
         } else if (ZeusTransformUtils.instanceOf(this, com.a.a.a.e.c.class) && ZeusTransformUtils.instanceOf(this.y, e.class) && this.y.getSpinnerStyle() == c.e) {
             gVar2.getView().setScaleY(-1.0f);
@@ -169,7 +169,7 @@ public abstract class a extends RelativeLayout implements g {
         if (gVar == null || gVar == this) {
             return;
         }
-        if (ZeusTransformUtils.instanceOf(this, b.class) && ZeusTransformUtils.instanceOf(this.y, glide.class)) {
+        if (ZeusTransformUtils.instanceOf(this, b.class) && ZeusTransformUtils.instanceOf(this.y, f.class)) {
             if (bVar.s) {
                 bVar = bVar.b();
             }

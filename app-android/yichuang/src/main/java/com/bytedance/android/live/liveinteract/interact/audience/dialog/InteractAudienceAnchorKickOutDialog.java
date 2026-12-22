@@ -110,10 +110,10 @@ public final class InteractAudienceAnchorKickOutDialog extends com.bytedance.and
             DialogInterface.OnClickListener onClickListener2 = (DialogInterface.OnClickListener) ZeusTransformUtils.preCheckCast(a.f5411a, DialogInterface.OnClickListener.class, "com.byted.broadcast.lite");
             Context context = (Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(InteractAudienceAnchorKickOutDialog.this.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite");
             l.b(context, "context");
-            glide.a d = new glide.a(context).d(an.a(ZeusTransformUtils.mapRes(R.string.ttlive_interact_audience_close_confirm, "string", "ttlive_interact_audience_close_confirm"), InteractAudienceAnchorKickOutDialog.this.getF5397b().getNickName()));
+            f.a d = new f.a(context).d(an.a(ZeusTransformUtils.mapRes(R.string.ttlive_interact_audience_close_confirm, "string", "ttlive_interact_audience_close_confirm"), InteractAudienceAnchorKickOutDialog.this.getF5397b().getNickName()));
             String a2 = an.a(ZeusTransformUtils.mapRes(R.string.ttlive_disconnect, "string", "ttlive_disconnect"));
             l.b(a2, "ResUtil.getString(R.string.ttlive_disconnect)");
-            glide.a b2 = d.b(a2, onClickListener);
+            f.a b2 = d.b(a2, onClickListener);
             String a3 = an.a(ZeusTransformUtils.mapRes(R.string.ttlive_cancel, "string", "ttlive_cancel"));
             l.b(a3, "ResUtil.getString(R.string.ttlive_cancel)");
             b2.a(a3, onClickListener2).f();

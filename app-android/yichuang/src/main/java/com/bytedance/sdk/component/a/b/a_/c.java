@@ -34,11 +34,11 @@ public final class c {
     public static final ab c;
     public static final z d;
     public static final String[] b = new String[0];
-    private static final f i = glide.b("efbbbf");
-    private static final f j = glide.b("feff");
-    private static final f k = glide.b("fffe");
-    private static final f l = glide.b("0000ffff");
-    private static final f m = glide.b("ffff0000");
+    private static final f i = f.b("efbbbf");
+    private static final f j = f.b("feff");
+    private static final f k = f.b("fffe");
+    private static final f l = f.b("0000ffff");
+    private static final f m = f.b("ffff0000");
     public static final Charset e = Charset.forName("UTF-8");
     public static final Charset f = Charset.forName("ISO-8859-1");
     private static final Charset n = Charset.forName("UTF-16BE");

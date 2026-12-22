@@ -877,7 +877,7 @@ public class m {
             return false;
         }
         LLog.b("LynxImage", "use new image? pageConfig:" + f);
-        return glide.booleanValue();
+        return f.booleanValue();
     }
 
     private boolean n() {

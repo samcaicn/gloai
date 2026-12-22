@@ -349,7 +349,7 @@ public class a {
         if (c0002a == null || TextUtils.isEmpty(c0002a.f98f)) {
             return;
         }
-        glide.a().b(new Runnable(this, C0002a.a(c0002a), context2, bVar, c0002a) { // from class: com.lynx.tasm.ui.image.b_.a.2
+        f.a().b(new Runnable(this, C0002a.a(c0002a), context2, bVar, c0002a) { // from class: com.lynx.tasm.ui.image.b_.a.2
             final /* synthetic */ C0002a a;
             final /* synthetic */ Context b;
             final /* synthetic */ com.facebook.imagepipeline.k.b c;

@@ -488,7 +488,7 @@ public final class ChatMatchViewModel extends com.bytedance.live.datacontext.Dat
     }
 
     public final void m() {
-        this.t = ((LinkAudienceApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.ChatMatchLogger.a().a(LinkAudienceApi.class), LinkAudienceApi.class, "com.byted.broadcast.lite")).getAudienceSettings(new JSONArray().toString()).compose((SingleTransformer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.core.rxutils.j.a(), SingleTransformer.class, "com.byted.broadcast.lite")).subscribe((Consumer) ZeusTransformUtils.preCheckCast(glide.a, Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(g.a, Consumer.class, "com.byted.broadcast.lite"));
+        this.t = ((LinkAudienceApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.ChatMatchLogger.a().a(LinkAudienceApi.class), LinkAudienceApi.class, "com.byted.broadcast.lite")).getAudienceSettings(new JSONArray().toString()).compose((SingleTransformer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.core.rxutils.j.a(), SingleTransformer.class, "com.byted.broadcast.lite")).subscribe((Consumer) ZeusTransformUtils.preCheckCast(f.a, Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(g.a, Consumer.class, "com.byted.broadcast.lite"));
     }
 
     public static /* synthetic */ void a(ChatMatchViewModel chatMatchViewModel, Room room, int i2, int i3, Object obj) {

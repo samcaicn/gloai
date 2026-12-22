@@ -14,10 +14,10 @@ import com.chad.library.adapter.base.viewholder.BaseViewHolder;
 import com.luxin.yichuang.R;
 import com.luxin.yichuang.template.db.entity.SoundEffectEntity;
 import com.six.common.base.BaseRecyclerAdapter;
-import glide.r_.a.n.e;
-import glide.r_.a.n.g.q;
-import glide.w_.a.m.f;
-import glide.w_.a.m.j;
+import f.r_.a.n.e;
+import f.r_.a.n.g.q;
+import f.w_.a.m.f;
+import f.w_.a.m.j;
 import java.io.File;
 import java.io.IOException;
 import java.util.List;
@@ -176,7 +176,7 @@ public class AllSoundEffectAdapter extends BaseRecyclerAdapter<SoundEffectEntity
     public void b(SoundEffectEntity soundEffectEntity) {
         SoundEffectEntity soundEffectEntity2;
         if (soundEffectEntity != null) {
-            soundEffectEntity2 = (SoundEffectEntity) glide.c().fromJson(glide.c().toJson(soundEffectEntity), SoundEffectEntity.class);
+            soundEffectEntity2 = (SoundEffectEntity) f.c().fromJson(f.c().toJson(soundEffectEntity), SoundEffectEntity.class);
             if (e.a().equals(soundEffectEntity2.getId())) {
                 soundEffectEntity2.setPlay(e.a.isPlay());
             }

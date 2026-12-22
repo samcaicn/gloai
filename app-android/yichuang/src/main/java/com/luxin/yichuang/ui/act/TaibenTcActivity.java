@@ -34,9 +34,9 @@ import com.luxin.yichuang.view.tcq.VerticalScrollTextView;
 import com.six.common.base.BaseActivity;
 import com.six.common.net.base.BaseObjectResponse;
 import com.six.common.net.base.BaseObserver;
-import glide.r_.a.p.f0;
-import glide.r_.a.p.p;
-import glide.r_.a.p.r;
+import f.r_.a.p.f0;
+import f.r_.a.p.p;
+import f.r_.a.p.r;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -210,11 +210,11 @@ public class TaibenTcActivity extends BaseActivity {
     public class b implements VoiceTextModeDownPop.f {
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-        public class a extends glide.w_.a.g.e {
+        public class a extends f.w_.a.g.e {
             public a() {
             }
 
-            @Override // glide.w_.a.g.d
+            @Override // f.w_.a.g.d
             public void c() {
                 TaibenTcActivity.this.p0();
             }
@@ -235,16 +235,16 @@ public class TaibenTcActivity extends BaseActivity {
         public void c() {
             TaibenTcActivity taibenTcActivity = TaibenTcActivity.this;
             taibenTcActivity.l();
-            new glide.w_.a.g.c(taibenTcActivity).b(new a(), "android.permission.RECORD_AUDIO");
+            new f.w_.a.g.c(taibenTcActivity).b(new a(), "android.permission.RECORD_AUDIO");
         }
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class c extends glide.w_.a.g.e {
+    public class c extends f.w_.a.g.e {
         public c() {
         }
 
-        @Override // glide.w_.a.g.d
+        @Override // f.w_.a.g.d
         public void c() {
             TaibenTcActivity.this.p0();
         }
@@ -287,7 +287,7 @@ public class TaibenTcActivity extends BaseActivity {
             if (j <= 3000) {
                 TaibenTcActivity.this.tvTcTip.setVisibility(8);
                 TaibenTcActivity.this.llTcDjs.setVisibility(0);
-                glide.w_.a.m.a.b("aaxx", "millisUntilFinished:" + j);
+                f.w_.a.m.a.b("aaxx", "millisUntilFinished:" + j);
                 TaibenTcActivity.this.tvTcDjs.setText(String.valueOf((((int) j) / 1000) + 1));
                 ObjectAnimator ofFloat = ObjectAnimator.ofFloat(TaibenTcActivity.this.tvTcDjs, "translationY", 0.0f, -50.0f, 0.0f);
                 ofFloat.setDuration(300L);
@@ -310,7 +310,7 @@ public class TaibenTcActivity extends BaseActivity {
             this.a = z;
         }
 
-        @Override // glide.r_.a.p.f0.d
+        @Override // f.r_.a.p.f0.d
         public void a() {
             r.s().P();
             r.s().L(this.a);
@@ -354,21 +354,21 @@ public class TaibenTcActivity extends BaseActivity {
         public void run() {
             if (Build.VERSION.SDK_INT >= 19) {
                 TaibenTcActivity taibenTcActivity = TaibenTcActivity.this;
-                taibenTcActivity.r = taibenTcActivity.getResources().getDimensionPixelSize(2131165518) + glide.w_.a.m.c.z();
+                taibenTcActivity.r = taibenTcActivity.getResources().getDimensionPixelSize(2131165518) + f.w_.a.m.c.z();
             } else {
                 TaibenTcActivity taibenTcActivity2 = TaibenTcActivity.this;
                 taibenTcActivity2.r = taibenTcActivity2.getResources().getDimensionPixelSize(2131165518);
             }
-            TaibenTcActivity.this.q = glide.w_.a.m.i.d("tc_hp_sp_type", 0);
-            int i = glide.w_.a.m.c.i(12.0f);
+            TaibenTcActivity.this.q = f.w_.a.m.i.d("tc_hp_sp_type", 0);
+            int i = f.w_.a.m.c.i(12.0f);
             TaibenTcActivity taibenTcActivity3 = TaibenTcActivity.this;
-            taibenTcActivity3.tcView.setPadding(i, taibenTcActivity3.r + glide.w_.a.m.c.i(32.0f), i, 0);
+            taibenTcActivity3.tcView.setPadding(i, taibenTcActivity3.r + f.w_.a.m.c.i(32.0f), i, 0);
             if (TaibenTcActivity.this.o && TaibenTcActivity.this.q == 1) {
                 TaibenTcActivity.this.j.q0(TaibenTcActivity.this.q);
                 TaibenTcActivity.this.k.j0(TaibenTcActivity.this.q);
                 TaibenTcActivity.this.setRequestedOrientation(0);
             }
-            int d = glide.w_.a.m.i.d("tc_jx_type", 0);
+            int d = f.w_.a.m.i.d("tc_jx_type", 0);
             if (d == 0) {
                 TaibenTcActivity taibenTcActivity4 = TaibenTcActivity.this;
                 taibenTcActivity4.j0(taibenTcActivity4.ivJx, R.drawable.icon_tcq_jx);
@@ -414,7 +414,7 @@ public class TaibenTcActivity extends BaseActivity {
                 }
             } else {
                 TaibenTcActivity.this.h = true;
-                if (TaibenTcActivity.this.i != null && TaibenTcActivity.this.i.getStatus() != 3 && !glide.w_.a.b.b.s()) {
+                if (TaibenTcActivity.this.i != null && TaibenTcActivity.this.i.getStatus() != 3 && !f.w_.a.b.b.s()) {
                     TaibenTcActivity.this.h = false;
                 }
             }
@@ -481,11 +481,11 @@ public class TaibenTcActivity extends BaseActivity {
 
             /* renamed from: com.luxin.yichuang.ui.act.TaibenTcActivity$m$a$a, reason: collision with other inner class name */
             /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-            public class C0080a extends glide.w_.a.g.e {
+            public class C0080a extends f.w_.a.g.e {
                 public C0080a() {
                 }
 
-                @Override // glide.w_.a.g.d
+                @Override // f.w_.a.g.d
                 public void c() {
                     TaibenTcActivity.this.r0(true);
                 }
@@ -506,16 +506,16 @@ public class TaibenTcActivity extends BaseActivity {
             public void c() {
                 TaibenTcActivity taibenTcActivity = TaibenTcActivity.this;
                 taibenTcActivity.l();
-                new glide.w_.a.g.c(taibenTcActivity).b(new C0080a(), "android.permission.RECORD_AUDIO");
+                new f.w_.a.g.c(taibenTcActivity).b(new C0080a(), "android.permission.RECORD_AUDIO");
             }
         }
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-        public class b extends glide.w_.a.g.e {
+        public class b extends f.w_.a.g.e {
             public b() {
             }
 
-            @Override // glide.w_.a.g.d
+            @Override // f.w_.a.g.d
             public void c() {
                 TaibenTcActivity.this.r0(true);
             }
@@ -525,12 +525,12 @@ public class TaibenTcActivity extends BaseActivity {
         public class c implements f0.d {
 
             /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-            public class a extends glide.w_.a.g.e {
+            public class a extends f.w_.a.g.e {
                 public a() {
                 }
 
                 /* JADX WARN: Type inference failed for: r0v2, types: [com.luxin.yichuang.ui.act.TaibenTcActivity, android.content.Context, com.six.common.base.BaseActivity] */
-                @Override // glide.w_.a.g.d
+                @Override // f.w_.a.g.d
                 public void c() {
                     var r0 = TaibenTcActivity.this;
                     r0.l();
@@ -541,11 +541,11 @@ public class TaibenTcActivity extends BaseActivity {
             public c() {
             }
 
-            @Override // glide.r_.a.p.f0.d
+            @Override // f.r_.a.p.f0.d
             public void a() {
                 TaibenTcActivity taibenTcActivity = TaibenTcActivity.this;
                 taibenTcActivity.l();
-                new glide.w_.a.g.c(taibenTcActivity).b(new a(), "android.permission.WRITE_EXTERNAL_STORAGE", "android.permission.READ_EXTERNAL_STORAGE", "android.permission.RECORD_AUDIO", "android.permission.CAMERA");
+                new f.w_.a.g.c(taibenTcActivity).b(new a(), "android.permission.WRITE_EXTERNAL_STORAGE", "android.permission.READ_EXTERNAL_STORAGE", "android.permission.RECORD_AUDIO", "android.permission.CAMERA");
             }
         }
 
@@ -565,9 +565,9 @@ public class TaibenTcActivity extends BaseActivity {
                     TaibenTcActivity.this.k.j0(TaibenTcActivity.this.q);
                     TaibenTcActivity.this.setRequestedOrientation(0);
                 } else {
-                    int i2 = glide.w_.a.m.c.i(12.0f);
+                    int i2 = f.w_.a.m.c.i(12.0f);
                     TaibenTcActivity taibenTcActivity = TaibenTcActivity.this;
-                    taibenTcActivity.tcView.setPadding(i2, taibenTcActivity.r + glide.w_.a.m.c.i(32.0f), i2, 0);
+                    taibenTcActivity.tcView.setPadding(i2, taibenTcActivity.r + f.w_.a.m.c.i(32.0f), i2, 0);
                 }
                 TaibenTcActivity.this.e.setTitle("", 2131099969);
                 TaibenTcActivity.this.rlSelMode.setVisibility(0);
@@ -599,14 +599,14 @@ public class TaibenTcActivity extends BaseActivity {
                 c2.g(r0);
                 return;
             }
-            if (TaibenTcActivity.this.i.getStatus() != 3 && !glide.w_.a.b.b.s()) {
+            if (TaibenTcActivity.this.i.getStatus() != 3 && !f.w_.a.b.b.s()) {
                 TaibenTcActivity.this.r0(false);
                 return;
             }
-            if (glide.w_.a.m.e.r(TaibenTcActivity.this.getFilesDir().getAbsolutePath() + File.separator + "sherpa-onnx-streaming-zipformer-bilingual-zh-en-2023-02-20")) {
+            if (f.w_.a.m.e.r(TaibenTcActivity.this.getFilesDir().getAbsolutePath() + File.separator + "sherpa-onnx-streaming-zipformer-bilingual-zh-en-2023-02-20")) {
                 TaibenTcActivity taibenTcActivity2 = TaibenTcActivity.this;
                 taibenTcActivity2.l();
-                new glide.w_.a.g.c(taibenTcActivity2).b(new b(), "android.permission.RECORD_AUDIO");
+                new f.w_.a.g.c(taibenTcActivity2).b(new b(), "android.permission.RECORD_AUDIO");
             } else {
                 var r02 = TaibenTcActivity.this;
                 r02.l();
@@ -655,13 +655,13 @@ public class TaibenTcActivity extends BaseActivity {
             this.llTcStartStop.setVisibility(8);
         }
         if (i2 == 0) {
-            glide.w_.a.m.b.f("智能模式-识别你的语速自动跟随");
+            f.w_.a.m.b.f("智能模式-识别你的语速自动跟随");
             this.h = true;
             this.flTcPoiJt.setVisibility(8);
             this.tvSelZn.setBackgroundResource(R.drawable.shape_349efd_r6);
             this.tvSelYs.setBackgroundResource(0);
         } else if (i2 == 1) {
-            glide.w_.a.m.b.f("匀速模式-按设置的固定速度滚动");
+            f.w_.a.m.b.f("匀速模式-按设置的固定速度滚动");
             this.h = false;
             this.flTcPoiJt.setVisibility(0);
             this.tvSelZn.setBackgroundResource(0);
@@ -679,10 +679,10 @@ public class TaibenTcActivity extends BaseActivity {
 
     public final void d0() {
         LiveTaibenRequest liveTaibenRequest = new LiveTaibenRequest();
-        liveTaibenRequest.setUserId(Integer.parseInt(glide.w_.a.b.b.i()));
+        liveTaibenRequest.setUserId(Integer.parseInt(f.w_.a.b.b.i()));
         liveTaibenRequest.setPageNum(1);
         liveTaibenRequest.setPageSize(1000);
-        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).w(liveTaibenRequest), new k());
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).w(liveTaibenRequest), new k());
     }
 
     public final void e0() {
@@ -711,10 +711,10 @@ public class TaibenTcActivity extends BaseActivity {
     public final void f0() {
         b0();
         this.m = null;
-        String z = glide.w_.a.m.e.z(getExternalFilesDir("data_info") + File.separator + "tc_set.txt");
+        String z = f.w_.a.m.e.z(getExternalFilesDir("data_info") + File.separator + "tc_set.txt");
         if (!TextUtils.isEmpty(z)) {
-            List list = (List) glide.w_.a.m.f.c().fromJson(z, new j(this).getType());
-            glide.w_.a.m.a.b("aaxx", "tcSetBeanList.size():" + list.size());
+            List list = (List) f.w_.a.m.f.c().fromJson(z, new j(this).getType());
+            f.w_.a.m.a.b("aaxx", "tcSetBeanList.size():" + list.size());
             if (list.size() > 0) {
                 this.m = (TcSetBean) list.get(0);
             }
@@ -724,7 +724,7 @@ public class TaibenTcActivity extends BaseActivity {
         }
         if (this.i != null) {
             this.m.setTcBeanId(0);
-            this.m.setUserId(glide.w_.a.b.b.i());
+            this.m.setUserId(f.w_.a.b.b.i());
             StringBuilder sb = new StringBuilder();
             Iterator<LiveTaibenBean.WordsBean> it = this.i.getScriptList().iterator();
             while (it.hasNext()) {
@@ -732,7 +732,7 @@ public class TaibenTcActivity extends BaseActivity {
             }
             this.tcView.setText(sb.toString());
             g0(this.i.getId());
-            if (!this.h || this.i.getStatus() == 3 || glide.w_.a.b.b.s()) {
+            if (!this.h || this.i.getStatus() == 3 || f.w_.a.b.b.s()) {
                 return;
             }
             this.h = false;
@@ -786,7 +786,7 @@ public class TaibenTcActivity extends BaseActivity {
                 if (z) {
                     h0("台词切换成功");
                 } else {
-                    glide.w_.a.m.b.f("台词切换成功");
+                    f.w_.a.m.b.f("台词切换成功");
                 }
             }
         }
@@ -794,8 +794,8 @@ public class TaibenTcActivity extends BaseActivity {
 
     public final void l0() {
         this.tvTest.setVisibility(8);
-        this.llTcSel.getLayoutParams().width = glide.w_.a.m.c.y();
-        this.llBottomView.getLayoutParams().width = glide.w_.a.m.c.y();
+        this.llTcSel.getLayoutParams().width = f.w_.a.m.c.y();
+        this.llBottomView.getLayoutParams().width = f.w_.a.m.c.y();
         this.rlSelMode.setVisibility(8);
         this.ivSet.setVisibility(8);
         this.tvTcTip.setVisibility(8);
@@ -817,16 +817,16 @@ public class TaibenTcActivity extends BaseActivity {
 
     /* JADX WARN: Multi-variable type inference failed */
     public final void o0() {
-        if (this.i.getStatus() != 3 && !glide.w_.a.b.b.s()) {
-            glide.r_.a.g.e.f(glide.r_.a.g.e.T);
+        if (this.i.getStatus() != 3 && !f.w_.a.b.b.s()) {
+            f.r_.a.g.e.f(f.r_.a.g.e.T);
             return;
         }
         this.h = true;
         this.tvSelZn.setBackgroundResource(R.drawable.shape_349efd_r6);
         this.tvSelYs.setBackgroundResource(0);
-        if (glide.w_.a.m.e.r(getFilesDir().getAbsolutePath() + File.separator + "sherpa-onnx-streaming-zipformer-bilingual-zh-en-2023-02-20")) {
+        if (f.w_.a.m.e.r(getFilesDir().getAbsolutePath() + File.separator + "sherpa-onnx-streaming-zipformer-bilingual-zh-en-2023-02-20")) {
             l();
-            new glide.w_.a.g.c(this).b(new c(), "android.permission.RECORD_AUDIO");
+            new f.w_.a.g.c(this).b(new c(), "android.permission.RECORD_AUDIO");
         } else {
             l();
             VoiceTextModeDownPop voiceTextModeDownPop = new VoiceTextModeDownPop(this);
@@ -851,18 +851,18 @@ public class TaibenTcActivity extends BaseActivity {
                 this.q = 0;
                 this.j.q0(0);
                 this.k.j0(this.q);
-                glide.w_.a.m.i.k("tc_hp_sp_type", this.q);
+                f.w_.a.m.i.k("tc_hp_sp_type", this.q);
                 setRequestedOrientation(1);
                 return;
             case R.id.iv_jx /* 2131362560 */:
             case R.id.tv_jx /* 2131364932 */:
                 if (this.tcView.getScaleX() == 1.0f) {
                     this.tcView.setScaleX(-1.0f);
-                    glide.w_.a.m.i.k("tc_jx_type", 1);
+                    f.w_.a.m.i.k("tc_jx_type", 1);
                     z = true;
                 } else if (this.tcView.getScaleX() == -1.0f) {
                     this.tcView.setScaleX(1.0f);
-                    glide.w_.a.m.i.k("tc_jx_type", 0);
+                    f.w_.a.m.i.k("tc_jx_type", 0);
                 }
                 if (!z) {
                     j0(this.ivJx, R.drawable.icon_tcq_jx);
@@ -902,7 +902,7 @@ public class TaibenTcActivity extends BaseActivity {
                 if (!this.h) {
                     q0();
                     return;
-                } else if (this.i.getStatus() == 3 || glide.w_.a.b.b.s()) {
+                } else if (this.i.getStatus() == 3 || f.w_.a.b.b.s()) {
                     o0();
                     return;
                 } else {
@@ -962,14 +962,14 @@ public class TaibenTcActivity extends BaseActivity {
                 }
                 return;
             case R.id.tv_sel_zn /* 2131365334 */:
-                if (this.i.getStatus() != 3 && !glide.w_.a.b.b.s()) {
-                    glide.r_.a.g.e.f(glide.r_.a.g.e.T);
+                if (this.i.getStatus() != 3 && !f.w_.a.b.b.s()) {
+                    f.r_.a.g.e.f(f.r_.a.g.e.T);
                     return;
                 }
                 if (this.h) {
                     return;
                 }
-                if (glide.w_.a.m.e.r(getFilesDir().getAbsolutePath() + File.separator + "sherpa-onnx-streaming-zipformer-bilingual-zh-en-2023-02-20")) {
+                if (f.w_.a.m.e.r(getFilesDir().getAbsolutePath() + File.separator + "sherpa-onnx-streaming-zipformer-bilingual-zh-en-2023-02-20")) {
                     c0(0);
                     return;
                 }
@@ -983,7 +983,7 @@ public class TaibenTcActivity extends BaseActivity {
                     if (!this.h) {
                         q0();
                         return;
-                    } else if (this.i.getStatus() == 3 || glide.w_.a.b.b.s()) {
+                    } else if (this.i.getStatus() == 3 || f.w_.a.b.b.s()) {
                         o0();
                         return;
                     } else {
@@ -1017,7 +1017,7 @@ public class TaibenTcActivity extends BaseActivity {
                 this.q = 1;
                 this.j.q0(1);
                 this.k.j0(this.q);
-                glide.w_.a.m.i.k("tc_hp_sp_type", this.q);
+                f.w_.a.m.i.k("tc_hp_sp_type", this.q);
                 setRequestedOrientation(0);
                 return;
             default:
@@ -1027,12 +1027,12 @@ public class TaibenTcActivity extends BaseActivity {
 
     public void onConfigurationChanged(Configuration configuration) {
         super.onConfigurationChanged(configuration);
-        glide.w_.a.m.a.b("aatt", "onConfigurationChanged");
+        f.w_.a.m.a.b("aatt", "onConfigurationChanged");
         if (this.q == 0) {
-            this.rlSetView.getLayoutParams().height = glide.w_.a.m.c.i(49.0f);
+            this.rlSetView.getLayoutParams().height = f.w_.a.m.c.i(49.0f);
             this.e.c();
-            int i2 = glide.w_.a.m.c.i(12.0f);
-            this.tcView.setPadding(i2, this.r + glide.w_.a.m.c.i(32.0f), i2, 0);
+            int i2 = f.w_.a.m.c.i(12.0f);
+            this.tcView.setPadding(i2, this.r + f.w_.a.m.c.i(32.0f), i2, 0);
             this.llTcSel.setBackgroundResource(2131099696);
             this.llBottomView.setBackgroundResource(2131099696);
             this.rlTop.setVisibility(0);
@@ -1042,10 +1042,10 @@ public class TaibenTcActivity extends BaseActivity {
             }
             this.rlSetView.requestLayout();
         } else {
-            this.rlSetView.getLayoutParams().height = glide.w_.a.m.c.i(42.0f);
-            this.e.setRootViewHeight(glide.w_.a.m.c.i(42.0f));
-            int z = glide.w_.a.m.c.z() + glide.w_.a.m.c.i(6.0f);
-            this.tcView.setPadding(z, glide.w_.a.m.c.i(54.0f), z, 0);
+            this.rlSetView.getLayoutParams().height = f.w_.a.m.c.i(42.0f);
+            this.e.setRootViewHeight(f.w_.a.m.c.i(42.0f));
+            int z = f.w_.a.m.c.z() + f.w_.a.m.c.i(6.0f);
+            this.tcView.setPadding(z, f.w_.a.m.c.i(54.0f), z, 0);
             this.llTcSel.setBackgroundResource(2131099961);
             this.llBottomView.setBackgroundResource(2131099961);
             this.ivSet.setVisibility(8);
@@ -1104,7 +1104,7 @@ public class TaibenTcActivity extends BaseActivity {
         p.m().s();
         this.e.setTitle(this.i.getTitle(), 2131099969);
         getWindow().addFlags(128);
-        glide.w_.a.m.c.C(getWindow());
+        f.w_.a.m.c.C(getWindow());
         this.e.setIvBg(2131099696);
         this.e.f(8);
         l0();

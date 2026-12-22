@@ -12,9 +12,9 @@ public final class OnlineRecognizerResult {
     private final String[] tokens;
 
     public OnlineRecognizerResult(String str, String[] strArr, float[] fArr) {
-        glide.e(str, "text");
-        glide.e(strArr, "tokens");
-        glide.e(fArr, IPowerStatsService.KEY_TIMESTAMPS);
+        f.e(str, "text");
+        f.e(strArr, "tokens");
+        f.e(fArr, IPowerStatsService.KEY_TIMESTAMPS);
         this.text = str;
         this.tokens = strArr;
         this.timestamps = fArr;
@@ -46,9 +46,9 @@ public final class OnlineRecognizerResult {
     }
 
     public final OnlineRecognizerResult copy(String str, String[] strArr, float[] fArr) {
-        glide.e(str, "text");
-        glide.e(strArr, "tokens");
-        glide.e(fArr, IPowerStatsService.KEY_TIMESTAMPS);
+        f.e(str, "text");
+        f.e(strArr, "tokens");
+        f.e(fArr, IPowerStatsService.KEY_TIMESTAMPS);
         return new OnlineRecognizerResult(str, strArr, fArr);
     }
 
@@ -60,7 +60,7 @@ public final class OnlineRecognizerResult {
             return false;
         }
         OnlineRecognizerResult onlineRecognizerResult = (OnlineRecognizerResult) obj;
-        return glide.a(this.text, onlineRecognizerResult.text) && glide.a(this.tokens, onlineRecognizerResult.tokens) && glide.a(this.timestamps, onlineRecognizerResult.timestamps);
+        return f.a(this.text, onlineRecognizerResult.text) && f.a(this.tokens, onlineRecognizerResult.tokens) && f.a(this.timestamps, onlineRecognizerResult.timestamps);
     }
 
     public final String getText() {

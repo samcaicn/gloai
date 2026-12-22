@@ -534,7 +534,7 @@ public final class MultiAnchorControlWidget extends LiveWidget implements IMulti
                     if (f == null) {
                         l.a();
                     }
-                    Iterator<com.bytedance.android.live.liveinteract.multianchor.g.e> it = glide.n().iterator();
+                    Iterator<com.bytedance.android.live.liveinteract.multianchor.g.e> it = f.n().iterator();
                     while (it.hasNext()) {
                         com.bytedance.android.live.liveinteract.multianchor.g.e eVar = (com.bytedance.android.live.liveinteract.multianchor.g.e) ZeusTransformUtils.preCheckCast(it.next(), com.bytedance.android.live.liveinteract.multianchor.g.e.class, "com.byted.broadcast.lite");
                         User a3 = eVar.a();
@@ -768,16 +768,16 @@ public final class MultiAnchorControlWidget extends LiveWidget implements IMulti
                 i a4 = i.f.a();
                 AnchorLinkUserCenter f = a4 != null ? a4.f() : null;
                 if (!g.s().f(64)) {
-                    Collection collection = (Collection) ZeusTransformUtils.preCheckCast(f != null ? glide.j() : null, Collection.class, "com.byted.broadcast.lite");
+                    Collection collection = (Collection) ZeusTransformUtils.preCheckCast(f != null ? f.j() : null, Collection.class, "com.byted.broadcast.lite");
                     if ((collection == null || collection.isEmpty()) && chVar.e.replyStatus != 1) {
                         this.h.g();
                         if (f != null) {
-                            glide.g();
+                            f.g();
                         }
                     }
                 }
                 if (f != null) {
-                    glide.a(4, "receive_reply");
+                    f.a(4, "receive_reply");
                 }
             }
         }
@@ -833,7 +833,7 @@ public final class MultiAnchorControlWidget extends LiveWidget implements IMulti
         if (a2 == null || (f = a2.f()) == null) {
             return;
         }
-        glide.a(4, "permit_success");
+        f.a(4, "permit_success");
     }
 
     public void c(Throwable th, long j) {
@@ -846,7 +846,7 @@ public final class MultiAnchorControlWidget extends LiveWidget implements IMulti
         if (a2 == null || (f = a2.f()) == null) {
             return;
         }
-        glide.a(4, "permit_failed");
+        f.a(4, "permit_failed");
     }
 
     public void a(long j, long j2, String str, int i, long j3) {
@@ -855,7 +855,7 @@ public final class MultiAnchorControlWidget extends LiveWidget implements IMulti
         l.d(str, "secToUserId");
         i a2 = i.f.a();
         AnchorLinkUserCenter f = a2 != null ? a2.f() : null;
-        if (f != null && (j4 = glide.j()) != null) {
+        if (f != null && (j4 = f.j()) != null) {
             Iterator<User> it = j4.iterator();
             while (true) {
                 if (!it.hasNext()) {
@@ -863,12 +863,12 @@ public final class MultiAnchorControlWidget extends LiveWidget implements IMulti
                 }
                 User user = (User) ZeusTransformUtils.preCheckCast(it.next(), User.class, "com.byted.broadcast.lite");
                 if (TextUtils.equals((CharSequence) ZeusTransformUtils.preCheckCast(user.getSecUid(), CharSequence.class, "com.byted.broadcast.lite"), (CharSequence) ZeusTransformUtils.preCheckCast(str, CharSequence.class, "com.byted.broadcast.lite"))) {
-                    glide.b(user);
+                    f.b(user);
                     break;
                 }
             }
         }
-        if (f != null && (m = glide.m()) != null) {
+        if (f != null && (m = f.m()) != null) {
             Iterator<User> it2 = m.iterator();
             while (true) {
                 if (!it2.hasNext()) {
@@ -876,7 +876,7 @@ public final class MultiAnchorControlWidget extends LiveWidget implements IMulti
                 }
                 User user2 = (User) ZeusTransformUtils.preCheckCast(it2.next(), User.class, "com.byted.broadcast.lite");
                 if (TextUtils.equals((CharSequence) ZeusTransformUtils.preCheckCast(user2.getSecUid(), CharSequence.class, "com.byted.broadcast.lite"), (CharSequence) ZeusTransformUtils.preCheckCast(str, CharSequence.class, "com.byted.broadcast.lite"))) {
-                    glide.d(user2);
+                    f.d(user2);
                     break;
                 }
             }
@@ -887,17 +887,17 @@ public final class MultiAnchorControlWidget extends LiveWidget implements IMulti
                 l.a();
             }
             if (!s.f(64)) {
-                Collection collection = (Collection) ZeusTransformUtils.preCheckCast(f != null ? glide.j() : null, Collection.class, "com.byted.broadcast.lite");
+                Collection collection = (Collection) ZeusTransformUtils.preCheckCast(f != null ? f.j() : null, Collection.class, "com.byted.broadcast.lite");
                 if (collection == null || collection.isEmpty()) {
                     this.h.g();
                     if (f != null) {
-                        glide.g();
+                        f.g();
                     }
                 }
             }
         }
         if (f != null) {
-            glide.a(4, "cancel_success_callback");
+            f.a(4, "cancel_success_callback");
         }
     }
 

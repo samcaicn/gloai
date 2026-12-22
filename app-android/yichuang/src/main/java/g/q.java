@@ -200,7 +200,7 @@ public final class q extends f {
         if (obj == this) {
             return true;
         }
-        return ZeusTransformUtils.instanceOf(obj, glide.class) && ((f) ZeusTransformUtils.preCheckCast(obj, glide.class, "com.byted.broadcast.lite")).g() == g() && a(0, (f) ZeusTransformUtils.preCheckCast(obj, glide.class, "com.byted.broadcast.lite"), 0, g());
+        return ZeusTransformUtils.instanceOf(obj, f.class) && ((f) ZeusTransformUtils.preCheckCast(obj, f.class, "com.byted.broadcast.lite")).g() == g() && a(0, (f) ZeusTransformUtils.preCheckCast(obj, f.class, "com.byted.broadcast.lite"), 0, g());
     }
 
     @Override // g.f

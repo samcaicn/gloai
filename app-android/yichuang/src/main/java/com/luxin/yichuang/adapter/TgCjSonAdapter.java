@@ -14,9 +14,9 @@ import com.luxin.yichuang.ui.act.PreviewSceneActivity;
 import com.six.common.app.CommonApp;
 import com.six.common.base.BaseRecyclerAdapter;
 import com.six.common.view.NiceImageView;
-import glide.g_.a.b;
-import glide.w_.a.m.e;
-import glide.w_.a.m.f;
+import f.g_.a.b;
+import f.w_.a.m.e;
+import f.w_.a.m.f;
 import java.util.Iterator;
 import java.util.List;
 
@@ -51,7 +51,7 @@ public class TgCjSonAdapter extends BaseRecyclerAdapter<BgBean> {
         ImageView imageView = (ImageView) baseViewHolder.getView(R.id.iv_preview);
         e.v(bgBean.getBgPath());
         frameLayout2.setVisibility(8);
-        if (TextUtils.equals(this.a.e(), glide.a(bgBean))) {
+        if (TextUtils.equals(this.a.e(), f.a(bgBean))) {
             frameLayout2.setVisibility(0);
         }
         b.u(CommonApp.e()).t(bgBean.getBgPath()).Z(2131232369).i(2131232369).A0(appCompatImageView);
@@ -61,7 +61,7 @@ public class TgCjSonAdapter extends BaseRecyclerAdapter<BgBean> {
         String absolutePath = getContext().getExternalFilesDir("bg_file").getAbsolutePath();
         String absolutePath2 = CommonApp.e().getExternalFilesDir(null).getAbsolutePath();
         String bgPath = bgBean.getBgPath();
-        if (!bgPath.contains(absolutePath) && bgPath.contains(absolutePath2) && !bgPath.contains("material/jie_ping") && !bgPath.contains(glide.w_.a.b.b.i())) {
+        if (!bgPath.contains(absolutePath) && bgPath.contains(absolutePath2) && !bgPath.contains("material/jie_ping") && !bgPath.contains(f.w_.a.b.b.i())) {
             frameLayout.setVisibility(0);
         }
         Iterator<BgBean.RelevancePendantBean> it = bgBean.getRelevancePendantBeanList().iterator();

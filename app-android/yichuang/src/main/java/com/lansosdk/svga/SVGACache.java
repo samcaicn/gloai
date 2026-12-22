@@ -1,7 +1,7 @@
 package com.lansosdk.svga;
 
 import android.content.Context;
-import glide.q_.b.j.f.c_;
+import f.q_.b.j.f.c_;
 import java.io.File;
 import java.nio.charset.Charset;
 import java.security.MessageDigest;
@@ -24,22 +24,22 @@ public final class SVGACache {
     }
 
     public final File a(String str) {
-        glide.f(str, "audio");
+        f.f(str, "audio");
         return new File(f() + str + ".mp3");
     }
 
     public final File b(String str) {
-        glide.f(str, "cacheKey");
+        f.f(str, "cacheKey");
         return new File(f() + str + '/');
     }
 
     public final String c(String str) {
-        glide.f(str, "str");
+        f.f(str, "str");
         MessageDigest messageDigest = MessageDigest.getInstance("MD5");
         Charset forName = Charset.forName("UTF-8");
-        glide.b(forName, "Charset.forName(charsetName)");
+        f.b(forName, "Charset.forName(charsetName)");
         byte[] bytes = str.getBytes(forName);
-        glide.b(bytes, "(this as java.lang.String).getBytes(charset)");
+        f.b(bytes, "(this as java.lang.String).getBytes(charset)");
         messageDigest.update(bytes);
         String str2 = "";
         for (byte b2 : messageDigest.digest()) {
@@ -47,7 +47,7 @@ public final class SVGACache {
             sb.append(str2);
             i iVar = i.a;
             String format = String.format("%02x", Arrays.copyOf(new Object[]{Byte.valueOf(b2)}, 1));
-            glide.b(format, "java.lang.String.format(format, *args)");
+            f.b(format, "java.lang.String.format(format, *args)");
             sb.append(format);
             str2 = sb.toString();
         }
@@ -55,13 +55,13 @@ public final class SVGACache {
     }
 
     public final File d(String str) {
-        glide.f(str, "cacheKey");
+        f.f(str, "cacheKey");
         return new File(f() + str + ".svga");
     }
 
     public final void e(String str) {
         File[] listFiles;
-        glide.f(str, "path");
+        f.f(str, "path");
         try {
             File file = new File(str);
             if (!file.exists()) {
@@ -72,11 +72,11 @@ public final class SVGACache {
             }
             for (File file2 : listFiles) {
                 if (file2.exists()) {
-                    glide.b(file2, "file");
+                    f.b(file2, "file");
                     if (file2.isDirectory()) {
                         SVGACache sVGACache = c;
                         String absolutePath = file2.getAbsolutePath();
-                        glide.b(absolutePath, "file.absolutePath");
+                        f.b(absolutePath, "file.absolutePath");
                         sVGACache.e(absolutePath);
                     }
                     file2.delete();
@@ -88,7 +88,7 @@ public final class SVGACache {
     }
 
     public final String f() {
-        if (!glide.a(b, "/")) {
+        if (!f.a(b, "/")) {
             File file = new File(b);
             if (!file.exists()) {
                 file.mkdirs();
@@ -102,7 +102,7 @@ public final class SVGACache {
     }
 
     public final boolean h() {
-        return (glide.a("/", f()) ^ true) && new File(f()).exists();
+        return (f.a("/", f()) ^ true) && new File(f()).exists();
     }
 
     public final void i(Context context) {
@@ -110,7 +110,7 @@ public final class SVGACache {
     }
 
     public final void j(Context context, Type type) {
-        glide.f(type, "type");
+        f.f(type, "type");
         if (h() || context == null) {
             return;
         }

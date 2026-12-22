@@ -43,7 +43,7 @@ public class c extends n<d> implements g {
             return;
         }
         if (z || !booleanValue) {
-            glide.a("ttlive_show_common_dialog", 0, new JSONObject());
+            f.a("ttlive_show_common_dialog", 0, new JSONObject());
             ((d) ZeusTransformUtils.preCheckCast(getViewInterface(), d.class, "com.byted.broadcast.lite")).a(xVar.a);
             try {
                 com.bytedance.android.live.core.b_.a.b("COMMON_POPUP_DIALOG_SHOW", xVar.a);

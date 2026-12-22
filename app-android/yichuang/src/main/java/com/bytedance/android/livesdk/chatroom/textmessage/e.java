@@ -92,7 +92,7 @@ public class e {
                     e.printStackTrace(new PrintWriter(stringWriter));
                     HashMap hashMap = new HashMap();
                     hashMap.put("stack_trace", stringWriter.toString());
-                    glide.a(com.bytedance.android.live.core.c.e.b("ttlive_parse_text_status"), 1, hashMap);
+                    f.a(com.bytedance.android.live.core.c.e.b("ttlive_parse_text_status"), 1, hashMap);
                     return ajVar;
                 }
             }

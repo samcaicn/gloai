@@ -127,7 +127,7 @@ public final class AuthorizeGuideViewModel implements LifecycleObserver {
                     AuthorizeContentData f = authorizeResponseData.getF();
                     if (f != null) {
                         AuthorizeGuideViewModel.this.d.onNext(f);
-                        AuthorizeGuideViewModel.this.g.onNext(Boolean.valueOf(glide.getA()));
+                        AuthorizeGuideViewModel.this.g.onNext(Boolean.valueOf(f.getA()));
                     }
                     AuthorizeRelationData g = authorizeResponseData.getG();
                     if (g != null) {

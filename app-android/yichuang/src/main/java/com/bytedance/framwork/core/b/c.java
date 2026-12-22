@@ -55,7 +55,7 @@ public class c {
     public synchronized void a(String str, List<com.bytedance.framwork.core.b.c_.a> list) {
         SQLiteDatabase sQLiteDatabase;
         List list2 = (List) ZeusTransformUtils.wrapperContextForParams(list, List.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
-        if (this.i != null && !glide.a(list2)) {
+        if (this.i != null && !f.a(list2)) {
             b();
             this.i.beginTransaction();
             try {

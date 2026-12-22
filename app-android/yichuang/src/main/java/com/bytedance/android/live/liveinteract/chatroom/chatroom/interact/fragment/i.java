@@ -354,7 +354,7 @@ public class i extends h.c implements View.OnClickListener, Observer<d>, PkRando
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void g(View view) {
         com.bytedance.android.livesdk.log.h.a().a("livesdk_pksearch_click", new Object[]{Room.class});
-        this.mDialog.a(glide.a(this.mDialog, this.f4944c, this.p.getText().toString(), this.G));
+        this.mDialog.a(f.a(this.mDialog, this.f4944c, this.p.getText().toString(), this.G));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -640,7 +640,7 @@ public class i extends h.c implements View.OnClickListener, Observer<d>, PkRando
             }
             List list = null;
             this.F = null;
-            if (this.E.isLiveTypeAudio() && !((f) ZeusTransformUtils.preCheckCast(LiveSettingKeys.LIVE_AUDIO_SUPPORT_PK.getValue(), glide.class, "com.byted.broadcast.lite")).b()) {
+            if (this.E.isLiveTypeAudio() && !((f) ZeusTransformUtils.preCheckCast(LiveSettingKeys.LIVE_AUDIO_SUPPORT_PK.getValue(), f.class, "com.byted.broadcast.lite")).b()) {
                 this.m.setVisibility(8);
             } else {
                 this.m.setVisibility(0);
@@ -890,7 +890,7 @@ public class i extends h.c implements View.OnClickListener, Observer<d>, PkRando
                 str2 = ((n) ZeusTransformUtils.preCheckCast(wVar.b.c.get(Integer.valueOf(n.a.e.ordinal())), n.class, "com.byted.broadcast.lite")).d;
             }
         }
-        if (list != null && ((room2 = this.E) == null || !room2.isLiveTypeAudio() || ((f) ZeusTransformUtils.preCheckCast(LiveSettingKeys.LIVE_AUDIO_SUPPORT_PK.getValue(), glide.class, "com.byted.broadcast.lite")).c())) {
+        if (list != null && ((room2 = this.E) == null || !room2.isLiveTypeAudio() || ((f) ZeusTransformUtils.preCheckCast(LiveSettingKeys.LIVE_AUDIO_SUPPORT_PK.getValue(), f.class, "com.byted.broadcast.lite")).c())) {
             if (list.size() > 0) {
                 PKTitleViewBinder.a aVar = new PKTitleViewBinder.a();
                 aVar.a(str2);
@@ -998,7 +998,7 @@ public class i extends h.c implements View.OnClickListener, Observer<d>, PkRando
                 this.y.setText(str5);
             }
         }
-        if (list3 != null && ((room = this.E) == null || !room.isLiveTypeAudio() || ((f) ZeusTransformUtils.preCheckCast(LiveSettingKeys.LIVE_AUDIO_SUPPORT_PK.getValue(), glide.class, "com.byted.broadcast.lite")).c())) {
+        if (list3 != null && ((room = this.E) == null || !room.isLiveTypeAudio() || ((f) ZeusTransformUtils.preCheckCast(LiveSettingKeys.LIVE_AUDIO_SUPPORT_PK.getValue(), f.class, "com.byted.broadcast.lite")).c())) {
             if (list3.size() > 0 || (d() && z)) {
                 PKTitleViewBinder.a aVar7 = new PKTitleViewBinder.a();
                 aVar7.a(str5);

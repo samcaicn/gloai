@@ -16,8 +16,8 @@ import com.luxin.yichuang.R;
 import com.luxin.yichuang.bean.GameFileBean;
 import com.luxin.yichuang.bean.GameInfoBean;
 import com.luxin.yichuang.template.db.entity.GameAncientEntity;
-import glide.w_.a.m.e;
-import glide.w_.a.m.i;
+import f.w_.a.m.e;
+import f.w_.a.m.i;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -96,8 +96,8 @@ public class GameAncientWhView extends LinearLayout {
 
         @Override // java.lang.Runnable
         public void run() {
-            GameAncientWhView.this.e = glide.r_.a.g.b.d;
-            GameAncientWhView.this.f225f = glide.r_.a.g.b.e;
+            GameAncientWhView.this.e = f.r_.a.g.b.d;
+            GameAncientWhView.this.f225f = f.r_.a.g.b.e;
             GameAncientWhView gameAncientWhView = GameAncientWhView.this;
             gameAncientWhView.setTranslationX(gameAncientWhView.e);
             GameAncientWhView gameAncientWhView2 = GameAncientWhView.this;
@@ -118,8 +118,8 @@ public class GameAncientWhView extends LinearLayout {
         this.a = new ArrayList();
         this.b = new ArrayList();
         ButterKnife.bind(this, LayoutInflater.from(context).inflate(R.layout.view_game_ancient_wh, (ViewGroup) this, true));
-        if (glide.r_.a.g.b.b.size() > 0) {
-            Iterator<GameInfoBean> it = glide.r_.a.g.b.b.iterator();
+        if (f.r_.a.g.b.b.size() > 0) {
+            Iterator<GameInfoBean> it = f.r_.a.g.b.b.iterator();
             while (true) {
                 if (!it.hasNext()) {
                     break;
@@ -161,7 +161,7 @@ public class GameAncientWhView extends LinearLayout {
     }
 
     public String getWhVideoPath() {
-        GameFileBean gameFileBean = glide.r_.a.g.b.a;
+        GameFileBean gameFileBean = f.r_.a.g.b.a;
         if (gameFileBean == null) {
             return "";
         }
@@ -170,7 +170,7 @@ public class GameAncientWhView extends LinearLayout {
             return "";
         }
         String str = chuangyueshipin_wanghou.split("/")[r0.length - 1];
-        glide.w_.a.m.a.b("aaat", "王侯穿越视频名称：" + str);
+        f.w_.a.m.a.b("aaat", "王侯穿越视频名称：" + str);
         String str2 = getContext().getExternalFilesDir("game").getAbsolutePath() + "/whcytag_" + str;
         return !e.r(str2) ? "" : str2;
     }
@@ -222,8 +222,8 @@ public class GameAncientWhView extends LinearLayout {
             float r5 = r4.getTranslationY()
             r4.f225f = r5
             float r0 = r4.e
-            glide.r_.a.g.b.d = r0
-            glide.r_.a.g.b.e = r5
+            f.r_.a.g.b.d = r0
+            f.r_.a.g.b.e = r5
             java.lang.StringBuilder r5 = new java.lang.StringBuilder
             r5.<init>()
             float r0 = r4.e
@@ -234,7 +234,7 @@ public class GameAncientWhView extends LinearLayout {
             r5.append(r0)
             java.lang.String r5 = r5.toString()
             java.lang.String r0 = "game_wz"
-            glide.w_.a.m.i.m(r0, r5)
+            f.w_.a.m.i.m(r0, r5)
             goto L70
         L64:
             float r0 = r5.getRawX()
@@ -286,14 +286,14 @@ public class GameAncientWhView extends LinearLayout {
                 if (split.length == 2) {
                     float parseFloat = Float.parseFloat(split[0]);
                     float parseFloat2 = Float.parseFloat(split[1]);
-                    glide.r_.a.g.b.d = parseFloat;
-                    glide.r_.a.g.b.e = parseFloat2;
+                    f.r_.a.g.b.d = parseFloat;
+                    f.r_.a.g.b.e = parseFloat2;
                 }
             }
         } catch (Exception e) {
             e.printStackTrace();
         }
-        if (glide.r_.a.g.b.d != 0.0f || glide.r_.a.g.b.e != 0.0f) {
+        if (f.r_.a.g.b.d != 0.0f || f.r_.a.g.b.e != 0.0f) {
             post(new b());
         }
         super.setVisibility(i);

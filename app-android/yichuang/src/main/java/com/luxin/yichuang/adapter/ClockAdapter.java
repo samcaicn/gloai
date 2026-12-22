@@ -9,7 +9,7 @@ import com.chad.library.adapter.base.viewholder.BaseViewHolder;
 import com.luxin.yichuang.R;
 import com.luxin.yichuang.template.db.entity.ClockEntity;
 import com.six.common.base.BaseRecyclerAdapter;
-import glide.r_.a.n.g.b;
+import f.r_.a.n.g.b;
 import java.util.List;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
@@ -52,7 +52,7 @@ public class ClockAdapter extends BaseRecyclerAdapter<ClockEntity> {
         } else {
             imageView2.setImageResource(2131232048);
         }
-        boolean z = glide.w_.a.b.b.a_;
+        boolean z = f.w_.a.b.b.a_;
     }
 
     public ClockEntity b() {

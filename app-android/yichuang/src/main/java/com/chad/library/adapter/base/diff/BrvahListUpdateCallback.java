@@ -2,7 +2,7 @@ package com.chad.library.adapter.base.diff;
 
 import androidx.recyclerview.widget.ListUpdateCallback;
 import com.chad.library.adapter.base.BaseQuickAdapter;
-import glide.i_.a.a.a.i.b;
+import f.i_.a.a.a.i.b;
 import l.m.b.f;
 
 /* compiled from: BrvahListUpdateCallback.kt */
@@ -11,7 +11,7 @@ public final class BrvahListUpdateCallback implements ListUpdateCallback {
     public final BaseQuickAdapter<?, ?> a;
 
     public BrvahListUpdateCallback(BaseQuickAdapter<?, ?> baseQuickAdapter) {
-        glide.f(baseQuickAdapter, "mAdapter");
+        f.f(baseQuickAdapter, "mAdapter");
         this.a = baseQuickAdapter;
     }
 

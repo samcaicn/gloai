@@ -56,7 +56,7 @@ public final /* data */ class RealDraft implements Draft {
         String e = getE();
         int hashCode5 = (hashCode4 + (e != null ? e.hashCode() : 0)) * 31;
         String f = getF();
-        int hashCode6 = (((((hashCode5 + (f != null ? glide.hashCode() : 0)) * 31) + hashCode.hashCode(getG())) * 31) + hashCode.hashCode(getH())) * 31;
+        int hashCode6 = (((((hashCode5 + (f != null ? f.hashCode() : 0)) * 31) + hashCode.hashCode(getG())) * 31) + hashCode.hashCode(getH())) * 31;
         String i = getI();
         int hashCode7 = (hashCode6 + (i != null ? i.hashCode() : 0)) * 31;
         String j = getJ();
