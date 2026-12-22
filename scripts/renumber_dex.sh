@@ -91,7 +91,7 @@ KS_PASS="${SIGNING_STORE_PASSWORD:-${KS_PASS:-android}}"
 KEY_ALIAS="${SIGNING_KEY_ALIAS:-${KEY_ALIAS:-androiddebugkey}}"
 KEY_PASS="${SIGNING_KEY_PASSWORD:-${KEY_PASS:-android}}"
 "$BT/$VER/apksigner" sign --ks "$KS" --ks-pass "pass:$KS_PASS" \
-    --key-alias "$KEY_ALIAS" --key-pass "pass:$KEY_PASS" \
+    --ks-key-alias "$KEY_ALIAS" --key-pass "pass:$KEY_PASS" \
     --out "$OUT" "$OUT.aligned"
 rm -f "$OUT.aligned"
 echo "完成: $OUT (dex 条目 $(unzip -l "$OUT" | grep -c 'classes.*\.dex'))"
