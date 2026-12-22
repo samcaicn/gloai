@@ -169,7 +169,7 @@ fun MainScreen(vm: MainViewModel) {
                     runCatching {
                         ctx.startActivity(android.content.Intent(
                             AndroidSettings.ACTION_MANAGE_OVERLAY_PERMISSION,
-                            Uri.parse("package:com.tuptup.speech")).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
+                            Uri.parse("package:${ctx.packageName}")).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
                     }.onFailure {
                         android.widget.Toast.makeText(ctx, "打开设置失败，请到系统设置里手动开启", android.widget.Toast.LENGTH_SHORT).show()
                     }
