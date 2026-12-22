@@ -12,7 +12,8 @@ android {
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.tuptup.speech"
+        // soundlive-ui 分支：对齐 soundlive 原包名，与 speech-apk 线并存互不覆盖
+        applicationId = "com.tuptup.soundlive"
         minSdk = 26              // Android 8.0+，覆盖 99% 设备；NNAPI 需要 27+ 可用
         targetSdk = 35
         // CI 用 -PciRun=<最终 versionCode> 注入，与 artifact 名 speech-apk-<versionCode> 同口径

@@ -8,7 +8,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.viewModels
 import androidx.core.content.ContextCompat
-import com.tuptup.speech.ui.MainScreen
+import com.tuptup.speech.ui.soundlive.SoundLiveApp
 import com.tuptup.speech.ui.MainViewModel
 import com.tuptup.speech.ui.theme.TuptupTheme
 import com.tuptup.speech.tts.TtsFloatWindow
@@ -38,7 +38,7 @@ class MainActivity : ComponentActivity() {
         // 蓝松 LanSong SDK 接入（开播抠像/图层渲染）：协议标志默认 true + 反射 initSDK，
         // 内部自带降级，失败不影响 App 启动。详见 live/LanSongInit.kt。
         LanSongInit.init(this)
-        setContent { TuptupTheme { MainScreen(vm) } }
+        setContent { TuptupTheme { SoundLiveApp(vm) } }
     }
 
     override fun onResume() {
