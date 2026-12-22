@@ -5,7 +5,7 @@ name: Speech APK
 # 已配置的 SIGNING_* secrets（与 mika 同一把 key，install -r 可直接覆盖安装）。
 on:
   push:
-    branches: [ speech-apk ]
+    branches: [ speech-apk, soundlive-ui ]
   workflow_dispatch:
 
 permissions:
@@ -126,12 +126,17 @@ jobs:
           "$APKSIGNER" verify --verbose --print-certs dist/app-arm64.apk | tee apk_verify.log
           "$APKSIGNER" verify dist/app-arm64.apk > /dev/null 2>&1 \
             || { echo "::error::APK 签名校验失败"; exit 1; }
+          # 导出资源 ID 表：预置 dex 里的 R.* 常量是原易创包写死的 ID，
+          # 必须按本次构建的资源表重映射，否则运行时会 inflate 到错误布局。
+          AAPT2=$(ls -d "$ANDROID_HOME"/build-tools/*/aapt2 2>/dev/null | sort -V | tail -1)
+          "$AAPT2" dump resources dist/app-arm64.apk > dist/res_ids.txt
+          wc -l dist/res_ids.txt
           ls -lh dist/
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v7
         with:
-          name: speech-apk-${{ env.VERSION_CODE }}
+          name: ${{ github.ref_name == 'soundlive-ui' && 'soundlive-ui' || 'speech-apk' }}-${{ env.VERSION_CODE }}
           path: dist/
           if-no-files-found: error
           retention-days: 30
