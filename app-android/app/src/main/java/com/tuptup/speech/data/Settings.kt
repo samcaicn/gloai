@@ -237,4 +237,51 @@ class Settings(ctx: Context) {
     var relayLastFound: String
         get() = sp.getString("relayLastFound", "") ?: ""
         set(v) = sp.edit().putString("relayLastFound", v).apply()
+
+    // ---- 直播平台 / 开播配置（对齐原版「直播设置」页）----
+    /** 当前开播平台名（展示名），取值见 LiveBroadcast.PLATFORMS */
+    var livePlatform: String
+        get() = sp.getString("livePlatform", "抖音直播") ?: "抖音直播"
+        set(v) = sp.edit().putString("livePlatform", v).apply()
+
+    /** 多模型轮播：两个模型按 liveSwitchMinutes 依次切换，循环进行 */
+    var liveMultiModel: Boolean
+        get() = sp.getBoolean("liveMultiModel", false)
+        set(v) = sp.edit().putBoolean("liveMultiModel", v).apply()
+
+    /** 多模型下每个模型的播放时长（分钟），「分后切换」 */
+    var liveSwitchMinutes: Int
+        get() = sp.getInt("liveSwitchMinutes", 10)
+        set(v) = sp.edit().putInt("liveSwitchMinutes", v.coerceIn(1, 120)).apply()
+
+    /** 主播模型 id（单模型），0=未选择 */
+    var liveTalentId: Int
+        get() = sp.getInt("liveTalentId", 0)
+        set(v) = sp.edit().putInt("liveTalentId", v).apply()
+
+    /** 副播模型 id（多模型第二个），0=未选择 */
+    var liveTalentId2: Int
+        get() = sp.getInt("liveTalentId2", 0)
+        set(v) = sp.edit().putInt("liveTalentId2", v).apply()
+
+    /** 个性化：给观众昵称加的后缀 */
+    var liveNickSuffix: String
+        get() = sp.getString("liveNickSuffix", "") ?: ""
+        set(v) = sp.edit().putString("liveNickSuffix", v).apply()
+
+    /** 个性化：屏蔽昵称关键字（逗号分隔，命中不回复） */
+    var liveBlockNicks: String
+        get() = sp.getString("liveBlockNicks", "") ?: ""
+        set(v) = sp.edit().putString("liveBlockNicks", v).apply()
+
+    /** 功能开关，key 见 LivePlatform.FEATURES */
+    fun featureOn(key: String, def: Boolean): Boolean = sp.getBoolean("feat_$key", def)
+
+    fun setFeatureOn(key: String, on: Boolean) = sp.edit().putBoolean("feat_$key", on).apply()
+
+    /** 功能间隔秒数，key 同上 */
+    fun featureInterval(key: String, def: Int): Int = sp.getInt("featInt_$key", def)
+
+    fun setFeatureInterval(key: String, sec: Int) =
+        sp.edit().putInt("featInt_$key", sec.coerceIn(5, 3600)).apply()
 }

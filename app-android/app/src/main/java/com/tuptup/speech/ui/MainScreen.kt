@@ -146,7 +146,7 @@ fun MainScreen(vm: MainViewModel) {
                     runCatching {
                         ctx.startActivity(android.content.Intent(
                             AndroidSettings.ACTION_MANAGE_OVERLAY_PERMISSION,
-                            Uri.parse("package:com.tuptup.speech")).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
+                            Uri.parse("package:${ctx.packageName}")).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
                     }.onFailure {
                         android.widget.Toast.makeText(ctx, "打开设置失败，请到系统设置里手动开启", android.widget.Toast.LENGTH_SHORT).show()
                     }
@@ -863,6 +863,7 @@ fun SettingsPage(vm: MainViewModel, s: Settings, ui: UiState, products: List<Pro
                 "产品" -> ProductPage(vm, products, Modifier)
                 "音色" -> VoicePage(vm, s, Modifier)
                 "话术" -> ScriptPage(vm, ui, Modifier)
+                "算力记录" -> ScoreRecordPage(Modifier)
             }
             Button(onClick = { sub = "" }, modifier = Modifier.align(Alignment.TopEnd).padding(10.dp),
                 colors = ButtonDefaults.buttonColors(containerColor = Accent)) {
@@ -961,9 +962,9 @@ fun SettingsPage(vm: MainViewModel, s: Settings, ui: UiState, products: List<Pro
         CardBox {
             Text("功能", fontWeight = FontWeight.Bold, fontSize = 16.sp, color = TextMain)
             Spacer(Modifier.height(10.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                listOf("店铺", "产品", "音色").forEach { n ->
-                    OutlinedButton(onClick = { sub = n }, modifier = Modifier.weight(1f)) { Text(n, fontSize = 12.sp) }
+            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                listOf("店铺", "产品", "音色", "算力记录").forEach { n ->
+                    OutlinedButton(onClick = { sub = n }, modifier = Modifier.weight(1f)) { Text(n, fontSize = 10.sp) }
                 }
             }
             Spacer(Modifier.height(8.dp))
