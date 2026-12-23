@@ -216,7 +216,8 @@ fun MainScreen(vm: MainViewModel) {
             }
         }
     }
-    if (showLive) LiveSheet(vm, settings, onClose = { showLive = false })
+    if (showLive) LiveSheet(vm, settings, onOpenLogin = { showLogin = true },
+        onClose = { showLive = false })
 }
 
 /**
