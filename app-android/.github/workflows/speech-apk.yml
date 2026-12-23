@@ -98,8 +98,18 @@ jobs:
           VERSION_CODE=$(( 100 + ${{ github.run_number }} ))
           echo "VERSION_CODE=$VERSION_CODE" >> "$GITHUB_ENV"
           echo "speech versionCode=$VERSION_CODE (run_number=${{ github.run_number }})"
-          ./gradlew :app:assembleRelease -PciRun=$VERSION_CODE --stacktrace > build_release.log 2>&1 \
-            || { grep -E '^e: ' build_release.log | head -80 || true; tail -60 build_release.log; exit 1; }
+          # 失败时把 Kotlin 编译错误转成 check-run annotation：本机没有可用 GitHub token
+          # 下载不了 artifact/日志，annotation 对公开仓库匿名可读，便于定位。
+          ./gradlew :app:assembleRelease -PciRun=$VERSION_CODE --stacktrace > build_release.log 2>&1 || {
+            mapfile -t errs < <(grep -E '^e: ' build_release.log | head -80)
+            if [ "${#errs[@]}" -gt 0 ]; then
+              for e in "${errs[@]}"; do echo "::error::$e"; done
+            else
+              echo "::error::构建失败（日志中无 ^e: 行）"
+              tail -60 build_release.log
+            fi
+            exit 1
+          }
 
       - name: Diagnose resource duplicates (only on failure)
         if: failure()
