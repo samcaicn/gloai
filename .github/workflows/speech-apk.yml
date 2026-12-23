@@ -139,6 +139,8 @@ jobs:
             || { echo "::error::renumber_dex.sh 执行失败"; exit 1; }
           mv "$RUNNER_TEMP/app-patched.apk" "$APK"
           echo "预置 dex 处理完成"
+          STAT=$(grep -h '改写命中总数' dist/predex.log || true)
+          [ -n "$STAT" ] && echo "::notice::预置dex重映射 ${STAT}"
 
       - name: Upload pre-dex patch log
         if: always()
@@ -209,8 +211,9 @@ jobs:
             gh release create "$TAG" "${ASSETS[@]}" --title "$TAG" --notes "$NOTES" \
               || { echo "::error::创建 Release 失败（检查 Workflow permissions 是否为 contents: write）"; exit 1; }
           fi
-          gh release view "$TAG" --json url,tagName,assets \
-            | python3 -c 'import json,sys; d=json.load(sys.stdin); print("RELEASE_URL="+d["url"]); [print("ASSET "+a["name"]+" "+a["browser_download_url"]+" ("+str(a["size"])+" bytes)") for a in d["assets"]]'
+          URL=$(gh release view "$TAG" --json url -q .url)
+          echo "RELEASE_URL=$URL"
+          echo "::notice::APK 已发布: $URL"
 
       - name: Upload build log on failure
         if: failure()

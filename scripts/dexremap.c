@@ -109,9 +109,11 @@ int main(int argc, char **argv) {
     if (!buf || fread(buf, 1, sz, f) != (size_t)sz) return 2;
     fclose(f);
 
-    /* 步长 2：指令流 2 字节对齐、encoded_array 4 字节对齐，均可覆盖 */
+    /* 逐字节步长：dex 里 4 字节值可能出现在任意字节偏移（指令操作数 2 字节对齐、
+     * encoded_array 的 int 值为 1+4 字节紧凑排布常落奇偏移），必须单相位全覆盖，
+     * 否则 R 类字段初始值等奇偏移数据会漏改。C 实现下 300MB 量级仍在秒级。 */
     long hits = 0;
-    for (long i = 0; i + 4 <= sz; i += 2) {
+    for (long i = 0; i + 4 <= sz; i++) {
         uint32_t v = rd32(buf + i), nv;
         if (hfind(v, &nv)) { wr32(buf + i, nv); hits++; }
     }
