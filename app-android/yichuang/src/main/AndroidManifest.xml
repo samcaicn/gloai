@@ -20,7 +20,7 @@
             android:launchMode="singleTop"
             android:screenOrientation="portrait"
             android:configChanges="orientation|keyboardHidden|screenSize|smallestScreenSize"
-            android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
+            android:theme="@android:style/Theme.Material.Light.NoActionBar" />
 
         <!-- 控制通道 / 录音保活 / 录屏 / Netty 推流等后台服务（仅本进程内使用） -->
         <service
