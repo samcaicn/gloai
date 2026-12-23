@@ -53,9 +53,13 @@ if [ -n "$IDMAP" ]; then
     done
     STAT="$(grep 'TOTAL' "$LOG" || true)"
     echo "      ${STAT:-改写统计缺失}"
-    SK="$(echo "$STAT" | sed -n 's/.*skipped_high16: //p')"
+    SK="$(echo "$STAT" | sed -n 's/.*skipped_high16: \([0-9]*\).*/\1/p')"
     if [ "${SK:-0}" -gt 0 ]; then
       echo "::warning::${SK} 处 const/high16 的旧值其新值低 16 位非零，无法原地改写已跳过（这些引用仍指向旧 ID）"
+    fi
+    SA="$(echo "$STAT" | sed -n 's/.*skipped_ambiguous: \([0-9]*\).*/\1/p')"
+    if [ "${SA:-0}" -gt 0 ]; then
+      echo "::warning::${SA} 处指令常量的旧 ID 在新旧资源表一对多歧义，无法确定唯一目标值已跳过（这些引用仍指向旧 ID）"
     fi
   fi
 else

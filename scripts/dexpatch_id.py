@@ -5,15 +5,20 @@
 1 还是 2）都有两个致命问题：漏相位漏改、相邻重叠窗口把已改好的值二次改坏。
 本工具只改两类【运行时真正取资源 ID】的位置，其余数据一律不动：
 
-  1) code_item 指令流里的 const 系列操作数（javac 把 public static final int
-     内联成字面量的产物）——按 dalvik 指令长度表逐条解码定位；
-  2) R$<type>.class 的静态字段初始值（encoded_array，含 styleable 的数组嵌套），
-     字段名=资源名、顺序=static_fields 顺序。
+  1) R$<type>.class 的静态字段初始值（encoded_array）：按【字段名】查表改写。
+     旧包里存在「多个资源名共享同一旧 ID」的一对多，只有字段名能区分，数值映射
+     在这种旧 ID 上二义，故按名写入；
+  2) code_item 指令流里的 const 系列操作数（javac 把 public static final int
+     内联成字面量的产物）——按 dalvik 指令长度表逐条解码定位。这类常量不带资源名，
+     遇到一对多歧义旧 ID 无法判断指向谁，只能跳过并计数。
 
 同时修复 dex 头 checksum(adler32) / signature(sha1)。
 
-用法: python3 dexpatch_id.py <idmap.txt> <in_dir> <out_dir> [--r-prefix Lcom/luxin/yichuang/R]
-idmap 每行: old_hex new_hex
+用法: python3 dexpatch_id.py <idmap_prefix> <in_dir> <out_dir> [--r-prefix Lcom/luxin/yichuang/R]
+读取三个映射文件（由 gen_idmap.py 生成）：
+  <prefix>        old_hex new_hex        —— 无歧义旧 ID 的数值映射
+  <prefix>.names  old_hex new_hex type/name —— 逐资源名映射（R 类 encoded_array 用）
+  <prefix>.ambig  每行一个旧 ID          —— 一对多歧义，指令常量遇到即跳过
 """
 import os
 import sys
@@ -68,31 +73,83 @@ def uleb(b, o):
     raise ValueError('uleb')
 
 
+def make_string_reader(b):
+    str_ids_off = u32(b, 0x3c)
+    lim = len(b)
+
+    def string(idx):
+        if idx < 0:
+            raise ValueError('负字符串索引')
+        off = u32(b, str_ids_off + idx * 4)
+        if not (0 < off < lim):
+            raise ValueError('string off 越界')
+        _, p = uleb(b, off)
+        if p >= lim:
+            raise ValueError('string 体越界')
+        end = b.index(b'\x00', p)
+        return b[p:end].decode('utf-8', 'replace')
+    return string
+
+
+# ---------------------------------------------------------------- 映射加载
+def load_maps(prefix):
+    """返回 (oid_map, names, ambig)。
+    oid_map: {old_int: new_int} 仅无歧义
+    names:   {(r_subtype, res_type, res_name): new_int}
+    ambig:   {old_int, ...}
+    """
+    oid_map = {}
+    try:
+        for line in open(prefix):
+            parts = line.split()
+            if len(parts) == 2:
+                oid_map[int(parts[0], 16)] = int(parts[1], 16)
+    except FileNotFoundError:
+        pass
+    names = {}
+    try:
+        for line in open(prefix + '.names'):
+            parts = line.split()
+            if len(parts) >= 3:
+                nid = int(parts[1], 16)
+                t, n = parts[2].split('/', 1)
+                # R 子类名即资源类型；同一 (类型, 名) 在新表中唯一
+                names[(t, n)] = nid
+    except FileNotFoundError:
+        pass
+    ambig = set()
+    try:
+        for line in open(prefix + '.ambig'):
+            s = line.split()
+            if s:
+                ambig.add(int(s[0], 16))
+    except FileNotFoundError:
+        pass
+    return oid_map, names, ambig
+
+
 def load_map(path):
-    m = {}
-    for line in open(path):
-        parts = line.split()
-        if len(parts) == 2:
-            m[int(parts[0], 16)] = int(parts[1], 16)
-    return m
+    oid_map, _, _ = load_maps(path)
+    return oid_map
 
 
 # ---------------------------------------------------------------- encoded_array
-def patch_encoded_array(b, off, idmap, depth=0):
-    """就地改写 encoded_array 中的 int 值；返回 (新偏移, 命中数)。array 元素值定宽编码，
-    替换保持原 arg 宽度（截断/符号扩展到同样的字节数）。"""
+def patch_encoded_array(b, off, getval, depth=0, sub_getval=None):
+    """就地改写 encoded_array 中的 int 值；返回 (命中数, 新偏移)。
+    array 元素值定宽编码，替换保持原 arg 宽度（截断/符号扩展到同样的字节数）。
+    getval(i, old_value) -> 新值或 None。sub_getval 用于嵌套数组元素（无字段名上下文）。"""
     if depth > 8:
         raise ValueError('encoded_array 嵌套过深')
     n, p = uleb(b, off)
     hits = 0
-    for _ in range(n):
+    for i in range(n):
         hdr = b[p]; p += 1
         arg = hdr >> 5
         typ = hdr & 0x1f
         width = arg + 1
         if typ == VALUE_INT:
             v = int.from_bytes(b[p:p + width], 'little', signed=True)
-            nv = idmap.get(v)
+            nv = getval(i, v)
             if nv is not None:
                 lo = 1 << (8 * width - 1)
                 hi = lo - 1
@@ -103,7 +160,8 @@ def patch_encoded_array(b, off, idmap, depth=0):
                 hits += 1
             p += width
         elif typ == VALUE_ARRAY:
-            sub, p = patch_encoded_array(b, p, idmap, depth + 1)
+            sg = sub_getval if sub_getval is not None else (lambda j, v: None)
+            sub, p = patch_encoded_array(b, p, sg, depth + 1, sub_getval=sub_getval)
             hits += sub
         elif typ in (VALUE_NULL, VALUE_BOOLEAN):
             continue
@@ -115,23 +173,14 @@ def patch_encoded_array(b, off, idmap, depth=0):
 
 
 # ---------------------------------------------------------------- class_defs
-def iter_r_static_values(b, r_prefix):
-    """生成器：产出所有 R$<type>; 类的 encoded_array 偏移。"""
+def iter_r_classes(b, r_prefix):
+    """生成器：产出 (rtype, class_data_off, static_values_off, string_reader)。
+    rtype 为 R 的子类名（资源种类，如 id/drawable/attr）。"""
     cd_size, cd_off = u32(b, 0x60), u32(b, 0x64)
     type_ids_off = u32(b, 0x44)
     str_ids_off = u32(b, 0x3c)
-
     lim = len(b)
-
-    def string(idx):
-        off = u32(b, str_ids_off + idx * 4)
-        if not (0 < off < lim):
-            raise ValueError('string off 越界')
-        _, p = uleb(b, off)
-        if p >= lim:
-            raise ValueError('string 体越界')
-        end = b.index(b'\x00', p)
-        return b[p:end].decode('utf-8', 'replace')
+    string = make_string_reader(b)
 
     for ci in range(cd_size):
         base = cd_off + ci * 32
@@ -149,9 +198,100 @@ def iter_r_static_values(b, r_prefix):
         except Exception:
             continue
         if desc.startswith(r_prefix + '$') and desc.endswith(';'):
+            cdo = u32(b, base + 24)
             so = u32(b, base + 28)
-            if 0 < so < lim:
-                yield so
+            rtype = desc[len(r_prefix) + 1:-1]
+            yield rtype, cdo, so, string
+
+
+def read_class_data_static_fields(b, cdo):
+    """返回 (static_n, [field_idx,...])；失败返回 None。"""
+    lim = len(b)
+    p = cdo
+    try:
+        static_n, p = uleb(b, p)
+        _, p = uleb(b, p)
+        _, p = uleb(b, p)
+        _, p = uleb(b, p)
+        idxs = []
+        last = 0
+        for _ in range(static_n):
+            d, p = uleb(b, p)
+            _, p = uleb(b, p)
+            last += d
+            idxs.append(last)
+        if p > lim:
+            return None
+        return static_n, idxs
+    except Exception:
+        return None
+
+
+def field_res_names(b, idxs, r_prefix, string):
+    """把 static field 索引翻译成 (rtype, res_name)；任一环节失败该字段为 None。"""
+    fids_size, fids_off = u32(b, 0x50), u32(b, 0x54)
+    type_ids_off = u32(b, 0x44)
+    lim = len(b)
+    out = []
+    for fi in idxs:
+        if fi >= fids_size or fids_off + fi * 8 + 8 > lim:
+            out.append(None)
+            continue
+        # field_id = (class_idx u16, type_idx u16, name_idx u32)；
+        # 声明类(class_idx) 才标识字段属于哪个 R$<type>，值类型恒为 I。
+        cls = u16(b, fids_off + fi * 8)
+        ni = u32(b, fids_off + fi * 8 + 4)
+        try:
+            tdesc = string(u32(b, type_ids_off + cls * 4))
+            nm = string(ni)
+            if tdesc.startswith(r_prefix + '$') and tdesc.endswith(';'):
+                out.append((tdesc[len(r_prefix) + 1:-1], nm))
+            else:
+                out.append(None)
+        except Exception:
+            out.append(None)
+    return out
+
+
+def patch_r_arrays(b, r_prefix, oid_map, names):
+    """按字段名改写所有 R$* 类的 static encoded_array。"""
+    hits = 0
+    ncls = 0
+    ncls_bad = 0
+    for rtype, cdo, so, string in iter_r_classes(b, r_prefix):
+        ncls += 1
+        if not (0 < so < len(b)):
+            continue
+        parsed = read_class_data_static_fields(b, cdo) if cdo else None
+        if parsed:
+            static_n, idxs = parsed
+            fnames = field_res_names(b, idxs, r_prefix, string)
+        else:
+            static_n, fnames = 0, []
+        try:
+            n_elems = uleb(b, so)[0]
+        except Exception:
+            n_elems = -1
+        # 元素数必须等于静态字段数，否则无法按字段名对齐（脱壳产物可能错位），整类跳过
+        if n_elems != static_n or n_elems <= 0:
+            ncls_bad += 1
+            continue
+
+        def getval(i, v, rtype=rtype, fnames=fnames):
+            if i < len(fnames):
+                nm = fnames[i]
+                if nm is not None:
+                    nv = names.get((nm[0], nm[1]))
+                    if nv is not None:
+                        return nv
+            return oid_map.get(v)
+
+        try:
+            h, _ = patch_encoded_array(b, so, getval, sub_getval=oid_map.get)
+            hits += h
+        except Exception as e:
+            print('  static_values@%x err: %s' % (so, e), file=sys.stderr)
+    return hits, ncls, ncls_bad
 
 
 def find_code_items(b):
@@ -189,9 +329,10 @@ def find_code_items(b):
     return sorted(set(code_offs))
 
 
-def patch_code_items(b, idmap):
+def patch_code_items(b, oid_map, ambig):
     hits = 0
     skipped_high16 = 0
+    skipped_ambiguous = 0
     for co in find_code_items(b):
         pos = co + 16
         insns_size = u32(b, pos)
@@ -218,34 +359,43 @@ def patch_code_items(b, idmap):
                 continue
             if op == 0x14 or op == 0x17:     # const/32, const-wide/32
                 v = struct.unpack_from('<I', b, ip + 2)[0]
-                nv = idmap.get(v)
-                if nv is not None:
-                    struct.pack_into('<I', b, ip + 2, nv)
-                    hits += 1
+                if v in ambig:
+                    skipped_ambiguous += 1
+                else:
+                    nv = oid_map.get(v)
+                    if nv is not None:
+                        struct.pack_into('<I', b, ip + 2, nv)
+                        hits += 1
             elif op == 0x15 or op == 0x19:   # const/high16, const-wide/high16
                 imm = u16(b, ip + 2)
                 v = imm << 16
                 if v & 0x80000000:
                     v -= 1 << 32
-                nv = idmap.get(v)
-                if nv is not None:
-                    if nv & 0xffff:
-                        # high16 无法表达低16位非零的新值；强改会让指令长度变化、全体跳转失效。
-                        # 这类旧值极少(每种资源表首个 ID 恰为 xx0000 时)，跳过并留痕。
-                        skipped_high16 += 1
-                    else:
-                        struct.pack_into('<H', b, ip + 2, nv >> 16)
-                        hits += 1
+                if v in ambig:
+                    skipped_ambiguous += 1
+                else:
+                    nv = oid_map.get(v)
+                    if nv is not None:
+                        if nv & 0xffff:
+                            # high16 无法表达低16位非零的新值；强改会让指令长度变化、全体跳转失效。
+                            # 这类旧值极少(每种资源表首个 ID 恰为 xx0000 时)，跳过并留痕。
+                            skipped_high16 += 1
+                        else:
+                            struct.pack_into('<H', b, ip + 2, nv >> 16)
+                            hits += 1
             elif op == 0x13 or op == 0x16:   # const/16, const-wide/16（值域太小不会命中，跳过）
                 pass
             elif op == 0x18:                 # const-wide（8 字节原样）
                 v = struct.unpack_from('<q', b, ip + 2)[0]
-                nv = idmap.get(v)
-                if nv is not None:
-                    struct.pack_into('<q', b, ip + 2, nv)
-                    hits += 1
+                if v in ambig:
+                    skipped_ambiguous += 1
+                else:
+                    nv = oid_map.get(v)
+                    if nv is not None:
+                        struct.pack_into('<q', b, ip + 2, nv)
+                        hits += 1
             i += SIZES.get(op, 1)
-    return hits, skipped_high16
+    return hits, skipped_high16, skipped_ambiguous
 
 
 def fix_header(b):
@@ -254,30 +404,32 @@ def fix_header(b):
     struct.pack_into('<I', b, 8, zlib.adler32(bytes(b[12:])) & 0xffffffff)
 
 
-def patch_dex(data, idmap, r_prefix):
+def patch_dex(data, maps, r_prefix):
+    oid_map, names, ambig = maps
     b = bytearray(data)
-    hits_arrays = 0
-    for so in iter_r_static_values(b, r_prefix):
-        try:
-            h, _ = patch_encoded_array(b, so, idmap)
-            hits_arrays += h
-        except Exception as e:
-            print('  static_values@%x err: %s' % (so, e), file=sys.stderr)
-    hits_code, skipped = patch_code_items(b, idmap)
+    hits_arrays, ncls, ncls_bad = patch_r_arrays(b, r_prefix, oid_map, names)
+    hits_code, sk_h, sk_a = patch_code_items(b, oid_map, ambig)
     fix_header(b)
-    return bytes(b), hits_arrays, hits_code, skipped
+    return bytes(b), hits_arrays, hits_code, sk_h, sk_a, ncls, ncls_bad
+
+
+_MAPS = None
+
+
+def _pool_init(mapfile):
+    global _MAPS
+    _MAPS = load_maps(mapfile)
 
 
 def _work(args):
-    name, src_dir, dst_dir, mapfile, r_prefix = args
+    name, src_dir, dst_dir, r_prefix = args
     try:
-        idmap = load_map(mapfile)
         data = open(os.path.join(src_dir, name), 'rb').read()
-        out, ha, hc, sk = patch_dex(data, idmap, r_prefix)
+        out, ha, hc, skh, ska, ncls, nbad = patch_dex(data, _MAPS, r_prefix)
         open(os.path.join(dst_dir, name), 'wb').write(out)
-        return name, ha, hc, sk, None
+        return name, ha, hc, skh, ska, ncls, nbad, None
     except Exception as e:
-        return name, 0, 0, 0, '%s: %s' % (name, e)
+        return name, 0, 0, 0, 0, 0, 0, '%s: %s' % (name, e)
 
 
 def main():
@@ -291,20 +443,22 @@ def main():
     os.makedirs(dst_dir, exist_ok=True)
     names = [n for n in sorted(os.listdir(src_dir)) if n.endswith('.dex')]
     from multiprocessing import Pool
-    jobs = [(n, src_dir, dst_dir, mapfile, r_prefix) for n in names]
-    ta = tc = tk = 0
+    jobs = [(n, src_dir, dst_dir, r_prefix) for n in names]
+    ta = tc = tk = ta2 = 0
+    badcls = 0
     errs = []
-    with Pool(min(8, max(1, len(jobs)))) as pool:
-        for name, ha, hc, sk, err in pool.imap_unordered(_work, jobs):
+    with Pool(min(8, max(1, len(jobs))), initializer=_pool_init, initargs=(mapfile,)) as pool:
+        for name, ha, hc, skh, ska, ncls, nbad, err in pool.imap_unordered(_work, jobs):
             if err:
                 errs.append(err)
                 print('::error::%s' % err, flush=True)
                 continue
-            ta += ha; tc += hc; tk += sk
-            print('%s: arrays %d, code %d, skipped_high16 %d'
-                  % (name, ha, hc, sk), flush=True)
+            ta += ha; tc += hc; tk += skh; ta2 += ska; badcls += nbad
+            print('%s: arrays %d, code %d, skipped_high16 %d, skipped_ambiguous %d'
+                  % (name, ha, hc, skh, ska), flush=True)
     print('TOTAL arrays:', ta, ' code:', tc, ' sum:', ta + tc,
-          ' skipped_high16:', tk)
+          ' skipped_high16:', tk, ' skipped_ambiguous:', ta2,
+          ' skipped_misaligned_classes:', badcls)
     if errs:
         sys.exit(1)
 
