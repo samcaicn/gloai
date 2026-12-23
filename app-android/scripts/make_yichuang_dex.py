@@ -166,11 +166,32 @@ def plan_dir(d, closure=False, anchor=DEFAULT_ANCHOR):
     return ordered, note
 
 
+def _patch_one(item):
+    """multiprocessing worker(必须是模块级函数, Windows spawn 才能 pickle):
+    对单个 dex 套用 idmap, 返回 (新dex, 命中数)。"""
+    data, m = item
+    here = os.path.dirname(os.path.abspath(__file__))
+    if here not in sys.path:
+        sys.path.insert(0, here)
+    from dexpatch_id import patch_dex
+    return patch_dex(data, m)
+
+
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     opts = [a for a in sys.argv[1:] if a.startswith("--")]
+    # --idmap <file>: 打包时一并把 dex 内硬编码的旧资源 ID 改写为新工程的值
+    # (映射由 scripts/make_idmap.py 对比新旧 public.xml 生成)
+    idmap_file = None
+    if "--idmap" in opts:
+        i = sys.argv.index("--idmap")
+        if i + 1 >= len(sys.argv):
+            print("usage: python scripts/make_yichuang_dex.py <apk|dex目录> [--closure] [--idmap <file>]")
+            return 2
+        idmap_file = sys.argv[i + 1]
+        args = [a for a in args if a != idmap_file]
     if not args:
-        print("usage: python scripts/make_yichuang_dex.py <apk|dex目录> [--closure]")
+        print("usage: python scripts/make_yichuang_dex.py <apk|dex目录> [--closure] [--idmap <file>]")
         return 2
     src = args[0]
     if not os.path.exists(src):
@@ -194,6 +215,23 @@ def main():
         if not b.startswith(b"dex\n"):
             print("bad dex magic at index", i)
             return 1
+
+    hits_total = 0
+    if idmap_file:
+        if not os.path.exists(idmap_file):
+            print("not found:", idmap_file)
+            return 2
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        from dexpatch_id import load_map, patch_dex
+        idmap = load_map(idmap_file)
+        print("idmap: %d 条 -> patch ..." % len(idmap))
+        from multiprocessing import Pool
+
+        # 脱壳集可达 198MB, 逐指令解码很慢; 按 dex 并行(与 dexpatch_id.py 一致)
+        with Pool(min(8, len(blobs))) as pool:
+            results = pool.map(_patch_one, [(b, idmap) for b in blobs])
+        blobs = [r[0] for r in results]
+        hits_total = sum(r[1] for r in results)
 
     found = any(b"LmZbActivity" in d for d in blobs)
 
@@ -240,8 +278,8 @@ def main():
         print("wrote %s | %.1f MB | sha256=%s" % (
             os.path.relpath(out, root), sz / 1048576.0,
             hashlib.sha256(open(out, "rb").read()).hexdigest()[:16]))
-    print("source=%s | dex_total=%d (%.1f MB) chunks=%d LmZbActivity=%s" % (
-        note, len(blobs), total / 1048576.0, len(chunks), found))
+    print("source=%s | dex_total=%d (%.1f MB) chunks=%d LmZbActivity=%s patched_refs=%d" % (
+        note, len(blobs), total / 1048576.0, len(chunks), found, hits_total))
     if not found:
         print("WARNING: LmZbActivity not found — 这不是易创相机的完整 dex 集")
     return 0

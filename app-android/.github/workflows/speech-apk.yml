@@ -113,6 +113,31 @@ jobs:
             echo "merged values.xml 不存在，无法诊断"
           fi
 
+      - name: Renumber injected pre-dex (must be contiguous)
+        shell: bash
+        env:
+          SIGNING_STORE_FILE: ${{ env.SIGNING_STORE_FILE }}
+          SIGNING_KEY_ALIAS: ${{ env.SIGNING_KEY_ALIAS }}
+          SIGNING_KEY_PASSWORD: ${{ env.SIGNING_KEY_PASSWORD }}
+          SIGNING_STORE_PASSWORD: ${{ env.SIGNING_STORE_PASSWORD }}
+        run: |
+          set -euo pipefail
+          # yichuang/libs/*.jar 里的 dex 以原始名(如 classes1000.dex)打入 APK,
+          # 编号不与 app 自身 dex 连续, DexPathList 遇断号即停止加载 -> 必须重排。
+          if ls yichuang/libs/*.jar >/dev/null 2>&1; then
+            APK=$(find app/build/outputs/apk/release -maxdepth 1 -name '*.apk' -type f | head -1)
+            [ -n "$APK" ] || { echo "::error::没有找到 release APK"; exit 1; }
+            KS="${SIGNING_STORE_FILE:-$HOME/.android/debug.keystore}"
+            KS_PASS="${SIGNING_STORE_PASSWORD:-android}"
+            KEY_ALIAS="${SIGNING_KEY_ALIAS:-androiddebugkey}"
+            KEY_PASS="${SIGNING_KEY_PASSWORD:-android}"
+            scripts/renumber_dex.sh "$APK" "$RUNNER_TEMP/app-renum.apk"
+            mv "$RUNNER_TEMP/app-renum.apk" "$APK"
+            echo "renumbered: $(unzip -l "$APK" | grep -c 'classes.*\.dex') dex entries"
+          else
+            echo "no pre-dex jar in yichuang/libs, skip renumber"
+          fi
+
       - name: Collect and verify APK
         shell: bash
         run: |
