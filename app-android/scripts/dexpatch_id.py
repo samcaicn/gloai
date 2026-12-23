@@ -19,7 +19,7 @@ def _fill(rng, sz):
 
 _fill(range(0x00, 0x12), 1)
 SIZES.update({0x12: 1, 0x13: 2, 0x14: 3, 0x15: 2, 0x16: 2, 0x17: 3, 0x18: 5, 0x19: 2,
-              0x1a: 2, 0x1b: 3, 0x1c: 2, 0x1d: 1, 0x1e: 1, 0x1f: 2, 0x20: 2, 0x21: 1,
+              0x1a: 2, 0x1b: 3, 0x1c: 2, 0x1d: 1, 0x1e: 1, 0x1f: 2, 0x20: 2, 0x21: 1,  # 0x1d/0x1e=monitor-enter/exit(1) 0x1f=check-cast(2)
               0x22: 2, 0x23: 3, 0x24: 3, 0x25: 5, 0x26: 3, 0x27: 1,
               0x28: 1, 0x29: 2, 0x2a: 3, 0x2b: 3, 0x2c: 3})
 _fill(range(0x2d, 0x3e), 2)
@@ -118,13 +118,15 @@ def patch_dex(data, idmap):
             insns_size = u32(b, pos)
             pos += 4
             i = 0
-            while i < insns_size:
+            while i < insns_size and pos + (i + 6) * 2 <= len(b):
                 op = b[pos + i * 2] & 0xff
                 if op == 0x00 and (b[pos + i * 2 + 1] & 0xff) != 0:
                     ident = b[pos + i * 2 + 1]
                     if ident in (1, 2):
                         size = u16(b, pos + (i + 1) * 2)
-                        i += (size * 2 + 1) if ident == 1 else (size * 4 + 1)
+                        # packed-switch: ident+size+first_key+targets = size*2+4 units
+                        # sparse-switch: ident+size+keys+targets  = size*4+2 units
+                        i += (size * 2 + 4) if ident == 1 else (size * 4 + 2)
                     elif ident == 3:
                         ew = b[pos + (i + 1) * 2]
                         sz = u16(b, pos + (i + 2) * 2)
@@ -151,6 +153,16 @@ def patch_dex(data, idmap):
                 i += SIZES.get(op, 1)
         except Exception as e:
             print('  code err @%x: %s' % (co, e), file=sys.stderr, flush=True)
+    # 修复 dex 头 signature(SHA-1@12) 与 checksum(adler32@8)
+    b = bytearray(b)
+    import hashlib
+    sig = hashlib.sha1(bytes(b[32:])).digest()
+    b[12:32] = sig
+    a1, a2 = 1, 0
+    for x in b[12:]:
+        a1 = (a1 + x) % 65521
+        a2 = (a2 + a1) % 65521
+    struct.pack_into('<I', b, 8, (a2 << 16) | a1)
     return bytes(b), hits
 
 

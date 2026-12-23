@@ -24,3 +24,10 @@ tools/zipvoice-model/
 
 # 本地工作辅助目录(临时分析/CI 副本)
 .workbuddy/
+
+# 本地反编译工具链 JDK（体积大，不入库）
+reverse/tools/jdks/
+
+# 本地逆向/构建工作目录与临时签名
+.work/
+app-android/debug-fix.jks
