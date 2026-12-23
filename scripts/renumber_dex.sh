@@ -48,18 +48,26 @@ if [ -n "$IDMAP" ]; then
     # R.*/常量本来就是本次构建的新 ID，若一并按 jar 旧表改写会被误伤(实测 115 个字段被改错)。
     LOG="$WORK/idmap_patch.log"
     ONLY_ARG=()
-    JAR_BIN="${YICHUANG_JAR:-$REPO/yichuang/libs/yichuang-dex.jar}"
-    if [ -f "$JAR_BIN" ]; then
-      unzip -Z1 "$JAR_BIN" 2>/dev/null | grep -E '^classes[0-9]*\.dex$' | sort -u > "$WORK/jar_names.txt"
+    # libs 下可能有多个预置 dex jar(yichuang-dex.jar / lansong-dex.jar ...)，
+    # 取全部 jar 的 dex 条目名并集做白名单。
+    : > "$WORK/jar_names.txt"
+    JAR_N=0
+    for J in ${YICHUANG_JARS:-$REPO/yichuang/libs/*.jar}; do
+      [ -f "$J" ] || continue
+      JAR_N=$((JAR_N+1))
+      unzip -Z1 "$J" 2>/dev/null | grep -E '^classes[0-9]*\.dex$' >> "$WORK/jar_names.txt"
+    done
+    sort -u -o "$WORK/jar_names.txt" "$WORK/jar_names.txt"
+    if [ "$JAR_N" -gt 0 ]; then
       : > "$WORK/only.txt"
       for f in "${DEXES[@]}"; do
         b="$(basename "$f")"
         grep -qx "$b" "$WORK/jar_names.txt" && echo "$b" >> "$WORK/only.txt"
       done
-      echo "      预置 jar dex 匹配 $(wc -l < "$WORK/only.txt")/${#DEXES[@]} 个（其余为 app 自身 dex，原样保留）"
+      echo "      预置 jar($JAR_N 个) dex 匹配 $(wc -l < "$WORK/only.txt")/${#DEXES[@]} 个（其余为 app 自身 dex，原样保留）"
       ONLY_ARG=(--only "$WORK/only.txt")
     else
-      echo "      ::warning::未找到 $JAR_BIN，无法区分预置 dex，将改写全部 dex"
+      echo "      ::warning::未找到任何预置 jar($REPO/yichuang/libs/*.jar)，无法区分预置 dex，将改写全部 dex"
     fi
     python3 "$REPO/scripts/dexpatch_id.py" "$IDMAP" "$WORK" "$WORK.patched" "${ONLY_ARG[@]}" 2>&1 | tee "$LOG"
     [ "${PIPESTATUS[0]}" -eq 0 ] || { echo "::error::dexpatch_id.py 执行失败"; exit 1; }

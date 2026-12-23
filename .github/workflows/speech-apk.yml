@@ -130,9 +130,19 @@ jobs:
           echo "本次构建资源条数: $(wc -l < dist/res_ids_new.txt)"
           # --keep-dup：同 type 下重名字段(如 drawable/icon_goods_rob)各对应不同旧 ID，
           # 去重会丢掉其中一条，导致那条旧 ID 无法进入 idmap（运行时引用错位）。
-          python3 scripts/dex_r_ids.py yichuang/libs/yichuang-dex.jar dist/res_ids_old.txt --keep-dup \
-            || { echo "::error::dex_r_ids.py 提取 jar 内 R 类失败"; exit 1; }
-          echo "jar 自带旧资源条数: $(wc -l < dist/res_ids_old.txt)"
+          : > dist/res_ids_old.txt
+          JAR_N=0
+          for J in yichuang/libs/*.jar; do
+            [ -f "$J" ] || continue
+            JAR_N=$((JAR_N+1))
+            # 多个预置 jar(yichuang-dex / lansong-dex)都含同一套 com/luxin/yichuang/R$*，
+            # 逐个提取后合并去重；同 (type,name) 多旧 ID 由 --keep-dup 保留。
+            python3 scripts/dex_r_ids.py "$J" dist/_old_one.txt --keep-dup \
+              || { echo "::error::dex_r_ids.py 提取 $J 内 R 类失败"; exit 1; }
+            cat dist/_old_one.txt >> dist/res_ids_old.txt
+          done
+          sort -u -o dist/res_ids_old.txt dist/res_ids_old.txt
+          echo "预置 jar $JAR_N 个，合并旧资源条数: $(wc -l < dist/res_ids_old.txt)"
           python3 scripts/gen_idmap.py dist/res_ids_old.txt dist/res_ids_new.txt dist/idmap.txt \
             || { echo "::error::gen_idmap.py 生成 idmap 失败"; exit 1; }
           # 外部 jar 的 dex 以原始名(classes10.dex ...)打入 APK，编号不与 app 自身 dex 连续，
