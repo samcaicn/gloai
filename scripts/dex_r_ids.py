@@ -184,21 +184,25 @@ def collect(src):
 
 def main():
     src, dst = sys.argv[1], sys.argv[2]
+    keep_dup = '--keep-dup' in sys.argv[3:]
     rows, errs = collect(src)
     rows.sort()
-    seen = set()
-    uniq = []
-    for rid, typ, nm in rows:
-        k = (typ, nm)
-        if k in seen:
-            continue
-        seen.add(k)
-        uniq.append((rid, typ, nm))
+    uniq = rows
+    if not keep_dup:
+        seen = set()
+        uniq = []
+        for rid, typ, nm in rows:
+            k = (typ, nm)
+            if k in seen:
+                continue
+            seen.add(k)
+            uniq.append((rid, typ, nm))
     with open(dst, 'w', encoding='utf-8') as f:
         for rid, typ, nm in uniq:
             f.write('resource 0x%08x %s/%s\n' % (rid, typ, nm))
-    print('dex=%s -> %d 条(去重后 %d, 丢弃重复 %d) -> %s'
-          % (src, len(rows), len(uniq), len(rows) - len(uniq), dst))
+    # 同名多条目必须保留：同 type 下重名字段对应不同旧 ID，去掉任何一条都会让那条旧 ID 失去映射
+    print('dex=%s -> %d 条(输出 %d, 丢弃重复 %d, keep_dup=%s) -> %s'
+          % (src, len(rows), len(uniq), len(rows) - len(uniq), keep_dup, dst))
     if len(uniq) < MIN_ENTRIES:
         print('::error::只提取到 %d 条资源(<%d)：R 类缺失或被 R8 混淆，无法生成可靠 idmap'
               % (len(uniq), MIN_ENTRIES))

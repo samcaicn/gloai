@@ -38,28 +38,25 @@ mapfile -t DEXES < <(ls "$WORK"/classes*.dex | sort -V)
 echo "      共 $((${#DEXES[@]})) 个 dex"
 
 if [ -n "$IDMAP" ]; then
-  echo "[2/6] 按 idmap 改写预置 dex 的资源 ID ..."
+  echo "[2/6] 按 idmap 精确改写预置 dex 的资源 ID（R 类 encoded_array + dalvik const 指令）..."
   if [ ! -s "$IDMAP" ]; then
     echo "      idmap 为空($IDMAP)：jar 内 ID 已与本次构建一致，跳过改写"
   else
-  CC_BIN="${CC:-}"
-  if [ -z "$CC_BIN" ]; then
-    for c in cc gcc clang; do command -v "$c" >/dev/null 2>&1 && { CC_BIN="$c"; break; }; done
-  fi
-  [ -n "$CC_BIN" ] || { echo "::error::找不到 C 编译器(cc/gcc/clang)，无法构建 dexremap"; exit 1; }
-  "$CC_BIN" -O2 -o "$WORK/dexremap" "$REPO/scripts/dexremap.c"
-  TOTAL=0
-  for f in "${DEXES[@]}"; do
-    LINE="$("$WORK/dexremap" "$IDMAP" "$f" "$f.tmp" 2>&1 | tail -1)"
-    echo "      $(basename "$f"): $LINE"
-    N="$(echo "$LINE" | sed -n 's/.* \([0-9][0-9]*\) replacements.*/\1/p')"
-    TOTAL=$((TOTAL + ${N:-0}))
-    mv "$f.tmp" "$f"
-  done
-  echo "      idmap 条目=$(grep -c . "$IDMAP")  改写命中总数=$TOTAL"
-  if [ "$TOTAL" -eq 0 ]; then
-    echo "::warning::预置 dex 没有任何资源 ID 被改写：jar 内 ID 已与本次构建一致，或 jar/R 类已变更"
-  fi
+    # 结构化改写：只碰 encoded_array 元素和 const/32、const/high16 等指令立即数，
+    # 不做全文件数值扫描（旧 dexremap 逐字节替换会污染相邻重叠窗口，产生错误中间值）。
+    LOG="$WORK/idmap_patch.log"
+    python3 "$REPO/scripts/dexpatch_id.py" "$IDMAP" "$WORK" "$WORK.patched" 2>&1 | tee "$LOG"
+    [ "${PIPESTATUS[0]}" -eq 0 ] || { echo "::error::dexpatch_id.py 执行失败"; exit 1; }
+    for f in "${DEXES[@]}"; do
+      b="$(basename "$f")"
+      [ -s "$WORK.patched/$b" ] && mv "$WORK.patched/$b" "$f"
+    done
+    STAT="$(grep 'TOTAL' "$LOG" || true)"
+    echo "      ${STAT:-改写统计缺失}"
+    SK="$(echo "$STAT" | sed -n 's/.*skipped_high16: //p')"
+    if [ "${SK:-0}" -gt 0 ]; then
+      echo "::warning::${SK} 处 const/high16 的旧值其新值低 16 位非零，无法原地改写已跳过（这些引用仍指向旧 ID）"
+    fi
   fi
 else
   echo "[2/6] 未提供 --idmap，跳过资源 ID 改写"

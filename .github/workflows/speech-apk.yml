@@ -128,7 +128,9 @@ jobs:
           "$AAPT2" dump resources "$APK" > dist/res_ids_new.txt \
             || { echo "::error::aapt2 dump resources 失败"; exit 1; }
           echo "本次构建资源条数: $(wc -l < dist/res_ids_new.txt)"
-          python3 scripts/dex_r_ids.py yichuang/libs/yichuang-dex.jar dist/res_ids_old.txt \
+          # --keep-dup：同 type 下重名字段(如 drawable/icon_goods_rob)各对应不同旧 ID，
+          # 去重会丢掉其中一条，导致那条旧 ID 无法进入 idmap（运行时引用错位）。
+          python3 scripts/dex_r_ids.py yichuang/libs/yichuang-dex.jar dist/res_ids_old.txt --keep-dup \
             || { echo "::error::dex_r_ids.py 提取 jar 内 R 类失败"; exit 1; }
           echo "jar 自带旧资源条数: $(wc -l < dist/res_ids_old.txt)"
           python3 scripts/gen_idmap.py dist/res_ids_old.txt dist/res_ids_new.txt dist/idmap.txt \
@@ -139,7 +141,7 @@ jobs:
             || { echo "::error::renumber_dex.sh 执行失败"; exit 1; }
           mv "$RUNNER_TEMP/app-patched.apk" "$APK"
           echo "预置 dex 处理完成"
-          STAT=$(grep -h '改写命中总数' dist/predex.log || true)
+          STAT=$(grep -h 'TOTAL' dist/predex.log || true)
           [ -n "$STAT" ] && echo "::notice::预置dex重映射 ${STAT}"
 
       - name: Upload pre-dex patch log
