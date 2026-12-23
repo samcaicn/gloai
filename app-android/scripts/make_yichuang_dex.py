@@ -166,15 +166,19 @@ def plan_dir(d, closure=False, anchor=DEFAULT_ANCHOR):
     return ordered, note
 
 
+R_PREFIX = "Lcom/luxin/yichuang/R"
+
+
 def _patch_one(item):
     """multiprocessing worker(必须是模块级函数, Windows spawn 才能 pickle):
-    对单个 dex 套用 idmap, 返回 (新dex, 命中数)。"""
-    data, m = item
+    对单个 dex 套用映射, 返回 (新dex, 命中数)。"""
+    data, maps = item
     here = os.path.dirname(os.path.abspath(__file__))
     if here not in sys.path:
         sys.path.insert(0, here)
     from dexpatch_id import patch_dex
-    return patch_dex(data, m)
+    out, ha, hc, skh, ska, ncls, nbad = patch_dex(data, maps, R_PREFIX)
+    return out, ha + hc
 
 
 def main():
@@ -222,14 +226,15 @@ def main():
             print("not found:", idmap_file)
             return 2
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-        from dexpatch_id import load_map, patch_dex
-        idmap = load_map(idmap_file)
-        print("idmap: %d 条 -> patch ..." % len(idmap))
+        from dexpatch_id import load_maps
+        maps = load_maps(idmap_file)
+        print("映射: 数值 %d 条 / 资源名 %d 条 / 歧义 %d 个 -> patch ..."
+              % (len(maps[0]), len(maps[1]), len(maps[2])))
         from multiprocessing import Pool
 
         # 脱壳集可达 198MB, 逐指令解码很慢; 按 dex 并行(与 dexpatch_id.py 一致)
         with Pool(min(8, len(blobs))) as pool:
-            results = pool.map(_patch_one, [(b, idmap) for b in blobs])
+            results = pool.map(_patch_one, [(b, maps) for b in blobs])
         blobs = [r[0] for r in results]
         hits_total = sum(r[1] for r in results)
 
