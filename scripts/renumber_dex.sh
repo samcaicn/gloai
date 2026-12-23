@@ -44,8 +44,24 @@ if [ -n "$IDMAP" ]; then
   else
     # 结构化改写：只碰 encoded_array 元素和 const/32、const/high16 等指令立即数，
     # 不做全文件数值扫描（旧 dexremap 逐字节替换会污染相邻重叠窗口，产生错误中间值）。
+    # 只改写【预置 jar 的 dex】(按 jar 内条目名与 APK 条目名求交集)：app 自身 dex 的
+    # R.*/常量本来就是本次构建的新 ID，若一并按 jar 旧表改写会被误伤(实测 115 个字段被改错)。
     LOG="$WORK/idmap_patch.log"
-    python3 "$REPO/scripts/dexpatch_id.py" "$IDMAP" "$WORK" "$WORK.patched" 2>&1 | tee "$LOG"
+    ONLY_ARG=()
+    JAR_BIN="${YICHUANG_JAR:-$REPO/yichuang/libs/yichuang-dex.jar}"
+    if [ -f "$JAR_BIN" ]; then
+      unzip -Z1 "$JAR_BIN" 2>/dev/null | grep -E '^classes[0-9]*\.dex$' | sort -u > "$WORK/jar_names.txt"
+      : > "$WORK/only.txt"
+      for f in "${DEXES[@]}"; do
+        b="$(basename "$f")"
+        grep -qx "$b" "$WORK/jar_names.txt" && echo "$b" >> "$WORK/only.txt"
+      done
+      echo "      预置 jar dex 匹配 $(wc -l < "$WORK/only.txt")/${#DEXES[@]} 个（其余为 app 自身 dex，原样保留）"
+      ONLY_ARG=(--only "$WORK/only.txt")
+    else
+      echo "      ::warning::未找到 $JAR_BIN，无法区分预置 dex，将改写全部 dex"
+    fi
+    python3 "$REPO/scripts/dexpatch_id.py" "$IDMAP" "$WORK" "$WORK.patched" "${ONLY_ARG[@]}" 2>&1 | tee "$LOG"
     [ "${PIPESTATUS[0]}" -eq 0 ] || { echo "::error::dexpatch_id.py 执行失败"; exit 1; }
     for f in "${DEXES[@]}"; do
       b="$(basename "$f")"

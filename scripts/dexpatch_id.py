@@ -416,15 +416,28 @@ def patch_dex(data, maps, r_prefix):
 _MAPS = None
 
 
-def _pool_init(mapfile):
-    global _MAPS
+def _pool_init(mapfile, only_file):
+    global _MAPS, _ONLY
     _MAPS = load_maps(mapfile)
+    _ONLY = None
+    if only_file:
+        try:
+            with open(only_file) as f:
+                _ONLY = {ln.strip() for ln in f if ln.strip()}
+        except FileNotFoundError:
+            _ONLY = None
+
+
+_ONLY = None          # 只允许改写的 dex 名集合（None=不限）
 
 
 def _work(args):
     name, src_dir, dst_dir, r_prefix = args
     try:
         data = open(os.path.join(src_dir, name), 'rb').read()
+        if _ONLY is not None and name not in _ONLY:
+            open(os.path.join(dst_dir, name), 'wb').write(data)
+            return name, -1, 0, 0, 0, 0, 0, None
         out, ha, hc, skh, ska, ncls, nbad = patch_dex(data, _MAPS, r_prefix)
         open(os.path.join(dst_dir, name), 'wb').write(out)
         return name, ha, hc, skh, ska, ncls, nbad, None
@@ -440,25 +453,34 @@ def main():
     r_prefix = R_PREFIX
     if '--r-prefix' in sys.argv:
         r_prefix = sys.argv[sys.argv.index('--r-prefix') + 1]
+    only_file = None
+    if '--only' in sys.argv:
+        only_file = sys.argv[sys.argv.index('--only') + 1]
     os.makedirs(dst_dir, exist_ok=True)
     names = [n for n in sorted(os.listdir(src_dir)) if n.endswith('.dex')]
     from multiprocessing import Pool
     jobs = [(n, src_dir, dst_dir, r_prefix) for n in names]
     ta = tc = tk = ta2 = 0
     badcls = 0
+    copied = 0
     errs = []
-    with Pool(min(8, max(1, len(jobs))), initializer=_pool_init, initargs=(mapfile,)) as pool:
+    with Pool(min(8, max(1, len(jobs))), initializer=_pool_init,
+              initargs=(mapfile, only_file)) as pool:
         for name, ha, hc, skh, ska, ncls, nbad, err in pool.imap_unordered(_work, jobs):
             if err:
                 errs.append(err)
                 print('::error::%s' % err, flush=True)
+                continue
+            if ha < 0:
+                copied += 1
+                print('%s: 非预置 jar dex，原样复制' % name, flush=True)
                 continue
             ta += ha; tc += hc; tk += skh; ta2 += ska; badcls += nbad
             print('%s: arrays %d, code %d, skipped_high16 %d, skipped_ambiguous %d'
                   % (name, ha, hc, skh, ska), flush=True)
     print('TOTAL arrays:', ta, ' code:', tc, ' sum:', ta + tc,
           ' skipped_high16:', tk, ' skipped_ambiguous:', ta2,
-          ' skipped_misaligned_classes:', badcls)
+          ' skipped_misaligned_classes:', badcls, ' untouched_dex:', copied)
     if errs:
         sys.exit(1)
 
