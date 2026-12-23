@@ -62,6 +62,7 @@ fun MainScreen(vm: MainViewModel) {
     val history by vm.history.collectAsState()
     var tab by remember { mutableIntStateOf(0) }
     var showLive by remember { mutableStateOf(false) }
+    var showLiveLogin by remember { mutableStateOf(false) }   // 开播浮层里的「去登录」入口
     var showComments by remember { mutableStateOf(false) }
     var showCompanion by remember { mutableStateOf(false) }
 
@@ -216,8 +217,9 @@ fun MainScreen(vm: MainViewModel) {
             }
         }
     }
-    if (showLive) LiveSheet(vm, settings, onOpenLogin = { showLogin = true },
+    if (showLive) LiveSheet(vm, settings, onOpenLogin = { showLiveLogin = true },
         onClose = { showLive = false })
+    if (showLiveLogin) LoginSheet(settings, onClose = { showLiveLogin = false })
 }
 
 /**

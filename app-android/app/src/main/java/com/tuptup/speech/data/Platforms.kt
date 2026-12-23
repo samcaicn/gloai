@@ -5,7 +5,7 @@ package com.tuptup.speech.data
  *
  * 平台清单与登录/直播 URL 直接取自反编译原版「直播平台页」（com.metal.ealive.feature.live.LivePlatformScreen
  * 与平台枚举 Lz2/i;）：原版 14 个平台（抖音直播普通版/团购/巨量百应/快手普通版/本地生活/淘宝普通版/中控、
- * 拼多多普通版/中控、小红书直播/买手、京东中控、视频号、平台通用版），脚本 assets/*.js 与登录/直播页一一对应。
+ * 拼多多普通版/中控、小红书直播/买手、京东中控、视频号、平台通用版），采集脚本 assets 目录下同名 js 与登录/直播页一一对应。
  * 早期快直播自建的 B站/斗鱼/虎牙 3 个入口保留在列表尾部，不影响原版顺序。
  *
  * 注意：[name] 是登录态 key（Settings.platformCookies/markPlatformLoggedIn 都用它做 key），
