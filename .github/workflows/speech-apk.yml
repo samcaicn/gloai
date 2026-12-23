@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write   # 需要创建 Release 并上传 APK（公开链接，便于直接下载）
 
 concurrency:
   group: speech-apk-${{ github.ref }}
@@ -189,6 +189,28 @@ jobs:
           if-no-files-found: error
           retention-days: 30
           compression-level: 0
+
+      - name: Publish APK to GitHub Release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          PFX="${{ github.ref_name == 'soundlive-ui' && 'soundlive-ui' || 'speech-apk' }}"
+          TAG="$PFX-${{ env.VERSION_CODE }}"
+          command -v gh >/dev/null 2>&1 || { echo "::error::runner 上没有 gh CLI"; exit 1; }
+          ASSETS=(dist/app-arm64.apk)
+          for f in dist/predex.log dist/res_ids.txt; do [ -s "$f" ] && ASSETS+=("$f"); done
+          NOTES="speech-apk CI 产物 | run: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }} | commit: ${{ github.sha }}"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "标签 $TAG 已存在，追加资产"
+            gh release upload "$TAG" "${ASSETS[@]}" --clobber
+          else
+            gh release create "$TAG" "${ASSETS[@]}" --title "$TAG" --notes "$NOTES" \
+              || { echo "::error::创建 Release 失败（检查 Workflow permissions 是否为 contents: write）"; exit 1; }
+          fi
+          gh release view "$TAG" --json url,tagName,assets \
+            | python3 -c 'import json,sys; d=json.load(sys.stdin); print("RELEASE_URL="+d["url"]); [print("ASSET "+a["name"]+" "+a["browser_download_url"]+" ("+str(a["size"])+" bytes)") for a in d["assets"]]'
 
       - name: Upload build log on failure
         if: failure()
