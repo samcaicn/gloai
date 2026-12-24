@@ -17,6 +17,7 @@ class MainActivity : ComponentActivity() {
     private val vm: MainViewModel by viewModels()
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        setContent { TuptupTheme { SoundLiveApp(vm) } }
         // Android 13+ 通知权限：不给的话后台播讲服务虽然能跑，但通知不显示，
         // 用户看不到「正在播讲」入口也无法感知服务被系统清理。
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
