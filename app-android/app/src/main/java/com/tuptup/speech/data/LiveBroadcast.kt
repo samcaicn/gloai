@@ -48,6 +48,8 @@ object LiveBroadcast {
     data class Feature(
         val key: String,
         val label: String,
+        /** 原版校验文案里的短名（场控/智能回复/欢迎回复/报时/插话） */
+        val shortLabel: String,
         val defOn: Boolean,
         val defInterval: Int,
         val min: Int,
@@ -56,10 +58,10 @@ object LiveBroadcast {
     )
 
     val FEATURES: List<Feature> = listOf(
-        Feature("sceneControl", "场控发送", true, 300, 60, 3600, "场控间隔（秒）"),
-        Feature("smartReply", "智能回复", true, 30, 5, 3600, "智能回复间隔（秒）"),
-        Feature("welcomeReply", "欢迎回复", true, 30, 5, 3600, "欢迎回复间隔（秒）"),
-        Feature("timedReport", "定点报时", false, 1800, 60, 3600, "报时间隔（秒）"),
-        Feature("realtimeTalk", "实时插话", false, 600, 30, 3600, "插话间隔（秒）"),
+        Feature("sceneControl", "场控发送", "场控", true, 300, 60, 3600, "场控间隔（秒）"),
+        Feature("smartReply", "智能回复", "智能回复", true, 30, 5, 3600, "智能回复间隔（秒）"),
+        Feature("welcomeReply", "欢迎回复", "欢迎回复", true, 30, 5, 3600, "欢迎回复间隔（秒）"),
+        Feature("timedReport", "定点报时", "报时", false, 1800, 60, 3600, "报时间隔（秒）"),
+        Feature("realtimeTalk", "实时插话", "插话", false, 600, 30, 3600, "插话间隔（秒）"),
     )
 }

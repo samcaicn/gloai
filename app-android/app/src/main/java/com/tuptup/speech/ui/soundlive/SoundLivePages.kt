@@ -530,6 +530,7 @@ internal fun SlLiveSetupPage(
     }
     var editing by remember { mutableStateOf<LiveBroadcast.Feature?>(null) }
     var draftInterval by remember { mutableStateOf("") }
+    var intervalError by remember { mutableStateOf("") }
 
     var talents by remember { mutableStateOf<List<SoundLiveApi.Talent>>(emptyList()) }
     LaunchedEffect(Unit) {
@@ -648,6 +649,7 @@ internal fun SlLiveSetupPage(
                     Text(f.label, fontSize = 13.sp, color = TextMain, modifier = Modifier.weight(1f))
                     SlChip("${intervals[f.key] ?: f.defInterval}s", active = on, onClick = {
                         editing = f; draftInterval = (intervals[f.key] ?: f.defInterval).toString()
+                        intervalError = ""
                     })
                     Spacer(Modifier.width(8.dp))
                     Switch(checked = on, onCheckedChange = { feats = feats.toMutableMap().also { m -> m[f.key] = it } })
@@ -702,20 +704,33 @@ internal fun SlLiveSetupPage(
     // 间隔编辑弹层
     editing?.let { f ->
         AlertDialog(
-            onDismissRequest = { editing = null },
+            onDismissRequest = { editing = null; intervalError = "" },
             title = { Text(f.intervalLabel, fontSize = 15.sp) },
             text = {
-                OutlinedTextField(value = draftInterval, onValueChange = { draftInterval = it.filter { c -> c.isDigit() } },
-                    singleLine = true, textStyle = TextStyle(fontSize = 14.sp))
+                Column {
+                    OutlinedTextField(value = draftInterval, onValueChange = { draftInterval = it.filter { c -> c.isDigit() } },
+                        singleLine = true, textStyle = TextStyle(fontSize = 14.sp))
+                    if (intervalError.isNotBlank()) {
+                        Spacer(Modifier.height(6.dp))
+                        // 文案与原版一致（H2/Q.smali：插话 30-3600 / 报时 60-3600 / 欢迎回复 5-3600 /
+                        // 智能回复 5-3600 / 场控 60-3600）
+                        Text(intervalError, fontSize = 11.sp, color = Color(0xFFE5484D))
+                    }
+                }
             },
             confirmButton = {
                 TextButton(onClick = {
                     val v = draftInterval.toIntOrNull()
-                    if (v != null && v in f.min..f.max) intervals = intervals.toMutableMap().also { it[f.key] = v }
-                    editing = null
+                    if (v == null || v !in f.min..f.max) {
+                        intervalError = "${f.shortLabel}间隔必须在${f.min}-${f.max}秒之间"
+                    } else {
+                        intervalError = ""
+                        intervals = intervals.toMutableMap().also { it[f.key] = v }
+                        editing = null
+                    }
                 }) { Text("确定") }
             },
-            dismissButton = { TextButton(onClick = { editing = null }) { Text("取消") } },
+            dismissButton = { TextButton(onClick = { editing = null; intervalError = "" }) { Text("取消") } },
         )
     }
 }
