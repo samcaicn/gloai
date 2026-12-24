@@ -24,6 +24,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.tuptup.speech.data.CommentHistory
 import com.tuptup.speech.device.DeviceAuth
 import com.tuptup.speech.ui.MainViewModel
 import com.tuptup.speech.ui.UiState
@@ -56,6 +57,8 @@ fun SoundLiveApp(vm: MainViewModel) {
     var tab by remember { mutableIntStateOf(0) }
     var route by remember { mutableStateOf<String?>(null) }
     var talentEditId by remember { mutableIntStateOf(0) }
+    var editClone by remember { mutableStateOf<SoundLiveApi.Voice?>(null) }
+    var logItem by remember { mutableStateOf<CommentHistory?>(null) }
 
     fun refreshAccount() = scope.launch {
         val info = SoundLiveApi.userInfo(ctx)
@@ -121,6 +124,8 @@ fun SoundLiveApp(vm: MainViewModel) {
                 "voice_clones" -> SlVoiceClonesPage(
                     official = officialVoices, clones = myClones,
                     onBack = { route = null }, onAdd = { route = "new_voice_clone" },
+                    onEdit = { v -> editClone = v; route = "clone_edit" },
+                    onRefresh = { refreshVoices() },
                     onPreview = { v -> vm.speakText("大家好，欢迎来到我的直播间，我是${v.name}") },
                     onDelete = { id -> scope.launch {
                         if (SoundLiveApi.deleteClone(ctx, id)) {
@@ -128,6 +133,18 @@ fun SoundLiveApp(vm: MainViewModel) {
                         }
                     } }
                 )
+                "clone_edit" -> {
+                    val v = editClone
+                    if (v != null) {
+                        SlCloneEditPage(voice = v, onBack = { route = "voice_clones" },
+                            onSaved = { refreshVoices(); route = "voice_clones" })
+                    } else {
+                        // 数据缺失（如进程重建）时不留白屏
+                        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                            Text("音色不存在或已删除", fontSize = 13.sp, color = Muted)
+                        }
+                    }
+                }
                 "new_voice_clone" -> SlNewVoiceClonePage(
                     onBack = { route = "voice_clones" },
                     onSaved = { refreshVoices(); refreshAccount(); route = "voice_clones" }
@@ -146,13 +163,25 @@ fun SoundLiveApp(vm: MainViewModel) {
                     onBack = { route = null }, onComments = { route = "log_manager" }
                 )
                 "live_setup" -> SlLiveSetupPage(
-                    vm = vm, onBack = { route = null }, onStartLive = { route = "live" }
+                    vm = vm,
+                    onBack = { route = null }, onStartLive = { route = "live" },
                 )
                 "recharge" -> SlRechargePage(onBack = { route = "user" }, onDone = { refreshAccount() })
                 "score_records" -> SlScoreRecordsPage(onBack = { route = "user" })
                 "computing_power" -> SlComputingPowerPage(onBack = { route = "user" })
                 "background_run" -> SlBackgroundRunGuidePage(onBack = { route = "user" })
-                "log_manager" -> SlLogManagerPage(vm = vm, onBack = { route = "user" })
+                "log_manager" -> SlLogManagerPage(
+                    vm = vm, onBack = { route = "user" },
+                    onOpen = { h -> logItem = h; route = "log_detail" },
+                )
+                "log_detail" -> {
+                    val h = logItem
+                    if (h != null) SlLogDetailPage(item = h, onBack = { route = "log_manager" })
+                    else Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                        Text("记录不存在", fontSize = 13.sp, color = Muted)
+                    }
+                }
+                "settings" -> SlSettingsPage(vm = vm, onBack = { route = "user" })
                 "feedback" -> SlFeedbackPage(onBack = { route = "user" })
                 "about" -> SlAboutPage(onBack = { route = "user" })
                 "developer" -> SlDeveloperPage(onBack = { route = "user" }, accName = accName)
@@ -178,6 +207,7 @@ fun SoundLiveApp(vm: MainViewModel) {
                     2 -> SlSoundHomePage(
                         official = officialVoices, clones = myClones,
                         onList = { route = "voice_clones" }, onAdd = { route = "new_voice_clone" },
+                        onEdit = { v -> editClone = v; route = "clone_edit" },
                         onPreview = { v -> vm.speakText("大家好，欢迎来到我的直播间，我是${v.name}") },
                     )
                     else -> SlUserPage(
@@ -340,7 +370,9 @@ private fun SlScriptPage(
 @Composable
 private fun SlSoundHomePage(
     official: List<SoundLiveApi.Voice>, clones: List<SoundLiveApi.Voice>,
-    onList: () -> Unit, onAdd: () -> Unit, onPreview: (SoundLiveApi.Voice) -> Unit,
+    onList: () -> Unit, onAdd: () -> Unit,
+    onEdit: (SoundLiveApi.Voice) -> Unit = {},
+    onPreview: (SoundLiveApi.Voice) -> Unit = {},
 ) {
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(14.dp)) {
         SlTopBar("声音", right = { SlChip("+ 添加", onClick = onAdd) })
@@ -350,7 +382,7 @@ private fun SlSoundHomePage(
         SlSectionTitle("我的克隆")
         if (clones.isEmpty()) {
             SlCard { Text("还没有克隆音色，点右上角「+ 添加」录 3 秒即可创建", fontSize = 12.sp, color = Muted) }
-        } else clones.take(3).forEach { v ->
+        } else clones.take(5).forEach { v ->
             SlCard(Modifier.padding(bottom = 8.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     SlAvatar(v.name.take(1)); Spacer(Modifier.width(10.dp))
@@ -358,8 +390,11 @@ private fun SlSoundHomePage(
                         Text(v.name, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
                         Text("${v.dialect} · 已就绪", fontSize = 11.sp, color = Ink3)
                     }
-                    SlChip("试听 ▶", onClick = { onPreview(v) })
+                    Icon(Icons.Default.Edit, "编辑", tint = Accent,
+                        modifier = Modifier.size(19.dp).clickable { onEdit(v) })
                 }
+                Spacer(Modifier.height(9.dp))
+                SlAudioBar(v.demoUrl, v.name, height = 46.dp)
             }
         }
         Spacer(Modifier.height(6.dp))
@@ -394,14 +429,25 @@ private fun SlSoundHomePage(
 private fun SlVoiceClonesPage(
     official: List<SoundLiveApi.Voice>, clones: List<SoundLiveApi.Voice>,
     onBack: () -> Unit, onAdd: () -> Unit,
-    onPreview: (SoundLiveApi.Voice) -> Unit, onDelete: (Int) -> Unit,
+    onEdit: (SoundLiveApi.Voice) -> Unit = {},
+    onRefresh: () -> Unit = {},
+    onPreview: (SoundLiveApi.Voice) -> Unit = {}, onDelete: (Int) -> Unit,
 ) {
     Column(Modifier.fillMaxSize()) {
-        SlTopBar("克隆声音", onBack, right = { SlChip("+ 添加", onClick = onAdd) })
+        SlTopBar("克隆声音", onBack, right = {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                SlChip("↻", onClick = onRefresh)
+                Spacer(Modifier.width(6.dp))
+                SlChip("+ 添加", onClick = onAdd)
+            }
+        })
         LazyColumn(Modifier.fillMaxSize().padding(14.dp)) {
             item {
                 Text("官方音色 ${official.size} 个 · 我的克隆 ${clones.size} 个", fontSize = 12.sp, color = Muted)
                 SlSectionTitle("我的克隆")
+            }
+            if (clones.isEmpty()) {
+                item { SlCard { Text("还没有克隆音色，点右上角「+ 添加」上传一段人声即可创建。", fontSize = 12.sp, color = Muted) } }
             }
             items(clones, key = { "c${it.id}" }) { v ->
                 SlCard(Modifier.padding(bottom = 8.dp)) {
@@ -409,34 +455,32 @@ private fun SlVoiceClonesPage(
                         SlAvatar(v.name.take(1)); Spacer(Modifier.width(10.dp))
                         Column(Modifier.weight(1f)) {
                             Text(v.name.ifBlank { "我的克隆" }, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
-                            Text("${v.dialect} · 已就绪", fontSize = 11.sp, color = Ink3)
+                            Text("${v.dialect} · 已就绪", fontSize = 11.sp, color = Ink3,
+                                maxLines = 1, overflow = TextOverflow.Ellipsis)
                         }
-                        SlChip("试听 ▶", onClick = { onPreview(v) })
-                        Spacer(Modifier.width(6.dp))
+                        Icon(Icons.Default.Edit, "编辑", tint = Accent,
+                            modifier = Modifier.size(19.dp).clickable { onEdit(v) })
+                        Spacer(Modifier.width(10.dp))
                         Icon(Icons.Default.DeleteOutline, "删除", tint = Ink3,
                             modifier = Modifier.size(20.dp).clickable { onDelete(v.id) })
                     }
+                    Spacer(Modifier.height(9.dp))
+                    SlAudioBar(v.demoUrl, v.name.ifBlank { "克隆音色" }, height = 46.dp)
                 }
             }
             item { SlSectionTitle("官方音色") }
-            items(official.chunked(3), key = { "row${it.firstOrNull()?.id ?: 0}" }) { row ->
-                Row(Modifier.padding(bottom = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    row.forEach { v ->
-                        Column(
-                            modifier = Modifier.weight(1f).clip(RoundedCornerShape(10.dp))
-                                .background(AccentSoft).clickable { onPreview(v) }.padding(vertical = 14.dp),
-                            horizontalAlignment = Alignment.CenterHorizontally
-                        ) {
-                            Text(v.name.take(1).ifBlank { "声" }, fontSize = 20.sp,
-                                fontWeight = FontWeight.Bold, color = AccentDeep)
-                            Spacer(Modifier.height(3.dp))
-                            Text(v.name, fontSize = 10.sp, color = AccentDeep,
+            items(official, key = { "o${it.id}" }) { v ->
+                SlCard(Modifier.padding(bottom = 8.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        SlAvatar(v.name.take(1)); Spacer(Modifier.width(10.dp))
+                        Column(Modifier.weight(1f)) {
+                            Text(v.name.ifBlank { "官方音色" }, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                            Text(v.dialect, fontSize = 11.sp, color = Ink3,
                                 maxLines = 1, overflow = TextOverflow.Ellipsis)
-                            Spacer(Modifier.height(4.dp))
-                            Text("▶ 试听", fontSize = 9.sp, color = Muted)
                         }
                     }
-                    repeat(3 - row.size) { Spacer(Modifier.weight(1f)) }
+                    Spacer(Modifier.height(9.dp))
+                    SlAudioBar(v.demoUrl, "${v.name} · 官方音色", height = 46.dp)
                 }
             }
             item { Spacer(Modifier.height(24.dp)) }
@@ -481,7 +525,8 @@ private fun SlUserPage(
         SlCard {
             val entries = listOf(
                 "🎫 兑换码" to "recharge", "📊 算力记录" to "score_records",
-                "📖 算力说明" to "computing_power", "⚙ 运行设置" to "background_run",
+                "📖 算力说明" to "computing_power", "⚙ 播讲设置" to "settings",
+                "🛡 运行设置" to "background_run",
                 "📝 意见反馈" to "feedback", "ℹ 关于我们" to "about",
                 "🛠 开发者控制台" to "developer", "👤 账号信息" to "account",
             )

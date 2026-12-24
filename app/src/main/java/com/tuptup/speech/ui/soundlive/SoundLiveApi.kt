@@ -86,9 +86,25 @@ object SoundLiveApi {
         return if (ok) asArray(data).toVoices() else emptyList()
     }
 
+    /** 我的克隆音色：直接读服务端（保证新增/删除/改名即时生效） */
     suspend fun myClones(ctx: Context): List<Voice> {
-        val arr = DeviceAuth.cloneVoices(ctx) ?: return emptyList()
-        return arr.toVoices()
+        val (ok, _, data) = post(ctx, "/api/ealive.voice_character/getCloneVoices")
+        return if (ok) asArray(data).toVoices() else emptyList()
+    }
+
+    /** 修改克隆音色的参考文本（服务端会用新文本重新合成试听） */
+    suspend fun updateCloneRefText(ctx: Context, id: Int, refText: String): Pair<Boolean, String> {
+        val body = JSONObject().put("id", id).put("ref_text", refText)
+        val (ok, msg, _) = post(ctx, "/api/ealive.voice_character/updateRefText", body)
+        return ok to (msg.ifBlank { if (ok) "已更新" else "更新失败" })
+    }
+
+    /** 重命名克隆音色（无专用接口时复用保存接口） */
+    suspend fun renameClone(ctx: Context, id: Int, name: String, refText: String): Pair<Boolean, String> {
+        val body = JSONObject().put("id", id).put("title", name).put("name", name)
+            .put("ref_text", refText)
+        val (ok, msg, _) = post(ctx, "/api/ealive.voice_character/saveCloneVoice", body)
+        return ok to (if (ok) "已改名" else msg.ifBlank { "操作失败" })
     }
 
     suspend fun scoreRecords(ctx: Context): List<Score> {
@@ -105,14 +121,18 @@ object SoundLiveApi {
     }
 
     suspend fun saveTalent(ctx: Context, t: Talent): Triple<Boolean, String, Int> {
+        // 分段话术：按行拆成数组，与服务端 syncSegments 生成对应段落
+        val lines = t.content.split('\n').map { it.trim() }.filter { it.isNotEmpty() }
+            .ifEmpty { listOf("") }
         val body = JSONObject().apply {
             put("title", t.title)
-            put("content_lines", JSONArray().put(t.content))
+            put("content_lines", JSONArray(lines))
             put("raw_content", t.content)
             put("voice_character_id", t.voiceCharacterId)
-            put("guide", t.guide)
-            put("popup", t.popup)
-            put("faq", t.faq)
+            // guide/popup/faq 均为「每行一条」的多行文本，服务端按数组存
+            put("guide", JSONArray(linesOf(t.guide)))
+            put("popup", JSONArray(linesOf(t.popup)))
+            put("faq", JSONArray(linesOf(t.faq)))
         }
         val path = if (t.id > 0) "/api/ealive.talent/edit" else "/api/ealive.talent/create"
         if (t.id > 0) body.put("id", t.id)
@@ -184,6 +204,44 @@ object SoundLiveApi {
         }
     }
 
+    /** 直接上传字节（录音等场景），返回可访问 URL */
+    suspend fun uploadBytes(ctx: Context, bytes: ByteArray, filename: String, mime: String): Pair<Boolean, String> =
+        withContext(Dispatchers.IO) {
+            val acc = DeviceAuth.ensureToken(ctx) ?: return@withContext false to "设备登录中"
+            try {
+                if (bytes.size > 700 * 1024) return@withContext false to "音频不能超过 700KB"
+                val conn = URL("$BASE/api/common/upload").openConnection() as HttpURLConnection
+                conn.requestMethod = "POST"
+                conn.connectTimeout = 10_000; conn.readTimeout = 30_000
+                conn.setRequestProperty("token", acc.token)
+                conn.setRequestProperty("Content-Type", mime.ifBlank { "audio/wav" })
+                conn.doOutput = true
+                conn.outputStream.use { it.write(bytes) }
+                val http = conn.responseCode
+                val text = (if (http in 200..299) conn.inputStream else conn.errorStream)
+                    ?.bufferedReader()?.readText() ?: ""
+                val root = JSONObject(text)
+                if (root.optInt("code", 0) == 1) {
+                    val d = root.optJSONObject("data")
+                    true to (d?.optString("fullurl", d.optString("url")) ?: "")
+                } else false to root.optString("msg", "上传失败")
+            } catch (e: Exception) {
+                false to (e.message ?: "上传异常")
+            }
+        }
+
+    /** 16kHz / 16bit / 单声道 PCM 打包成 WAV（DashScope 复刻可直接用） */
+    fun pcmToWav(pcm: ByteArray, sampleRate: Int = 16000): ByteArray {
+        val header = ByteArray(44)
+        val totalDataLen = pcm.size + 36
+        fun put(off: Int, v: Int) { header[off] = (v and 0xff).toByte(); header[off + 1] = ((v shr 8) and 0xff).toByte(); header[off + 2] = ((v shr 16) and 0xff).toByte(); header[off + 3] = ((v shr 24) and 0xff).toByte() }
+        fun putStr(off: Int, s: String) { s.toByteArray(Charsets.US_ASCII).copyInto(header, off) }
+        putStr(0, "RIFF"); put(4, totalDataLen); putStr(8, "WAVE"); putStr(12, "fmt ")
+        put(16, 16); put(20, 1); put(22, 1); put(24, sampleRate); put(28, sampleRate * 2)
+        put(32, 2); put(34, 16); putStr(36, "data"); put(40, pcm.size)
+        return header + pcm
+    }
+
     suspend fun appVersion(ctx: Context): String {
         val (ok, _, data) = post(ctx, "/api/ealive.app/getVersion")
         return if (ok && data is JSONObject) data.optString("version", data.optString("version_name", "v317")) else "v317"
@@ -202,16 +260,42 @@ object SoundLiveApi {
         )
     }
 
+    private fun linesOf(s: String): List<String> =
+        s.split('\n').map { it.trim() }.filter { it.isNotEmpty() }.ifEmpty { listOf("") }
+
+    /**
+     * 服务端 talentRow 的 faq 是 [{ask,answer}] 对象数组，guide/popup 是字符串数组，
+     * 统一还原成 App 内的「每行一条」文本（FAQ 行格式：问题=答案）。
+     */
+    private fun anyToListString(v: Any?): String {
+        if (v == null || v == JSONObject.NULL) return ""
+        val arr = when (v) {
+            is JSONArray -> v
+            is String -> if (v.isBlank()) return "" else runCatching { JSONArray(v) }.getOrNull() ?: return v.trim()
+            else -> return v.toString().trim()
+        }
+        return (0 until arr.length()).joinToString("\n") { i ->
+            when (val el = arr.opt(i)) {
+                is JSONObject -> {
+                    val ask = el.optString("ask", el.optString("question", "")).trim()
+                    val ans = el.optString("answer", el.optString("reply", "")).trim()
+                    if (ask.isEmpty() && ans.isEmpty()) "" else "$ask=$ans"
+                }
+                else -> arr.optString(i, "").trim()
+            }
+        }.trim()
+    }
+
     private fun JSONArray.toTalents(): List<Talent> = (0 until length()).mapNotNull { i ->
         val o = optJSONObject(i) ?: return@mapNotNull null
         Talent(
             id = o.optInt("id"),
             title = o.optString("title"),
-            content = o.optString("content", o.optString("raw_content")),
+            content = o.optString("content", ""),
             voiceCharacterId = o.optInt("voice_character_id"),
-            faq = o.optString("faq"),
-            guide = o.optString("guide"),
-            popup = o.optString("popup"),
+            faq = anyToListString(o.opt("faq")),
+            guide = anyToListString(o.opt("guide")),
+            popup = anyToListString(o.opt("popup")),
         )
     }
 }

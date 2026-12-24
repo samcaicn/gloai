@@ -67,7 +67,7 @@ private fun mergeLiveCookies(vararg snapshots: String): String {
  */
 @SuppressLint("SetJavaScriptEnabled")
 @Composable
-fun LiveSheet(vm: MainViewModel, settings: Settings, onClose: () -> Unit) {
+fun LiveSheet(vm: MainViewModel, settings: Settings, onOpenLogin: () -> Unit = {}, onClose: () -> Unit) {
     val ctx = LocalContext.current
     LaunchedEffect(Unit) { vm.startBackgroundSpeech() }
     val client = remember { LiveCommentClient.get(ctx) }
@@ -92,15 +92,14 @@ fun LiveSheet(vm: MainViewModel, settings: Settings, onClose: () -> Unit) {
             kotlinx.coroutines.delay(1200)
         }
     }
-    val logged = remember {
-        // 视频号始终展示：没有网页登录态、无障碍也没开时仍显示入口，
-        // 选中后给出「开启无障碍 / 扫码登录」的明确引导。
-        // 旧逻辑把它藏起来，用户看不到任何提示，误以为 App 没在采集。
-        Platforms.ALL.filter { p ->
-            p.name == "视频号" || settings.isPlatformLoggedIn(p.name)
-        }
-    }
-    var selected by remember { mutableStateOf(logged.firstOrNull()?.name ?: "") }
+    // 直播菜单列出全部平台（对齐原版「直播平台页」X2/i.1：14 个平台全量展示）。
+    // 未登录的平台同样列出：选中后给出「去登录」引导，登录成功回来即可直接加载直播页。
+    val all = remember { Platforms.ALL }
+    var selected by remember { mutableStateOf(all.firstOrNull()?.name ?: "") }
+    // 选中的平台未登录时，主区域改为登录引导（不再空白 webview）
+    val selectedPlatform = all.firstOrNull { it.name == selected }
+    val selectedLogged = selectedPlatform != null &&
+            (selectedPlatform.name == "视频号" || settings.isPlatformLoggedIn(selectedPlatform.name))
     var webViewRef by remember { mutableStateOf<WebView?>(null) }
     var toast by remember { mutableStateOf<String?>(null) }
     val visitedUrls = remember(selected) { mutableSetOf<String>() }
@@ -188,21 +187,14 @@ fun LiveSheet(vm: MainViewModel, settings: Settings, onClose: () -> Unit) {
                 }
                 Spacer(Modifier.height(10.dp))
 
-                if (logged.isEmpty()) {
+                if (all.isEmpty()) {
                     Box(
                         Modifier.fillMaxWidth().weight(1f).clip(RoundedCornerShape(16.dp)).background(Card2),
                         contentAlignment = Alignment.Center
                     ) {
                         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                            Text("还没有登录任何平台", color = TextMain, fontSize = 15.sp, fontWeight = FontWeight.Bold)
-                            Spacer(Modifier.height(6.dp))
-                            Text("先到 设置 → 平台登录，在页面里登录后自动保存", color = Muted, fontSize = 12.sp)
+                            Text("还没有配置直播平台", color = TextMain, fontSize = 15.sp, fontWeight = FontWeight.Bold)
                         }
-                    }
-                    Spacer(Modifier.height(12.dp))
-                    Button(onClick = onClose, modifier = Modifier.fillMaxWidth(),
-                        colors = ButtonDefaults.buttonColors(containerColor = Accent)) {
-                        Text("去登录", color = Color.White)
                     }
                     Spacer(Modifier.height(12.dp))
                 } else {
@@ -210,9 +202,16 @@ fun LiveSheet(vm: MainViewModel, settings: Settings, onClose: () -> Unit) {
                         Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        logged.forEach { p ->
-                            FilterChip(selected = selected == p.name, onClick = { selected = p.name },
-                                label = { Text(p.name, fontSize = 12.sp) })
+                        all.forEach { p ->
+                            val loggedIn = settings.isPlatformLoggedIn(p.name)
+                            FilterChip(
+                                selected = selected == p.name,
+                                onClick = { selected = p.name },
+                                label = { Text(p.label, fontSize = 12.sp) },
+                                leadingIcon = if (!loggedIn && p.name != "视频号") {
+                                    { Text("•", color = Muted, fontSize = 12.sp) }
+                                } else null
+                            )
                         }
                     }
                     Spacer(Modifier.height(10.dp))
@@ -267,9 +266,32 @@ fun LiveSheet(vm: MainViewModel, settings: Settings, onClose: () -> Unit) {
                                 }
                             }
                         }
+                    } else if (selectedPlatform != null && !selectedLogged) {
+                        // 该平台还没登录：展示登录引导，登录完成回到这里就能直接加载直播页
+                        Box(
+                            Modifier.fillMaxWidth().weight(1f).clip(RoundedCornerShape(16.dp)).background(Card2),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Column(horizontalAlignment = Alignment.CenterHorizontally,
+                                modifier = Modifier.padding(24.dp)) {
+                                Text("${selectedPlatform.label} · 未登录",
+                                    color = TextMain, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                                Spacer(Modifier.height(8.dp))
+                                Text("在页面里登录后，直播评论会自动采集并语音播讲。",
+                                    color = Muted, fontSize = 12.sp)
+                                Spacer(Modifier.height(6.dp))
+                                Text("登录页已内置该平台入口，登录态自动保存，无需手动操作。",
+                                    color = Muted, fontSize = 11.sp)
+                                Spacer(Modifier.height(14.dp))
+                                Button(onClick = { onOpenLogin() },
+                                    colors = ButtonDefaults.buttonColors(containerColor = Accent)) {
+                                    Text("去登录 ${selectedPlatform.label}", color = Color.White, fontSize = 12.sp)
+                                }
+                            }
+                        }
                     } else {
-                    val platform = Platforms.byName(selected) ?: logged.first()
-                    Box(Modifier.fillMaxWidth().weight(1f).clip(RoundedCornerShape(16.dp)).background(Card2)) {
+                        val platform = Platforms.byName(selected) ?: all.first()
+                        Box(Modifier.fillMaxWidth().weight(1f).clip(RoundedCornerShape(16.dp)).background(Card2)) {
                         key(selected) {
                             AndroidView(factory = { c ->
                                 PanWebView(c).apply {
@@ -335,7 +357,10 @@ fun LiveSheet(vm: MainViewModel, settings: Settings, onClose: () -> Unit) {
                                             }
                                         }
                                     }
-                                    loadUrl(platform.liveUrl)
+                                    loadUrl(
+                                        if (platform.liveUrl.startsWith("http")) platform.liveUrl
+                                        else "about:blank"
+                                    )
                                 }
                             }, modifier = Modifier.fillMaxSize())
                         }

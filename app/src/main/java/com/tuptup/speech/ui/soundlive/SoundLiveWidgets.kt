@@ -1,5 +1,6 @@
 package com.tuptup.speech.ui.soundlive
 
+import android.util.Log
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -9,7 +10,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.FlashOn
 import androidx.compose.material3.*
-import androidx.compose.runtime.Composable
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -142,6 +143,118 @@ fun SlHero(title: String, subtitle: String) {
         Spacer(Modifier.height(6.dp))
         Text(subtitle, fontSize = 12.sp, color = Color.White.copy(alpha = 0.92f), lineHeight = 19.sp)
     }
+}
+
+/**
+ * 网络音频试听条：播放服务返回的 demo_url（wav/mp3/m4a）。
+ * 自带准备/播放/暂停/完成/失败状态、进度条与时长；url 为空时给兜底文案。
+ */
+@Composable
+fun SlAudioBar(
+    url: String,
+    title: String = "试听",
+    modifier: Modifier = Modifier,
+    height: Dp = 52.dp,
+    autoPlay: Boolean = false,
+) {
+    if (url.isBlank()) {
+        Row(modifier = modifier.fillMaxWidth().height(height).clip(RoundedCornerShape(12.dp))
+            .background(Card2).border(BorderStroke(0.5.dp, Line), RoundedCornerShape(12.dp))
+            .padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text("♪", fontSize = 15.sp, color = Ink3)
+            Spacer(Modifier.width(8.dp))
+            Text("该音色暂无试听音频", fontSize = 12.sp, color = Ink3)
+        }
+        return
+    }
+    var player by remember { mutableStateOf<android.media.MediaPlayer?>(null) }
+    // 0=待播 1=播放中 2=已暂停 3=出错
+    var state by remember { mutableIntStateOf(0) }
+    var pos by remember { mutableIntStateOf(0) }
+    var dur by remember { mutableIntStateOf(0) }
+
+    // 懒加载：列表里每个音色一条，只有点击「播放」才真正建播放器，避免整屏并发缓冲。
+    fun obtain(): android.media.MediaPlayer? {
+        player?.let { return it }
+        val mp = android.media.MediaPlayer()
+        return try {
+            mp.setAudioAttributes(android.media.AudioAttributes.Builder()
+                .setUsage(android.media.AudioAttributes.USAGE_MEDIA)
+                .setContentType(android.media.AudioAttributes.CONTENT_TYPE_SPEECH).build())
+            mp.setDataSource(url)
+            mp.setOnPreparedListener { p ->
+                dur = p.duration.coerceAtLeast(0)
+                p.start()
+                state = 1
+            }
+            mp.setOnCompletionListener { p -> state = 2; runCatching { p.seekTo(0) }; pos = 0 }
+            mp.setOnErrorListener { _, what, extra -> state = 3; Log.w("SlAudioBar", "play error $what/$extra"); true }
+            mp.prepareAsync()
+            player = mp
+            mp
+        } catch (e: Exception) {
+            state = 3
+            Log.w("SlAudioBar", "prepare failed: ${e.message}")
+            runCatching { mp.release() }
+            null
+        }
+    }
+
+    DisposableEffect(url) {
+        onDispose {
+            player?.let { runCatching { it.stop() }; runCatching { it.release() } }
+            player = null
+        }
+    }
+
+    // 克隆刚完成时自动播一次；普通列表项默认静默等待点击
+    LaunchedEffect(url, autoPlay) { if (autoPlay && url.isNotBlank()) obtain() }
+
+    LaunchedEffect(state) {
+        while (state == 1) {
+            pos = runCatching { player?.currentPosition ?: 0 }.getOrDefault(0)
+            kotlinx.coroutines.delay(200)
+        }
+    }
+
+    Row(modifier = modifier.fillMaxWidth().height(height).clip(RoundedCornerShape(12.dp))
+        .background(if (state == 3) SlColors.LiveSoft else AccentSoft)
+        .border(BorderStroke(0.5.dp, if (state == 3) Color(0xFFE8A9A0) else Line), RoundedCornerShape(12.dp))
+        .padding(horizontal = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+        Box(Modifier.size(32.dp).clip(RoundedCornerShape(16.dp)).background(Accent)
+            .clickable {
+                val p = obtain() ?: return@clickable
+                try {
+                    when (state) {
+                        1 -> { p.pause(); state = 2 }
+                        2 -> { p.start(); state = 1 }
+                        else -> { p.seekTo(0); p.start(); state = 1 }
+                    }
+                } catch (e: Exception) { state = 3 }
+            }, contentAlignment = Alignment.Center) {
+            Text(if (state == 1) "❚❚" else "▶", fontSize = 11.sp, color = Color.White,
+                fontWeight = FontWeight.Bold)
+        }
+        Spacer(Modifier.width(9.dp))
+        Column(Modifier.weight(1f)) {
+            Text(if (state == 3) "$title · 播放失败" else title, fontSize = 12.sp,
+                color = if (state == 3) Color(0xFFD94F3D) else AccentDeep,
+                fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Spacer(Modifier.height(4.dp))
+            Box(Modifier.fillMaxWidth().height(3.dp).clip(RoundedCornerShape(3.dp))
+                .background(Color.White.copy(alpha = 0.75f))) {
+                val ratio = if (dur > 0) (pos.toFloat() / dur).coerceIn(0f, 1f) else 0f
+                Box(Modifier.fillMaxWidth(ratio).height(3.dp).background(Accent))
+            }
+        }
+        Spacer(Modifier.width(8.dp))
+        Text(formatMs(pos), fontSize = 10.sp, color = Muted)
+    }
+}
+
+private fun formatMs(ms: Int): String {
+    val s = (ms.coerceAtLeast(0)) / 1000
+    return "%d:%02d".format(s / 60, s % 60)
 }
 
 @Composable

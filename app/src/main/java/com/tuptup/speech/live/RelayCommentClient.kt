@@ -118,7 +118,7 @@ class RelayCommentClient private constructor(
 
     private suspend fun runSse() {
         var backoff = 1_000L
-        while (running.get() && scope.isActive) {
+        while (running.get() && isActive) {
             val url = base()
             if (url.isBlank()) {
                 _status.value = "未填写中继地址"
@@ -214,7 +214,7 @@ class RelayCommentClient private constructor(
         if (url.isBlank()) { _status.value = "未填写中继地址"; return }
         _connected.value = true
         _status.value = "已连接·拉取中(2s)"
-        while (running.get() && scope.isActive) {
+        while (running.get() && isActive) {
             try {
                 val full = "$url/comments?since=$lastSeq&limit=200"
                 val req = auth(Request.Builder().url(full)).build()
