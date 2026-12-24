@@ -312,8 +312,8 @@ pub const DEFAULT_UPDATE_WORKER: &str = "https://aibuddy.tuptup.top";
 
 /// Location of the CE desktop feed on the shared hot-update Worker. Like weauto,
 /// the Worker serves any repository via query parameters; these defaults point
-/// at the CEOBuddy (SAG-Wiki) release published by the desktop-release workflow,
-/// whose electron-format latest.yml is uploaded as a Release asset.
+/// at the CEOBuddy installer released as assets on samcaicn/gloai (v-tag Release,
+/// no Actions artifact), whose electron-format latest.yml is also a Release asset.
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct WorkerFeed {
     #[serde(default = "worker_feed_owner")]
@@ -345,13 +345,13 @@ impl Default for WorkerFeed {
 }
 
 fn worker_feed_owner() -> String {
-    "Zleap-AI".into()
+    "samcaicn".into()
 }
 fn worker_feed_repo() -> String {
-    "SAG-Wiki".into()
+    "gloai".into()
 }
 fn worker_feed_workflow() -> String {
-    "Desktop build and release".into()
+    "ceobuddy-gui-build".into()
 }
 fn worker_feed_yml_artifact() -> String {
     "ceobuddy-gui-latest-yml".into()

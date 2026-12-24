@@ -690,7 +690,7 @@ mod tests {
         assert_eq!(config.worker_url, DEFAULT_UPDATE_WORKER);
         assert_eq!(
             manifest_endpoint(&config).unwrap().as_str(),
-            "https://aibuddy.tuptup.top/update/latest.yml?owner=Zleap-AI&repo=SAG-Wiki&workflow=Desktop+build+and+release&ymlArtifact=ceobuddy-gui-latest-yml&exeArtifact=ceobuddy-gui-setup&exeAsset=SAG-Wiki-%24%7Bversion%7D-Windows-x64-setup.exe"
+            "https://aibuddy.tuptup.top/update/latest.yml?owner=samcaicn&repo=gloai&workflow=ceobuddy-gui-build&ymlArtifact=ceobuddy-gui-latest-yml&exeArtifact=ceobuddy-gui-setup&exeAsset=SAG-Wiki-%24%7Bversion%7D-Windows-x64-setup.exe"
         );
         let custom = UpdateSettings {
             worker_url: "https://update.example.com/".into(),
