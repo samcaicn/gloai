@@ -74,13 +74,6 @@ fun MainScreen(vm: MainViewModel) {
         TtsFloatWindow.show(ctx)
     }
 
-    // 有人开播入口：本分支不含易创相机模块，保留入口但给出明确提示（不引用任何易创类）。
-    fun startYcLive() {
-        android.widget.Toast.makeText(
-            ctx, "易创开播模块不在本分支（yingling 方向）", android.widget.Toast.LENGTH_LONG
-        ).show()
-    }
-
     val micPerm = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {}
 
     // 热更新：启动后台检查（6h 节流在 HotUpdate 内部），有更新才显示横幅
@@ -207,8 +200,7 @@ fun MainScreen(vm: MainViewModel) {
             when (tab) {
                 0 -> HomePage(vm, Modifier.padding(pad), onTab = { i -> tab = i },
                     onLive = { showLive = true }, onComments = { showComments = true },
-                    onCompanion = { showCompanion = true }, onUnmanned = { startUnmanned() },
-                    onYcLive = { startYcLive() })
+                    onCompanion = { showCompanion = true }, onUnmanned = { startUnmanned() })
                 1 -> AssistantPage(vm, Modifier.padding(pad), onLive = { showLive = true },
                     onComments = { showComments = true }, onCompanion = { showCompanion = true },
                     onTab = { i -> tab = i })

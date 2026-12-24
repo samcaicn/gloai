@@ -46,8 +46,7 @@ class ConnectState(ctx: Context) {
  */
 @Composable
 fun HomePage(vm: MainViewModel, mod: Modifier, onTab: (Int) -> Unit, onLive: () -> Unit,
-onComments: () -> Unit, onCompanion: () -> Unit, onUnmanned: () -> Unit = {},
-onYcLive: () -> Unit = {}) {
+onComments: () -> Unit, onCompanion: () -> Unit, onUnmanned: () -> Unit = {}) {
     val ctx = LocalContext.current
     val settings = remember { Settings(ctx) }
     val loggedCount = Platforms.ALL.count { settings.isPlatformLoggedIn(it.name) }
@@ -101,7 +100,7 @@ onYcLive: () -> Unit = {}) {
             Spacer(Modifier.height(8.dp))
             ReadyChip(if (ssoLogged) "✓ 云端已授权" else "! 云端未登录", ssoLogged)
             Spacer(Modifier.height(16.dp))
-            // 两个开播入口：无人开播（隐藏到悬浮窗，后台播讲）/ 有人开播（易创风格相机抠像）
+            // 开播入口：无人开播（隐藏到悬浮窗，后台播讲）
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 Surface(color = Color.White, shape = RoundedCornerShape(14.dp),
                     modifier = Modifier.weight(1f).clip(RoundedCornerShape(14.dp)).clickable { onUnmanned() }) {
@@ -110,15 +109,6 @@ onYcLive: () -> Unit = {}) {
                         Icon(Icons.Default.VisibilityOff, null, tint = AccentDeep, modifier = Modifier.size(18.dp))
                         Spacer(Modifier.width(6.dp))
                         Text("无人开播", color = AccentDeep, fontSize = 14.sp, fontWeight = FontWeight.ExtraBold)
-                    }
-                }
-                Surface(color = AccentDeep, shape = RoundedCornerShape(14.dp),
-                    modifier = Modifier.weight(1f).clip(RoundedCornerShape(14.dp)).clickable { onYcLive() }) {
-                    Row(Modifier.fillMaxWidth().padding(vertical = 13.dp),
-                        horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
-                        Icon(Icons.Default.Videocam, null, tint = Color.White, modifier = Modifier.size(18.dp))
-                        Spacer(Modifier.width(6.dp))
-                        Text("有人开播", color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.ExtraBold)
                     }
                 }
             }
