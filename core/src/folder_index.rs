@@ -2,8 +2,8 @@ use anyhow::{bail, Context, Result};
 use sag_protocol::types::{FolderIndexOptions, Settings};
 use std::{collections::HashMap, fs, io::{ErrorKind, Write}, path::{Path, PathBuf}};
 
-const START: &str = "# SAG Wiki index options: begin";
-const END: &str = "# SAG Wiki index options: end";
+const START: &str = "# CEOBuddy index options: begin";
+const END: &str = "# CEOBuddy index options: end";
 
 pub struct Rules {
     root: PathBuf,

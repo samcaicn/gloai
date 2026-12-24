@@ -38,8 +38,8 @@ function seedItems(): Item[] {
  const base: Array<[string, string, Quadrant, Status, Array<['order' | 'report', string]>]> = [
   ['q1-ci', 'CI build-desktop 复验（run 51100394194 全绿）', 'do', 'done', [['report', '冒烟 STATUS={}：JSON.stringify(Promise) 所致，改表达式为 status().then(s=>JSON.stringify(s)) + awaitPromise；build-desktop 11 步全绿。']]],
   ['q2-exe', '独立 exe 产物同步与校验（SHA-512 一致）', 'do', 'done', [['report', '最新 CI 产物已落地并校验通过，dist 三件套同步更新。']]],
-  ['q3-board', '桌面端改版：默认首页换成四象限督办界面', 'do', 'active', [['order', '采用 SAG Wiki 桌面版外壳，保留知识库/问答，只换默认主页。']]],
-  ['q4-upstream', '上游漂移跟进（orca-lite / SAG-Wiki 版本）', 'schedule', 'active', []],
+  ['q3-board', '桌面端改版：默认首页换成四象限督办界面', 'do', 'active', [['order', '采用 CEOBuddy 桌面版外壳，保留知识库/问答，只换默认主页。']]],
+  ['q4-upstream', '上游漂移跟进（orca-lite / 上游仓库版本）', 'schedule', 'active', []],
   ['q5-readme', 'README / 每日记忆同步', 'schedule', 'pending', []],
   ['q6-cleanup', '历史遗留临时目录清理（.tmp-laya-* / .tmp-crlf 等）', 'delegate', 'pending', []],
   ['q7-legacy', '.wt-rebase / D:/t/port-aibuddy 残留处理', 'eliminate', 'hold', []],

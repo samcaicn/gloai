@@ -463,7 +463,7 @@ fn read_backup(
     );
     ensure!(bytes < fs2::available_space(&parent)?, "磁盘空间不足");
     let staged = tempfile::Builder::new()
-        .prefix("SAG-Wiki-")
+        .prefix("CEOBuddy-")
         .tempdir_in(&parent)?;
     #[cfg(unix)]
     {

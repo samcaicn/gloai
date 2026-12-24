@@ -31,10 +31,10 @@ $uninstallRoots = @(
 foreach ($registryRoot in $uninstallRoots) {
     $existing = @(Get-ItemProperty -Path $registryRoot -ErrorAction SilentlyContinue | Where-Object {
         ($_.PSObject.Properties['DisplayName'] -and $_.DisplayName -match '^SAG[ -]?Wiki(?:\s|$)') -or
-        $_.PSChildName -in @('com.sag.desktop', 'SAG Wiki', 'sag-desktop')
+        $_.PSChildName -in @('com.sag.desktop', 'CEOBuddy', 'sag-desktop')
     })
     if ($existing.Count -gt 0) {
-        throw 'An existing SAG Wiki installation was found. Use a clean runner; it has not been changed.'
+        throw 'An existing CEOBuddy installation was found. Use a clean runner; it has not been changed.'
     }
 }
 

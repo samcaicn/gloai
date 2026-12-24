@@ -23,9 +23,9 @@ export function packageUpdates({version, macos, macosIntel, windows, notes = '',
   mkdirSync(destination, {recursive: true});
   const platforms = {};
   for (const [platform, input, name] of [
-    ['darwin-aarch64', macos, `SAG-Wiki-${version}-macOS-arm64.app.tar.gz`],
-    ['darwin-x86_64', macosIntel, `SAG-Wiki-${version}-macOS-x86_64.app.tar.gz`],
-    ['windows-x86_64', windows, `SAG-Wiki-${version}-Windows-x64-setup.exe`],
+    ['darwin-aarch64', macos, `CEOBuddy-${version}-macOS-arm64.app.tar.gz`],
+    ['darwin-x86_64', macosIntel, `CEOBuddy-${version}-macOS-x86_64.app.tar.gz`],
+    ['windows-x86_64', windows, `CEOBuddy-${version}-Windows-x64-setup.exe`],
   ]) {
     const target = join(destination, name);
     if (resolve(input) !== target) copyFileSync(resolve(input), target);
@@ -37,7 +37,7 @@ export function packageUpdates({version, macos, macosIntel, windows, notes = '',
     assert.equal(result.status, 0, `Signing failed for ${platform}; check the configured key and password`);
     const signature = readFileSync(target + '.sig', 'utf8').trim();
     verifyUpdate(readFileSync(target), signature, publicKey, version);
-    platforms[platform] = {url: `https://github.com/Zleap-AI/SAG-Wiki/releases/download/v${version}/${name}`, signature};
+    platforms[platform] = {url: `https://github.com/samcaicn/gloai/releases/download/v${version}/${name}`, signature};
   }
   const manifest = {version, notes, pub_date: new Date().toISOString(), platforms};
   writeFileSync(join(destination, 'latest-v2.json'), JSON.stringify(manifest, null, 2) + '\n');

@@ -248,7 +248,7 @@
    {mark:icon('share'),text:protectedSite?$t('把网站链接和密码发给朋友，朋友输入密码后即可访问。'):$t('复制网站链接，发给朋友。')},
    {mark:icon('globe'),text:$t('在浏览器中打开网站，阅读文章。')}
   ]:[{mark:icon('rss'),text:$t('在 RSS 阅读器中添加订阅，粘贴这条链接。')}]),
-  {mark:logo,text:$t('在 SAG Wiki 的「发现」中打开「订阅信息」，粘贴链接，点击「查看内容」后订阅。')}
+  {mark:logo,text:$t('在 CEOBuddy 的「发现」中打开「订阅信息」，粘贴链接，点击「查看内容」后订阅。')}
  ]}
  <Popover.Root>
   <Popover.Trigger type="button" class="publish-uses" aria-label={hint}>

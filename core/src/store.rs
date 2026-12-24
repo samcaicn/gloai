@@ -488,8 +488,8 @@ fn is_official_update_repository(value: &str) -> bool {
         url.scheme() == "https" && url.host_str() == Some("github.com")
             && url.port().is_none() && url.username().is_empty() && url.password().is_none()
             && url.path().trim_matches('/').split_once('/').is_some_and(|(owner, repo)| {
-                owner.eq_ignore_ascii_case("Zleap-AI")
-                    && repo.strip_suffix(".git").unwrap_or(repo).eq_ignore_ascii_case("SAG-Wiki")
+                owner.eq_ignore_ascii_case("samcaicn")
+                    && repo.strip_suffix(".git").unwrap_or(repo).eq_ignore_ascii_case("gloai")
             })
     })
 }
@@ -729,15 +729,15 @@ impl Store {
     }
     pub(crate) fn open_read_only_with_location(path: &Path, location_file: &Path) -> Result<Self> {
         let db = Connection::open_with_flags(path, OpenFlags::SQLITE_OPEN_READ_ONLY)
-            .context("无法只读打开索引，请先通过 SAG Wiki 或 sag add 建立索引")?;
+            .context("无法只读打开索引，请先通过 CEOBuddy 或 sag add 建立索引")?;
         let version: i64 = db.pragma_query_value(None, "user_version", |row| row.get(0))?;
         anyhow::ensure!(version == INDEX_SCHEMA_VERSION,
-            "索引版本 {version} 与当前版本 {INDEX_SCHEMA_VERSION} 不兼容，请先使用匹配版本的 SAG Wiki 打开索引");
+            "索引版本 {version} 与当前版本 {INDEX_SCHEMA_VERSION} 不兼容，请先使用匹配版本的 CEOBuddy 打开索引");
         register_rank(&db)?;
         db.busy_timeout(Duration::from_secs(5))?;
         let store = Self::from_connection(path, db, location_file)?;
         anyhow::ensure!(store.indexed_attachment_subtrees(&store.connection())?.is_empty(),
-            "旧索引包含聊天照片资料，请先使用 SAG Wiki 以可写方式打开索引以完成清理");
+            "旧索引包含聊天照片资料，请先使用 CEOBuddy 以可写方式打开索引以完成清理");
         *store.runtime.write().expect("runtime settings poisoned") = store.settings()?.runtime;
         Ok(store)
     }
@@ -5633,11 +5633,11 @@ while [ ! -f "$(dirname "$0")/release" ]; do sleep 0.02; done
             (None, true),
             (Some(json!({})), true),
             (Some(json!({"source":"github","github_url":official,"website_url":""})), true),
-            (Some(json!({"source":"github","github_url":"https://github.com/zleap-ai/sag-wiki.git/","website_url":OFFICIAL_UPDATE_MANIFEST})), true),
+            (Some(json!({"source":"github","github_url":"https://github.com/samcaicn/gloai.git/","website_url":OFFICIAL_UPDATE_MANIFEST})), true),
             (Some(json!({"github_url":"https://github.com/customer/SAG-Wiki"})), false),
-            (Some(json!({"github_url":"https://github.com/Zleap-AI/SAG-Wiki-fork"})), false),
+            (Some(json!({"github_url":"https://github.com/samcaicn/gloai-fork"})), false),
             (Some(json!({"github_url":"https://github.com.example.org/Zleap-AI/SAG-Wiki"})), false),
-            (Some(json!({"github_url":"https://github.com/Zleap-AI/SAG-Wiki/releases"})), false),
+            (Some(json!({"github_url":"https://github.com/samcaicn/gloai/releases"})), false),
             (Some(json!({"website_url":"https://example.com/custom.json"})), false),
             (Some(json!({"source":"website","website_url":"https://example.com/custom.json"})), false),
             (Some(json!({"source":"website","website_url":OFFICIAL_UPDATE_MANIFEST})), false),

@@ -680,7 +680,7 @@ mod tests {
         let output = relaunch.wait_with_output().unwrap();
         assert!(before_exit.is_none());
         assert!(output.status.success());
-        assert_eq!(output.stdout, b"/Applications/SAG Wiki.app");
+        assert_eq!(output.stdout, b"/Applications/CEOBuddy.app");
     }
 
     #[test]
@@ -690,7 +690,7 @@ mod tests {
         assert_eq!(config.worker_url, DEFAULT_UPDATE_WORKER);
         assert_eq!(
             manifest_endpoint(&config).unwrap().as_str(),
-            "https://aibuddy.tuptup.top/update/latest.yml?owner=samcaicn&repo=gloai&workflow=ceobuddy-gui-build&ymlArtifact=ceobuddy-gui-latest-yml&exeArtifact=ceobuddy-gui-setup&exeAsset=SAG-Wiki-%24%7Bversion%7D-Windows-x64-setup.exe"
+            "https://aibuddy.tuptup.top/update/latest.yml?owner=samcaicn&repo=gloai&workflow=ceobuddy-gui-build&ymlArtifact=ceobuddy-gui-latest-yml&exeArtifact=ceobuddy-gui-setup&exeAsset=CEOBuddy-%24%7Bversion%7D-Windows-x64-setup.exe"
         );
         let custom = UpdateSettings {
             worker_url: "https://update.example.com/".into(),
@@ -751,12 +751,12 @@ mod tests {
     fn resolves_signed_manifests_without_opening_a_browser() {
         let config = UpdateSettings {
             source: UpdateSource::Github,
-            github_url: "https://github.com/Zleap-AI/SAG-Wiki.git/".into(),
+            github_url: "https://github.com/samcaicn/gloai.git/".into(),
             ..Default::default()
         };
         assert_eq!(
             manifest_endpoint(&config).unwrap().as_str(),
-            "https://github.com/Zleap-AI/SAG-Wiki/releases/latest/download/latest-v2.json"
+            "https://github.com/samcaicn/gloai/releases/latest/download/latest-v2.json"
         );
         let config = UpdateSettings {
             source: UpdateSource::Website,

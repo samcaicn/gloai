@@ -21,7 +21,7 @@ const environment = {
   APPLE_API_ISSUER: uuid,
   APPLE_API_PRIVATE_KEY: '-----BEGIN PRIVATE KEY-----\nprivate-api-key-fixture\n-----END PRIVATE KEY-----\n',
 };
-const details = `Executable=/SAG Wiki.app\nCodeDirectory v=20500 size=123 flags=0x10000(runtime) hashes=3+7 location=embedded\nAuthority=Developer ID Application: Example (${team})\nAuthority=Developer ID Certification Authority\nAuthority=Apple Root CA\nTimestamp=Oct 27, 2026 at 10:00:00 AM\nTeamIdentifier=${team}\n`;
+const details = `Executable=/CEOBuddy.app\nCodeDirectory v=20500 size=123 flags=0x10000(runtime) hashes=3+7 location=embedded\nAuthority=Developer ID Application: Example (${team})\nAuthority=Developer ID Certification Authority\nAuthority=Apple Root CA\nTimestamp=Oct 27, 2026 at 10:00:00 AM\nTeamIdentifier=${team}\n`;
 const digest = file => createHash('sha256').update(readFileSync(file)).digest('hex');
 const python = [process.env.SAG_TEST_PYTHON, process.platform === 'win32' ? 'python' : 'python3', 'python3.12', 'python3.13', 'python3.14']
   .filter(Boolean).find(command => spawnSync(command, ['-c', 'import tarfile; assert hasattr(tarfile, "data_filter")'], {stdio: 'ignore'}).status === 0);
@@ -79,7 +79,7 @@ test('extracts an app with safe framework links and rejects traversal, escaping 
   const directory = mkdtempSync(join(tmpdir(), 'sag-safe-app-'));
   try {
     const archive = join(directory, 'app.tar.gz');
-    for (const [name, link, type] of [['SAG Wiki.app/Contents/data', '', 'file'], ['../escaped', '', 'file'], ['SAG Wiki.app/Contents/link', '../../../escaped', 'symlink'], ['SAG Wiki.app/Contents/pipe', '', 'fifo']]) {
+    for (const [name, link, type] of [['CEOBuddy.app/Contents/data', '', 'file'], ['../escaped', '', 'file'], ['CEOBuddy.app/Contents/link', '../../../escaped', 'symlink'], ['CEOBuddy.app/Contents/pipe', '', 'fifo']]) {
       execute('python3', ['-c', 'import io,sys,tarfile\np,n,l,k=sys.argv[1:]\nwith tarfile.open(p,"w:gz") as t:\n i=tarfile.TarInfo(n); i.type={"file":tarfile.REGTYPE,"symlink":tarfile.SYMTYPE,"fifo":tarfile.FIFOTYPE}[k]; i.linkname=l; i.size=1 if k=="file" else 0; t.addfile(i,io.BytesIO(b"x") if k=="file" else None)', archive, name, link, type]);
       const destination = join(directory, 'extracted');
       mkdirSync(destination);
@@ -90,11 +90,11 @@ test('extracts an app with safe framework links and rejects traversal, escaping 
       assert.equal(existsSync(join(directory, 'escaped')), false);
       rmSync(destination, {recursive: true});
     }
-    execute('python3', ['-c', 'import io,sys,tarfile\nwith tarfile.open(sys.argv[1],"w:gz") as t:\n i=tarfile.TarInfo("SAG Wiki.app/Contents/Frameworks/F.framework/Versions/A/F"); i.size=1; t.addfile(i,io.BytesIO(b"x")); i=tarfile.TarInfo("SAG Wiki.app/Contents/Frameworks/F.framework/Versions/Current"); i.type=tarfile.SYMTYPE; i.linkname="A"; t.addfile(i)', archive]);
+    execute('python3', ['-c', 'import io,sys,tarfile\nwith tarfile.open(sys.argv[1],"w:gz") as t:\n i=tarfile.TarInfo("CEOBuddy.app/Contents/Frameworks/F.framework/Versions/A/F"); i.size=1; t.addfile(i,io.BytesIO(b"x")); i=tarfile.TarInfo("CEOBuddy.app/Contents/Frameworks/F.framework/Versions/Current"); i.type=tarfile.SYMTYPE; i.linkname="A"; t.addfile(i)', archive]);
     const destination = join(directory, 'framework');
     mkdirSync(destination);
     extractAppArchive(archive, destination, execute);
-    assert.equal(readFileSync(join(destination, 'SAG Wiki.app/Contents/Frameworks/F.framework/Versions/Current/F'), 'utf8'), 'x');
+    assert.equal(readFileSync(join(destination, 'CEOBuddy.app/Contents/Frameworks/F.framework/Versions/Current/F'), 'utf8'), 'x');
   } finally { rmSync(directory, {recursive: true, force: true}); }
 });
 
@@ -102,7 +102,7 @@ function releaseFixture(executable = Buffer.concat([Buffer.from('cffaedfe', 'hex
   const directory = mkdtempSync(join(tmpdir(), 'sag-finalizer-test-'));
   const input = join(directory, 'input');
   const output = join(directory, 'output');
-  const app = join(directory, 'payload/SAG Wiki.app');
+  const app = join(directory, 'payload/CEOBuddy.app');
   const version = validateVersions();
   const commit = 'a'.repeat(40);
   for (const name of ['Contents/MacOS/sag-desktop', 'Contents/Resources/bin/sag']) {
@@ -113,9 +113,9 @@ function releaseFixture(executable = Buffer.concat([Buffer.from('cffaedfe', 'hex
   for (const platform of Object.keys(targets)) {
     const destination = join(input, platform);
     mkdirSync(destination, {recursive: true});
-    const names = platform !== 'windows' ? [`SAG-Wiki-${version}-macOS-${platform === 'macos-intel' ? 'x86_64' : 'arm64'}.dmg`, `SAG-Wiki-${version}-macOS-${platform === 'macos-intel' ? 'x86_64' : 'arm64'}.app.tar.gz`] : [`SAG-Wiki-${version}-Windows-x64-setup.exe`];
+    const names = platform !== 'windows' ? [`CEOBuddy-${version}-macOS-${platform === 'macos-intel' ? 'x86_64' : 'arm64'}.dmg`, `CEOBuddy-${version}-macOS-${platform === 'macos-intel' ? 'x86_64' : 'arm64'}.app.tar.gz`] : [`CEOBuddy-${version}-Windows-x64-setup.exe`];
     for (const name of names) {
-      if (name.endsWith('.tar.gz')) execute('tar', ['-czf', join(destination, name), '-C', dirname(app), 'SAG Wiki.app']);
+      if (name.endsWith('.tar.gz')) execute('tar', ['-czf', join(destination, name), '-C', dirname(app), 'CEOBuddy.app']);
       else writeFileSync(join(destination, name), 'unsigned artifact');
     }
     writeFileSync(join(destination, 'metadata.json'), JSON.stringify({schema: 1, version, commit, platform, target: targets[platform], build_identity: {version, channel: 'release'}, files: Object.fromEntries(names.map(name => [name, digest(join(destination, name))]))}));
@@ -169,13 +169,13 @@ function appleRunner(fixture, {rejectNotarization = false, rejectDmgNotarization
       else cpSync(args.at(-2), args.at(-1), {recursive: true});
     } else if (command === 'hdiutil') {
       if (args[0] === 'create') {
-        imageApp = join(args[args.indexOf('-srcfolder') + 1], 'SAG Wiki.app');
+        imageApp = join(args[args.indexOf('-srcfolder') + 1], 'CEOBuddy.app');
         writeFileSync(args.at(-1), 'Developer ID signed, stapled fixture DMG');
       }
       if (args[0] === 'attach') {
         const mount = args[args.indexOf('-mountpoint') + 1];
-        cpSync(imageApp, join(mount, 'SAG Wiki.app'), {recursive: true});
-        if (corruptMountedApp) writeFileSync(join(mount, 'SAG Wiki.app/Contents/_CodeSignature/CodeResources'), 'tampered DMG app');
+        cpSync(imageApp, join(mount, 'CEOBuddy.app'), {recursive: true});
+        if (corruptMountedApp) writeFileSync(join(mount, 'CEOBuddy.app/Contents/_CodeSignature/CodeResources'), 'tampered DMG app');
       }
       if (args[0] === 'detach') state.detached = true;
     } else if (command === 'python3' && !args.includes('-c')) {
@@ -185,7 +185,7 @@ function appleRunner(fixture, {rejectNotarization = false, rejectDmgNotarization
       return {stdout: JSON.stringify({version: fixture.version, channel: 'release'}), stderr: ''};
     } else if (command === 'python3' || command === 'tar') {
       const result = execute(command, args, options);
-      if (loseArchiveTicket && command === 'tar' && args[0] === '-xzf') rmSync(join(args.at(-1), 'SAG Wiki.app/Contents/stapled-ticket'));
+      if (loseArchiveTicket && command === 'tar' && args[0] === '-xzf') rmSync(join(args.at(-1), 'CEOBuddy.app/Contents/stapled-ticket'));
       return result;
     }
     return {stdout: '', stderr: ''};
@@ -243,9 +243,9 @@ test('signs macOS-only input without waiting for Windows and publishes final has
     assert.deepEqual(readdirSync(fixture.output), ['macos']);
     assert.equal(state.submissions, 2);
     assert.equal(state.gates.length, 3);
-    assert.match(portable(state.gates[0].environment.SAG_DESKTOP_BUNDLE), /updater-extracted\/SAG Wiki\.app$/);
-    assert.match(portable(state.gates[1].args.at(-1)), /updater-extracted\/SAG Wiki\.app\/Contents\/Resources\/bin\/sag$/);
-    assert.match(portable(state.gates[2].environment.SAG_DESKTOP_BUNDLE), /mounted\/SAG Wiki\.app$/);
+    assert.match(portable(state.gates[0].environment.SAG_DESKTOP_BUNDLE), /updater-extracted\/CEOBuddy\.app$/);
+    assert.match(portable(state.gates[1].args.at(-1)), /updater-extracted\/CEOBuddy\.app\/Contents\/Resources\/bin\/sag$/);
+    assert.match(portable(state.gates[2].environment.SAG_DESKTOP_BUNDLE), /mounted\/CEOBuddy\.app$/);
     assert.equal(state.gates.filter(gate=>gate.args[0].endsWith('local-jev-e2e.py')).length,1);
     assert.equal(state.restored && state.deleted && state.detached, true);
     assert.deepEqual(readdirSync(fixture.directory).sort(), ['input', 'output', 'payload']);

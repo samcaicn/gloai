@@ -59,10 +59,10 @@ for (const [label, newline] of [['LF', '\n'], ['CRLF', '\r\n']]) {
       const raw = join(temporary, 'raw artifacts');
       const signed = join(temporary, 'signed artifacts', 'macos');
       const output = join(temporary, 'assembled release');
-      const macNames = [`SAG-Wiki-${version}-macOS-arm64.dmg`, `SAG-Wiki-${version}-macOS-arm64.app.tar.gz`];
+      const macNames = [`CEOBuddy-${version}-macOS-arm64.dmg`, `CEOBuddy-${version}-macOS-arm64.app.tar.gz`];
       const intelNames = macNames.map(name => name.replace('arm64', 'x86_64'));
       const intelSigned = join(temporary, 'signed artifacts', 'macos-intel');
-      const windowsName = `SAG-Wiki-${version}-Windows-x64-setup.exe`;
+      const windowsName = `CEOBuddy-${version}-Windows-x64-setup.exe`;
       const rawMetadata = {};
       const bytes = {};
       for (const [platform, names] of [['macos', macNames], ['macos-intel', intelNames], ['windows', [windowsName]]]) {

@@ -1,6 +1,6 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "SAG Wiki",
+  "productName": "CEOBuddy",
   "version": "1.0.5",
   "identifier": "com.sag.desktop",
   "build": {

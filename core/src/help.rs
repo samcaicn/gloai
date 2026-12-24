@@ -307,7 +307,7 @@ mod tests {
             ("en", "How do I configure models?", "models"),
             (
                 "en",
-                "How do I access SAG Wiki in a browser?",
+                "How do I access CEOBuddy in a browser?",
                 "remote-access",
             ),
         ] {
@@ -347,10 +347,10 @@ mod tests {
         for (locale, question, notes_locale) in [
             ("zh-CN", "0.4.0 更新了什么？", "zh-CN"),
             ("en", "What changed in 0.4.0?", "en"),
-            ("zh-TW", "SAG Wiki 0.4.0 有什麼更新？", "en"),
-            ("ja", "SAG Wiki 0.4.0 では何が変わりましたか？", "en"),
-            ("ko", "SAG Wiki v0.4.0에서 무엇이 바뀌었나요?", "en"),
-            ("es", "¿Qué cambió en SAG Wiki 0.4.0?", "en"),
+            ("zh-TW", "CEOBuddy 0.4.0 有什麼更新？", "en"),
+            ("ja", "CEOBuddy 0.4.0 では何が変わりましたか？", "en"),
+            ("ko", "CEOBuddy v0.4.0에서 무엇이 바뀌었나요?", "en"),
+            ("es", "¿Qué cambió en CEOBuddy 0.4.0?", "en"),
         ] {
             let settings = Settings {
                 language: locale.into(),

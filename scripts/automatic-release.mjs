@@ -89,7 +89,7 @@ export function releaseNotes(changelog, version) {
 
 export function releaseBody(version, notes) {
   assert.ok(stable.test(version) && !version.startsWith('v'), 'Expected stable version');
-  const base = `https://github.com/${repository}/releases/download/v${version}/SAG-Wiki-${version}-`;
+  const base = `https://github.com/${repository}/releases/download/v${version}/CEOBuddy-${version}-`;
   return `${notes}\n### 下载 / Downloads\n\n| 平台 / Platform | 安装包 / Installer |\n| --- | --- |\n| Windows x64 | [EXE](${base}Windows-x64-setup.exe) |\n| macOS Apple Silicon | [DMG](${base}macOS-arm64.dmg) |\n| macOS Intel | [DMG](${base}macOS-x86_64.dmg) |\n`;
 }
 
@@ -499,7 +499,7 @@ function createDraft() {
     const notesFile = join(temporary,'body.md');
     writeFileSync(notesFile,releaseBody(version,readFileSync(join(directory,'release-notes.md'),'utf8')));
     gh('release', 'create', tag, '--repo', repository, '--verify-tag', '--target', commit, '--draft',
-      '--title', `SAG Wiki ${version}`, '--notes-file', notesFile,
+      '--title', `CEOBuddy ${version}`, '--notes-file', notesFile,
       ...readdirSync(directory).sort().map(name => join(directory, name)));
   } finally { rmSync(temporary,{recursive:true,force:true}); }
   const checksumsDigest = createHash('sha256').update(readFileSync(join(directory, checksumName))).digest('hex');
@@ -516,10 +516,10 @@ export function validatePublicationAssets(release, checksums, expectedDigest, ve
     return {digest: `sha256:${match[1]}`, name: match[2]};
   });
   entries.push({name: `v${version}-SHA256SUMS.txt`, digest: `sha256:${expectedDigest}`});
-  const expectedNames = [`SAG-Wiki-${version}-macOS-arm64.dmg`, `SAG-Wiki-${version}-macOS-arm64.app.tar.gz`,
-    `SAG-Wiki-${version}-macOS-arm64.app.tar.gz.sig`,
-    `SAG-Wiki-${version}-macOS-x86_64.dmg`, `SAG-Wiki-${version}-macOS-x86_64.app.tar.gz`, `SAG-Wiki-${version}-macOS-x86_64.app.tar.gz.sig`, `SAG-Wiki-${version}-Windows-x64-setup.exe`,
-    `SAG-Wiki-${version}-Windows-x64-setup.exe.sig`, 'latest-v2.json', 'latest.json', 'build-metadata.json',
+  const expectedNames = [`CEOBuddy-${version}-macOS-arm64.dmg`, `CEOBuddy-${version}-macOS-arm64.app.tar.gz`,
+    `CEOBuddy-${version}-macOS-arm64.app.tar.gz.sig`,
+    `CEOBuddy-${version}-macOS-x86_64.dmg`, `CEOBuddy-${version}-macOS-x86_64.app.tar.gz`, `CEOBuddy-${version}-macOS-x86_64.app.tar.gz.sig`, `CEOBuddy-${version}-Windows-x64-setup.exe`,
+    `CEOBuddy-${version}-Windows-x64-setup.exe.sig`, 'latest-v2.json', 'latest.json', 'build-metadata.json',
     'release-notes.md', `v${version}-SHA256SUMS.txt`].sort();
   assert.deepEqual(entries.map(entry => entry.name).sort(), expectedNames, 'Unexpected assembled asset manifest');
   assert.deepEqual(release.assets?.map(asset => asset.name).sort(), expectedNames, 'Missing or unexpected draft assets');

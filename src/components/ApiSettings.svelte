@@ -104,7 +104,7 @@
 <div class="api-settings" lang={$language} aria-busy={pending}>
  <header class="settings-page-heading api-page-heading">
   <h2>{$t('远程服务')}</h2>
-  <div class="api-docs-link"><a href={`http://sag-wiki.zleap.com/${$language==='zh-CN'?'zh':'en'}/docs/api`} target="_blank" rel="noopener noreferrer" on:click|preventDefault={()=>{void api('open_external_link',{url:`http://sag-wiki.zleap.com/${$language==='zh-CN'?'zh':'en'}/docs/api`}).catch(e=>error=String(e));}}>{$t('API 文档')}{@html icon('externalLink')}</a></div>
+  <div class="api-docs-link"><a href={`http://aibuddy.tuptup.top/${$language==='zh-CN'?'zh':'en'}/docs/api`} target="_blank" rel="noopener noreferrer" on:click|preventDefault={()=>{void api('open_external_link',{url:`http://aibuddy.tuptup.top/${$language==='zh-CN'?'zh':'en'}/docs/api`}).catch(e=>error=String(e));}}>{$t('API 文档')}{@html icon('externalLink')}</a></div>
  </header>
  {#if !status}<p role="status">{$t('正在读取 API 设置…')}</p>
  {:else}

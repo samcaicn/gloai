@@ -36,7 +36,7 @@ const publicKey = JSON.parse(readFileSync(join(root, 'src-tauri/tauri.conf.json'
 const temporary = mkdtempSync(join(tmpdir(), 'sag-key-check-'));
 try {
   const challenge = join(temporary, 'challenge');
-  writeFileSync(challenge, 'SAG Wiki release key validation\n', {mode: 0o600});
+  writeFileSync(challenge, 'CEOBuddy release key validation\n', {mode: 0o600});
   const result = spawnSync(process.execPath, [join(root, 'node_modules/@tauri-apps/cli/tauri.js'), 'signer', 'sign', '--app-version', version, challenge], {
     encoding: 'utf8', env: {...process.env, TAURI_SIGNING_PRIVATE_KEY: key, TAURI_SIGNING_PRIVATE_KEY_PASSWORD: password},
   });

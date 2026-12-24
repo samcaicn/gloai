@@ -158,7 +158,7 @@ async fn fetch(request: &ApiRequest, secret: Option<&str>) -> Result<Value> {
         .dns_resolver(Arc::new(targets))
         .redirect(reqwest::redirect::Policy::none())
         .timeout(Duration::from_secs(30))
-        .user_agent("SAG Wiki data importer")
+        .user_agent("CEOBuddy data importer")
         .build()?;
     let method = match request.method {
         ApiMethod::Get => Method::GET,

@@ -8,7 +8,7 @@
  async function download(browser:string){busy=true;error='';notice='';try{const path=await api<string|null>('export_web_clipper',{browser});if(path)notice=$t('扩展安装包已保存到 {value0}',{value0:path});}catch(e){error=String(e);}finally{busy=false;}}
  async function addFolder(){busy=true;error='';notice='';try{const path=await api<string|null>('add_web_clipper_folder');if(path)notice=$t('已添加剪藏目录：{value0}',{value0:path});}catch(e){error=String(e);}finally{busy=false;}}
 </script>
-<div class="settings-info-box"><strong>{$t('独立保存网页')}</strong><p>{$t('扩展直接保存 Markdown，无需连接码，也无需运行 SAG Wiki。')}</p></div>
+<div class="settings-info-box"><strong>{$t('独立保存网页')}</strong><p>{$t('扩展直接保存 Markdown，无需连接码，也无需运行 CEOBuddy。')}</p></div>
 {#if loaded}
  <h3 class="settings-section-title">{$t('安装浏览器扩展')}</h3>
  <section class="settings-group settings-fields">
@@ -17,7 +17,7 @@
    <Button.Root type="button" class="outline" disabled={busy||!packages.includes('safari')} onclick={()=>download('safari')}>{$t('下载 Safari 扩展')}</Button.Root>
   </div>
   <p class="settings-help">{$t('Chrome / Edge：解压安装包，在扩展管理中打开开发者模式，选择“加载已解压的扩展程序”。')}</p>
-  <p class="settings-help">{$t('Safari：打开 DMG，将 SAG Web Clipper 拖入“应用程序”后打开，再到 Safari 设置的“扩展”中启用。')}</p>
+  <p class="settings-help">{$t('Safari：打开 DMG，将 CEOBuddy Clipper 拖入“应用程序”后打开，再到 Safari 设置的“扩展”中启用。')}</p>
   {#if packages.length===0}<p class="settings-help">{$t('当前构建尚未包含扩展安装包。')}</p>{/if}
  </section>
  <h3 class="settings-section-title">{$t('保存位置')}</h3>
@@ -28,7 +28,7 @@
  </section>
  <h3 class="settings-section-title">{$t('加入知识库（可选）')}</h3>
  <section class="settings-group settings-fields">
-  <p class="settings-help">{$t('选择实际保存剪藏的文件夹，SAG Wiki 会按照文件设置监听并索引其中的 Markdown。扩展保存不依赖此操作。')}</p>
+  <p class="settings-help">{$t('选择实际保存剪藏的文件夹，CEOBuddy 会按照文件设置监听并索引其中的 Markdown。扩展保存不依赖此操作。')}</p>
   <div class="settings-card-actions"><Button.Root type="button" class="outline" disabled={busy} onclick={addFolder}>{$t('添加剪藏文件夹')}</Button.Root></div>
  </section>
 {:else if !error}<p role="status">{$t('正在读取设置…')}</p>{/if}

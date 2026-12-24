@@ -576,7 +576,7 @@ impl CliService {
                 let selected = self.authorized_all(&request.path, &paths)?;
                 self.ensure_ready(&selected, !paths.is_empty(), Self::index_ready)?;
                 if mode == SearchMode::Deep && !self.status()?.jev_configured {
-                    bail!("JEV 未配置，请运行 sag config，或在 SAG Wiki 模型设置中配置（或使用 --fast 进行本地检索）")
+                    bail!("JEV 未配置，请运行 sag config，或在 CEOBuddy 模型设置中配置（或使用 --fast 进行本地检索）")
                 }
                 self.release_preparation()?;
                 let operation = async {
@@ -736,7 +736,7 @@ impl CliService {
             let response = tokio::select! {
                 result = self.execute(request, cancel) => result,
                 result = read.read(&mut next) => { result?; bail!("客户端已断开或发送了额外数据") },
-                _ = self.stop.cancelled() => { bail!("SAG Wiki 正在退出") }
+                _ = self.stop.cancelled() => { bail!("CEOBuddy 正在退出") }
             };
             drop(drop_guard);
             response

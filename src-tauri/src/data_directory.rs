@@ -103,8 +103,8 @@ pub(crate) async fn library_backup(
     if action == "export" {
         let app = state.app.clone();
         let file = tauri::async_runtime::spawn_blocking(move || {
-            app.dialog().file().add_filter("SAG Wiki", &["sagbackup"])
-                .set_file_name("SAG Wiki.sagbackup").blocking_save_file()
+            app.dialog().file().add_filter("CEOBuddy", &["sagbackup"])
+                .set_file_name("CEOBuddy.sagbackup").blocking_save_file()
         }).await.map_err(error)?;
         let Some(file) = file else { return Ok(serde_json::Value::Null); };
         let path = file.into_path().map_err(error)?;

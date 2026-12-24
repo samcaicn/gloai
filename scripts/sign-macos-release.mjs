@@ -8,7 +8,7 @@ import {pathToFileURL} from 'node:url';
 import {validateStagedArtifacts, validateVersions} from './release.mjs';
 
 const root = resolve(import.meta.dirname, '..');
-const appName = 'SAG Wiki.app';
+const appName = 'CEOBuddy.app';
 const credentialNames = ['APPLE_CERTIFICATE_BASE64', 'APPLE_CERTIFICATE_PASSWORD', 'APPLE_SIGNING_IDENTITY', 'APPLE_TEAM_ID', 'APPLE_API_KEY', 'APPLE_API_ISSUER', 'APPLE_API_PRIVATE_KEY'];
 const digest = path => createHash('sha256').update(readFileSync(path)).digest('hex');
 const external = (command, args, options = {}) => {
@@ -62,13 +62,13 @@ archive, destination = sys.argv[1:]
 assert hasattr(tarfile, 'data_filter'), 'Python 3.12+ with tarfile data filter is required'
 def inside(name):
     path = PurePosixPath(name)
-    return not path.is_absolute() and bool(path.parts) and path.parts[0] == 'SAG Wiki.app' and '..' not in path.parts and chr(92) not in name
+    return not path.is_absolute() and bool(path.parts) and path.parts[0] == 'CEOBuddy.app' and '..' not in path.parts and chr(92) not in name
 with tarfile.open(archive, 'r:gz') as source:
     members = source.getmembers()
     assert members, 'Empty app archive'
     names = set()
     for member in members:
-        assert inside(member.name), 'Archive path escapes SAG Wiki.app'
+        assert inside(member.name), 'Archive path escapes CEOBuddy.app'
         normalized = str(PurePosixPath(member.name))
         assert normalized not in names, 'Duplicate archive path'
         names.add(normalized)
@@ -76,7 +76,7 @@ with tarfile.open(archive, 'r:gz') as source:
         if member.issym() or member.islnk():
             assert not PurePosixPath(member.linkname).is_absolute() and chr(92) not in member.linkname, 'Absolute archive link is forbidden'
             target = posixpath.normpath(posixpath.join(posixpath.dirname(member.name), member.linkname) if member.issym() else member.linkname)
-            assert inside(target), 'Archive link escapes SAG Wiki.app'
+            assert inside(target), 'Archive link escapes CEOBuddy.app'
     source.extractall(destination, members=members, filter='data')
 `;
 
@@ -131,7 +131,7 @@ export function signMacosRelease({input = 'release-artifacts', output = 'signed-
   let searchListChanged = false;
   let originalSearchList = [];
   const archiveName = Object.keys(original.files).find(name => name.endsWith('.app.tar.gz'));
-  const dmgName = `SAG-Wiki-${version}-macOS-${releasePlatform==='macos'?'arm64':'x86_64'}.dmg`;
+  const dmgName = `CEOBuddy-${version}-macOS-${releasePlatform==='macos'?'arm64':'x86_64'}.dmg`;
   const filenames = [archiveName,dmgName];
   try {
     mkdirSync(signed, {recursive: true});
@@ -186,7 +186,7 @@ export function signMacosRelease({input = 'release-artifacts', output = 'signed-
       run('ditto', ['--rsrc', '--extattr', '--acl', app, join(imageContents, appName)]);
       symlinkSync('/Applications', join(imageContents, 'Applications'));
       const dmg = join(signed, dmgName);
-      run('hdiutil', ['create', '-volname', 'SAG Wiki', '-srcfolder', imageContents, '-format', 'UDZO', dmg]);
+      run('hdiutil', ['create', '-volname', 'CEOBuddy', '-srcfolder', imageContents, '-format', 'UDZO', dmg]);
       sign(dmg, {runtime: false});
       verify(dmg, {runtime: false});
       const dmgNotarization = notarize(dmg);

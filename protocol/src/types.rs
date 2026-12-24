@@ -305,8 +305,8 @@ pub struct FolderIndexOptions {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub conversion_formats: Option<Vec<String>>,
 }
-pub const OFFICIAL_UPDATE_GITHUB: &str = "https://github.com/Zleap-AI/SAG-Wiki";
-pub const OFFICIAL_UPDATE_MANIFEST: &str = "https://zleap.com/update/latest-v2.json";
+pub const OFFICIAL_UPDATE_GITHUB: &str = "https://github.com/samcaicn/gloai";
+pub const OFFICIAL_UPDATE_MANIFEST: &str = "https://aibuddy.tuptup.top/update/latest.yml";
 /// CEOBuddy standard hot-update service (Cloudflare Pages Worker behind our own domain).
 pub const DEFAULT_UPDATE_WORKER: &str = "https://aibuddy.tuptup.top";
 
@@ -360,7 +360,7 @@ fn worker_feed_exe_artifact() -> String {
     "ceobuddy-gui-setup".into()
 }
 fn worker_feed_exe_asset() -> String {
-    "SAG-Wiki-${version}-Windows-x64-setup.exe".into()
+    "CEOBuddy-${version}-Windows-x64-setup.exe".into()
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]

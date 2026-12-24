@@ -7,7 +7,7 @@ const sha='a'.repeat(40);
 test('generation is deterministic and preserves both translations and release links',()=>{
  const result=generatePages(source);assert.deepEqual(result.versions,['1.2.3']);assert.match(result.pages[0],/修复。/);assert.match(result.pages[1],/Fix\./);assert.deepEqual(generatePages(source.replaceAll('\n','\r\n')),result);
  assert.throws(()=>generatePages(source+source),/Duplicate/);assert.throws(()=>generatePages(source.replace('### English','### Other')),/translation/);assert.throws(()=>generatePages(source.replace('- Fix.','')),/Empty/);
- const linked=source.replace('Fix.','Fix. ([PR #1](https://github.com/Zleap-AI/SAG-Wiki/pull/1))');assert.match(generatePages(linked).pages[1],/https:\/\/github.com/);
+ const linked=source.replace('Fix.','Fix. ([PR #1](https://github.com/samcaicn/gloai/pull/1))');assert.match(generatePages(linked).pages[1],/https:\/\/github.com/);
 });
 test('deployment verification rejects stale manifests, mismatched HTML and missing releases',async()=>{
  const expected=manifest(source,sha);

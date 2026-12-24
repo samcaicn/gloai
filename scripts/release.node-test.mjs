@@ -89,14 +89,14 @@ test('requires both platforms from one commit and detects tampered transfer arti
       const path = join(directory, platform);
       mkdirSync(path);
       const names = platform !== 'windows'
-        ? [`SAG-Wiki-${version}-macOS-${platform === 'macos-intel' ? 'x86_64' : 'arm64'}.dmg`, `SAG-Wiki-${version}-macOS-${platform === 'macos-intel' ? 'x86_64' : 'arm64'}.app.tar.gz`]
-        : [`SAG-Wiki-${version}-Windows-x64-setup.exe`];
+        ? [`CEOBuddy-${version}-macOS-${platform === 'macos-intel' ? 'x86_64' : 'arm64'}.dmg`, `CEOBuddy-${version}-macOS-${platform === 'macos-intel' ? 'x86_64' : 'arm64'}.app.tar.gz`]
+        : [`CEOBuddy-${version}-Windows-x64-setup.exe`];
       for (const name of names) writeFileSync(join(path, name), bytes);
       writeFileSync(join(path, 'metadata.json'), JSON.stringify({schema: 1, version, commit, platform, target: targets[platform], build_identity: {version, channel: 'release'}, files: Object.fromEntries(names.map(name => [name, checksum]))}));
     }
     assert.equal(Object.keys(validateStagedArtifacts(directory, version, commit)).length, 3);
     assert.throws(() => validateStagedArtifacts(directory, version, 'b'.repeat(40)), /same release commit/);
-    const windows = join(directory, 'windows', `SAG-Wiki-${version}-Windows-x64-setup.exe`);
+    const windows = join(directory, 'windows', `CEOBuddy-${version}-Windows-x64-setup.exe`);
     writeFileSync(windows, 'corrupted after upload');
     assert.throws(() => validateStagedArtifacts(directory, version, commit), /checksum/);
     writeFileSync(windows, bytes);
@@ -125,7 +125,7 @@ test('accepts only notarized final macOS artifacts tied to the original tested p
   const directory = mkdtempSync(join(tmpdir(), 'sag-apple-release-'));
   const version = '0.2.4';
   const commit = 'a'.repeat(40);
-  const names = [`SAG-Wiki-${version}-macOS-arm64.dmg`, `SAG-Wiki-${version}-macOS-arm64.app.tar.gz`];
+  const names = [`CEOBuddy-${version}-macOS-arm64.dmg`, `CEOBuddy-${version}-macOS-arm64.app.tar.gz`];
   const original = {schema: 1, version, commit, platform: 'macos', target: targets.macos,
     build_identity: {version, channel: 'release'}, files: Object.fromEntries(names.map(name => [name, 'b'.repeat(64)]))};
   const bytes = Buffer.from('final signed and stapled app fixture');

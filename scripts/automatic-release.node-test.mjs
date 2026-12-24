@@ -15,7 +15,7 @@ test('every release body exposes Windows and both Mac installers without changin
   const notes = '## 0.3.10\n\n- 中文\n\n### English\n\n- English\n';
   const body = releaseBody('0.3.10', notes);
   assert.ok(body.startsWith(notes));
-  for (const name of ['macOS-arm64.dmg','macOS-x86_64.dmg','Windows-x64-setup.exe']) assert.ok(body.includes(`https://github.com/Zleap-AI/SAG-Wiki/releases/download/v0.3.10/SAG-Wiki-0.3.10-${name}`));
+  for (const name of ['macOS-arm64.dmg','macOS-x86_64.dmg','Windows-x64-setup.exe']) assert.ok(body.includes(`https://github.com/samcaicn/gloai/releases/download/v0.3.10/CEOBuddy-0.3.10-${name}`));
   assert.throws(()=>releaseBody('../unsafe',notes));
 });
 function fixture(documentationPath = 'docs/zh-CN/中文 更新 说明.md') {
@@ -100,12 +100,12 @@ test('successive off-main releases include only new Unreleased bilingual bullet 
 });
 
 test('preserves issue and PR links after functional descriptions but rejects link-only entries', () => {
-  const issue = '[Issue #123](https://github.com/Zleap-AI/SAG-Wiki/issues/123)';
-  const pr = '[PR #142](https://github.com/Zleap-AI/SAG-Wiki/pull/142)';
+  const issue = '[Issue #123](https://github.com/samcaicn/gloai/issues/123)';
+  const pr = '[PR #142](https://github.com/samcaicn/gloai/pull/142)';
   const wrap = (zh, en) => `# Changelog\n\n## 9.8.7\n\n- ${zh}\n\n### English\n\n- ${en}\n`;
   const notes = wrap(`修复公式显示。（${issue}，${pr}）`, `Fix formula rendering. (${issue}, ${pr})`);
   assert.equal(releaseNotes(notes, '9.8.7'), notes.slice(notes.indexOf('## 9.8.7')));
-  for (const [zh, en] of [[`修复公式显示。 ${pr}`, pr], ['[问题 #123](https://github.com/Zleap-AI/SAG-Wiki/issues/123)', 'Fix formula rendering.']]) {
+  for (const [zh, en] of [[`修复公式显示。 ${pr}`, pr], ['[问题 #123](https://github.com/samcaicn/gloai/issues/123)', 'Fix formula rendering.']]) {
     assert.throws(() => releaseNotes(wrap(zh, en), '9.8.7'), /change descriptions/i);
   }
 });
@@ -404,10 +404,10 @@ test('publication finds a draft through its listed release ID when tag lookup is
 
 test('publication verifies every uploaded asset against the exact successful assembly job checksum output', () => {
   const version = '0.2.14';
-  const names = [`SAG-Wiki-${version}-macOS-arm64.dmg`, `SAG-Wiki-${version}-macOS-arm64.app.tar.gz`,
-    `SAG-Wiki-${version}-macOS-arm64.app.tar.gz.sig`,
-    `SAG-Wiki-${version}-macOS-x86_64.dmg`, `SAG-Wiki-${version}-macOS-x86_64.app.tar.gz`, `SAG-Wiki-${version}-macOS-x86_64.app.tar.gz.sig`, `SAG-Wiki-${version}-Windows-x64-setup.exe`,
-    `SAG-Wiki-${version}-Windows-x64-setup.exe.sig`, 'latest-v2.json', 'latest.json', 'build-metadata.json', 'release-notes.md'];
+  const names = [`CEOBuddy-${version}-macOS-arm64.dmg`, `CEOBuddy-${version}-macOS-arm64.app.tar.gz`,
+    `CEOBuddy-${version}-macOS-arm64.app.tar.gz.sig`,
+    `CEOBuddy-${version}-macOS-x86_64.dmg`, `CEOBuddy-${version}-macOS-x86_64.app.tar.gz`, `CEOBuddy-${version}-macOS-x86_64.app.tar.gz.sig`, `CEOBuddy-${version}-Windows-x64-setup.exe`,
+    `CEOBuddy-${version}-Windows-x64-setup.exe.sig`, 'latest-v2.json', 'latest.json', 'build-metadata.json', 'release-notes.md'];
   const hash = 'a'.repeat(64);
   const checksums = names.map(name => `${hash}  ${name}`).join('\n') + '\n';
   const digest = createHash('sha256').update(checksums).digest('hex');
@@ -584,6 +584,6 @@ test('release documentation requires matching Chinese and English version entrie
     assert.throws(() => validateReleaseDocumentation(git, 'HEAD', '9.8.7'), /Missing/);
     files[path] = saved;
   }
-  files['CHANGELOG.md'] = files['CHANGELOG.md'].replace('修复阅读。', '修复阅读。（[PR #149](https://github.com/Zleap-AI/SAG-Wiki/pull/149)）');
+  files['CHANGELOG.md'] = files['CHANGELOG.md'].replace('修复阅读。', '修复阅读。（[PR #149](https://github.com/samcaicn/gloai/pull/149)）');
   assert.doesNotThrow(() => validateReleaseDocumentation(git, 'HEAD', '9.8.7'));
 });

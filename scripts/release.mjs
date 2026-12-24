@@ -52,8 +52,8 @@ function validate() {
 function expectedFiles(platform, version) {
   const arch = platform === 'macos-intel' ? 'x86_64' : 'arm64';
   return platform !== 'windows'
-    ? [`SAG-Wiki-${version}-macOS-${arch}.dmg`, `SAG-Wiki-${version}-macOS-${arch}.app.tar.gz`]
-    : [`SAG-Wiki-${version}-Windows-x64-setup.exe`];
+    ? [`CEOBuddy-${version}-macOS-${arch}.dmg`, `CEOBuddy-${version}-macOS-${arch}.app.tar.gz`]
+    : [`CEOBuddy-${version}-Windows-x64-setup.exe`];
 }
 
 // Cargo's explicit directory is shared by CLI and Tauri in CI. Preserve the
@@ -78,7 +78,7 @@ function stage({platform, target}) {
   if (platform !== 'windows') {
     // This is an ad-hoc build input. The protected finalizer adds Apple tickets
     // before creating the public updater archive with its metadata preserved.
-    run('tar', ['-czf', join(output, names[0]), '-C', join(bundle, 'macos'), 'SAG Wiki.app'], {env:{...process.env, COPYFILE_DISABLE:'1'}});
+    run('tar', ['-czf', join(output, names[0]), '-C', join(bundle, 'macos'), 'CEOBuddy.app'], {env:{...process.env, COPYFILE_DISABLE:'1'}});
   } else {
     const installers = readdirSync(join(bundle, 'nsis')).filter(name => name.endsWith('.exe'));
     assert.equal(installers.length, 1, 'Expected exactly one NSIS installer');
@@ -154,10 +154,10 @@ function assemble({input, output, 'signed-macos': signedMacOS, 'signed-macos-int
   assert.ok(!existsSync(destination), 'Release output must be fresh');
   mkdirSync(destination, {recursive: true});
   const notes = releaseNotes(readFileSync(join(root, 'CHANGELOG.md'), 'utf8'), version);
-  const installerName = `SAG-Wiki-${version}-Windows-x64-setup.exe`;
+  const installerName = `CEOBuddy-${version}-Windows-x64-setup.exe`;
   packageUpdates({version, notes, output: destination,
-    macosIntel: join(intel, `SAG-Wiki-${version}-macOS-x86_64.app.tar.gz`),
-    macos: join(signed, `SAG-Wiki-${version}-macOS-arm64.app.tar.gz`),
+    macosIntel: join(intel, `CEOBuddy-${version}-macOS-x86_64.app.tar.gz`),
+    macos: join(signed, `CEOBuddy-${version}-macOS-arm64.app.tar.gz`),
     windows: join(source, 'windows', installerName),
   });
   // electron-updater generic feed consumed by the shared hot-update Worker
@@ -176,8 +176,8 @@ function assemble({input, output, 'signed-macos': signedMacOS, 'signed-macos-int
     `releaseDate: '${new Date().toISOString()}'`,
     '',
   ].join('\n'));
-  copyFileSync(join(signed, `SAG-Wiki-${version}-macOS-arm64.dmg`), join(destination, `SAG-Wiki-${version}-macOS-arm64.dmg`));
-  copyFileSync(join(intel, `SAG-Wiki-${version}-macOS-x86_64.dmg`), join(destination, `SAG-Wiki-${version}-macOS-x86_64.dmg`));
+  copyFileSync(join(signed, `CEOBuddy-${version}-macOS-arm64.dmg`), join(destination, `CEOBuddy-${version}-macOS-arm64.dmg`));
+  copyFileSync(join(intel, `CEOBuddy-${version}-macOS-x86_64.dmg`), join(destination, `CEOBuddy-${version}-macOS-x86_64.dmg`));
   writeFileSync(join(destination, 'release-notes.md'), notes);
   writeFileSync(join(destination, 'build-metadata.json'), JSON.stringify({repository, commit, version, platforms: metadata}, null, 2) + '\n');
   const checksums = readdirSync(destination).sort().map(name => `${digest(join(destination, name))}  ${name}`).join('\n') + '\n';

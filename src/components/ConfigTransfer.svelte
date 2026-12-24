@@ -31,7 +31,7 @@
  async function chooseFile(){
   status='';error='';
   try{
-   const file=await open({multiple:false,filters:[{name:'SAG Wiki',extensions:['sagconfig','sagbackup']}]});
+   const file=await open({multiple:false,filters:[{name:'CEOBuddy',extensions:['sagconfig','sagbackup']}]});
    if(typeof file==='string'){path=file;library=file.toLowerCase().endsWith('.sagbackup');mode='import';await submit()}
   }catch(e){error=String(e)}
  }

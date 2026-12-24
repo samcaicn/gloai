@@ -4,8 +4,8 @@ import {parseDesktopDownloads} from '../docs-site/lib/release-downloads.ts';
 const fixture = (version = '0.2.0') => ({tag_name: `v${version}`, draft: false, prerelease: false,
   published_at: '2026-10-23T00:00:00Z', assets: [
     ['macOS-arm64.dmg', 15_432_100], ['Windows-x64-setup.exe', 11_678_900],
-  ].map(([suffix, size]) => ({name: `SAG-Wiki-${version}-${suffix}`, state: 'uploaded', size,
-    browser_download_url: `https://github.com/Zleap-AI/SAG-Wiki/releases/download/v${version}/SAG-Wiki-${version}-${suffix}`}))});
+  ].map(([suffix, size]) => ({name: `CEOBuddy-${version}-${suffix}`, state: 'uploaded', size,
+    browser_download_url: `https://github.com/samcaicn/gloai/releases/download/v${version}/CEOBuddy-${version}-${suffix}`}))});
 test('derives version, canonical URLs and decimal sizes from published installers', () => {
   const release = fixture(); release.assets.push({name: 'update.tar.gz', size: 123});
   const result = parseDesktopDownloads(release);
@@ -30,8 +30,8 @@ test('requires both complete installers and rejects duplicate or unsafe assets',
 
 test('shows Intel downloads only when the published release actually includes the installer', () => {
  const old = fixture(); assert.equal(parseDesktopDownloads(old).macosIntel, undefined);
- const release = fixture(); const name = 'SAG-Wiki-0.2.0-macOS-x86_64.dmg';
- release.assets.push({name,state:'uploaded',size:16000000,browser_download_url:`https://github.com/Zleap-AI/SAG-Wiki/releases/download/v0.2.0/${name}`});
+ const release = fixture(); const name = 'CEOBuddy-0.2.0-macOS-x86_64.dmg';
+ release.assets.push({name,state:'uploaded',size:16000000,browser_download_url:`https://github.com/samcaicn/gloai/releases/download/v0.2.0/${name}`});
  assert.equal(parseDesktopDownloads(release).macosIntel.size,'16.0MB');
  assert.ok(parseDesktopDownloads(release).macosIntel.url.endsWith(name));
 });

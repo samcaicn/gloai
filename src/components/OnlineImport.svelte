@@ -32,7 +32,7 @@
  const desktopAccount=usesAccountLogin&&!web;
  const webAccount=usesAccountLogin&&web;
  const name=onlinePlatforms[platform];
- $: rssExample=$language.startsWith('zh-')?'https://zleap.com/blog/rss.xml':'https://zleap.com/en/blog/rss.xml';
+ $: rssExample=$language.startsWith('zh-')?'https://example.com/rss.xml':'https://example.com/en/rss.xml';
  const accountCopy=platform==='lark'?{
   authorize:'使用 Lark 账号授权',reauthorize:'重新授权 Lark 账号',authorized:'Lark 账号已授权',
   waiting:'请在浏览器中完成 Lark 授权',desktop:'请在桌面端配置 Lark 账号授权。',

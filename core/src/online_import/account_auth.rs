@@ -267,25 +267,25 @@ fn callback_page(provider: Provider<'_>, accepted: bool, language: &str) -> Resp
         (true, true) => (
             "zh-CN",
             format!("已收到{name}授权"),
-            "请返回 SAG Wiki 继续。",
+            "请返回 CEOBuddy 继续。",
             "页面会尝试自动关闭。若仍显示，可手动关闭。",
         ),
         (true, false) => (
             "zh-CN",
             format!("{name}授权未完成"),
-            "请返回 SAG Wiki 重新发起授权。",
+            "请返回 CEOBuddy 重新发起授权。",
             "现在可以关闭此页。",
         ),
         (false, true) => (
             "en",
             format!("{name} authorization received"),
-            "Return to SAG Wiki to continue.",
+            "Return to CEOBuddy to continue.",
             "This page will try to close automatically. If it stays open, close the tab.",
         ),
         (false, false) => (
             "en",
             format!("{name} authorization incomplete"),
-            "Return to SAG Wiki to try again.",
+            "Return to CEOBuddy to try again.",
             "You can close this page now.",
         ),
     };

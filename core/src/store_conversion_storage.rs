@@ -168,7 +168,7 @@ impl Store {
             return Err(error);
         }
         for Migration { old, new, .. } in migrations {
-            // Do not discard anything added or edited outside SAG Wiki after staging.
+            // Do not discard anything added or edited outside CEOBuddy after staging.
             for entry in walkdir::WalkDir::new(&old).contents_first(true) {
                 let entry = entry?;
                 if entry.file_type().is_dir() {

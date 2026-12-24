@@ -73,7 +73,7 @@ pub(super) fn client() -> Result<Client> {
         .dns_resolver(Arc::new(PublicDns))
         .redirect(reqwest::redirect::Policy::none())
         .timeout(Duration::from_secs(30))
-        .user_agent("SAG Wiki data importer")
+        .user_agent("CEOBuddy data importer")
         .build()?)
 }
 

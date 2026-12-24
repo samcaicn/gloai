@@ -175,7 +175,7 @@ pub async fn export_config(
             .dialog()
             .file()
             .add_filter("CEOBuddy", &["sagconfig"])
-            .set_file_name("SAG Wiki.sagconfig")
+            .set_file_name("CEOBuddy.sagconfig")
             .blocking_save_file()
         else {
             return Ok(false);
