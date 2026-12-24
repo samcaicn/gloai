@@ -597,6 +597,12 @@ internal fun SlLiveSetupPage(
                 Text("暂无可用模型，请先到「主播模型」创建", fontSize = 11.sp, color = Ink3)
             } else {
                 Spacer(Modifier.height(8.dp))
+                // 原版权标题与说明（LiveSetupScreen.kt:372 TalentSlotsCard）
+                Text("主播模型", fontSize = 13.sp, color = TextMain, fontWeight = FontWeight.Bold)
+                Spacer(Modifier.height(5.dp))
+                Text("默认使用单个模型全程直播。\n\n开启「多模型」后可添加第二个模型，两个模型按设定时长依次切换，循环进行。\n\n注意：多模型模式下两个模型同时保持就绪状态，算力消耗高于单模型，建议仅在有明确需求时开启。",
+                    fontSize = 10.sp, color = Ink3)
+                Spacer(Modifier.height(8.dp))
                 Text("选择主播模型（最多 2 个轮播）", fontSize = 11.sp, color = Muted)
                 Spacer(Modifier.height(6.dp))
                 talents.take(6).forEach { t ->
@@ -627,6 +633,13 @@ internal fun SlLiveSetupPage(
                     }
                     Text("多模型模式下两个模型同时保持就绪，算力消耗高于单模型",
                         fontSize = 10.sp, color = Ink3, modifier = Modifier.padding(top = 4.dp))
+                }
+                // 原版权 AddTalentRow（LiveSetupScreen.kt:584）：多模型下补齐第二槽
+                if (multi && talent2 == 0 && talents.isNotEmpty()) {
+                    Spacer(Modifier.height(8.dp))
+                    SlGhostButton("添加模型", {
+                        talent2 = talents.firstOrNull { it.id != talent1 }?.id ?: 0
+                    }, Modifier.fillMaxWidth())
                 }
                 Spacer(Modifier.height(8.dp))
                 // 音频就绪状态（原版权「无音频缓存 / ✓ 已就绪 / 同步中...」）
