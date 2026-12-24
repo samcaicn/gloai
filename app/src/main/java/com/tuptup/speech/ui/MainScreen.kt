@@ -74,11 +74,11 @@ fun MainScreen(vm: MainViewModel) {
         TtsFloatWindow.show(ctx)
     }
 
-    // 有人开播：直接拉起易创相机移植过来的原生开播界面（LmZbActivity，含实景/绿幕/蓝幕/AI 四模式）。
+    // 有人开播入口：本分支不含易创相机模块，保留入口但给出明确提示（不引用任何易创类）。
     fun startYcLive() {
-        val intent = android.content.Intent(ctx, com.luxin.yichuang.ui.act.LmZbActivity::class.java)
-        intent.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
-        ctx.startActivity(intent)
+        android.widget.Toast.makeText(
+            ctx, "易创开播模块不在本分支（yingling 方向）", android.widget.Toast.LENGTH_LONG
+        ).show()
     }
 
     val micPerm = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {}
@@ -179,7 +179,7 @@ fun MainScreen(vm: MainViewModel) {
         },
         bottomBar = {
             // 有人开播/陪播/评论页为全屏工作区，隐藏底部导航避免遮挡
-            if (!showComments && !showCompanion && !showYcLive) NavigationBar(containerColor = Card, tonalElevation = 2.dp,
+            if (!showComments && !showCompanion && !showLive) NavigationBar(containerColor = Card, tonalElevation = 2.dp,
                 modifier = Modifier.borderTop(Line)) {
                 val items = listOf(
                     "快速开播" to Icons.Default.PlayArrow,
@@ -866,7 +866,6 @@ fun SettingsPage(vm: MainViewModel, s: Settings, ui: UiState, products: List<Pro
                 "产品" -> ProductPage(vm, products, Modifier)
                 "音色" -> VoicePage(vm, s, Modifier)
                 "话术" -> ScriptPage(vm, ui, Modifier)
-                "算力记录" -> ScoreRecordPage(Modifier)
             }
             Button(onClick = { sub = "" }, modifier = Modifier.align(Alignment.TopEnd).padding(10.dp),
                 colors = ButtonDefaults.buttonColors(containerColor = Accent)) {
