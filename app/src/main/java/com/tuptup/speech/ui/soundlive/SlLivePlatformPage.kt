@@ -29,7 +29,7 @@ import com.tuptup.speech.ui.theme.*
 /**
  * 「直播」tab —— 直播平台页。
  *
- * 按反编译原版 com.metal.ealive.feature.live.LivePlatformScreen（docs/live-platform-page/*.smali）复刻：
+ * 按反编译原版 com.metal.ealive.feature.live.LivePlatformScreen（docs/live-platform-page 下同名 smali）复刻：
  *  - 全部平台（[Platforms.ALL]）以 3 列网格平铺（原版 `List.chunked(3)` + Row）
  *  - 每项 = 平台图标位 + 平台名；原版用各平台 drawable，本工程未随附这些资源，用平台名首字色块占位
  *  - 点击平台 = 直接进该平台的登录页（原版点击后经 navigator 进入平台授权/登录流程），
