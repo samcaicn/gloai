@@ -514,34 +514,6 @@ internal fun SlLiveSetupPage(
     val ctx = LocalContext.current
     val settings = remember { Settings(ctx) }
 
-    // settings.livePlatform 可能是 Platforms.name，也可能是旧版 LiveBroadcast.Item.name
-    val initialPlatform: LivePlatform = remember {
-        Platforms.byName(settings.livePlatform)
-            ?: LiveBroadcast.byName(settings.livePlatform)?.let { Platforms.byName(it.engine) }
-            ?: Platforms.ALL.first()
-    }
-    var platform by remember { mutableStateOf(initialPlatform) }
-    var url by remember { mutableStateOf(settings.liveUrl) }
-    var rememberUrl by remember { mutableStateOf(settings.liveRememberUrl) }
-    var multi by remember { mutableStateOf(settings.liveMultiModel) }
-    var slotDur by remember { mutableStateOf(settings.liveSwitchMinutes.toString()) }
-    var playMode by remember { mutableIntStateOf(settings.livePlayMode) }
-    var talent1 by remember { mutableIntStateOf(settings.liveTalentId) }
-    var talent2 by remember { mutableIntStateOf(settings.liveTalentId2) }
-    var suffixes by remember { mutableStateOf(splitList(settings.liveNickSuffix)) }
-    var blocks by remember { mutableStateOf(splitList(settings.liveBlockNicks)) }
-    var deputyId by remember { mutableIntStateOf(settings.liveDeputyVoiceId) }
-    var error by remember { mutableStateOf<String?>(null) }
-    var showSuffixSheet by remember { mutableStateOf(false) }
-    var showBlockSheet by remember { mutableStateOf(false) }
-    var sheetText by remember { mutableStateOf("") }
-
-    var talents by remember { mutableStateOf<List<SoundLiveApi.Talent>>(emptyList()) }
-    LaunchedEffect(Unit) {
-        talents = withContext(Dispatchers.IO) {
-            runCatching { SoundLiveApi.talents(ctx) }.getOrNull() ?: emptyList()
-        }
-    }
     var platform by remember { mutableStateOf(settings.livePlatform) }
     var url by remember { mutableStateOf(settings.liveUrl) }
     var multi by remember { mutableStateOf(settings.liveMultiModel) }
@@ -558,6 +530,13 @@ internal fun SlLiveSetupPage(
     }
     var editing by remember { mutableStateOf<LiveBroadcast.Feature?>(null) }
     var draftInterval by remember { mutableStateOf("") }
+
+    var talents by remember { mutableStateOf<List<SoundLiveApi.Talent>>(emptyList()) }
+    LaunchedEffect(Unit) {
+        talents = withContext(Dispatchers.IO) {
+            runCatching { SoundLiveApi.talents(ctx) }.getOrNull() ?: emptyList()
+        }
+    }
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(14.dp)) {
         SlTopBar("直播设置", onBack)
