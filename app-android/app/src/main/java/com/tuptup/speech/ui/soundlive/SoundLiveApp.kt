@@ -25,7 +25,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.tuptup.speech.data.CommentHistory
+import com.tuptup.speech.data.Settings
 import com.tuptup.speech.device.DeviceAuth
+import com.tuptup.speech.ui.LoginSheet
 import com.tuptup.speech.ui.MainViewModel
 import com.tuptup.speech.ui.UiState
 import com.tuptup.speech.ui.theme.*
@@ -59,6 +61,9 @@ fun SoundLiveApp(vm: MainViewModel) {
     var talentEditId by remember { mutableIntStateOf(0) }
     var editClone by remember { mutableStateOf<SoundLiveApi.Voice?>(null) }
     var logItem by remember { mutableStateOf<CommentHistory?>(null) }
+    val settings = remember { Settings(ctx) }
+    // 直播平台页点击某个平台 → 直接打开该平台的登录浮层（原版点击即进该平台授权流程）
+    var loginTarget by remember { mutableStateOf<String?>(null) }
 
     fun refreshAccount() = scope.launch {
         val info = SoundLiveApi.userInfo(ctx)
@@ -99,11 +104,13 @@ fun SoundLiveApp(vm: MainViewModel) {
         bottomBar = {
             if (route == null) NavigationBar(containerColor = Card, tonalElevation = 2.dp,
                 modifier = Modifier.border(0.5.dp, Line)) {
+                // 首位「直播」：对齐原版智享直播底部含「直播」主 tab 的结构（LiveTabNavKey）
                 val items = listOf(
-                    Triple(0, "首页", Icons.Default.Home),
-                    Triple(1, "话术", Icons.Default.ChatBubbleOutline),
-                    Triple(2, "声音", Icons.Default.GraphicEq),
-                    Triple(3, "我的", Icons.Default.Person)
+                    Triple(0, "直播", Icons.Default.LiveTv),
+                    Triple(1, "首页", Icons.Default.Home),
+                    Triple(2, "话术", Icons.Default.ChatBubbleOutline),
+                    Triple(3, "声音", Icons.Default.GraphicEq),
+                    Triple(4, "我的", Icons.Default.Person)
                 )
                 items.forEach { (i, label, icon) ->
                     NavigationBarItem(
@@ -191,20 +198,26 @@ fun SoundLiveApp(vm: MainViewModel) {
                     onBack = { route = null }, onNav = { route = it }
                 )
                 else -> when (tab) {
-                    0 -> SlHomePage(
+                    0 -> SlLivePlatformPage(
+                        settings = settings,
+                        modifier = Modifier.padding(pad),
+                        onPick = { loginTarget = it }
+                    )
+                    1 -> SlHomePage(
                         ui = ui, balance = balance,
                         onVoiceClones = { route = "voice_clones" },
-                        onScripts = { tab = 1 },
+                        onScripts = { tab = 2 },
                         onTalents = { route = "talents" },
-                        onLive = { route = "live" },
+                        // 「平台登录」直达直播平台页（选平台 → 登录）
+                        onLive = { tab = 0 },
                         onLiveSetup = { route = "live_setup" },
                         onRecharge = { route = "recharge" },
                     )
-                    1 -> SlScriptPage(
+                    2 -> SlScriptPage(
                         vm = vm, ui = ui, scripts = scripts,
                         onVoiceClones = { route = "voice_clones" }, onLive = { route = "live" },
                     )
-                    2 -> SlSoundHomePage(
+                    3 -> SlSoundHomePage(
                         official = officialVoices, clones = myClones,
                         onList = { route = "voice_clones" }, onAdd = { route = "new_voice_clone" },
                         onEdit = { v -> editClone = v; route = "clone_edit" },
@@ -217,6 +230,11 @@ fun SoundLiveApp(vm: MainViewModel) {
                 }
             }
         }
+    }
+
+    // 直播平台页点选的平台：直接打开登录浮层并预选该平台
+    loginTarget?.let { name ->
+        LoginSheet(settings = settings, initial = name, onClose = { loginTarget = null })
     }
 }
 

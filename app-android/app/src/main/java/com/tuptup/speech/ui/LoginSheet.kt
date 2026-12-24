@@ -82,10 +82,11 @@ private fun mergeCookies(vararg snapshots: String): String {
 @SuppressLint("SetJavaScriptEnabled")
 @OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
-fun LoginSheet(settings: Settings, onClose: () -> Unit) {
+fun LoginSheet(settings: Settings, initial: String? = null, onClose: () -> Unit) {
     val ctx = LocalContext.current
     val scope = rememberCoroutineScope()
-    var selected by remember { mutableStateOf<String?>(null) }
+    // 直播平台页点某个平台进来时直接预选该平台（原版 LivePlatformScreen 点击即进该平台登录）
+    var selected by remember { mutableStateOf<String?>(initial) }
     var rpaEnabled by remember { mutableStateOf(WechatChannelsRpa.isEnabled(ctx)) }
     var webView by remember { mutableStateOf<WebView?>(null) }
     var toast by remember { mutableStateOf<String?>(null) }
