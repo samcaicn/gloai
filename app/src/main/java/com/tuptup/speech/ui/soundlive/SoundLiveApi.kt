@@ -8,6 +8,7 @@ import org.json.JSONArray
 import org.json.JSONObject
 import java.net.HttpURLConnection
 import java.net.URL
+import java.net.URLEncoder
 
 /**
  * soundlive 复刻界面数据层：全部走 kuai-zhibo.pages.dev 的 ealive 兼容层。
@@ -74,6 +75,52 @@ object SoundLiveApi {
         is JSONObject -> JSONArray().put(data)
         else -> JSONArray()
     }
+
+    /**
+     * 原版权面用 POST form（@Field）的接口走这里，与上面的 JSON 版分开。
+     * 见 com.metal.ealive.core.network.b0（smali: core/network/b0.smali）。
+     */
+    private suspend fun postForm(
+        ctx: Context, path: String, fields: Map<String, String>,
+    ): Triple<Boolean, String, Any?> = withContext(Dispatchers.IO) {
+        val acc = DeviceAuth.ensureToken(ctx) ?: return@withContext Triple(false, "设备登录中，请稍候", null)
+        try {
+            val body = fields.entries.joinToString("&") {
+                "${URLEncoder.encode(it.key, "UTF-8")}=${URLEncoder.encode(it.value, "UTF-8")}"
+            }
+            val conn = URL(BASE + path).openConnection() as HttpURLConnection
+            conn.requestMethod = "POST"
+            conn.connectTimeout = 10_000
+            conn.readTimeout = 25_000
+            conn.setRequestProperty("token", acc.token)
+            conn.setRequestProperty("Content-Type", "application/x-www-form-urlencoded; charset=utf-8")
+            conn.doOutput = true
+            conn.outputStream.use { it.write(body.toByteArray()) }
+            val http = conn.responseCode
+            val text = (if (http in 200..299) conn.inputStream else conn.errorStream)
+                ?.bufferedReader()?.readText() ?: ""
+            if (http !in 200..299) return@withContext Triple(false, "网络异常 http=$http", null)
+            val root = JSONObject(text)
+            Triple(root.optInt("code", 0) == 1, root.optString("msg", ""), root.opt("data"))
+        } catch (e: Exception) {
+            Triple(false, e.message ?: "网络错误", null)
+        }
+    }
+
+    /** api/ealive.live/platform_script 的返回体（NetworkPlatformScript：platformJs + url） */
+    data class PlatformScript(val platformJs: String = "", val url: String = "")
+
+    /** 按平台拉取云端解析脚本与落地页（原版 b0.a，入参 platform） */
+    suspend fun platformScript(ctx: Context, platform: String): PlatformScript? {
+        val (ok, _, data) = postForm(ctx, "/api/ealive.live/platform_script", mapOf("platform" to platform))
+        val o = data as? JSONObject ?: return null
+        return if (ok) PlatformScript(o.optString("platformJs"), o.optString("url")) else null
+    }
+
+    /** 上报直播页 DOM 快照（原版 b0.b，入参 platform / url / html） */
+    suspend fun domSnapshot(ctx: Context, platform: String, url: String, html: String): Boolean =
+        postForm(ctx, "/api/ealive.live/domSnapshot",
+            mapOf("platform" to platform, "url" to url, "html" to html)).first
 
     /** 账号信息：score = 剩余可合成字符，expires_in = 剩余秒数 */
     suspend fun userInfo(ctx: Context): JSONObject? {

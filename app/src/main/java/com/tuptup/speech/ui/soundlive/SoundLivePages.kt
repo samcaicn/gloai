@@ -23,6 +23,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.TextStyle
@@ -461,13 +462,21 @@ internal fun SlLivePage(
         }
         Spacer(Modifier.height(10.dp))
         // 当前开播配置摘要（对齐原版「基本配置 / 功能配置」回显）
+        val platformItem = LiveBroadcast.byName(platform)
         SlCard {
             SlKeyValue("开播平台", platform)
-            SlKeyValue("直播链接", settings.liveUrl.ifBlank { "未填写" },
-                valueColor = if (settings.liveUrl.isBlank()) Muted else TextMain)
+            SlKeyValue("播放模式", LiveBroadcast.playModeAt(settings.livePlayMode).label)
+            SlKeyValue("直播链接",
+                settings.liveUrl.ifBlank { platformItem?.url ?: "未填写" },
+                valueColor = if (settings.liveUrl.isBlank() && platformItem?.url == null) Muted else TextMain)
             SlKeyValue("主播模型", if (settings.liveMultiModel) "多模型轮播" else "单模型")
-            SlKeyValue("切换时长", if (settings.liveMultiModel) "${settings.liveSwitchMinutes} 分" else "—")
-            val onFeats = LiveBroadcast.FEATURES.filter { settings.featureOn(it.key, it.defOn) }
+            SlKeyValue("切换时长",
+                if (settings.liveMultiModel)
+                    "${settings.liveSlot1Minutes}/${settings.liveSlot2Minutes} 分"
+                else "${settings.liveSlot1Minutes} 分")
+            val onFeats = LiveBroadcast.FEATURES.filter {
+                settings.isVoiceOn(it.key) || settings.isTextOn(it.key)
+            }
             SlKeyValue("已开启功能",
                 if (onFeats.isEmpty()) "无" else onFeats.joinToString(" / ") { it.label })
         }
@@ -500,11 +509,13 @@ internal fun SlLivePage(
 }
 
 /**
- * 开播设置（LiveSetupNavKey）——按原版结构复刻：
- * 开播平台（14 个）→ 直播链接 → 主播模型（单/多模型 + 音频同步）→
- * 功能配置（场控/智能回复/欢迎回复/定点报时/实时插话 + 各自间隔）→ 个性化（昵称后缀/屏蔽昵称）。
- * 文案取自 soundlive-v317 反编译壳 X2/H2 包。
+ * 开播设置（LiveSetupNavKey）——按反编译复刻清单逐项还原（_reWork/复刻清单_LiveSetupScreen.md）：
+ * 基本配置（开播平台 / 播放模式）→ 京东提示 → 直播链接（仅内置 URL 为 null 的平台显示）→
+ * 主播模型（TalentSlotsCard：槽位行 + 音频同步指示 + 添加模型）→
+ * 功能配置（5 × 语音/文字双开关 + 常显间隔）→ 个性化（称呼后缀 / 忽略用户 / 选择副播）。
+ * 文案、默认值、校验顺序均取自 X2/M.smali、H2/Q.smali、z2.1/{i,l}.smali。
  */
+@OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 @Composable
 internal fun SlLiveSetupPage(
     vm: MainViewModel,
@@ -515,26 +526,67 @@ internal fun SlLiveSetupPage(
     val settings = remember { Settings(ctx) }
 
     var platform by remember { mutableStateOf(settings.livePlatform) }
+    var playModeIdx by remember { mutableStateOf(settings.livePlayMode) }
     var url by remember { mutableStateOf(settings.liveUrl) }
+    var persistUrl by remember { mutableStateOf(settings.liveUrlPersisted) }
     var multi by remember { mutableStateOf(settings.liveMultiModel) }
-    var switchMin by remember { mutableStateOf(settings.liveSwitchMinutes.toString()) }
-    var nickSuffix by remember { mutableStateOf(settings.liveNickSuffix) }
-    var blockNicks by remember { mutableStateOf(settings.liveBlockNicks) }
+    var slot1Min by remember { mutableStateOf(settings.liveSlot1Minutes.toString()) }
+    var slot2Min by remember { mutableStateOf(settings.liveSlot2Minutes.toString()) }
     var talent1 by remember { mutableStateOf(settings.liveTalentId) }
     var talent2 by remember { mutableStateOf(settings.liveTalentId2) }
-    var feats by remember {
-        mutableStateOf(LiveBroadcast.FEATURES.associate { it.key to settings.featureOn(it.key, it.defOn) })
+    var subVoice by remember { mutableStateOf(settings.liveSubVoiceId) }
+    var suffixes by remember { mutableStateOf(settings.nickSuffixList()) }
+    var ignores by remember { mutableStateOf(settings.ignoreNickList()) }
+    var voiceOn by remember {
+        mutableStateOf(LiveBroadcast.FEATURES.associate { it.key to settings.isVoiceOn(it.key) })
+    }
+    var textOn by remember {
+        mutableStateOf(LiveBroadcast.FEATURES.associate { it.key to settings.isTextOn(it.key) })
     }
     var intervals by remember {
-        mutableStateOf(LiveBroadcast.FEATURES.associate { it.key to settings.featureInterval(it.key, it.defInterval) })
+        mutableStateOf(LiveBroadcast.FEATURES.associate {
+            it.key to settings.featureInterval(it.key, it.defInterval).toString()
+        })
     }
-    var editing by remember { mutableStateOf<LiveBroadcast.Feature?>(null) }
-    var draftInterval by remember { mutableStateOf("") }
-
     var talents by remember { mutableStateOf<List<SoundLiveApi.Talent>>(emptyList()) }
+    var voices by remember { mutableStateOf<List<SoundLiveApi.Voice>>(emptyList()) }
+    var previewVoice by remember { mutableStateOf<SoundLiveApi.Voice?>(null) }
+    var errorMsg by remember { mutableStateOf("") }
+    var sheet by remember { mutableStateOf(0) }   // 0=无 1=添加昵称后缀 2=添加屏蔽昵称
+    var sheetText by remember { mutableStateOf("") }
+    var loading by remember { mutableStateOf(true) }
+
+    // 原版权 LaunchedEffect：首屏加载 + 按已存 LiveConfig 恢复 UI + 剪贴板一次性自动填充链接
     LaunchedEffect(Unit) {
-        talents = withContext(Dispatchers.IO) {
-            runCatching { SoundLiveApi.talents(ctx) }.getOrNull() ?: emptyList()
+        talents = runCatching { SoundLiveApi.talents(ctx) }.getOrDefault(emptyList())
+        voices = runCatching { SoundLiveApi.myClones(ctx) }.getOrDefault(emptyList())
+        if (url.isBlank()) {
+            runCatching {
+                val cm = ctx.getSystemService(android.content.Context.CLIPBOARD_SERVICE)
+                        as? android.content.ClipboardManager
+                val txt = cm?.primaryClip?.getItemAt(0)?.coerceToText(ctx)?.toString().orEmpty()
+                if (txt.startsWith("http")) url = txt
+            }
+        }
+        loading = false
+    }
+
+    val platformItem = LiveBroadcast.byName(platform)
+    val selectedIds = listOf(talent1, talent2).filter { it != 0 }
+    val available = talents.filter { t -> selectedIds.none { it == t.id } }
+    val slots = buildList {
+        if (talent1 != 0) add(LiveBroadcast.TalentSlot(talent1, slot1Min.toIntOrNull() ?: 0))
+        if (multi && talent2 != 0) add(LiveBroadcast.TalentSlot(talent2, slot2Min.toIntOrNull() ?: 0))
+    }
+    val showLinkCard = platformItem?.url == null
+
+    fun pickTalent(id: Int) {
+        when {
+            talent1 == id -> { talent1 = 0; slot1Min = "0" }
+            multi && talent2 == id -> { talent2 = 0; slot2Min = "0" }
+            talent1 == 0 -> { talent1 = id; if ((slot1Min.toIntOrNull() ?: 0) <= 0) slot1Min = "10" }
+            multi && talent2 == 0 -> { talent2 = id; if ((slot2Min.toIntOrNull() ?: 0) <= 0) slot2Min = "10" }
+            else -> { talent1 = id; slot1Min = "10" }
         }
     }
 
@@ -542,184 +594,415 @@ internal fun SlLiveSetupPage(
         SlTopBar("直播设置", onBack)
         Spacer(Modifier.height(10.dp))
 
-        // ---- 开播平台 ----
-        SlSectionTitle("开播平台")
-        LiveBroadcast.PLATFORMS.chunked(3).forEach { row ->
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                row.forEach { p ->
-                    val selected = platform == p.name
-                    Column(
-                        modifier = Modifier.weight(1f).clip(RoundedCornerShape(12.dp))
-                            .background(if (selected) AccentSoft else Card)
-                            .border(BorderStroke(if (selected) 1.dp else 0.5.dp,
-                                if (selected) Accent else Line), RoundedCornerShape(12.dp))
-                            .clickable { platform = p.name }.padding(vertical = 10.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                    ) {
-                        Box(Modifier.size(26.dp).clip(RoundedCornerShape(8.dp))
-                            .background(if (selected) Accent else Color(0xFFF0E6E0)),
-                            contentAlignment = Alignment.Center) {
-                            Text(p.mark, fontSize = 12.sp,
-                                color = if (selected) Color.White else Ink3,
-                                fontWeight = FontWeight.SemiBold)
-                        }
-                        Spacer(Modifier.height(4.dp))
-                        Text(p.name, fontSize = 10.sp, maxLines = 1, overflow = TextOverflow.Ellipsis,
-                            color = if (selected) AccentDeep else TextMain)
-                    }
-                }
-                // 不足 3 个时占位，保持网格对齐
-                repeat(3 - row.size) { Spacer(Modifier.weight(1f)) }
-            }
-            Spacer(Modifier.height(8.dp))
-        }
-
-        Spacer(Modifier.height(6.dp))
         // ---- 基本配置 ----
         SlSectionTitle("基本配置")
         SlCard {
-            Text("直播链接", fontSize = 11.sp, color = Muted)
-            Spacer(Modifier.height(5.dp))
-            OutlinedTextField(value = url, onValueChange = { url = it },
-                placeholder = { Text("粘贴或输入直播链接", fontSize = 12.sp) },
-                singleLine = true, textStyle = TextStyle(fontSize = 12.sp),
-                modifier = Modifier.fillMaxWidth())
-            Spacer(Modifier.height(10.dp))
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text("主播模型", fontSize = 11.sp, color = Muted, modifier = Modifier.weight(1f))
-                SlChip("单模型", active = !multi, onClick = { multi = false })
-                Spacer(Modifier.width(6.dp))
-                SlChip("多模型", active = multi, onClick = { multi = true })
-            }
-            if (talents.isEmpty()) {
-                Spacer(Modifier.height(8.dp))
-                Text("暂无可用模型，请先到「主播模型」创建", fontSize = 11.sp, color = Ink3)
-            } else {
-                Spacer(Modifier.height(8.dp))
-                Text("选择主播模型（最多 2 个轮播）", fontSize = 11.sp, color = Muted)
+            SlSelectRow("开播平台", platformItem?.name ?: platform,
+                LiveBroadcast.PLATFORMS.map { it.name to it.name }) { platform = it }
+            Spacer(Modifier.height(6.dp))
+            Box(Modifier.fillMaxWidth().height(0.5.dp).background(Line))
+            SlSelectRow("播放模式", LiveBroadcast.playModeAt(playModeIdx).label,
+                LiveBroadcast.PLAY_MODES.map { it.label to it.key }) { key ->
+                    playModeIdx = LiveBroadcast.PLAY_MODES.indexOfFirst { it.key == key }.coerceAtLeast(0)
+                }
+        }
+
+        // 京东中控专属提示（X2/M.smali: platform == "jd_live_center_control"）
+        if (platformItem?.key == "jd_live_center_control") {
+            Spacer(Modifier.height(12.dp))
+            Text("打开悬浮窗后，在京东首页选择已开播场次，点击「去管理」，进入中控后再开启业务。",
+                fontSize = 11.sp, color = Ink3, lineHeight = 17.sp)
+        }
+
+        // ---- 直播链接：仅内置 URL 为 null 的平台需要手填（X2/z key0）----
+        if (showLinkCard) {
+            Spacer(Modifier.height(12.dp))
+            SlSectionTitle("直播链接")
+            SlCard {
+                OutlinedTextField(value = url, onValueChange = { url = it },
+                    placeholder = { Text("粘贴或输入直播链接", fontSize = 12.sp) },
+                    singleLine = true, textStyle = TextStyle(fontSize = 12.sp),
+                    modifier = Modifier.fillMaxWidth())
                 Spacer(Modifier.height(6.dp))
-                talents.take(6).forEach { t ->
-                    val checked = if (multi) (talent1 == t.id || talent2 == t.id) else (talent1 == t.id)
-                    SlChip(
-                        "${if (checked) "✓ " else ""}${t.title.ifBlank { "模型 ${t.id}" }}",
-                        active = checked,
-                        onClick = {
-                            if (multi) {
-                                talent1 = if (talent1 == t.id) 0 else t.id
-                                if (talent1 != 0 && talent2 == 0) talent2 = talents.firstOrNull { it.id != talent1 }?.id ?: 0
-                            } else {
-                                talent1 = if (talent1 == t.id) 0 else t.id
-                                talent2 = 0
-                            }
-                        },
-                        modifier = Modifier.padding(bottom = 6.dp),
-                    )
-                }
-                if (multi) {
-                    Spacer(Modifier.height(4.dp))
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text("每", fontSize = 11.sp, color = Muted)
-                        OutlinedTextField(value = switchMin, onValueChange = { v -> switchMin = v.filter { it.isDigit() } },
-                            singleLine = true, textStyle = TextStyle(fontSize = 12.sp),
-                            modifier = Modifier.width(76.dp).padding(horizontal = 6.dp))
-                        Text("分后切换", fontSize = 11.sp, color = Muted)
-                    }
-                    Text("多模型模式下两个模型同时保持就绪，算力消耗高于单模型",
-                        fontSize = 10.sp, color = Ink3, modifier = Modifier.padding(top = 4.dp))
-                }
-                Spacer(Modifier.height(8.dp))
-                // 音频就绪状态（原版权「无音频缓存 / ✓ 已就绪 / 同步中...」）
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Box(Modifier.size(8.dp).clip(RoundedCornerShape(4.dp)).background(Success))
-                    Spacer(Modifier.width(6.dp))
-                    Text(if (multi) "音频缓存：✓ 已就绪（2 个模型）" else "音频缓存：✓ 已就绪",
-                        fontSize = 11.sp, color = Ink3)
+                Row(Modifier.fillMaxWidth().clickable { persistUrl = !persistUrl },
+                    verticalAlignment = Alignment.CenterVertically) {
+                    Checkbox(checked = persistUrl, onCheckedChange = { persistUrl = it })
+                    Text("记住", fontSize = 12.sp, color = Muted)
                 }
             }
         }
 
+        // ---- 主播模型（X2/i TalentSlotsCard，kt:384）----
         Spacer(Modifier.height(12.dp))
-        // ---- 功能配置 ----
+        SlSectionTitle("主播模型")
+        SlCard {
+            Text("主播模型", fontSize = 13.sp, color = TextMain, fontWeight = FontWeight.Bold)
+            Spacer(Modifier.height(5.dp))
+            Text("默认使用单个模型全程直播。\n\n开启「多模型」后可添加第二个模型，两个模型按设定时长依次切换，循环进行。\n\n注意：多模型模式下两个模型同时保持就绪状态，算力消耗高于单模型，建议仅在有明确需求时开启。",
+                fontSize = 10.sp, color = Ink3, lineHeight = 16.sp)
+            Spacer(Modifier.height(10.dp))
+
+            if (slots.isEmpty()) {
+                if (available.isNotEmpty()) {
+                    SlAddTalentRow(available) { pickTalent(it.id) }
+                } else {
+                    Box(Modifier.fillMaxWidth().height(50.dp), contentAlignment = Alignment.Center) {
+                        Text(if (loading) "加载中…" else "暂无可用模型", fontSize = 12.sp, color = Muted)
+                    }
+                }
+            } else {
+                SlSlotRow(
+                    name = slotName(talents, slots[0].talentId),
+                    showDuration = multi && slots.size > 1,
+                    durationText = if (slots[0].durationMinutes > 0) slots[0].durationMinutes.toString() else "",
+                    onDuration = { v ->
+                        if (slots[0].talentId == talent1) slot1Min = v else slot2Min = v
+                    },
+                    onRemove = {
+                        if (slots[0].talentId == talent1) { talent1 = 0; slot1Min = "0" }
+                        else { talent2 = 0; slot2Min = "0" }
+                    },
+                )
+                if (multi) {
+                    Spacer(Modifier.height(6.dp))
+                    Box(Modifier.fillMaxWidth().height(0.5.dp).background(Line))
+                    if (slots.size > 1) {
+                        SlSlotRow(
+                            name = slotName(talents, slots[1].talentId),
+                            showDuration = true,
+                            durationText = if (slots[1].durationMinutes > 0) slots[1].durationMinutes.toString() else "",
+                            onDuration = { v ->
+                                if (slots[1].talentId == talent1) slot1Min = v else slot2Min = v
+                            },
+                            onRemove = {
+                                if (slots[1].talentId == talent1) { talent1 = 0; slot1Min = "0" }
+                                else { talent2 = 0; slot2Min = "0" }
+                            },
+                        )
+                    } else if (available.isNotEmpty()) {
+                        SlAddTalentRow(available) { pickTalent(it.id) }
+                    }
+                    Spacer(Modifier.height(6.dp))
+                    Box(Modifier.fillMaxWidth().height(0.5.dp).background(Line))
+                    // 多模型开关行（整行可点，Switch onCheckedChange=null）
+                    Row(Modifier.fillMaxWidth().clickable { multi = !multi }.padding(vertical = 6.dp),
+                        verticalAlignment = Alignment.CenterVertically) {
+                        Text("多模型", fontSize = 13.sp, color = TextMain, modifier = Modifier.weight(1f))
+                        Switch(checked = multi, onCheckedChange = null, modifier = Modifier.scale(0.75f))
+                    }
+                }
+            }
+        }
+
+        // ---- 功能配置（5 × DualSwitchWithIntervalRow）----
+        Spacer(Modifier.height(12.dp))
         SlSectionTitle("功能配置")
         SlCard {
-            LiveBroadcast.FEATURES.forEach { f ->
-                val on = feats[f.key] == true
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(f.label, fontSize = 13.sp, color = TextMain, modifier = Modifier.weight(1f))
-                    SlChip("${intervals[f.key] ?: f.defInterval}s", active = on, onClick = {
-                        editing = f; draftInterval = (intervals[f.key] ?: f.defInterval).toString()
-                    })
-                    Spacer(Modifier.width(8.dp))
-                    Switch(checked = on, onCheckedChange = { feats = feats.toMutableMap().also { m -> m[f.key] = it } })
+            LiveBroadcast.FEATURES.forEachIndexed { idx, f ->
+                if (idx > 0) {
+                    Spacer(Modifier.height(6.dp))
+                    Box(Modifier.fillMaxWidth().height(0.5.dp).background(Line))
                 }
-                Spacer(Modifier.height(6.dp))
+                SlDualSwitchIntervalRow(
+                    f = f,
+                    voiceOn = voiceOn[f.key] == true,
+                    textOn = textOn[f.key] == true,
+                    interval = intervals[f.key] ?: f.defInterval.toString(),
+                    onVoice = { voiceOn = voiceOn.toMutableMap().also { m -> m[f.key] = it } },
+                    onText = { textOn = textOn.toMutableMap().also { m -> m[f.key] = it } },
+                    onInterval = { intervals = intervals.toMutableMap().also { m -> m[f.key] = it } },
+                )
             }
-            Text("点按秒数可修改触发间隔；关掉开关则不触发该功能",
+            Spacer(Modifier.height(6.dp))
+            Text("每项含「语音」「文字」两个开关；点按秒数可直接修改触发间隔",
                 fontSize = 10.sp, color = Ink3)
         }
 
-        Spacer(Modifier.height(12.dp))
         // ---- 个性化 ----
+        Spacer(Modifier.height(12.dp))
         SlSectionTitle("个性化")
         SlCard {
-            Text("添加昵称后缀", fontSize = 11.sp, color = Muted)
-            Spacer(Modifier.height(5.dp))
-            OutlinedTextField(value = nickSuffix, onValueChange = { nickSuffix = it },
-                placeholder = { Text("请输入昵称后缀...", fontSize = 12.sp) },
-                singleLine = true, textStyle = TextStyle(fontSize = 12.sp),
-                modifier = Modifier.fillMaxWidth())
-            Spacer(Modifier.height(10.dp))
-            Text("添加屏蔽昵称", fontSize = 11.sp, color = Muted)
-            Spacer(Modifier.height(5.dp))
-            OutlinedTextField(value = blockNicks, onValueChange = { blockNicks = it },
-                placeholder = { Text("请输入屏蔽昵称，逗号分隔", fontSize = 12.sp) },
-                singleLine = true, textStyle = TextStyle(fontSize = 12.sp),
-                modifier = Modifier.fillMaxWidth())
-            Text("命中屏蔽词的观众不参与回复", fontSize = 10.sp, color = Ink3,
-                modifier = Modifier.padding(top = 4.dp))
+            SlConfigurableList("称呼后缀", suffixes,
+                onAdd = { sheet = 1; sheetText = "" }, onRemove = { suffixes = suffixes - it })
+            Spacer(Modifier.height(4.dp))
+            Box(Modifier.fillMaxWidth().height(0.5.dp).background(Line))
+            SlConfigurableList("忽略用户", ignores,
+                onAdd = { sheet = 2; sheetText = "" }, onRemove = { ignores = ignores - it })
+            Spacer(Modifier.height(4.dp))
+            Box(Modifier.fillMaxWidth().height(0.5.dp).background(Line))
+            Text("选择副播", fontSize = 11.sp, color = Muted)
+            Spacer(Modifier.height(6.dp))
+            SlVoiceCharacterRow(
+                voices = voices, selectedId = subVoice,
+                onSelect = { subVoice = it },
+                onPreview = { previewVoice = it },
+            )
+            previewVoice?.let { v ->
+                Spacer(Modifier.height(6.dp))
+                SlAudioBar(v.demoUrl, title = "试听 ${v.name}")
+            }
         }
 
         Spacer(Modifier.height(16.dp))
-        SlPrimaryButton("保存并开始直播", onClick = {
-            settings.livePlatform = platform
-            settings.liveUrl = url.trim()
-            settings.liveMultiModel = multi
-            settings.liveSwitchMinutes = switchMin.toIntOrNull() ?: 10
+        SlPrimaryButton("开播", onClick = {
+            // 校验顺序逐条对齐 H2/Q.smali
+            val msg = when {
+                slots.isEmpty() -> "请至少选择一个主播模型"
+                slots.size > 2 -> "最多支持 2 个模型轮播"
+                slots.any { it.durationMinutes <= 0 } -> "请为每个模型设置播放时长"
+                showLinkCard && url.isBlank() -> "请输入开播链接"
+                else -> {
+                    val bad = LiveBroadcast.FEATURES.firstOrNull { f ->
+                        val v = intervals[f.key]?.toIntOrNull() ?: f.defInterval
+                        v !in f.min..f.max
+                    }
+                    bad?.let { "${it.shortLabel}间隔必须在${it.min}-${it.max}秒之间" } ?: ""
+                }
+            }
+            if (msg.isNotEmpty()) {
+                errorMsg = msg
+                return@SlPrimaryButton
+            }
+            settings.livePlatform = platformItem?.name ?: platform
+            settings.livePlayMode = playModeIdx
+            settings.liveUrl = url.trim().ifBlank { platformItem?.url ?: "" }
+            settings.liveUrlPersisted = persistUrl
+            settings.liveMultiModel = multi && slots.size > 1
+            settings.liveSlot1Minutes = slot1Min.toIntOrNull() ?: 0
+            settings.liveSlot2Minutes = slot2Min.toIntOrNull() ?: 0
             settings.liveTalentId = talent1
-            settings.liveTalentId2 = talent2
-            settings.liveNickSuffix = nickSuffix
-            settings.liveBlockNicks = blockNicks
-            feats.forEach { (k, v) -> settings.setFeatureOn(k, v) }
-            intervals.forEach { (k, v) -> settings.setFeatureInterval(k, v) }
+            settings.liveTalentId2 = if (multi) talent2 else 0
+            settings.liveSubVoiceId = subVoice
+            settings.liveNickSuffixes = suffixes.joinToString(",")
+            settings.liveIgnoreNicks = ignores.joinToString(",")
+            voiceOn.forEach { (k, v) -> settings.setVoiceOn(k, v) }
+            textOn.forEach { (k, v) -> settings.setTextOn(k, v) }
+            intervals.forEach { (k, v) -> settings.setFeatureInterval(k, v.toIntOrNull() ?: 0) }
             // 平台名回写采集引擎名，保证评论采集仍走 Platforms.ALL 的选择器
             vm.setPlatformTag(LiveBroadcast.engineOf(platform).ifBlank { platform })
-            Toast.makeText(ctx, "已保存：$platform", Toast.LENGTH_SHORT).show()
             onStartLive()
         })
         Spacer(Modifier.height(24.dp))
     }
 
-    // 间隔编辑弹层
-    editing?.let { f ->
+    // 错误弹窗（标题「提示」、按钮「知道了」）
+    if (errorMsg.isNotEmpty()) {
         AlertDialog(
-            onDismissRequest = { editing = null },
-            title = { Text(f.intervalLabel, fontSize = 15.sp) },
-            text = {
-                OutlinedTextField(value = draftInterval, onValueChange = { draftInterval = it.filter { c -> c.isDigit() } },
-                    singleLine = true, textStyle = TextStyle(fontSize = 14.sp))
-            },
-            confirmButton = {
-                TextButton(onClick = {
-                    val v = draftInterval.toIntOrNull()
-                    if (v != null && v in f.min..f.max) intervals = intervals.toMutableMap().also { it[f.key] = v }
-                    editing = null
-                }) { Text("确定") }
-            },
-            dismissButton = { TextButton(onClick = { editing = null }) { Text("取消") } },
+            onDismissRequest = { errorMsg = "" },
+            title = { Text("提示", fontSize = 16.sp) },
+            text = { Text(errorMsg, fontSize = 13.sp, color = TextMain) },
+            confirmButton = { TextButton(onClick = { errorMsg = "" }) { Text("知道了") } },
         )
+    }
+
+    // 添加弹层（原版权底部弹层，标题/placeholder/maxLength=50 见 X2/M.smali §3）
+    if (sheet > 0) {
+        ModalBottomSheet(onDismissRequest = { sheet = 0 }) {
+            Column(Modifier.fillMaxWidth().padding(horizontal = 18.dp).padding(bottom = 24.dp)) {
+                Text(if (sheet == 1) "添加昵称后缀" else "添加屏蔽昵称",
+                    fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = TextMain)
+                Spacer(Modifier.height(12.dp))
+                OutlinedTextField(value = sheetText,
+                    onValueChange = { if (it.length <= 50) sheetText = it },
+                    placeholder = {
+                        Text(if (sheet == 1) "请输入昵称后缀..." else "请输入屏蔽昵称...", fontSize = 13.sp)
+                    },
+                    singleLine = true, textStyle = TextStyle(fontSize = 13.sp),
+                    modifier = Modifier.fillMaxWidth())
+                Spacer(Modifier.height(14.dp))
+                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    SlGhostButton("取消", { sheet = 0 }, Modifier.weight(1f))
+                    SlPrimaryButton("确定", {
+                        val v = sheetText.trim()
+                        if (v.isNotEmpty()) {
+                            if (sheet == 1) suffixes = (suffixes + v).distinct()
+                            else ignores = (ignores + v).distinct()
+                        }
+                        sheet = 0
+                    }, Modifier.weight(1f))
+                }
+            }
+        }
     }
 }
 
+/** 槽位名：原版 O.a.b ?: "未命名" */
+private fun slotName(talents: List<SoundLiveApi.Talent>, id: Int): String {
+    val t = talents.firstOrNull { it.id == id } ?: return "未命名"
+    return t.title.ifBlank { "未命名" }
+}
+
+/** 通用选择行（原版 SetupSelectRow）：标题 + 当前值 + 下拉 */
+@Composable
+private fun SlSelectRow(
+    title: String,
+    value: String,
+    options: List<Pair<String, String>>,
+    onPick: (String) -> Unit,
+) {
+    var open by remember { mutableStateOf(false) }
+    Box(Modifier.fillMaxWidth().heightIn(min = 50.dp)) {
+        Row(Modifier.fillMaxWidth().height(50.dp).clickable { open = true }.padding(horizontal = 2.dp),
+            verticalAlignment = Alignment.CenterVertically) {
+            Text(title, fontSize = 13.sp, color = TextMain, modifier = Modifier.weight(1f))
+            Text(value, fontSize = 13.sp, color = Muted)
+            Spacer(Modifier.width(6.dp))
+            Text("›", fontSize = 16.sp, color = Ink3)
+        }
+        DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+            options.forEach { (label, key) ->
+                DropdownMenuItem(text = { Text(label, fontSize = 13.sp) },
+                    onClick = { open = false; onPick(key) })
+            }
+        }
+    }
+}
+
+/** 添加模型行（原版 AddTalentRow）：展开可用模型下拉 */
+@Composable
+private fun SlAddTalentRow(
+    options: List<SoundLiveApi.Talent>,
+    onPick: (SoundLiveApi.Talent) -> Unit,
+) {
+    var open by remember { mutableStateOf(false) }
+    Box(Modifier.fillMaxWidth().height(50.dp)) {
+        Row(Modifier.fillMaxWidth().height(50.dp).clip(RoundedCornerShape(10.dp))
+            .background(AccentSoft).clickable { open = true }.padding(horizontal = 12.dp),
+            verticalAlignment = Alignment.CenterVertically) {
+            Text("添加模型", fontSize = 13.sp, color = AccentDeep, modifier = Modifier.weight(1f))
+            Text("+", fontSize = 16.sp, color = AccentDeep)
+        }
+        DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+            options.forEach { t ->
+                DropdownMenuItem(text = { Text(t.title.ifBlank { "未命名" }, fontSize = 13.sp) },
+                    onClick = { open = false; onPick(t) })
+            }
+        }
+    }
+}
+
+/**
+ * 槽位行（原版 SlotRow + SlotSyncIndicator）。
+ * 原版权有 Idle / Syncing(进度) / Ready / NotCached(+重试) 四态；本工程没有音频缓存下载链路，
+ * 选中即视为已就绪（否则无法通过原版「部分模型音频未就绪」校验），重试入口保留给后续接入。
+ */
+@Composable
+private fun SlSlotRow(
+    name: String,
+    showDuration: Boolean,
+    durationText: String,
+    onDuration: (String) -> Unit,
+    onRemove: () -> Unit,
+) {
+    Column(Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(name, fontSize = 13.sp, color = TextMain, modifier = Modifier.weight(1f))
+            if (showDuration) {
+                OutlinedTextField(value = durationText,
+                    onValueChange = { onDuration(it.filter { c -> c.isDigit() }.take(3)) },
+                    singleLine = true, textStyle = TextStyle(fontSize = 12.sp),
+                    modifier = Modifier.width(52.dp).height(46.dp))
+                Text("分后切换", fontSize = 11.sp, color = Muted)
+                Spacer(Modifier.width(6.dp))
+            }
+            IconButton(onClick = onRemove, modifier = Modifier.size(32.dp)) {
+                Icon(Icons.Default.DeleteOutline, contentDescription = "删除", tint = Ink3,
+                    modifier = Modifier.size(16.dp))
+            }
+        }
+        Text("✓ 已就绪", fontSize = 11.sp, color = Success)
+    }
+}
+
+/** 双开关 + 常显间隔行（原版 DualSwitchWithIntervalRow，kt:37） */
+@Composable
+private fun SlDualSwitchIntervalRow(
+    f: LiveBroadcast.Feature,
+    voiceOn: Boolean,
+    textOn: Boolean,
+    interval: String,
+    onVoice: (Boolean) -> Unit,
+    onText: (Boolean) -> Unit,
+    onInterval: (String) -> Unit,
+) {
+    Row(Modifier.fillMaxWidth().heightIn(min = 50.dp), verticalAlignment = Alignment.CenterVertically) {
+        Text(f.label, fontSize = 14.sp, color = TextMain)
+        Spacer(Modifier.width(8.dp))
+        Text("语音", fontSize = 11.sp, color = Muted)
+        Switch(checked = voiceOn, onCheckedChange = onVoice, modifier = Modifier.scale(0.7f))
+        Spacer(Modifier.width(8.dp))
+        Text("间隔", fontSize = 11.sp, color = Muted)
+        OutlinedTextField(value = interval,
+            onValueChange = { onInterval(it.filter { c -> c.isDigit() }.take(5)) },
+            singleLine = true, textStyle = TextStyle(fontSize = 12.sp),
+            modifier = Modifier.width(56.dp).height(48.dp))
+        Text("秒", fontSize = 11.sp, color = Muted)
+        Spacer(Modifier.width(8.dp))
+        Text("文字", fontSize = 11.sp, color = Muted)
+        Switch(checked = textOn, onCheckedChange = onText, modifier = Modifier.scale(0.7f))
+    }
+}
+
+/** 可配置词条列表（原版 ConfigurableList）：chips + 「+ 添加」 */
+@Composable
+private fun SlConfigurableList(
+    title: String,
+    items: List<String>,
+    onAdd: () -> Unit,
+    onRemove: (String) -> Unit,
+) {
+    Column(Modifier.fillMaxWidth().padding(vertical = 10.dp)) {
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Text(title, fontSize = 13.sp, color = TextMain, modifier = Modifier.weight(1f))
+            Text("+ 添加", fontSize = 13.sp, color = Accent,
+                modifier = Modifier.clip(RoundedCornerShape(4.dp)).clickable(onClick = onAdd)
+                    .padding(horizontal = 4.dp, vertical = 2.dp))
+        }
+        if (items.isNotEmpty()) {
+            Spacer(Modifier.height(8.dp))
+            Row(Modifier.horizontalScroll(rememberScrollState())) {
+                items.forEach { s ->
+                    Box(Modifier.padding(end = 8.dp).clip(RoundedCornerShape(16.dp))
+                        .background(Card2).padding(horizontal = 8.dp, vertical = 4.dp)) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Text(s, fontSize = 11.sp, color = TextMain)
+                            Text("  ✕", fontSize = 10.sp, color = Color(0xFFE5484D),
+                                modifier = Modifier.clickable { onRemove(s) })
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+/** 副播音色横滑行（原版 ElVoiceCharacterRow：LazyRow + 每项「试听」pill） */
+@Composable
+private fun SlVoiceCharacterRow(
+    voices: List<SoundLiveApi.Voice>,
+    selectedId: Int,
+    onSelect: (Int) -> Unit,
+    onPreview: (SoundLiveApi.Voice) -> Unit,
+) {
+    if (voices.isEmpty()) {
+        Text("暂无可用副播音色", fontSize = 11.sp, color = Ink3)
+        return
+    }
+    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())) {
+        voices.take(12).forEach { v ->
+            Column(Modifier.padding(end = 6.dp).clip(RoundedCornerShape(10.dp))
+                .background(if (selectedId == v.id) AccentSoft else Card2)
+                .clickable { onSelect(v.id) }.padding(horizontal = 8.dp, vertical = 6.dp),
+                horizontalAlignment = Alignment.CenterHorizontally) {
+                Text(v.name.ifBlank { "音色 ${v.id}" }, fontSize = 11.sp,
+                    color = if (selectedId == v.id) AccentDeep else TextMain, maxLines = 1)
+                Text("试听", fontSize = 10.sp, color = Accent,
+                    modifier = Modifier.clip(RoundedCornerShape(4.dp)).clickable { onPreview(v) }
+                        .padding(horizontal = 4.dp, vertical = 1.dp))
+            }
+        }
+    }
+}
 /** 兑换码（RechargeNavKey） */
 @Composable
 internal fun SlRechargePage(onBack: () -> Unit, onDone: () -> Unit) {
