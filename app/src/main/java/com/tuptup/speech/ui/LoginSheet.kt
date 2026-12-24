@@ -85,7 +85,7 @@ private fun mergeCookies(vararg snapshots: String): String {
 fun LoginSheet(settings: Settings, initial: String? = null, onClose: () -> Unit) {
     val ctx = LocalContext.current
     val scope = rememberCoroutineScope()
-    // 直播平台页点某个平台进来时直接预选该平台（原版 LivePlatformScreen 点击即进该平台登录）
+    // 直播平台页点某个平台进来时直接预选该平台（原版 LivePlatformScreen 点击即进该平台登录）。
     var selected by remember { mutableStateOf<String?>(initial) }
     var rpaEnabled by remember { mutableStateOf(WechatChannelsRpa.isEnabled(ctx)) }
     var webView by remember { mutableStateOf<WebView?>(null) }
@@ -424,7 +424,20 @@ fun LoginSheet(settings: Settings, initial: String? = null, onClose: () -> Unit)
                                                 "text/html", "utf-8", null
                                             )
                                         } else {
-                                            loadUrl(platform.loginUrl)
+                                            // 该平台没有固定登录页（如「平台直播通用版」：URL 为 null，
+                                            // 需在开播设置里手填直播链接）→ 给出说明，不加载无效地址
+                                            if (platform.loginUrl.startsWith("http")) {
+                                                loadUrl(platform.loginUrl)
+                                            } else {
+                                                loadDataWithBaseURL(
+                                                    "about:blank",
+                                                    "<html><body style='font:14px sans-serif;padding:24px;color:#333'>" +
+                                                        "<b>${platform.label}</b><br><br>" +
+                                                        "该平台没有固定登录页，请在「开播设置」里填写你的直播链接后开播，" +
+                                                        "评论会自动采集并语音播讲。</body></html>",
+                                                    "text/html", "utf-8", null
+                                                )
+                                            }
                                         }
                                     }
                                 }, modifier = Modifier.fillMaxSize())
