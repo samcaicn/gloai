@@ -101,6 +101,6 @@ dependencies {
     // MediaPipe Tasks Vision：开播「AI」模式端侧离线抠像（Apache-2.0，模型随包）
     implementation("com.google.mediapipe:tasks-vision:0.10.35")
 
-    // 易创相机开播界面移植模块（有人开播直接复用其 Activity）
-    implementation(project(":yichuang"))
+    // 易创相机开播界面移植模块：本分支(yingling)不依赖，已移除
+    // implementation(project(":yichuang"))
 }

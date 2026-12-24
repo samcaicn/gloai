@@ -1,6 +1,0 @@
-package com.bytedance.android.live.gift.BaseCommentGiftGuideView.a;
-
-/* compiled from: IMonkeyGameEngine.java */
-/* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_8_035.dex */
-public interface a {
-}
