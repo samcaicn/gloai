@@ -200,6 +200,47 @@ class PanWebView @JvmOverloads constructor(
         postDelayed(fit, 1500)
     }
 
+    /**
+     * 原版智享直播（T2/q.a）在页面加载完成后注入的桌面反检测脚本：
+     * 把 navigator.userAgent / platform / userAgentData / maxTouchPoints 全改成 Windows Chrome，
+     * 并插入 viewport width=1280。这是原版各平台网页能正常加载、不跳「请在电脑上登录」的关键。
+     * 直接照搬原版逻辑。
+     */
+    fun injectDesktopSpoof() {
+        val spoof = "(function() {\n" +
+            "  try {\n" +
+            "    Object.defineProperty(navigator, 'userAgent', { get: function() { return \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36\"; }, configurable: true });\n" +
+            "    Object.defineProperty(navigator, 'platform', { get: function() { return \"Win32\"; }, configurable: true });\n" +
+            "    Object.defineProperty(navigator, 'maxTouchPoints', { get: function() { return 0; }, configurable: true });\n" +
+            "    if (navigator.userAgentData) {\n" +
+            "      Object.defineProperty(navigator, 'userAgentData', {\n" +
+            "        get: function() { return { brands: [{ brand: 'Not)A;Brand', version: '8' }, { brand: 'Chromium', version: '138' }, { brand: 'Google Chrome', version: '138' }], mobile: false, platform: 'Windows', getHighEntropyValues: function() { return Promise.resolve({ platform: 'Windows', platformVersion: '10.0.0', architecture: 'x86', model: '', uaFullVersion: '138.0.0.0' }); } }; },\n" +
+            "        configurable: true\n" +
+            "      });\n" +
+            "    }\n" +
+            "    try { Object.defineProperty(window, 'orientation', { get: function() { return undefined; }, configurable: true }); } catch(e) {}\n" +
+            "    return \"desktop override injected\";\n" +
+            "  } catch(e) { return \"Error: \" + e.toString(); }\n" +
+            "})();"
+        evaluateJavascript(spoof, null)
+        // viewport width=1280（原版同款）
+        evaluateJavascript(
+            "(function() {\n" +
+                "  var meta = document.createElement('meta');\n" +
+                "  meta.name = \"viewport\";\n" +
+                "  meta.content = \"width=1280\";\n" +
+                "  document.getElementsByTagName('head')[0].appendChild(meta);\n" +
+                "})();", null)
+        // 静音所有 video/audio（原版同款，避免直播页自动出声）
+        evaluateJavascript(
+            "(function() {\n" +
+                "  var videos = document.querySelectorAll(\"video\");\n" +
+                "  var audios = document.querySelectorAll(\"audio\");\n" +
+                "  videos.forEach(function(video) { video.muted = true; });\n" +
+                "  audios.forEach(function(audio) { audio.muted = true; });\n" +
+                "})();", null)
+    }
+
     /** 一次性诊断：确认页面是否真的可滚动、缩放比例是多少 */
     fun dumpScrollMetrics(tag: String) {
         evaluateJavascript(

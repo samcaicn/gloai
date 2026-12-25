@@ -98,9 +98,9 @@ fun LoginSheet(settings: Settings, initial: String? = null, onClose: () -> Unit)
         }
     }
 
-    // 桌面 UA：移动 UA 下视频号跳 mobile.html 只剩「请在电脑上登录」，无二维码。
+    // 桌面 UA：与原版 T2/q 注入的 navigator.userAgent 完全一致（Chrome/138 Windows）。
     val desktopUa = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 " +
-        "(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+        "(KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36"
 
     fun saveSnapshot(platform: LivePlatform): Boolean {
         CookieManager.getInstance().flush()
@@ -124,9 +124,12 @@ fun LoginSheet(settings: Settings, initial: String? = null, onClose: () -> Unit)
         val name = selected ?: return
         val platform = Platforms.byName(name) ?: return
         val wv = webView ?: return
-        wv.evaluateJavascript(CookieVault.loginProbeJs(platform.name)) { r ->
-            android.util.Log.d("LoginProbe", "${platform.name} raw=$r")
-            val ok = CookieVault.isLoggedIn(r, platform.loginUrl)
+        // 会话 cookie 从原生 CookieManager 读（含 HttpOnly），JS 读不到
+        CookieManager.getInstance().flush()
+        val cookieHeader = CookieManager.getInstance().getCookie(platform.loginUrl)
+        wv.evaluateJavascript(CookieVault.loginProbeJs()) { r ->
+            android.util.Log.d("LoginProbe", "${platform.name} cookie=$cookieHeader raw=$r")
+            val ok = CookieVault.isLoggedIn(r, cookieHeader, platform.name)
             android.util.Log.d("LoginProbe", "${platform.name} ok=$ok")
             probeResult = if (ok) "已登录 · cookie 自动保存" else "未登录 / 检测不到登录态"
             if (ok && saveSnapshot(platform) && showToast && !savedOnce.value) {
@@ -187,13 +190,15 @@ fun LoginSheet(settings: Settings, initial: String? = null, onClose: () -> Unit)
                             Box(Modifier.fillMaxSize()) {
                                 AndroidView(factory = { c ->
                                     PanWebView(c).apply {
+                                        // 以下配置与原版 T2/k.emit 完全一致
                                         this.settings.javaScriptEnabled = true
                                         this.settings.domStorageEnabled = true
-                                        this.settings.useWideViewPort = true
-                                        this.settings.loadWithOverviewMode = true
+                                        this.settings.databaseEnabled = true
+                                        this.settings.cacheMode = android.webkit.WebSettings.LOAD_DEFAULT
                                         this.settings.setSupportZoom(true)
                                         this.settings.builtInZoomControls = true
                                         this.settings.displayZoomControls = false
+                                        this.settings.useWideViewPort = true
                                         this.isScrollbarFadingEnabled = false
                                         this.settings.userAgentString = desktopUa
                                         CookieManager.getInstance().setAcceptThirdPartyCookies(this, true)
@@ -258,6 +263,8 @@ fun LoginSheet(settings: Settings, initial: String? = null, onClose: () -> Unit)
                                                 loadFailed = false
                                                 CookieManager.getInstance().flush()
                                                 (view as? PanWebView)?.apply {
+                                                    // 照搬原版 T2/q.a：页面加载完成后注入桌面 UA 反检测 + viewport 1280 + 静音
+                                                    injectDesktopSpoof()
                                                     dumpScrollMetrics(selected ?: "webview")
                                                     autoFitContent()
                                                 }
@@ -281,8 +288,9 @@ fun LoginSheet(settings: Settings, initial: String? = null, onClose: () -> Unit)
                                                             "})()", null)
                                                 }
                                                 // 探测登录态并自动保存
-                                                view?.evaluateJavascript(CookieVault.loginProbeJs(platform.name)) { r ->
-                                                    probeResult = if (CookieVault.isLoggedIn(r, platform.loginUrl))
+                                                view?.evaluateJavascript(CookieVault.loginProbeJs()) { r ->
+                                                    val ck = CookieManager.getInstance().getCookie(platform.loginUrl)
+                                                    probeResult = if (CookieVault.isLoggedIn(r, ck, platform.name))
                                                         "已登录 · cookie 自动保存" else "未登录 / 检测不到登录态"
                                                 }
                                                 // 诊断：SPA 若 JS 没跑起来 #app 会是空壳，直接读 URL + body 文本 + DOM 节点数
