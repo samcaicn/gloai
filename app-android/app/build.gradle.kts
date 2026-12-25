@@ -15,7 +15,7 @@ android {
         // soundlive-ui 分支：对齐 soundlive 原包名，与 speech-apk 线并存互不覆盖
         applicationId = "com.tuptup.soundlive"
         minSdk = 26              // Android 8.0+，覆盖 99% 设备；NNAPI 需要 27+ 可用
-        targetSdk = 35
+        targetSdk = 34              // 35 在部分 OPlus/Android15 设备上强制 edge-to-edge 致 Compose 白屏
         // CI 用 -PciRun=<最终 versionCode> 注入，与 artifact 名 speech-apk-<versionCode> 同口径
         versionCode = (project.findProperty("ciRun") as? String)?.toIntOrNull() ?: 1
         versionName = "1.0"
