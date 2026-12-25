@@ -13,7 +13,10 @@ export type PublicationSettings={
 export type Publication=PublicationSettings&import("./channel-client").Progress&{id:string;path:string;code:string;owner?:string};
 export const localPublicationOrigin='http://127.0.0.1:4191';
 export const publicationOrigin=import.meta.env.DEV&&import.meta.env.VITE_SAG_PUBLISH_URL===localPublicationOrigin?localPublicationOrigin:'https://sag.wiki';
-export const discoveryUrl=publicationOrigin===localPublicationOrigin?'http://127.0.0.1:4184/':publicationOrigin+'/';
+// 发现页（内嵌 iframe）：托管在我们自己的域，不再使用上游 sag.wiki 页面。
+// 发布/订阅后端接口仍走 publicationOrigin，待后续整体迁移。
+export const localDiscoveryUrl='http://127.0.0.1:4184/';
+export const discoveryUrl=import.meta.env.DEV?localDiscoveryUrl:'https://aibuddy.tuptup.top/discover/';
 export const publicationSiteUrl=(code:string)=>`${publicationOrigin}/${code}`;
 export const publicationRssUrl=(code:string)=>`${publicationSiteUrl(code)}.xml`;
 export const dirname=(path:string)=>path.replace(/[\\/][^\\/]+[\\/]?$/,'');
