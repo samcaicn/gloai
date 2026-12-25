@@ -10,6 +10,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: speech-apk-${{ github.ref }}
@@ -156,23 +157,20 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
 
-      - name: Save trace to debug branch (read locally)
+      - name: Report trace as issue (readable via public API)
         if: failure()
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          set -euo pipefail
-          DBG="$RUNNER_TEMP/ci-trace"
-          git clone --quiet --depth 1 --branch ci-trace "https://x-access-token:${GITHUB_TOKEN}@github.com/${{ github.repository }}.git" "$DBG" || {
-            git clone --quiet --depth 1 "https://x-access-token:${GITHUB_TOKEN}@github.com/${{ github.repository }}.git" "$DBG"
-            git -C "$DBG" checkout --quiet -b ci-trace
-          }
-          cp dist/renum.trace "$DBG/renum-$RUN_NUMBER.log" 2>/dev/null || true
-          git -C "$DBG" config user.email ci@local
-          git -C "$DBG" config user.name ci-debug
-          git -C "$DBG" add -A
-          git -C "$DBG" commit -q -m "ci trace run $RUN_NUMBER" || true
-          git -C "$DBG" push --quiet origin HEAD:ci-trace || true
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            let body = 'no trace file';
+            try { body = fs.readFileSync('dist/renum.trace', 'utf8'); } catch (e) {}
+            await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title: 'ci trace run ' + context.runNumber,
+              body: body.slice(0, 60000),
+            });
 
       - name: Collect and verify APK
         shell: bash
