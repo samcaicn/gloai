@@ -1,11 +1,11 @@
-# tuptup 端侧助手 · 安卓原生工程
+# LvMuZhibo 端侧助手 · 安卓原生工程
 
 Kotlin + Jetpack Compose 原生安卓 App。**手机 GPU/NPU 跑 Jev 决策模型（ONNX Runtime），文本话术走 OpenAI 兼容 API，TTS 端侧离线播讲。**
 
 ## 架构（二开自 TIDY：Kotlin + ONNX Runtime + Room 分层）
 
 ```
-app/src/main/java/com/tuptup/speech/
+app/src/main/java/com/lvmuzhibo/app/
 ├── data/          Room 存储（店铺/产品/音色）+ SharedPreferences 配置
 ├── inference/
 │   ├── BpeTokenizer.kt    HuggingFace tokenizer.json 的 ByteLevel BPE（vocab 50280）
@@ -31,7 +31,7 @@ app/src/main/java/com/tuptup/speech/
 ## 端侧模型（606MB，首次启动 App 内下载）
 
 `Verdict-151M`（hf-mirror 国内镜像，App 设置页一键下载，带进度条）。
-也可手动放置：把 `model.onnx` 推到设备 `/data/data/com.tuptup.speech/files/verdict.onnx`。
+也可手动放置：把 `model.onnx` 推到设备 `/data/data/com.lvmuzhibo.app/files/verdict.onnx`。
 
 ## 关键约定（二开注意）
 

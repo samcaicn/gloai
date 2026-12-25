@@ -21,11 +21,15 @@ mkdir -p dexin dexout
 # 1) 生成 old -> new 映射（同名资源且 ID 不同者）
 python3 "$REPO/scripts/gen_idmap.py" "$OLD_IDS" "$NEW_IDS" idmap.txt
 
-# 2) 解出 jar 内 dex，用结构化补丁器按 idmap 精确改写（encoded_array + const 指令）
-(cd dexin && unzip -o -j "$IN_JAR" >/dev/null)
-python3 "$REPO/scripts/dexpatch_id.py" idmap.txt dexin dexout
+# 2) 编译重映射工具
+cc -O2 -o dexremap "$REPO/scripts/dexremap.c"
 
-# 3) 重打包（条目名保持不变）
+# 3) 解出 jar 内 dex，逐个重映射并重打包（条目名保持不变）
+(cd dexin && unzip -o -j "$IN_JAR" >/dev/null)
+for f in dexin/*.dex; do
+  b=$(basename "$f")
+  ./dexremap idmap.txt "$f" "dexout/$b"
+done
 rm -f "$OUT_JAR"
 (cd dexout && zip -q -r -X "$OUT_JAR" '*.dex')
 echo "wrote $OUT_JAR"

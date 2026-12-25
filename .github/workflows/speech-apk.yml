@@ -5,11 +5,11 @@ name: Speech APK
 # 已配置的 SIGNING_* secrets（与 mika 同一把 key，install -r 可直接覆盖安装）。
 on:
   push:
-    branches: [ speech-apk, soundlive-ui ]
+    branches: [ speech-apk ]
   workflow_dispatch:
 
 permissions:
-  contents: write   # 需要创建 Release 并上传 APK（公开链接，便于直接下载）
+  contents: read
 
 concurrency:
   group: speech-apk-${{ github.ref }}
@@ -101,68 +101,6 @@ jobs:
           ./gradlew :app:assembleRelease -PciRun=$VERSION_CODE --stacktrace > build_release.log 2>&1 \
             || { grep -E '^e: ' build_release.log | head -80 || true; tail -60 build_release.log; exit 1; }
 
-      - name: Remap + renumber injected pre-dex
-        shell: bash
-        env:
-          SIGNING_STORE_FILE: ${{ env.SIGNING_STORE_FILE }}
-          SIGNING_KEY_ALIAS: ${{ env.SIGNING_KEY_ALIAS }}
-          SIGNING_KEY_PASSWORD: ${{ env.SIGNING_KEY_PASSWORD }}
-          SIGNING_STORE_PASSWORD: ${{ env.SIGNING_STORE_PASSWORD }}
-        run: |
-          # 不用 set -e：逐段自检并输出 ::error::，便于在 GitHub 上直接定位失败环节
-          set -uo pipefail
-          mkdir -p dist
-          exec > >(tee -a dist/predex.log) 2>&1
-          APK=$(find app/build/outputs/apk/release -maxdepth 1 -name '*.apk' -type f | head -1)
-          [ -n "$APK" ] || { echo "::error::没有找到 release APK"; exit 1; }
-          ls -l "$APK"
-          if ! ls yichuang/libs/*.jar >/dev/null 2>&1; then
-            echo "yichuang/libs 下没有预置 dex，跳过本步"; exit 0
-          fi
-          ls -l yichuang/libs/*.jar
-          # 预置 dex(yichuang/libs/*.jar) 里的 R.* 常量是造 jar 时的资源编号，必须按本次构建
-          # 的资源表改写，否则运行时 inflate/findViewById 全部错位。old 侧直接从 jar 自己的
-          # R 类提取(自校准，不依赖手工维护的静态表)，new 侧由 aapt2 dump 本次 APK 得到。
-          AAPT2=$(ls -d "$ANDROID_HOME"/build-tools/*/aapt2 2>/dev/null | sort -V | tail -1)
-          [ -n "$AAPT2" ] && [ -x "$AAPT2" ] || { echo "::error::找不到 aapt2 (ANDROID_HOME=$ANDROID_HOME)"; exit 1; }
-          "$AAPT2" dump resources "$APK" > dist/res_ids_new.txt \
-            || { echo "::error::aapt2 dump resources 失败"; exit 1; }
-          echo "本次构建资源条数: $(wc -l < dist/res_ids_new.txt)"
-          # --keep-dup：同 type 下重名字段(如 drawable/icon_goods_rob)各对应不同旧 ID，
-          # 去重会丢掉其中一条，导致那条旧 ID 无法进入 idmap（运行时引用错位）。
-          : > dist/res_ids_old.txt
-          JAR_N=0
-          for J in yichuang/libs/*.jar; do
-            [ -f "$J" ] || continue
-            JAR_N=$((JAR_N+1))
-            # 多个预置 jar(yichuang-dex / lansong-dex)都含同一套 com/luxin/yichuang/R$*，
-            # 逐个提取后合并去重；同 (type,name) 多旧 ID 由 --keep-dup 保留。
-            python3 scripts/dex_r_ids.py "$J" dist/_old_one.txt --keep-dup \
-              || { echo "::error::dex_r_ids.py 提取 $J 内 R 类失败"; exit 1; }
-            cat dist/_old_one.txt >> dist/res_ids_old.txt
-          done
-          sort -u -o dist/res_ids_old.txt dist/res_ids_old.txt
-          echo "预置 jar $JAR_N 个，合并旧资源条数: $(wc -l < dist/res_ids_old.txt)"
-          python3 scripts/gen_idmap.py dist/res_ids_old.txt dist/res_ids_new.txt dist/idmap.txt \
-            || { echo "::error::gen_idmap.py 生成 idmap 失败"; exit 1; }
-          # 外部 jar 的 dex 以原始名(classes10.dex ...)打入 APK，编号不与 app 自身 dex 连续，
-          # DexPathList 遇断号即停止加载 -> 重写 ID 后统一重排并按连续编号重新签名。
-          scripts/renumber_dex.sh "$APK" "$RUNNER_TEMP/app-patched.apk" --idmap dist/idmap.txt \
-            || { echo "::error::renumber_dex.sh 执行失败"; exit 1; }
-          mv "$RUNNER_TEMP/app-patched.apk" "$APK"
-          echo "预置 dex 处理完成"
-          STAT=$(grep -h 'TOTAL' dist/predex.log || true)
-          [ -n "$STAT" ] && echo "::notice::预置dex重映射 ${STAT}"
-
-      - name: Upload pre-dex patch log
-        if: always()
-        uses: actions/upload-artifact@v7
-        with:
-          name: predex-patch-log
-          path: dist/predex.log
-          if-no-files-found: ignore
-          retention-days: 14
-
       - name: Diagnose resource duplicates (only on failure)
         if: failure()
         shell: bash
@@ -173,6 +111,31 @@ jobs:
             python3 scripts/diag_res_dup.py "$V" || true
           else
             echo "merged values.xml 不存在，无法诊断"
+          fi
+
+      - name: Renumber injected pre-dex (must be contiguous)
+        shell: bash
+        env:
+          SIGNING_STORE_FILE: ${{ env.SIGNING_STORE_FILE }}
+          SIGNING_KEY_ALIAS: ${{ env.SIGNING_KEY_ALIAS }}
+          SIGNING_KEY_PASSWORD: ${{ env.SIGNING_KEY_PASSWORD }}
+          SIGNING_STORE_PASSWORD: ${{ env.SIGNING_STORE_PASSWORD }}
+        run: |
+          set -euo pipefail
+          # yichuang/libs/*.jar 里的 dex 以原始名(如 classes1000.dex)打入 APK,
+          # 编号不与 app 自身 dex 连续, DexPathList 遇断号即停止加载 -> 必须重排。
+          if ls yichuang/libs/*.jar >/dev/null 2>&1; then
+            APK=$(find app/build/outputs/apk/release -maxdepth 1 -name '*.apk' -type f | head -1)
+            [ -n "$APK" ] || { echo "::error::没有找到 release APK"; exit 1; }
+            KS="${SIGNING_STORE_FILE:-$HOME/.android/debug.keystore}"
+            KS_PASS="${SIGNING_STORE_PASSWORD:-android}"
+            KEY_ALIAS="${SIGNING_KEY_ALIAS:-androiddebugkey}"
+            KEY_PASS="${SIGNING_KEY_PASSWORD:-android}"
+            scripts/renumber_dex.sh "$APK" "$RUNNER_TEMP/app-renum.apk"
+            mv "$RUNNER_TEMP/app-renum.apk" "$APK"
+            echo "renumbered: $(unzip -l "$APK" | grep -c 'classes.*\.dex') dex entries"
+          else
+            echo "no pre-dex jar in yichuang/libs, skip renumber"
           fi
 
       - name: Collect and verify APK
@@ -188,44 +151,16 @@ jobs:
           "$APKSIGNER" verify --verbose --print-certs dist/app-arm64.apk | tee apk_verify.log
           "$APKSIGNER" verify dist/app-arm64.apk > /dev/null 2>&1 \
             || { echo "::error::APK 签名校验失败"; exit 1; }
-          # 导出资源 ID 表：预置 dex 里的 R.* 常量是原易创包写死的 ID，
-          # 必须按本次构建的资源表重映射，否则运行时会 inflate 到错误布局。
-          AAPT2=$(ls -d "$ANDROID_HOME"/build-tools/*/aapt2 2>/dev/null | sort -V | tail -1)
-          "$AAPT2" dump resources dist/app-arm64.apk > dist/res_ids.txt
-          wc -l dist/res_ids.txt
           ls -lh dist/
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v7
         with:
-          name: ${{ github.ref_name == 'soundlive-ui' && 'soundlive-ui' || 'speech-apk' }}-${{ env.VERSION_CODE }}
+          name: speech-apk-${{ env.VERSION_CODE }}
           path: dist/
           if-no-files-found: error
           retention-days: 30
           compression-level: 0
-
-      - name: Publish APK to GitHub Release
-        shell: bash
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          set -euo pipefail
-          PFX="${{ github.ref_name == 'soundlive-ui' && 'soundlive-ui' || 'speech-apk' }}"
-          TAG="$PFX-${{ env.VERSION_CODE }}"
-          command -v gh >/dev/null 2>&1 || { echo "::error::runner 上没有 gh CLI"; exit 1; }
-          ASSETS=(dist/app-arm64.apk)
-          for f in dist/predex.log dist/res_ids.txt; do [ -s "$f" ] && ASSETS+=("$f"); done
-          NOTES="speech-apk CI 产物 | run: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }} | commit: ${{ github.sha }}"
-          if gh release view "$TAG" >/dev/null 2>&1; then
-            echo "标签 $TAG 已存在，追加资产"
-            gh release upload "$TAG" "${ASSETS[@]}" --clobber
-          else
-            gh release create "$TAG" "${ASSETS[@]}" --title "$TAG" --notes "$NOTES" \
-              || { echo "::error::创建 Release 失败（检查 Workflow permissions 是否为 contents: write）"; exit 1; }
-          fi
-          URL=$(gh release view "$TAG" --json url -q .url)
-          echo "RELEASE_URL=$URL"
-          echo "::notice::APK 已发布: $URL"
 
       - name: Upload build log on failure
         if: failure()

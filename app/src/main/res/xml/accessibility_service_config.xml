@@ -7,4 +7,4 @@
     android:description="@string/vh_rpa_desc"
     android:notificationTimeout="120"
     android:packageNames="com.tencent.mm"
-    android:settingsActivity="com.tuptup.speech.MainActivity" />
+    android:settingsActivity="com.lvmuzhibo.app.MainActivity" />

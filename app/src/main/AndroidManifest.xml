@@ -34,7 +34,7 @@
         android:icon="@drawable/ic_launcher"
         android:label="@string/app_name"
         android:supportsRtl="true"
-        android:theme="@style/Theme.TuptupSpeech"
+        android:theme="@style/Theme.LvMuZhibo"
         android:networkSecurityConfig="@xml/network_security_config">
 
         <activity
@@ -42,7 +42,7 @@
             android:exported="true"
             android:label="@string/app_name"
             android:windowSoftInputMode="adjustResize"
-            android:theme="@style/Theme.TuptupSpeech">
+            android:theme="@style/Theme.LvMuZhibo">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -52,7 +52,7 @@
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="tuptup" android:host="callback" />
+                <data android:scheme="lvmuzhibo" android:host="callback" />
             </intent-filter>
         </activity>
 

@@ -14,7 +14,7 @@ dependencyResolutionManagement {
         maven("https://jitpack.io")
     }
 }
-rootProject.name = "TuptupSpeech"
+rootProject.name = "LvMuZhibo"
 include(":app")
 // 易创相机(com.luxin.yichuang)开播链路移植模块（源码由 APK 脱壳反编译而来）
 include(":yichuang")
