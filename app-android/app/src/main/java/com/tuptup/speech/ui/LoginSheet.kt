@@ -362,11 +362,24 @@ fun LoginSheet(settings: Settings, initial: String? = null, onClose: () -> Unit)
                                                 "setInterval(function(){try{var f=document.querySelector('iframe');if(!f)return;" +
                                                 "var h='';try{h=f.contentWindow.location.href}catch(x){};" +
                                                 "var t='';try{var b=f.contentDocument&&f.contentDocument.body;if(b)t=(b.innerText||'').slice(0,160)}catch(x){};" +
-                                                "d('IFRAME '+h+' | '+t)}catch(e){}},2000);"
+                                                "d('IFRAME '+h+' | '+t)}catch(e){}},2000);" +
+                                                // iframe 同源，加载完成后给 iframe 内也注入桌面 UA 反检测 + viewport 1280（原版 T2/q.a 同款）
+                                                "var ifr=document.querySelector('iframe');if(ifr){ifr.addEventListener('load',function(){" +
+                                                "try{var w=ifr.contentWindow;" +
+                                                "w.eval("(function(){try{" +
+                                                "Object.defineProperty(navigator,'userAgent',{get:function(){return 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36';},configurable:true});" +
+                                                "Object.defineProperty(navigator,'platform',{get:function(){return 'Win32';},configurable:true});" +
+                                                "Object.defineProperty(navigator,'maxTouchPoints',{get:function(){return 0;},configurable:true});" +
+                                                "var m=document.createElement('meta');m.name='viewport';m.content='width=1280';" +
+                                                "document.getElementsByTagName('head')[0].appendChild(m);" +
+                                                "}catch(e){}})()");" +
+                                                "}catch(e){d('IFR_SPOOF_ERR '+e.message)}})};"
+                                            // 容器页用桌面视口（width=1280，与原版 T2/q.a 注入一致），
+                                            // iframe 才能以桌面宽度渲染 login.html，避免手机窄屏导致白屏/排版错乱。
                                             val html = ("<!doctype html><html><head>" +
-                                                "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1,maximum-scale=1\">" +
+                                                "<meta name=\"viewport\" content=\"width=1280\">" +
                                                 "<style>html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#ffe0e0}" +
-                                                "iframe{width:100%;height:100%;border:0;display:block;background:#e0f0ff}</style></head>" +
+                                                "iframe{width:1280px;height:100%;border:0;display:block;background:#e0f0ff}</style></head>" +
                                                 "<body><iframe src=\"" + platform.loginUrl + "\"></iframe>" +
                                                 "<script>" + diagJs + "</script></body></html>")
                                             loadDataWithBaseURL(
