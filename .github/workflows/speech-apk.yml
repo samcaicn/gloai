@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: speech-apk-${{ github.ref }}
@@ -135,7 +135,12 @@ jobs:
             TRACE=dist/renum.trace
             scripts/renumber_dex.sh "$APK" "$RUNNER_TEMP/app-renum.apk" >"$TRACE" 2>&1 && RC=0 || RC=$?
             cat "$TRACE"
-            [ "$RC" -eq 0 ] || { echo "::error::renumber_dex.sh 失败 rc=$RC"; exit "$RC"; }
+            if [ "$RC" -ne 0 ]; then
+              ERR=$(grep -E -i -m1 'error|exception|not found|failed|no such|denied|invalid' "$TRACE" | tr -cd 'A-Za-z0-9 _.,:/-' | cut -c1-90)
+              echo "RENUMMY_ERR=${ERR:-unknown}" >> "$GITHUB_ENV"
+              echo "::error::renumber_dex.sh 失败 rc=$RC ${ERR}"
+              exit "$RC"
+            fi
             mv "$RUNNER_TEMP/app-renum.apk" "$APK"
             echo "renumbered: $(unzip -l "$APK" | grep -c 'classes.*\.dex') dex entries"
           else
@@ -146,10 +151,28 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: renumber-trace
+          name: renumber-trace-${{ env.RENUMMY_ERR }}
           path: dist/renum.trace
           if-no-files-found: ignore
           retention-days: 7
+
+      - name: Save trace to debug branch (read locally)
+        if: failure()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          DBG="$RUNNER_TEMP/ci-trace"
+          git clone --quiet --depth 1 --branch ci-trace "https://x-access-token:${GITHUB_TOKEN}@github.com/${{ github.repository }}.git" "$DBG" || {
+            git clone --quiet --depth 1 "https://x-access-token:${GITHUB_TOKEN}@github.com/${{ github.repository }}.git" "$DBG"
+            git -C "$DBG" checkout --quiet -b ci-trace
+          }
+          cp dist/renum.trace "$DBG/renum-$RUN_NUMBER.log" 2>/dev/null || true
+          git -C "$DBG" config user.email ci@local
+          git -C "$DBG" config user.name ci-debug
+          git -C "$DBG" add -A
+          git -C "$DBG" commit -q -m "ci trace run $RUN_NUMBER" || true
+          git -C "$DBG" push --quiet origin HEAD:ci-trace || true
 
       - name: Collect and verify APK
         shell: bash
