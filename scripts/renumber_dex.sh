@@ -43,12 +43,14 @@ VER="$(ls "$BT" | sort -V | tail -1)"
 
 echo "[5/5] 签名 ..."
 export JAVA_HOME="${JAVA_HOME:-$HOME/.jdk/jdk-17.0.21.1+2/Contents/Home}"
-KS="${KS:-$HOME/.android/debug.keystore}"
-KS_PASS="${KS_PASS:-android}"
-KEY_ALIAS="${KEY_ALIAS:-androiddebugkey}"
-KEY_PASS="${KEY_PASS:-android}"
+# CI 工作流注入的是 SIGNING_* 名，本地调试可用 KS/KS_PASS/KEY_ALIAS/KEY_PASS。
+KS="${KS:-${SIGNING_STORE_FILE:-$HOME/.android/debug.keystore}}"
+KS_PASS="${KS_PASS:-${SIGNING_STORE_PASSWORD:-android}}"
+KEY_ALIAS="${KEY_ALIAS:-${SIGNING_KEY_ALIAS:-androiddebugkey}}"
+KEY_PASS="${KEY_PASS:-${SIGNING_KEY_PASSWORD:-android}}"
+# build-tools 35 的 apksigner 只认 --ks-key-alias（--key-alias 已 Unsupported）。
 "$BT/$VER/apksigner" sign --ks "$KS" --ks-pass "pass:$KS_PASS" \
-    --key-alias "$KEY_ALIAS" --key-pass "pass:$KEY_PASS" \
+    --ks-key-alias "$KEY_ALIAS" --key-pass "pass:$KEY_PASS" \
     --out "$OUT" "$OUT.aligned"
 rm -f "$OUT.aligned"
 echo "完成: $OUT"
