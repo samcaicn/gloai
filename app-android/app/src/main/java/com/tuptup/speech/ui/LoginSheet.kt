@@ -38,18 +38,6 @@ import kotlinx.coroutines.launch
 import org.json.JSONArray
 import org.json.JSONObject
 
-/** 平台卡片 Logo 底色（原型平台矩阵） */
-private fun platformTint(name: String): Color = when {
-    name.contains("视频号") -> Color(0xFF16A34A)
-    name.contains("抖音") -> Color(0xFF181A1F)
-    name.contains("快手") -> Color(0xFFFF6B2C)
-    name.contains("B站") -> Color(0xFFFF6699)
-    name.contains("淘宝") -> Color(0xFFFF6A00)
-    name.contains("小红书") -> Color(0xFFFF2E4D)
-    name.contains("拼多多") -> Color(0xFFE22E1F)
-    name.contains("京东") -> Color(0xFFE1251B)
-    else -> Accent
-}
 
 /** 合并登录页/直播页两份 cookie 快照，按 domain+pair 去重 */
 private fun mergeCookies(vararg snapshots: String): String {
@@ -183,51 +171,6 @@ fun LoginSheet(settings: Settings, onClose: () -> Unit) {
                 }
                 Spacer(Modifier.height(10.dp))
 
-                FlowRow(
-                    Modifier.fillMaxWidth(),
-                    maxItemsInEachRow = 2,
-                    horizontalArrangement = Arrangement.spacedBy(10.dp),
-                    verticalArrangement = Arrangement.spacedBy(10.dp)
-                ) {
-                    Platforms.ALL.forEach { p ->
-                        val done = settings.isPlatformLoggedIn(p.name)
-                        val rpaFallback = p.name == "视频号" && rpaEnabled
-                        val sel = selected == p.name
-                        Surface(
-                            color = if (sel) AccentSoft else Card,
-                            shape = RoundedCornerShape(16.dp),
-                            modifier = Modifier.weight(1f).clip(RoundedCornerShape(16.dp))
-                                .clickable { selected = p.name },
-                            tonalElevation = 1.dp
-                        ) {
-                            Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
-                                Surface(color = platformTint(p.name), shape = RoundedCornerShape(12.dp)) {
-                                    Text(p.name.take(1), color = Color.White, fontSize = 15.sp,
-                                        fontWeight = FontWeight.Bold,
-                                        modifier = Modifier.padding(horizontal = 11.dp, vertical = 8.dp))
-                                }
-                                Spacer(Modifier.width(10.dp))
-                                Column(Modifier.weight(1f)) {
-                                    Text(p.name, color = TextMain, fontSize = 13.sp, fontWeight = FontWeight.Bold)
-                                    Spacer(Modifier.height(3.dp))
-                                    val state = when {
-                                        done -> "已登录"
-                                        rpaFallback -> "可无障碍兜底"
-                                        else -> "未登录"
-                                    }
-                                    val stateColor = when {
-                                        done -> Success
-                                        rpaFallback -> AiPurple
-                                        else -> Ink3
-                                    }
-                                    Text(state, color = stateColor, fontSize = 10.sp, fontWeight = FontWeight.Bold)
-                                }
-                                if (done) Icon(Icons.Default.Check, null, tint = Success,
-                                    modifier = Modifier.size(16.dp))
-                            }
-                        }
-                    }
-                }
                 Spacer(Modifier.height(10.dp))
 
                 // ---- WebView：与 v177 完全一致的渲染配置 ----
