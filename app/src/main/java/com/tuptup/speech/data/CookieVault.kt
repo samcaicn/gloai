@@ -154,7 +154,7 @@ object CookieVault {
   var hit = [];
   for (var i=0;i<names.length;i++){
     var n = names[i];
-    var re = new RegExp('(?:^|;\\s*)'+n.replace(/[.*+?^\\${}()|[\\]\\\\]/g,'\\\\\\$&')+'=([^;]*)');
+    var re = new RegExp('(?:^|;\\s*)'+n.replace(/[.*+?^$ {}()|[\]\\]/g,'\\$&')+'=([^;]*)');
     var m = ck.match(re);
     if (m && m[1] && m[1].length>0) hit.push(n);
   }
