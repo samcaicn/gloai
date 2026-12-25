@@ -125,7 +125,9 @@ fun LoginSheet(settings: Settings, initial: String? = null, onClose: () -> Unit)
         val platform = Platforms.byName(name) ?: return
         val wv = webView ?: return
         wv.evaluateJavascript(CookieVault.loginProbeJs(platform.name)) { r ->
+            android.util.Log.d("LoginProbe", "${platform.name} raw=$r")
             val ok = CookieVault.isLoggedIn(r, platform.loginUrl)
+            android.util.Log.d("LoginProbe", "${platform.name} ok=$ok")
             probeResult = if (ok) "已登录 · cookie 自动保存" else "未登录 / 检测不到登录态"
             if (ok && saveSnapshot(platform) && showToast && !savedOnce.value) {
                 savedOnce.value = true
