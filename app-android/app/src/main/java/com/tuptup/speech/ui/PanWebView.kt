@@ -175,6 +175,11 @@ class PanWebView @JvmOverloads constructor(
      * 缩放/平移手势由 dispatchTouchEvent + WebView 原生双指缩放在运行时处理，不需要按钮。
      */
     fun autoFitContent() {
+        // 用物理屏宽（CSS px）而非 window.innerWidth：
+        // 原版注入 viewport width=1280 后 innerWidth 会是 1280，按它算 zoom 会跳过缩放，
+        // 手机屏只能看到页面左上角。这里固定按屏宽缩放，保证桌面版网页完整可见。
+        val metrics = resources.displayMetrics
+        val screenCssWidth = (metrics.widthPixels / metrics.density).toInt()
         val fit = Runnable {
             evaluateJavascript(
                 """(function(){
@@ -182,9 +187,9 @@ class PanWebView @JvmOverloads constructor(
                   var b = document.body;
                   if (!b) return 'no body';
                   var sw = Math.max(d.scrollWidth || 0, b.scrollWidth || 0);
-                  var vw = window.innerWidth || d.clientWidth || 0;
+                  var vw = ${screenCssWidth};
                   if (sw <= vw + 4) return JSON.stringify({vw:vw, sw:sw, z:window.__tuptupZoom || 1, skipped:true});
-                  var z = Math.max(0.25, Math.min(1, (vw - 6) / sw));
+                  var z = Math.max(0.2, Math.min(1, (vw - 6) / sw));
                   b.style.zoom = z;
                   window.__tuptupZoom = z;
                   b.style.transformOrigin = '0 0';
