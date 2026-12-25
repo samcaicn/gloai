@@ -306,7 +306,7 @@ pub struct FolderIndexOptions {
     pub conversion_formats: Option<Vec<String>>,
 }
 pub const OFFICIAL_UPDATE_GITHUB: &str = "https://github.com/samcaicn/gloai";
-pub const OFFICIAL_UPDATE_MANIFEST: &str = "https://aibuddy.tuptup.top/update/latest.yml";
+pub const OFFICIAL_UPDATE_MANIFEST: &str = "https://aibuddy.tuptup.top/update/latest.json?owner=samcaicn&repo=gloai";
 /// CEOBuddy standard hot-update service (Cloudflare Pages Worker behind our own domain).
 pub const DEFAULT_UPDATE_WORKER: &str = "https://aibuddy.tuptup.top";
 
