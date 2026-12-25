@@ -708,6 +708,24 @@ impl Store {
             transaction.execute("UPDATE preferences SET value=? WHERE id=1", [&saved])
                 .context("无法保存更新源迁移结果")?;
         }
+        // v2: 旧版本可能把更新源指向上游 Zleap-AI/SAG-Wiki（其 Release 会带来上游版本号，
+        // 例如“发现新版本 1.1.1”）。一次性把所有残留的上游坐标重置为我们自己的
+        // Worker + samcaicn/gloai 默认源，杜绝再检测到上游版本。
+        if preferences.get("update_source_v2").and_then(serde_json::Value::as_bool) != Some(true) {
+            if let Some(config) = preferences.get_mut("updates") {
+                let previous: UpdateSettings = serde_json::from_value(config.clone())?;
+                let legacy_upstream = previous.worker_feed.owner.eq_ignore_ascii_case("Zleap-AI")
+                    || previous.worker_feed.repo.eq_ignore_ascii_case("SAG-Wiki")
+                    || previous.github_url.contains("Zleap-AI/SAG-Wiki")
+                    || previous.website_url.contains("zleap.com");
+                if legacy_upstream {
+                    *config = serde_json::to_value(UpdateSettings::default())?;
+                    preferences.insert("update_source_v2".into(), true.into());
+                    saved = serde_json::to_string(&preferences)?;
+                    transaction.execute("UPDATE preferences SET value=? WHERE id=1", [&saved])?;
+                }
+            }
+        }
         let previous: Settings = serde_json::from_str(&saved)?;
         transaction.commit()?;
         let store = Self::from_connection(path, db, location_file)?;
@@ -5708,6 +5726,45 @@ while [ ! -f "$(dirname "$0")/release" ]; do sleep 0.02; done
         assert!(matches!(reopened.updates.source, UpdateSource::Github));
         assert!(!reopened.updates.follow_language);
         assert_eq!(reopened.language, "en");
+    }
+
+    #[test]
+    fn update_source_v2_resets_upstream_coordinates_to_worker_default() {
+        use serde_json::json;
+        let cases = [
+            (Some(json!({"source":"worker","worker_feed":{"owner":"Zleap-AI","repo":"SAG-Wiki"}})), true),
+            (Some(json!({"source":"website","website_url":"https://zleap.com/update/latest-v2.json"})), true),
+            (Some(json!({"source":"github","github_url":"https://github.com/Zleap-AI/SAG-Wiki"})), true),
+            (Some(json!({"source":"worker","worker_feed":{"owner":"samcaicn","repo":"gloai"}})), false),
+            (None, false),
+        ];
+        for (previous, reset) in cases {
+            let directory = tempfile::tempdir().unwrap();
+            let path = directory.path().join("settings.sqlite");
+            let store = Store::open(&path).unwrap();
+            let mut preferences = json!({"language":"zh-CN", "theme":"dark", "retrieval_version":crate::sag2_v10::VERSION,
+                "jev":{"url":"https://example.com/model"}, "future_preference":{"value":true}});
+            if let Some(previous) = &previous { preferences["updates"] = previous.clone(); }
+            store.connection().execute("UPDATE preferences SET value=? WHERE id=1", [preferences.to_string()]).unwrap();
+            drop(store);
+
+            let store = Store::open(&path).unwrap();
+            let settings = store.settings().unwrap();
+            if reset {
+                assert!(matches!(settings.updates.source, UpdateSource::Worker));
+                assert_eq!(settings.updates.worker_feed.owner, "samcaicn");
+                assert_eq!(settings.updates.worker_feed.repo, "gloai");
+                assert_eq!(settings.updates.github_url, OFFICIAL_UPDATE_GITHUB);
+                assert_eq!(settings.updates.website_url, OFFICIAL_UPDATE_MANIFEST);
+            } else {
+                assert_eq!(settings.updates.worker_feed.owner, "samcaicn");
+                assert_eq!(settings.updates.website_url, OFFICIAL_UPDATE_MANIFEST);
+            }
+            // 迁移只跑一次：第二次打开不得再次改写 preferences。
+            store.connection().execute_batch("CREATE TRIGGER forbid_repeat_update BEFORE UPDATE ON preferences BEGIN SELECT RAISE(ABORT, 'rewrite'); END;").unwrap();
+            drop(store);
+            let _ = Store::open(&path).unwrap().settings().unwrap();
+        }
     }
 
     #[test]
