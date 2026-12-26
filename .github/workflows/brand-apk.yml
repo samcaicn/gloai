@@ -131,9 +131,17 @@ jobs:
       - name: Publish as release asset
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: brand-${{ github.run_id }}
-          name: "绿幕AI 7.2 repackage (run ${{ github.run_id }})"
+          tag_name: lvmu-greenai-7.2
+          name: "绿幕AI 7.2（固定签名，可覆盖 lansong v4xx）"
           body_path: release-body.md
           files: |
             ci/brand-repackage/dist/lvmu-greenai-7.2-green.apk
             ci/brand-repackage/cert-info.txt
+
+      - name: Delete other brand releases (keep this one)
+        if: success()
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRAND_KEEP_TAG: lvmu-greenai-7.2
+        run: python3 ci/brand-repackage/cleanup_old_releases.py
