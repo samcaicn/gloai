@@ -73,8 +73,13 @@ java -jar "$APKTOOL" d -s -f -o yc720 "$SRC"
 echo "== rebrand text =="
 python3 brand_replace.py yc720
 
-echo "== launcher icon =="
+echo "== launcher icon + login logo =="
 cp icon_login_logo.png yc720/res/drawable-xxhdpi/icon_login_logo.png
+for d in mdpi hdpi xhdpi xxhdpi xxxhdpi; do
+  for cand in "yc720/res/mipmap-$d" "yc720/res/mipmap-$d-v4"; do
+    if [ -d "$cand" ]; then cp "icons/ic_launcher_$d.png" "$cand/ic_launcher.png"; fi
+  done
+done
 
 echo "== rebuild =="
 java -jar "$APKTOOL" b yc720 -o unsigned.apk --use-aapt2
