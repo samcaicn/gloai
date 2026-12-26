@@ -114,7 +114,7 @@ jobs:
             echo "merged values.xml 不存在，无法诊断"
           fi
 
-      - name: Renumber injected pre-dex (must be contiguous)
+      - name: Remap resource IDs + renumber injected pre-dex
         shell: bash
         env:
           SIGNING_STORE_FILE: ${{ env.SIGNING_STORE_FILE }}
@@ -124,29 +124,41 @@ jobs:
         run: |
           set -uo pipefail
           mkdir -p dist
-          # yichuang/libs/*.jar 里的 dex 以原始名(如 classes1000.dex)打入 APK,
-          # 编号不与 app 自身 dex 连续, DexPathList 遇断号即停止加载 -> 必须重排。
-          if ls yichuang/libs/*.jar >/dev/null 2>&1; then
-            APK=$(find app/build/outputs/apk/release -maxdepth 1 -name '*.apk' -type f | head -1)
-            [ -n "$APK" ] || { echo "::error::没有找到 release APK"; exit 1; }
-            KS="${SIGNING_STORE_FILE:-$HOME/.android/debug.keystore}"
-            KS_PASS="${SIGNING_STORE_PASSWORD:-android}"
-            KEY_ALIAS="${SIGNING_KEY_ALIAS:-androiddebugkey}"
-            KEY_PASS="${SIGNING_KEY_PASSWORD:-android}"
-            TRACE=dist/renum.trace
-            scripts/renumber_dex.sh "$APK" "$RUNNER_TEMP/app-renum.apk" >"$TRACE" 2>&1 && RC=0 || RC=$?
-            cat "$TRACE"
-            if [ "$RC" -ne 0 ]; then
-              ERR=$(grep -E -i -m1 'error|exception|not found|failed|no such|denied|invalid' "$TRACE" | tr -cd 'A-Za-z0-9 _.,:/-' | cut -c1-90)
-              echo "RENUMMY_ERR=${ERR:-unknown}" >> "$GITHUB_ENV"
-              echo "::error::renumber_dex.sh 失败 rc=$RC ${ERR}"
-              exit "$RC"
-            fi
-            mv "$RUNNER_TEMP/app-renum.apk" "$APK"
-            echo "renumbered: $(unzip -l "$APK" | grep -c 'classes.*\.dex') dex entries"
-          else
-            echo "no pre-dex jar in yichuang/libs, skip renumber"
+          APK=$(find app/build/outputs/apk/release -maxdepth 1 -name '*.apk' -type f | head -1)
+          [ -n "$APK" ] || { echo "::error::没有找到 release APK"; exit 1; }
+          if ! ls yichuang/libs/*.jar >/dev/null 2>&1; then
+            echo "yichuang/libs 下没有预置 dex，跳过本步"; exit 0
           fi
+          # ① 资源 ID 重映射：预置 dex 内 R.* 常量是易创原包编号(实测 4878 共同资源中
+          #    4470 个与本次构建不一致)，不重写则 inflate/findViewById 错位、进页面闪退。
+          AAPT2=$(ls -d "$ANDROID_HOME"/build-tools/*/aapt2 2>/dev/null | sort -V | tail -1)
+          [ -n "$AAPT2" ] && [ -x "$AAPT2" ] || { echo "::error::找不到 aapt2 (ANDROID_HOME=$ANDROID_HOME)"; exit 1; }
+          "$AAPT2" dump resources "$APK" > dist/res_ids_new.txt \
+            || { echo "::error::aapt2 dump resources 失败"; exit 1; }
+          echo "本次构建资源条数: $(wc -l < dist/res_ids_new.txt)"
+          : > dist/res_ids_old.txt
+          for J in yichuang/libs/*.jar; do
+            python3 scripts/dex_r_ids.py "$J" dist/_old_one.txt --keep-dup \
+              || { echo "::error::dex_r_ids.py 提取失败 $J"; exit 1; }
+            cat dist/_old_one.txt >> dist/res_ids_old.txt
+          done
+          awk '!seen[$0]++' dist/res_ids_old.txt > dist/_dedup.txt && mv dist/_dedup.txt dist/res_ids_old.txt
+          echo "jar 旧资源条数: $(wc -l < dist/res_ids_old.txt)"
+          python3 scripts/gen_idmap.py dist/res_ids_old.txt dist/res_ids_new.txt dist/idmap.txt \
+            || { echo "::error::gen_idmap.py 失败"; exit 1; }
+          echo "idmap 可安全替换条数: $(wc -l < dist/idmap.txt)"
+          # ② 重排：外部 jar 的 dex 以原始名打入 APK, 编号不连续 DexPathList 会停加载。
+          TRACE=dist/renum.trace
+          scripts/renumber_dex.sh "$APK" "$RUNNER_TEMP/app-patched.apk" --idmap dist/idmap.txt >"$TRACE" 2>&1 && RC=0 || RC=$?
+          cat "$TRACE"
+          if [ "$RC" -ne 0 ]; then
+            ERR=$(grep -E -i -m1 'error|exception|not found|failed|no such|denied|invalid' "$TRACE" | tr -cd 'A-Za-z0-9 _.,:/-' | cut -c1-90)
+            echo "RENUMMY_ERR=${ERR:-unknown}" >> "$GITHUB_ENV"
+            echo "::error::renumber_dex.sh 失败 rc=$RC ${ERR}"
+            exit "$RC"
+          fi
+          mv "$RUNNER_TEMP/app-patched.apk" "$APK"
+          echo "remapped+renumbered: $(unzip -l "$APK" | grep -c 'classes.*\.dex') dex entries"
 
       - name: Upload renumber trace
         if: always()
