@@ -1,4 +1,2 @@
-e: file:///home/runner/work/gloai/gloai/app/src/main/java/com/lvmu/matting/MattingScreen.kt:213:14 Unresolved reference 'weight'.
-e: file:///home/runner/work/gloai/gloai/app/src/main/java/com/lvmu/matting/SegmentationEngine.kt:63:63 Unresolved reference 'threadCount'.
-e: file:///home/runner/work/gloai/gloai/app/src/main/java/com/lvmu/matting/SegmentationEngine.kt:99:93 Unresolved reference 'threadCount'.
+e: file:///home/runner/work/gloai/gloai/app/src/main/java/com/lvmu/matting/SegmentationEngine.kt:172:28 Returns are prohibited for functions with an expression body. Use block body '{...}'.
 FAILURE: Build failed with an exception.
