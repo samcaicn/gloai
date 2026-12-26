@@ -2,10 +2,10 @@ package com.lvmu.matting
 
 import android.Manifest
 import android.content.pm.PackageManager
+import android.widget.ImageView
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -37,19 +37,21 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.asImageBitmap
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
 
 /**
  * 绿幕AI · AI抠图 Demo 主界面。
  * 视觉语言仿易创导播台（activity_lm_zb）：黑底全屏预览 + 顶部「实景/绿幕/蓝幕/AI」模式条 +
  * 竖排工具 + 底部中央大圆钮。
+ *
+ * 预览走 AndroidView(ImageView) 直出：每帧 setImageBitmap，绕过 Compose 逐帧重组；
+ * 旋转/镜像由 ImageView 的 rotation + scaleX 承担，帧管线零位图变换。
  */
 @Composable
 fun MattingScreen() {
@@ -59,18 +61,28 @@ fun MattingScreen() {
     var granted by remember {
         mutableStateOf(ContextCompat.checkSelfPermission(ctx, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED)
     }
-    var frame by remember { mutableStateOf<android.graphics.Bitmap?>(null) }
     var fps by remember { mutableStateOf(0f) }
     var mode by remember { mutableStateOf(BgMode.GREEN) }
     var invert by remember { mutableStateOf(false) }
     var running by remember { mutableStateOf(true) }
     var status by remember { mutableStateOf("若画面类别相反请打开「反转」") }
     var backend by remember { mutableStateOf("初始化…") }
+    var rotation by remember { mutableStateOf(0) }
+
+    // 预览 ImageView：唯一随帧刷新的视图对象，避免逐帧重组
+    val preview = remember {
+        ImageView(ctx).apply {
+            scaleType = ImageView.ScaleType.CENTER_CROP
+            scaleX = -1f                       // 前置摄像头水平镜像
+        }
+    }
 
     val controller = remember { MattingController(ctx) }
     DisposableEffect(Unit) {
-        controller.onFrame = { bmp, f -> frame = bmp; fps = f }
+        controller.onPreview = { bmp -> preview.setImageBitmap(bmp) }
+        controller.onFps = { f, b -> fps = f; backend = b }
         controller.onError = { status = it }
+        controller.onRotationChanged = { rotation = it }
         onDispose { controller.stop() }
     }
     LaunchedEffect(mode) { controller.mode = mode }
@@ -83,6 +95,7 @@ fun MattingScreen() {
         }
         onDispose { controller.stop() }
     }
+    LaunchedEffect(rotation) { preview.rotation = rotation.toFloat() }
 
     val launcher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { ok ->
         granted = ok
@@ -94,21 +107,10 @@ fun MattingScreen() {
     Box(modifier = Modifier.fillMaxSize().background(Color(0xFF000000))) {
 
         // 全屏预览（裁剪铺满，与易创一致）
-        val f = frame
-        if (f != null) {
-            Image(
-                bitmap = f.asImageBitmap(),
-                contentDescription = null,
-                modifier = Modifier.fillMaxSize(),
-                contentScale = ContentScale.Crop,
-            )
-        } else {
-            Text(
-                if (granted) "相机启动中…" else "需要相机权限",
-                color = Color.White,
-                modifier = Modifier.align(Alignment.Center),
-            )
-        }
+        AndroidView(
+            factory = { preview },
+            modifier = Modifier.fillMaxSize(),
+        )
 
         // 顶部：fps chip + 模式条（实景/绿幕/蓝幕/AI）
         Column(modifier = Modifier.fillMaxWidth().padding(top = 14.dp)) {

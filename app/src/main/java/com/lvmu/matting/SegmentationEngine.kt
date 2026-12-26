@@ -13,10 +13,11 @@ import java.util.concurrent.atomic.AtomicBoolean
  * 端侧 AI 抠图推理（TensorFlow Lite 直推 MediaPipe selfie_multiclass 模型）。
  *
  * 模型：selfie_multiclass_256x256.tflite，输入 [1,256,256,3] float32（mean=0,std=255），
- * 输出 [1,256,256,N]，类别 0 视为背景（可用界面「反转」开关兜底类别顺序假设）。
+ * 输出 [1,256,256,N]（N=类别数，含背景类）。默认假设 ch0 为背景，前景 = 1 - ch0；
+ * 若类别顺序相反可用界面「反转」开关兜底。
  *
  * 后端优先级：GPU delegate（GpuDelegate）→ NNAPI（NPU/DSP/GPU）→ CPU 多线程。
- * GPU 初始化或运行失败时自动降级，结果记入 [backend] 供界面显示。
+ * GPU 初始化/运行失败、或输出明显无效（全 0/NaN）时自动降级，事件经 [onDegraded] 上抛。
  */
 class SegmentationEngine(
     context: Context,
@@ -43,6 +44,9 @@ class SegmentationEngine(
     @Volatile var backend: String = "cpu"
         private set
 
+    /** 后端发生降级时通知界面（参数为说明文案）。 */
+    var onDegraded: ((String) -> Unit)? = null
+
     init {
         modelBytes = context.assets.open(modelAsset).use { it.readBytes() }
         interpreter = buildInterpreter(preferGpu = true)
@@ -50,7 +54,23 @@ class SegmentationEngine(
         outputBuf = newOutput()
         inputFB = inputBuf.asFloatBuffer()
         outputFB = outputBuf.asFloatBuffer()
-        Log.i(TAG, "SegmentationEngine ready: backend=$backend")
+
+        // 形状自检：多类模型必须逐像素取 ch0，二分类模型直接读单通道。
+        try {
+            val inShape = interpreter.getInputTensor(0).shape()
+            require(inShape.size == 4 && inShape[1] == size && inShape[2] == size) {
+                "unexpected input shape: ${inShape.joinToString()}"
+            }
+            val outShape = interpreter.getOutputTensor(0).shape()
+            val n = outShape.fold(1) { a, b -> a * b }
+            if (n > size * size) {
+                multiClass = true
+                outChannels = n / (size * size)
+            }
+            Log.i(TAG, "SegmentationEngine ready: backend=$backend, outShape=${outShape.joinToString()}, multiClass=$multiClass")
+        } catch (t: Throwable) {
+            Log.w(TAG, "tensor shape check failed: ${t.message}")
+        }
     }
 
     private fun modelBuffer(): ByteBuffer {
@@ -70,6 +90,7 @@ class SegmentationEngine(
                 return Interpreter(modelBuffer(), opts)
             } catch (t: Throwable) {
                 Log.w(TAG, "GPU delegate 初始化失败，回退 NNAPI/CPU: ${t.message}")
+                onDegraded?.invoke("GPU 不可用，已切换 NNAPI/CPU")
             }
         }
         try {
@@ -89,7 +110,7 @@ class SegmentationEngine(
         return ByteBuffer.allocateDirect(n * 4).order(ByteOrder.nativeOrder())
     }
 
-    /** GPU 运行期失败（算子不支持等）时重建为纯 CPU 解释器，仅一次。 */
+    /** GPU 运行期失败（算子不支持、输出无效等）时重建为纯 CPU 解释器，仅一次。 */
     private fun rebuildCpu() {
         try { interpreter.close() } catch (_: Throwable) {}
         try { gpuDelegate?.close() } catch (_: Throwable) {}
@@ -101,6 +122,7 @@ class SegmentationEngine(
         outputBuf = newOutput()
         inputFB = inputBuf.asFloatBuffer()
         outputFB = outputBuf.asFloatBuffer()
+        onDegraded?.invoke("推理异常，已切换 CPU")
         Log.i(TAG, "SegmentationEngine rebuilt on CPU")
     }
 
@@ -143,7 +165,17 @@ class SegmentationEngine(
             outputFB.get(tmp)
             for (i in 0 until size * size) out[i] = 1f - tmp[i * outChannels]
         }
-        out
+
+        // 输出有效性校验：全 0 / 含 NaN 视为无效（典型如 GPU 输出拷贝失败），触发降级链。
+        var nonzero = 0
+        for (v in out) {
+            if (v.isNaN()) return null
+            if (v != 0f && ++nonzero > 8) break
+        }
+        if (nonzero == 0) {
+            Log.w(TAG, "runOnce: 输出全 0，视为无效 ($backend)")
+            null
+        } else out
     } catch (t: Throwable) {
         Log.w(TAG, "runOnce failed (${backend}): ${t.message}")
         null
