@@ -169,6 +169,34 @@ jobs:
           mv "$RUNNER_TEMP/app-patched.apk" "$APK"
           echo "remapped+renumbered: $(unzip -l "$APK" | grep -c 'classes.*\.dex') dex entries"
 
+      - name: Re-sign final APK with fixed keystore (explicit)
+        shell: bash
+        env:
+          SIGNING_STORE_FILE: ${{ env.SIGNING_STORE_FILE }}
+          SIGNING_KEY_ALIAS: ${{ env.SIGNING_KEY_ALIAS }}
+          SIGNING_KEY_PASSWORD: ${{ env.SIGNING_KEY_PASSWORD }}
+          SIGNING_STORE_PASSWORD: ${{ env.SIGNING_STORE_PASSWORD }}
+        run: |
+          set -euo pipefail
+          APK=$(find app/build/outputs/apk/release -maxdepth 1 -name '*.apk' -type f | head -1)
+          [ -n "$APK" ] || { echo "::error::没有找到 release APK"; exit 1; }
+          KS="${SIGNING_STORE_FILE:-}"
+          [ -n "$KS" ] && [ -f "$KS" ] || { echo "::error::SIGNING_STORE_FILE 无效: '$KS'"; exit 1; }
+          AKSIGNER=$(ls -d "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
+          [ -n "$AKSIGNER" ] || { echo "::error::找不到 apksigner"; exit 1; }
+          # 用 secrets 里固定的 keystore 重新签名, 显式开启 v1+v2+v3, 避免任何中间步骤
+          # 用随机/调试密钥签名(历史出现过每个 run 证书都不同, 导致覆盖安装报签名冲突)。
+          "$AKSIGNER" sign \
+            --ks "$KS" --ks-pass "pass:$SIGNING_STORE_PASSWORD" \
+            --ks-key-alias "$SIGNING_KEY_ALIAS" --key-pass "pass:$SIGNING_KEY_PASSWORD" \
+            --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true \
+            --out "$RUNNER_TEMP/app-resigned.apk" "$APK"
+          mv "$RUNNER_TEMP/app-resigned.apk" "$APK"
+          mkdir -p dist
+          "$AKSIGNER" verify --print-certs "$APK" | tee dist/verify_certs.txt
+          CERT=$(grep -m1 'SHA-256 digest' dist/verify_certs.txt | tr -d '\r')
+          echo "CERT_LINE=${CERT}" >> "$GITHUB_ENV"
+
       - name: Upload renumber trace
         if: always()
         uses: actions/upload-artifact@v7
@@ -222,7 +250,7 @@ jobs:
           set -euo pipefail
           TAG="lansong-v${{ env.VERSION_CODE }}"
           TITLE="LvMuZhibo · LanSong 导播台集成 v${{ env.VERSION_CODE }}"
-          NOTES="原生 App + 易创专业导播台（实景/绿幕/蓝幕/AI 四抠像、场景组背景、图层、清屏/裁剪/翻转、贴纸），底层 LanSong SDK 渲染。CI run ${{ github.run_number }}，arm64 签名包。"
+          NOTES="原生 App + 易创专业导播台（实景/绿幕/蓝幕/AI 四抠像、场景组背景、图层、清屏/裁剪/翻转、贴纸），底层 LanSong SDK 渲染。CI run ${{ github.run_number }}，arm64 签名包。签名证书：${{ env.CERT_LINE }}"
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" dist/app-arm64.apk --clobber
           else
