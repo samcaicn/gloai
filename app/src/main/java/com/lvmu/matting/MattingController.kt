@@ -4,9 +4,12 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Matrix
 import android.util.Log
+import android.util.Size
 import androidx.camera.core.CameraSelector
 import androidx.camera.core.ImageAnalysis
 import androidx.camera.core.ImageProxy
+import androidx.camera.core.resolutionselector.ResolutionSelector
+import androidx.camera.core.resolutionselector.ResolutionStrategy
 import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.LifecycleOwner
@@ -36,6 +39,7 @@ class MattingController(private val ctx: Context) {
     private var provider: ProcessCameraProvider? = null
     private val exec: ExecutorService = Executors.newSingleThreadExecutor()
     @Volatile private var latest: Bitmap? = null
+    @Volatile private var lastRaw: Bitmap? = null
 
     private var frames = 0
     private var fpsStart = System.currentTimeMillis()
@@ -52,9 +56,16 @@ class MattingController(private val ctx: Context) {
             try {
                 val p = ProcessCameraProvider.getInstance(ctx).get()
                 provider = p
+                // 限制分析分辨率：推理只吃 256x256，超大帧纯属浪费
+                val rs = ResolutionSelector.Builder()
+                    .setResolutionStrategy(
+                        ResolutionStrategy(Size(640, 480), ResolutionStrategy.FALLBACK_RULE_CLOSEST_LOWER_THEN_HIGHER)
+                    )
+                    .build()
                 val analysis = ImageAnalysis.Builder()
                     .setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
                     .setOutputImageFormat(ImageAnalysis.OUTPUT_IMAGE_FORMAT_RGBA_8888)
+                    .setResolutionSelector(rs)
                     .build()
                 analysis.setAnalyzer(exec) { img -> analyze(img) }
                 p.unbindAll()
@@ -72,9 +83,12 @@ class MattingController(private val ctx: Context) {
 
     fun snapshot(): Bitmap? = latest
 
-    /** 导出带 alpha 的 PNG（透明背景），返回文件绝对路径。 */
+    /** 当前推理后端标签（GPU / NNAPI / CPU），用于界面展示。 */
+    fun backendLabel(): String = (engine?.backend ?: "初始化…").uppercase()
+
+    /** 导出带 alpha 的 PNG（透明背景），返回文件绝对路径。用原始帧推理，避免导出换过背景的画面。 */
     fun savePng(): String? = try {
-        val src = latest ?: return null
+        val src = lastRaw ?: return null
         val eng = engine ?: return null
         val mask = eng.segment(src)
         val rgba = Matting.composite(src, mask, BgMode.ALPHA, invert)
@@ -128,6 +142,7 @@ class MattingController(private val ctx: Context) {
             val mask = eng.segment(fixed)
             val out = Matting.composite(fixed, mask, mode, invert)
             latest = out
+            lastRaw = fixed
 
             frames++
             val now = System.currentTimeMillis()

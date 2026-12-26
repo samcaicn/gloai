@@ -2,9 +2,12 @@ package com.lvmu.matting
 
 import android.content.Context
 import android.graphics.Bitmap
+import android.util.Log
 import org.tensorflow.lite.Interpreter
+import org.tensorflow.lite.gpu.GpuDelegate
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
+import java.util.concurrent.atomic.AtomicBoolean
 
 /**
  * 端侧 AI 抠图推理（TensorFlow Lite 直推 MediaPipe selfie_multiclass 模型）。
@@ -12,71 +15,142 @@ import java.nio.ByteOrder
  * 模型：selfie_multiclass_256x256.tflite，输入 [1,256,256,3] float32（mean=0,std=255），
  * 输出 [1,256,256,N]，类别 0 视为背景（可用界面「反转」开关兜底类别顺序假设）。
  *
- * @return Pair(前景概率数组[256*256], 边长256)
+ * 后端优先级：GPU delegate（GpuDelegate）→ NNAPI（NPU/DSP/GPU）→ CPU 多线程。
+ * GPU 初始化或运行失败时自动降级，结果记入 [backend] 供界面显示。
  */
 class SegmentationEngine(
     context: Context,
     modelAsset: String = "selfie_multiclass_256x256.tflite",
-    threads: Int = 4,
+    threadCount: Int = 4,
 ) {
-    private val interpreter: Interpreter
+    companion object { private const val TAG = "MattingDemo" }
+
     private val size = 256
-    private val inputBuf: ByteBuffer
-    private val outputBuf: ByteBuffer
-    private val multiClass: Boolean
+    private val pxBuf = IntArray(size * size)
+    private val inFloats = FloatArray(size * size * 3)
+    private val modelBytes: ByteArray
+
+    private var interpreter: Interpreter
+    private var gpuDelegate: GpuDelegate? = null          // 必须持有引用，防止 native 被 GC
+    private var inputBuf: ByteBuffer
+    private var outputBuf: ByteBuffer
+    private var inputFB: java.nio.FloatBuffer
+    private var outputFB: java.nio.FloatBuffer
+    private var outChannels = 1
+    private var multiClass = false
+    private val degraded = AtomicBoolean(false)
+
+    @Volatile var backend: String = "cpu"
+        private set
 
     init {
-        val bytes = context.assets.open(modelAsset).use { it.readBytes() }
-        val model = ByteBuffer.allocateDirect(bytes.size).order(ByteOrder.nativeOrder())
-        model.put(bytes)
-        model.rewind()
-        val opts = Interpreter.Options().apply { numThreads = threads }
-        interpreter = Interpreter(model, opts)
+        modelBytes = context.assets.open(modelAsset).use { it.readBytes() }
+        interpreter = buildInterpreter(preferGpu = true)
+        inputBuf = newInput()
+        outputBuf = newOutput()
+        inputFB = inputBuf.asFloatBuffer()
+        outputFB = outputBuf.asFloatBuffer()
+        Log.i(TAG, "SegmentationEngine ready: backend=$backend")
+    }
 
-        val inShape = interpreter.getInputTensor(0).shape()          // [1,256,256,3]
-        val outShape = interpreter.getOutputTensor(0).shape()         // [1,256,256,N]
-        require(inShape.size == 4 && inShape[1] == size && inShape[2] == size) {
-            "unexpected model input shape: ${inShape.joinToString()}"
+    private fun modelBuffer(): ByteBuffer {
+        val m = ByteBuffer.allocateDirect(modelBytes.size).order(ByteOrder.nativeOrder())
+        m.put(modelBytes); m.rewind()
+        return m
+    }
+
+    private fun buildInterpreter(preferGpu: Boolean): Interpreter {
+        val opts = Interpreter.Options().apply { numThreads = threadCount }
+        if (preferGpu && !degraded.get()) {
+            try {
+                val gpu = GpuDelegate()
+                opts.addDelegate(gpu)
+                gpuDelegate = gpu
+                backend = "gpu"
+                return Interpreter(modelBuffer(), opts)
+            } catch (t: Throwable) {
+                Log.w(TAG, "GPU delegate 初始化失败，回退 NNAPI/CPU: ${t.message}")
+            }
         }
-        multiClass = outShape.last() > 1
-        inputBuf = ByteBuffer.allocateDirect(size * size * 3 * 4).order(ByteOrder.nativeOrder())
-        outputBuf = ByteBuffer.allocateDirect(outShape.fold(1) { a, b -> a * b } * 4)
-            .order(ByteOrder.nativeOrder())
+        try {
+            opts.setUseNNAPI(true)
+            backend = "nnapi"
+        } catch (_: Throwable) {
+            backend = "cpu"
+        }
+        return Interpreter(modelBuffer(), opts)
+    }
+
+    private fun newInput(): ByteBuffer =
+        ByteBuffer.allocateDirect(size * size * 3 * 4).order(ByteOrder.nativeOrder())
+
+    private fun newOutput(): ByteBuffer {
+        val n = interpreter.getOutputTensor(0).shape().fold(1) { a, b -> a * b }
+        return ByteBuffer.allocateDirect(n * 4).order(ByteOrder.nativeOrder())
+    }
+
+    /** GPU 运行期失败（算子不支持等）时重建为纯 CPU 解释器，仅一次。 */
+    private fun rebuildCpu() {
+        try { interpreter.close() } catch (_: Throwable) {}
+        try { gpuDelegate?.close() } catch (_: Throwable) {}
+        gpuDelegate = null
+        degraded.set(true)
+        backend = "cpu"
+        interpreter = Interpreter(modelBuffer(), Interpreter.Options().apply { numThreads = threadCount })
+        inputBuf = newInput()
+        outputBuf = newOutput()
+        inputFB = inputBuf.asFloatBuffer()
+        outputFB = outputBuf.asFloatBuffer()
+        Log.i(TAG, "SegmentationEngine rebuilt on CPU")
     }
 
     /** 对任意尺寸 RGBA 位图推理，返回 256x256 的前景概率（1=人，0=背景）。 */
     fun segment(src: Bitmap): FloatArray {
-        val small = Bitmap.createScaledBitmap(src, size, size, true)
-        val px = IntArray(size * size)
-        small.getPixels(px, 0, size, 0, 0, size, size)
-
-        inputBuf.rewind()
-        for (p in px) {
-            val r = (p shr 16) and 0xFF
-            val g = (p shr 8) and 0xFF
-            val b = p and 0xFF
-            inputBuf.putFloat(r / 255f)
-            inputBuf.putFloat(g / 255f)
-            inputBuf.putFloat(b / 255f)
+        runOnce(src)?.let { return it }
+        if (!degraded.get()) {
+            Log.w(TAG, "推理运行失败（$backend），降级 CPU 重试")
+            rebuildCpu()
+            runOnce(src)?.let { return it }
         }
+        throw IllegalStateException("segmentation failed on all backends")
+    }
+
+    private fun runOnce(src: Bitmap): FloatArray? = try {
+        val small = if (src.width == size && src.height == size) src
+                    else Bitmap.createScaledBitmap(src, size, size, true)
+        small.getPixels(pxBuf, 0, size, 0, 0, size, size)
+
+        var j = 0
+        for (p in pxBuf) {
+            inFloats[j++] = ((p shr 16) and 0xFF) * (1f / 255f)
+            inFloats[j++] = ((p shr 8) and 0xFF) * (1f / 255f)
+            inFloats[j++] = (p and 0xFF) * (1f / 255f)
+        }
+        inputFB.position(0)
+        inputFB.put(inFloats)
         inputBuf.rewind()
 
         outputBuf.rewind()
-        interpreter.run(inputBuf, outputBuf)
+        interpreter.run(inputBuf, outputBuf)      // TFLite 只接受 ByteBuffer 直传
         outputBuf.rewind()
 
         val out = FloatArray(size * size)
+        outputFB.position(0)
         if (!multiClass) {
-            for (i in 0 until size * size) out[i] = outputBuf.float
+            outputFB.get(out)
         } else {
-            val ch = interpreter.getOutputTensor(0).shape().last()
-            for (i in 0 until size * size) {
-                val bg = outputBuf.getFloat((i * ch) * 4)   // 类别0 = 背景
-                out[i] = 1f - bg
-            }
+            val tmp = FloatArray(size * size * outChannels)
+            outputFB.get(tmp)
+            for (i in 0 until size * size) out[i] = 1f - tmp[i * outChannels]
         }
-        return out
+        out
+    } catch (t: Throwable) {
+        Log.w(TAG, "runOnce failed (${backend}): ${t.message}")
+        null
     }
 
-    fun close() = interpreter.close()
+    fun close() {
+        try { interpreter.close() } catch (_: Throwable) {}
+        try { gpuDelegate?.close() } catch (_: Throwable) {}
+    }
 }

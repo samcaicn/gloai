@@ -2,11 +2,14 @@ package com.lvmu.matting
 
 import android.Manifest
 import android.content.pm.PackageManager
-import android.graphics.Bitmap
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -15,14 +18,10 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Button
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Switch
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -32,15 +31,26 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
 
-@OptIn(ExperimentalMaterial3Api::class)
+/**
+ * 绿幕AI · AI抠图 Demo 主界面。
+ * 视觉语言仿易创导播台（activity_lm_zb）：黑底全屏预览 + 顶部「实景/绿幕/蓝幕/AI」模式条 +
+ * 竖排工具 + 底部中央大圆钮。
+ */
 @Composable
 fun MattingScreen() {
     val ctx = LocalContext.current
@@ -49,19 +59,17 @@ fun MattingScreen() {
     var granted by remember {
         mutableStateOf(ContextCompat.checkSelfPermission(ctx, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED)
     }
-    var frame by remember { mutableStateOf<Bitmap?>(null) }
+    var frame by remember { mutableStateOf<android.graphics.Bitmap?>(null) }
     var fps by remember { mutableStateOf(0f) }
     var mode by remember { mutableStateOf(BgMode.GREEN) }
     var invert by remember { mutableStateOf(false) }
     var running by remember { mutableStateOf(true) }
     var status by remember { mutableStateOf("若画面类别相反请打开「反转」") }
+    var backend by remember { mutableStateOf("初始化…") }
 
     val controller = remember { MattingController(ctx) }
     DisposableEffect(Unit) {
-        controller.onFrame = { bmp, f ->
-            frame = bmp
-            fps = f
-        }
+        controller.onFrame = { bmp, f -> frame = bmp; fps = f }
         controller.onError = { status = it }
         onDispose { controller.stop() }
     }
@@ -69,7 +77,10 @@ fun MattingScreen() {
     LaunchedEffect(invert) { controller.invert = invert }
     LaunchedEffect(running) { controller.running = running }
     DisposableEffect(granted, owner) {
-        if (granted) controller.start(owner)
+        if (granted) {
+            controller.start(owner)
+            backend = controller.backendLabel()
+        }
         onDispose { controller.stop() }
     }
 
@@ -80,89 +91,215 @@ fun MattingScreen() {
         if (!granted) launcher.launch(Manifest.permission.CAMERA)
     }
 
-    Scaffold(
-        topBar = { TopAppBar(title = { Text("绿幕AI · AI抠图 Demo", fontWeight = FontWeight.Bold) }) }
-    ) { pad ->
-        Column(modifier = Modifier.padding(pad).fillMaxSize()) {
-            Box(
+    Box(modifier = Modifier.fillMaxSize().background(Color(0xFF000000))) {
+
+        // 全屏预览（裁剪铺满，与易创一致）
+        val f = frame
+        if (f != null) {
+            Image(
+                bitmap = f.asImageBitmap(),
+                contentDescription = null,
+                modifier = Modifier.fillMaxSize(),
+                contentScale = ContentScale.Crop,
+            )
+        } else {
+            Text(
+                if (granted) "相机启动中…" else "需要相机权限",
+                color = Color.White,
+                modifier = Modifier.align(Alignment.Center),
+            )
+        }
+
+        // 顶部：fps chip + 模式条（实景/绿幕/蓝幕/AI）
+        Column(modifier = Modifier.fillMaxWidth().padding(top = 14.dp)) {
+            Text(
+                text = if (fps > 0f) "%.1f fps · %s".format(fps, backend) else backend,
+                color = Color(0xFF00E676),
+                fontSize = 11.sp,
+                modifier = Modifier
+                    .padding(start = 14.dp)
+                    .clip(RoundedCornerShape(6.dp))
+                    .background(Color(0x88000000))
+                    .padding(horizontal = 8.dp, vertical = 3.dp),
+            )
+            Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .weight(1f)
-                    .background(Color(0xFF101010)),
-                contentAlignment = Alignment.Center,
+                    .padding(horizontal = 82.dp, vertical = 8.dp)
+                    .height(28.dp)
+                    .clip(RoundedCornerShape(14.dp))
+                    .background(Color(0x33000000)),
             ) {
-                val f = frame
-                if (f != null) {
-                    Image(
-                        bitmap = f.asImageBitmap(),
-                        contentDescription = null,
-                        modifier = Modifier.fillMaxSize(),
-                    )
-                } else {
-                    Text(
-                        if (granted) "相机启动中…" else "需要相机权限",
-                        color = Color.White,
-                    )
+                ModeTab("实景", BgMode.ORIGINAL, mode) { mode = it }
+                ModeTab("绿幕", BgMode.GREEN, mode) { mode = it }
+                ModeTab("蓝幕", BgMode.BLUE, mode) { mode = it }
+                ModeTab("AI", BgMode.BLACK, mode) { mode = it }
+            }
+        }
+
+        // 右侧竖排工具（贴右缘）：类别反转
+        Column(
+            modifier = Modifier.align(Alignment.TopEnd).padding(end = 10.dp, top = 160.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(14.dp),
+        ) {
+            ToolItem(label = "反转", selected = invert, onClick = { invert = !invert }) {
+                Canvas(modifier = Modifier.size(22.dp)) { SwapIcon(color = Color.White) }
+            }
+        }
+
+        // 底部控制区（渐变黑底）：左「暂停」 中「导出PNG」大圆钮 右状态文本
+        Row(
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .fillMaxWidth()
+                .height(140.dp)
+                .background(Brush.verticalGradient(listOf(Color(0x00000000), Color(0xCC000000)))),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceEvenly,
+        ) {
+            ToolItem(
+                label = if (running) "暂停" else "继续",
+                selected = false,
+                onClick = { running = !running },
+            ) {
+                Canvas(modifier = Modifier.size(22.dp)) {
+                    if (running) PauseIcon(color = Color.White) else PlayIcon(color = Color(0xFF00E676))
                 }
-                Text(
-                    text = if (fps > 0f) "%.1f fps".format(fps) else "",
-                    color = Color(0xFF00E676),
+            }
+
+            // 中央大圆钮：导出透明 PNG（点击任意处均可）
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                Box(
                     modifier = Modifier
-                        .align(Alignment.TopEnd)
-                        .padding(10.dp)
-                        .background(Color(0x88000000))
-                        .padding(horizontal = 8.dp, vertical = 4.dp),
+                        .size(72.dp)
+                        .border(3.dp, Color(0xFF00B140), CircleShape)
+                        .clip(CircleShape)
+                        .background(Color(0x66000000))
+                        .clickable(
+                            interactionSource = remember { MutableInteractionSource() },
+                            indication = null,
+                        ) {
+                            val p = controller.savePng()
+                            status = if (p != null) "已导出透明PNG: $p" else "导出失败"
+                        }
+                        .padding(4.dp)
+                        .border(1.dp, Color.White, CircleShape),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Canvas(modifier = Modifier.size(34.dp)) { ExportIcon(color = Color.White) }
+                }
+                Text("导出 PNG", color = Color.White, fontSize = 12.sp, modifier = Modifier.padding(top = 8.dp))
+            }
+
+            Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(
+                    text = status,
+                    color = Color(0xFFBBBBBB),
+                    fontSize = 10.sp,
+                    maxLines = 2,
+                    modifier = Modifier.padding(horizontal = 20.dp),
                 )
             }
-
-            Row(
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                ModeButton("原图", BgMode.ORIGINAL, mode) { mode = it }
-                ModeButton("绿幕", BgMode.GREEN, mode) { mode = it }
-                ModeButton("蓝幕", BgMode.BLUE, mode) { mode = it }
-                ModeButton("黑底", BgMode.BLACK, mode) { mode = it }
-            }
-
-            Row(
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween,
-            ) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text("反转类别")
-                    Switch(checked = invert, onCheckedChange = { invert = it })
-                }
-                Button(onClick = { running = !running }) { Text(if (running) "暂停" else "继续") }
-                OutlinedButton(onClick = {
-                    val p = controller.savePng()
-                    status = if (p != null) "已导出透明PNG: $p" else "导出失败"
-                }) { Text("导出PNG") }
-            }
-
-            Text(
-                text = status,
-                style = MaterialTheme.typography.bodySmall,
-                color = Color(0xFF9E9E9E),
-                modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
-            )
-            Text(
-                text = "端侧离线推理 · selfie_multiclass 256×256 · TFLite CPU",
-                style = MaterialTheme.typography.labelSmall,
-                color = Color(0xFF616161),
-                modifier = Modifier.padding(horizontal = 12.dp),
-            )
-            Box(modifier = Modifier.height(12.dp))
         }
     }
 }
 
 @Composable
-private fun ModeButton(label: String, value: BgMode, current: BgMode, onClick: (BgMode) -> Unit) {
-    if (value == current) {
-        Button(onClick = { onClick(value) }) { Text(label) }
-    } else {
-        OutlinedButton(onClick = { onClick(value) }) { Text(label) }
+private fun ModeTab(label: String, value: BgMode, current: BgMode, onClick: (BgMode) -> Unit) {
+    val selected = value == current
+    Box(
+        modifier = Modifier
+            .weight(1f)
+            .fillMaxSize()
+            .padding(vertical = 3.dp)
+            .clip(RoundedCornerShape(11.dp))
+            .background(if (selected) Color(0xFF00B140) else Color.Transparent)
+            .clickable(
+                interactionSource = remember { MutableInteractionSource() },
+                indication = null,
+            ) { onClick(value) },
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            label,
+            color = if (selected) Color.White else Color(0xFFDDDDDD),
+            fontSize = 12.sp,
+            fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
+        )
     }
+}
+
+@Composable
+private fun ToolItem(
+    label: String,
+    selected: Boolean,
+    onClick: () -> Unit,
+    icon: @Composable () -> Unit,
+) {
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
+        modifier = Modifier.padding(4.dp),
+    ) {
+        Box(
+            modifier = Modifier
+                .size(38.dp)
+                .clip(CircleShape)
+                .background(if (selected) Color(0xFF00B140) else Color(0x66000000))
+                .border(1.dp, if (selected) Color.White else Color(0x88FFFFFF), CircleShape)
+                .clickable(
+                    interactionSource = remember { MutableInteractionSource() },
+                    indication = null,
+                    onClick = onClick,
+                ),
+            contentAlignment = Alignment.Center,
+        ) {
+            icon()
+        }
+        Text(label, color = Color.White, fontSize = 11.sp, modifier = Modifier.padding(top = 4.dp))
+    }
+}
+
+// ---------- 简易矢量图标（Canvas 绘制，避免额外图标库依赖） ----------
+
+private fun androidx.compose.ui.graphics.drawscope.DrawScope.SwapIcon(color: Color) {
+    val w = size.width
+    val h = size.height
+    drawLine(color, Offset(w * 0.2f, h * 0.35f), Offset(w * 0.8f, h * 0.35f), strokeWidth = 2.5f)
+    drawLine(color, Offset(w * 0.2f, h * 0.65f), Offset(w * 0.8f, h * 0.65f), strokeWidth = 2.5f)
+    drawLine(color, Offset(w * 0.32f, h * 0.22f), Offset(w * 0.2f, h * 0.35f), strokeWidth = 2.5f)
+    drawLine(color, Offset(w * 0.32f, h * 0.48f), Offset(w * 0.2f, h * 0.35f), strokeWidth = 2.5f)
+    drawLine(color, Offset(w * 0.68f, h * 0.52f), Offset(w * 0.8f, h * 0.65f), strokeWidth = 2.5f)
+    drawLine(color, Offset(w * 0.68f, h * 0.78f), Offset(w * 0.8f, h * 0.65f), strokeWidth = 2.5f)
+}
+
+private fun androidx.compose.ui.graphics.drawscope.DrawScope.PauseIcon(color: Color) {
+    val w = size.width
+    val h = size.height
+    val bw = w * 0.16f
+    val gap = w * 0.12f
+    val left = (w - 2 * bw - gap) / 2f
+    drawRect(color, Offset(left, h * 0.22f), Size(bw, h * 0.56f))
+    drawRect(color, Offset(left + bw + gap, h * 0.22f), Size(bw, h * 0.56f))
+}
+
+private fun androidx.compose.ui.graphics.drawscope.DrawScope.PlayIcon(color: Color) {
+    val w = size.width
+    val h = size.height
+    val path = Path().apply {
+        moveTo(w * 0.32f, h * 0.22f)
+        lineTo(w * 0.78f, h * 0.5f)
+        lineTo(w * 0.32f, h * 0.78f)
+        close()
+    }
+    drawPath(path, color)
+}
+
+private fun androidx.compose.ui.graphics.drawscope.DrawScope.ExportIcon(color: Color) {
+    val w = size.width
+    val h = size.height
+    drawLine(color, Offset(w * 0.5f, h * 0.08f), Offset(w * 0.5f, h * 0.58f), strokeWidth = 3f)
+    drawLine(color, Offset(w * 0.30f, h * 0.40f), Offset(w * 0.5f, h * 0.58f), strokeWidth = 3f)
+    drawLine(color, Offset(w * 0.70f, h * 0.40f), Offset(w * 0.5f, h * 0.58f), strokeWidth = 3f)
+    drawLine(color, Offset(w * 0.15f, h * 0.78f), Offset(w * 0.85f, h * 0.78f), strokeWidth = 3f)
 }

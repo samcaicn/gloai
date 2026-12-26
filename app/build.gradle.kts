@@ -92,4 +92,5 @@ dependencies {
     implementation("androidx.camera:camera-view:1.3.4")
 
     implementation("org.tensorflow:tensorflow-lite:2.14.0")
+    implementation("org.tensorflow:tensorflow-lite-gpu:2.14.0")   // GPU delegate（不支持时自动回退 NNAPI/CPU）
 }
