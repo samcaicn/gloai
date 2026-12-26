@@ -2,13 +2,14 @@
 # Rebrand the yichuang 7.2 APK -> 绿幕AI, keep original dex/assets untouched.
 #
 # Source acquisition order:
-#   1. ./yichuang720.apk already present (workflow assembled it from shards)
-#   2. GitHub mirror: samcaicn/gloai reverse/ (public https + git-lfs)
+#   1. ./yichuang720.apk already present (assembled upstream)
+#   2. GitHub mirror: samcaicn/gloai reverse/ (public https + anonymous git-lfs)
 #   3. Tencent Gongfeng mirror: AImarketing/aizhibo reverse/apks/yichuang/
 #   4. assemble from local ./parts shards if present
 # Then verify sha256 and continue.
 set -euo pipefail
 cd "$(dirname "$0")"
+exec > >(tee build.log) 2>&1
 
 APKTOOL="${APKTOOL:-/tmp/apktool.jar}"
 if [ ! -s "$APKTOOL" ]; then
@@ -23,9 +24,8 @@ try_fetch() { # $1 = git url, $2 = branch, $3 = in-repo path
   local url="$1" br="$2" rel="$3" tmp
   command -v git-lfs >/dev/null 2>&1 || return 1
   tmp="$(mktemp -d)"
-  git clone --depth 1 --filter=blob:none --no-checkout "$url" "$tmp/r" >/dev/null 2>&1 || { rm -rf "$tmp"; return 1; }
-  git -C "$tmp/r" fetch --depth 1 origin "$br" >/dev/null 2>&1 || true
-  git -C "$tmp/r" checkout "origin/$br" -- "$rel" 2>/dev/null || git -C "$tmp/r" checkout FETCH_HEAD -- "$rel" 2>/dev/null || { rm -rf "$tmp"; return 1; }
+  git clone --depth 1 --branch "$br" --no-checkout "$url" "$tmp/r" >/dev/null 2>&1 || { rm -rf "$tmp"; return 1; }
+  git -C "$tmp/r" checkout -- "$rel" || { rm -rf "$tmp"; return 1; }
   git -C "$tmp/r" lfs pull -I "$rel" >/dev/null 2>&1 || true
   if [ -s "$tmp/r/$rel" ] && [ "$(stat -c%s "$tmp/r/$rel")" -gt 100000000 ]; then
     cp "$tmp/r/$rel" "$SRC"; rm -rf "$tmp"; return 0

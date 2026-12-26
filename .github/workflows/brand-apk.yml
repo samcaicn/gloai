@@ -63,6 +63,23 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
+      - name: Report failure back to branch (debug)
+        if: failure()
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -uo pipefail
+          cd "$GITHUB_WORKSPACE"
+          tail -n 150 ci/brand-repackage/build.log > ci/brand-repackage/last-error.log 2>/dev/null \
+            || echo "(no build.log produced)" > ci/brand-repackage/last-error.log
+          git config user.name 'github-actions[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/samcaicn/gloai.git"
+          git add ci/brand-repackage/last-error.log
+          git commit -m "ci: failure report for run ${{ github.run_id }} [skip ci]" || true
+          git push origin HEAD:refs/heads/brand-repackage || true
+
       - name: Publish as release asset
         uses: softprops/action-gh-release@v2
         with:
