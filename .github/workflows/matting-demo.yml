@@ -81,17 +81,27 @@ jobs:
           grep -E '(Signer #1|V[0-9.]+ Signer): certificate (DN|SHA-256)' /tmp/certs.log > /tmp/cert-lines.txt || true
           OUT=greenmatting-demo-v1.apk
           cp "$APK" "$OUT"
+
+          # 产物内容复验（等效本地静态体检）：全 zip CRC + 关键条目
+          unzip -t "$OUT" > /tmp/ziptest.log 2>&1 \
+            || { tail -5 /tmp/ziptest.log; echo "::error::zip CRC 校验失败"; exit 1; }
+          ZIPSUM="$(tail -1 /tmp/ziptest.log)"
+          TFLITE_OK="$(unzip -l "$OUT" assets/selfie_multiclass_256x256.tflite | grep -c 16371837)"
+          SO_LIST="$(unzip -l "$OUT" | grep -oE 'lib/arm64-v8a/[a-zA-Z0-9_]+\.so' | xargs -r -n1 basename | tr '\n' ' ')"
           {
-            echo "绿幕AI · AI抠图 Demo（run ${{ github.run_id }}）"
+            echo "绿幕AI · AI抠图 Demo v1.1（run ${{ github.run_id }}）"
             echo
-            echo "CameraX 实时预览 + MediaPipe selfie_multiclass_256x256（TFLite CPU 端侧推理）"
-            echo "功能：实时人像抠像、绿/蓝/黑背景替换、类别反转兜底、导出透明 PNG。"
+            echo "CameraX 实时预览 + MediaPipe selfie_multiclass_256x256（GPU delegate → NNAPI → CPU 自动降级）"
+            echo "界面仿易创导播台：实景/绿幕/蓝幕/AI 模式条、竖排工具、中央导出大圆钮。"
             echo
             echo "签名证书："
             cat /tmp/cert-lines.txt
             echo
             echo "sha256: $(sha256sum "$OUT" | cut -d' ' -f1)"
             echo "size: $(stat -c%s "$OUT")"
+            echo "zip: $ZIPSUM"
+            echo "assets tflite(16371837B) ok: $TFLITE_OK"
+            echo "arm64 so: $SO_LIST"
           } > release-body.md
           head -30 /tmp/certs.log > cert-info.txt
 
