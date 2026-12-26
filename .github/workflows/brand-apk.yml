@@ -100,6 +100,8 @@ jobs:
             echo "签名证书："
             cat /tmp/cert-lines.txt
           } > release-body.md
+          # 同时输出完整 print-certs 头部作为发布附件，便于匿名核对
+          head -30 /tmp/certs.log > ci/brand-repackage/cert-info.txt
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v7
@@ -132,4 +134,6 @@ jobs:
           tag_name: brand-${{ github.run_id }}
           name: "绿幕AI 7.2 repackage (run ${{ github.run_id }})"
           body_path: release-body.md
-          files: ci/brand-repackage/dist/lvmu-greenai-7.2-green.apk
+          files: |
+            ci/brand-repackage/dist/lvmu-greenai-7.2-green.apk
+            ci/brand-repackage/cert-info.txt
