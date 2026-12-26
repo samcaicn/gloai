@@ -495,7 +495,7 @@ fun LoginSheet(settings: Settings, onClose: () -> Unit) {
                                                 toast = "已切到无障碍兜底，扫码登录后会自动切回"
                                             } else {
                                                 WechatChannelsRpa.openSettings(ctx)
-                                                toast = "请在系统设置里开启「LvMuZhibo」无障碍"
+                                                toast = "请在系统设置里开启「绿幕AI」无障碍"
                                             }
                                         }, modifier = Modifier.weight(1f)) {
                                             Text(if (rpaEnabled) "切到无障碍兜底" else "去开启无障碍", fontSize = 11.sp)

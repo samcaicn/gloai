@@ -229,7 +229,7 @@ fun LiveSheet(vm: MainViewModel, settings: Settings, onClose: () -> Unit) {
                                 Spacer(Modifier.height(8.dp))
                                 if (!rpaOn) {
                                     // 明确告诉用户：不开启就采不到，并给出两条可用路径
-                                    Text("评论自动采集需要「LvMuZhibo」的无障碍权限。",
+                                    Text("评论自动采集需要「绿幕AI」的无障碍权限。",
                                         color = Muted, fontSize = 12.sp)
                                     Spacer(Modifier.height(6.dp))
                                     Text("注意：无障碍只能读取本机主微信的直播页；" +

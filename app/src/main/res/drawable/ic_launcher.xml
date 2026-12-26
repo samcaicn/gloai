@@ -2,8 +2,8 @@
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp" android:height="108dp"
     android:viewportWidth="108" android:viewportHeight="108">
-    <!-- 橙红圆角底 -->
-    <path android:fillColor="#FF5A2C" android:pathData="M16,0h76c8.8,0 16,7.2 16,16v76c0,8.8 -7.2,16 -16,16h-76c-8.8,0 -16,-7.2 -16,-16v-76c0,-8.8 7.2,-16 16,-16z"/>
+    <!-- 绿幕绿圆角底 -->
+    <path android:fillColor="#12B76A" android:pathData="M16,0h76c8.8,0 16,7.2 16,16v76c0,8.8 -7.2,16 -16,16h-76c-8.8,0 -16,-7.2 -16,-16v-76c0,-8.8 7.2,-16 16,-16z"/>
     <!-- 白色闪电 -->
     <path android:fillColor="#FFFFFF" android:pathData="M61,20 L34,59 h19 l-7,29 28,-41 h-19 l6,-27 z"/>
 </vector>

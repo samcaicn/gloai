@@ -834,7 +834,7 @@ fun VoicePage(vm: MainViewModel, s: Settings, mod: Modifier) {
                         IconButton(onClick = {
                             anchorSid = v.sid; s.anchorVoiceSid = v.sid
                             mode = "default"; s.voiceMode = "default"
-                            vm.speakText("大家好，欢迎来到LvMuZhibo。")
+                            vm.speakText("大家好，欢迎来到绿幕AI。")
                         }) {
                             Icon(Icons.Default.PlayArrow, "试听 ${v.name}", tint = Accent)
                         }

@@ -65,7 +65,7 @@ onYcLive: () -> Unit = {}) {
             Column(Modifier.weight(1f)) {
                 Text("午安，主播 👋", color = TextMain, fontSize = 24.sp, fontWeight = FontWeight.ExtraBold)
                 Spacer(Modifier.height(4.dp))
-                Text("LvMuZhibo · 3 秒确认即可开播", color = Muted, fontSize = 12.sp)
+                Text("绿幕AI · 3 秒确认即可开播", color = Muted, fontSize = 12.sp)
             }
             Box(Modifier.size(42.dp).clip(RoundedCornerShape(14.dp)).background(AccentSoft)
                 .clickable { onTab(2) }, contentAlignment = Alignment.Center) {
