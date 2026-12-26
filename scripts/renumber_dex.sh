@@ -34,6 +34,8 @@ IN="$WORK/in.apk"
 
 echo "[1/6] 解出 dex ..."
 unzip -o -q "$IN" 'classes*.dex' -d "$WORK"
+# 预置 jar 的 dex 带 Unix 0644/0444 属性时 unzip 可能解出不可写文件, 统一放开写权限
+chmod -R u+w "$WORK"/classes*.dex 2>/dev/null || true
 mapfile -t DEXES < <(ls "$WORK"/classes*.dex | sort -V)
 echo "      共 $((${#DEXES[@]})) 个 dex"
 

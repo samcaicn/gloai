@@ -90,11 +90,14 @@ def main():
         out += data[lh + 30 + lnlen:lh + 30 + lnlen + lelen]
         out += comp
 
+        # external attrs 高 16 位是 Unix mode; 预置 jar 的 dex 带 0444(只读),
+        # 原样保留会让 unzip 解出只读文件 -> 后续脚本覆写 dex 时报 Permission denied。
+        xattr = e['xattr'] & 0xFFFF
         new_cd += struct.pack('<IHHHHHHIIIHHHHHII', 0x02014B50, 0x031E, 20,
                               e['flag'], e['method'], e['mtime'], e['mdate'],
                               e['crc'], e['csize'], e['usize'], e['nlen'],
                               e['elen'], e['clen'], 0, e['iattr'],
-                              e['xattr'], lh_off)
+                              xattr, lh_off)
         new_cd += e['name_b'] + cd_extra
 
     eocd = struct.pack('<IHHHHIIH', 0x06054B50, 0, 0, n_entries, n_entries,
