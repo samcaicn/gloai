@@ -25,6 +25,11 @@ class MainActivity : ComponentActivity() {
         ) {
             requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 9001)
         }
+        setContent {
+            TuptupTheme {
+                SoundLiveApp(vm)
+            }
+        }
         // 悬浮球改为启动即常驻：App 一进来就显示，不再等点「开始直播」。
         // show() 内部检查悬浮窗权限，未授权静默跳过；授权后由 MainScreen 的 ON_RESUME 复检补显示。
         TtsFloatWindow.show(this)
