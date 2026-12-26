@@ -19,6 +19,20 @@ fi
 
 SRC=yichuang720.apk
 SHA=264100ecd3b6c621353aac81781286ccc49f95a753ad571c2a12f17a65742e1d
+LFS_OID=264100ecd3b6c621353aac81781286ccc49f95a753ad571c2a12f17a65742e1d
+LFS_SIZE=192837725
+
+# Anonymous LFS batch-API download (works for public repos without git-lfs).
+fetch_via_lfs_api() { # $1 = repo url like https://github.com/samcaicn/gloai
+  local repo="$1" resp href
+  resp="$(curl -fsSL --max-time 60 -X POST \
+    -H 'Accept: application/vnd.git-lfs+json' -H 'Content-Type: application/vnd.git-lfs+json' \
+    -d "{\"operation\":\"download\",\"transfers\":[\"basic\"],\"objects\":[{\"oid\":\"$LFS_OID\",\"size\":$LFS_SIZE}]}" \
+    "$repo.git/info/lfs/objects/batch")" || return 1
+  href="$(printf '%s' "$resp" | python3 -c "import sys,json;d=json.load(sys.stdin);o=d['objects'][0];print(o.get('actions',{}).get('download',{}).get('href',''))" 2>/dev/null)" || true
+  [ -n "$href" ] || return 1
+  curl -fsSL --max-time 900 -o "$SRC" "$href"
+}
 
 try_fetch() { # $1 = git url, $2 = branch, $3 = in-repo path
   local url="$1" br="$2" rel="$3" tmp
@@ -34,11 +48,16 @@ try_fetch() { # $1 = git url, $2 = branch, $3 = in-repo path
 }
 
 if [ ! -s "$SRC" ]; then
-  echo "== fetch source apk: GitHub mirror =="
+  echo "== fetch via anonymous LFS batch API: GitHub gloai =="
+  fetch_via_lfs_api https://github.com/samcaicn/gloai || true
+  if [ -s "$SRC" ]; then echo "$SHA  $SRC" | sha256sum -c - 2>/dev/null || rm -f "$SRC"; fi
+fi
+if [ ! -s "$SRC" ]; then
+  echo "== fetch via git clone + lfs pull: GitHub gloai =="
   try_fetch https://github.com/samcaicn/gloai.git feat/lansong-sdk reverse/apks/yichuang/yichuang_7.2.0.apk || true
 fi
 if [ ! -s "$SRC" ]; then
-  echo "== fetch source apk: gongfeng mirror =="
+  echo "== fetch via git clone + lfs pull: gongfeng aizhibo =="
   try_fetch https://git.code.tencent.com/AImarketing/aizhibo.git feat/lansong-sdk reverse/apks/yichuang/yichuang_7.2.0.apk || true
 fi
 if [ ! -s "$SRC" ] && ls parts/yichuang720.apk.* >/dev/null 2>&1; then
