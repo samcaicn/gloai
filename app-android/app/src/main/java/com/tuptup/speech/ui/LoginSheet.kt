@@ -129,7 +129,7 @@ fun LoginSheet(settings: Settings, initial: String? = null, onClose: () -> Unit)
         val cookieHeader = CookieManager.getInstance().getCookie(platform.loginUrl)
         wv.evaluateJavascript(CookieVault.loginProbeJs()) { r ->
             android.util.Log.d("LoginProbe", "${platform.name} cookie=$cookieHeader raw=$r")
-            val ok = CookieVault.isLoggedIn(r, cookieHeader, platform.name)
+            val ok = CookieVault.isLoggedIn(r, platform.loginUrl)
             android.util.Log.d("LoginProbe", "${platform.name} ok=$ok")
             probeResult = if (ok) "已登录 · cookie 自动保存" else "未登录 / 检测不到登录态"
             if (ok && saveSnapshot(platform) && showToast && !savedOnce.value) {
@@ -289,8 +289,7 @@ fun LoginSheet(settings: Settings, initial: String? = null, onClose: () -> Unit)
                                                 }
                                                 // 探测登录态并自动保存
                                                 view?.evaluateJavascript(CookieVault.loginProbeJs()) { r ->
-                                                    val ck = CookieManager.getInstance().getCookie(platform.loginUrl)
-                                                    probeResult = if (CookieVault.isLoggedIn(r, ck, platform.name))
+                                                    probeResult = if (CookieVault.isLoggedIn(r, platform.loginUrl))
                                                         "已登录 · cookie 自动保存" else "未登录 / 检测不到登录态"
                                                 }
                                                 // 诊断：SPA 若 JS 没跑起来 #app 会是空壳，直接读 URL + body 文本 + DOM 节点数
