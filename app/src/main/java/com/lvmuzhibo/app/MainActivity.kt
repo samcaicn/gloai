@@ -13,9 +13,12 @@ import com.lvmuzhibo.app.ui.MainViewModel
 import com.lvmuzhibo.app.ui.theme.LvmuTheme
 import com.lvmuzhibo.app.tts.TtsFloatWindow
 import com.lvmuzhibo.app.device.DeviceAuth
+import com.lvmuzhibo.app.license.LicenseGate
 import com.lvmuzhibo.app.live.LanSongInit
 import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class MainActivity : ComponentActivity() {
     private val vm: MainViewModel by viewModels()
@@ -34,7 +37,11 @@ class MainActivity : ComponentActivity() {
         TtsFloatWindow.show(this)
         // 硬件唯一ID自动注册：启动即静默确保设备账号与会员 token（免输入，幂等；
         // 失败不打扰用户，TTS 调用时 DeviceAuth 会自动重试）
-        lifecycleScope.launch { DeviceAuth.ensureToken(this@MainActivity) }
+        lifecycleScope.launch {
+            DeviceAuth.ensureToken(this@MainActivity)
+            // 刷新防回拨基准（离线授权 L2）
+            withContext(Dispatchers.IO) { LicenseGate.noteNow(this@MainActivity) }
+        }
         // 蓝松 LanSong SDK 接入（开播抠像/图层渲染）：协议标志默认 true + 反射 initSDK，
         // 内部自带降级，失败不影响 App 启动。详见 live/LanSongInit.kt。
         LanSongInit.init(this)

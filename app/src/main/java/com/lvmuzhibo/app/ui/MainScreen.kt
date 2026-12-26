@@ -40,6 +40,7 @@ import com.lvmuzhibo.app.data.CompanionScene
 import com.lvmuzhibo.app.data.Product
 import com.lvmuzhibo.app.data.Settings
 import com.lvmuzhibo.app.update.HotUpdate
+import com.lvmuzhibo.app.license.LicenseGate
 import com.lvmuzhibo.app.sso.SsoManager
 import com.lvmuzhibo.app.device.DeviceAuth
 import com.lvmuzhibo.app.tts.AnchorVoiceEngine
@@ -879,6 +880,7 @@ fun SettingsPage(vm: MainViewModel, s: Settings, ui: UiState, products: List<Pro
     var showAccount by remember { mutableStateOf(false) }     // 统一账号（登录/注册/支付）
     var ssoLogged by remember { mutableStateOf(DeviceAuth.isLoggedIn(ctx)) } // 设备账号登录态
     var ssoSheetUrl by remember { mutableStateOf<String?>(null) } // 支付 / 忘记密码 H5 兜底
+    var showLicense by remember { mutableStateOf(false) }        // 离线授权卡密输入面板
     if (sub.isNotBlank()) {
         Box(mod.fillMaxSize().background(Bg)) {
             when (sub) {
@@ -906,7 +908,12 @@ fun SettingsPage(vm: MainViewModel, s: Settings, ui: UiState, products: List<Pro
                 Spacer(Modifier.width(4.dp))
                 Text(if (ssoLogged) "账号" else "自动注册", fontSize = 12.sp)
             }
+            TextButton(onClick = { showLicense = true },
+                colors = ButtonDefaults.textButtonColors(contentColor = Accent)) {
+                Text("授权", fontSize = 12.sp)
+            }
         }
+        if (showLicense) LicenseSheet(onClose = { showLicense = false })
         Spacer(Modifier.height(14.dp))
         // ---- 局域网评论中继：开启后折叠平台登录，评论由 PC 采集器经服务推入 ----
         var relayOn by remember { mutableStateOf(s.relayEnabled) }
@@ -1497,4 +1504,59 @@ fun CompanionPage(
         }
         Spacer(Modifier.height(30.dp))
     }
+}
+
+/**
+ * 离线授权面板：输入卡密（完整许可证串 payload.sig）激活，显示当前状态与到期时间。
+ * 激活走 LicenseGate（L0 验签/包名/到期 + L1 设备绑定 + L2 防回拨）。
+ */
+@Composable
+private fun LicenseSheet(onClose: () -> Unit) {
+    val ctx = LocalContext.current
+    var code by remember { mutableStateOf("") }
+    var busy by remember { mutableStateOf(false) }
+    var err by remember { mutableStateOf<String?>(null) }
+    var st by remember { mutableStateOf(LicenseGate.status(ctx)) }
+    fun toast(m: String) =
+        android.widget.Toast.makeText(ctx, m, android.widget.Toast.LENGTH_SHORT).show()
+
+    AlertDialog(
+        onDismissRequest = { if (!busy) onClose() },
+        title = { Text("离线授权", fontSize = 17.sp, color = TextMain) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(
+                    if (st.licensed)
+                        "已授权 · 有效至 " + java.text.SimpleDateFormat("yyyy-MM-dd", Locale.US)
+                            .format(Date(st.exp * 1000))
+                    else "未激活（${st.reason}）",
+                    fontSize = 13.sp,
+                    color = if (st.licensed) Success else Muted,
+                )
+                OutlinedTextField(code, { code = it },
+                    label = { Text("授权卡密（支持粘贴）") },
+                    enabled = !busy,
+                    modifier = Modifier.fillMaxWidth())
+                err?.let { Text(it, color = Danger, fontSize = 12.sp) }
+                Hint("卡密形如 payload.签名（两段，点号分隔）；测试包可填 CI 产出的演示卡密。")
+            }
+        },
+        confirmButton = {
+            Button(
+                enabled = !busy && code.isNotBlank(),
+                onClick = {
+                    busy = true; err = null
+                    val r = LicenseGate.activate(ctx, code)
+                    st = r
+                    busy = false
+                    if (r.licensed) { toast("激活成功"); onClose() }
+                    else err = "激活失败：${r.reason}"
+                },
+                colors = ButtonDefaults.buttonColors(containerColor = Accent),
+            ) { Text(if (busy) "激活中…" else "激活") }
+        },
+        dismissButton = {
+            TextButton(onClick = { if (!busy) onClose() }) { Text("关闭") }
+        },
+    )
 }

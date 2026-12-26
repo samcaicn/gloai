@@ -197,6 +197,7 @@ jobs:
           CERT=$(grep -m1 'SHA-256 digest' dist/verify_certs.txt | tr -d '\r')
           echo "CERT_LINE=${CERT}" >> "$GITHUB_ENV"
 
+
       - name: Upload renumber trace
         if: always()
         uses: actions/upload-artifact@v7
@@ -242,6 +243,39 @@ jobs:
             || { echo "::error::APK 签名校验失败"; exit 1; }
           ls -lh dist/
 
+      - name: License selftest (sign/verify + reject cases)
+        shell: bash
+        env:
+          LICENSE_PRIVATE_KEY: ${{ secrets.LICENSE_PRIVATE_KEY }}
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          python3 -m pip install --quiet cryptography \
+            || python3 -m pip install --quiet --break-system-packages cryptography
+          python3 scripts/license_selftest.py | tee dist/license_selftest.txt
+          if [ -n "${LICENSE_PRIVATE_KEY:-}" ]; then
+            printf '%s\n' "$LICENSE_PRIVATE_KEY" > "$RUNNER_TEMP/lic_priv.pem"
+            set +e
+            python3 scripts/license_selftest.py --priv "$RUNNER_TEMP/lic_priv.pem" | tee -a dist/license_selftest.txt
+            RC=$?
+            set -e
+            if [ "$RC" -ne 0 ]; then
+              echo "::error::license 私钥与 App 内置公钥不配套（或自检未通过）"
+              exit 1
+            fi
+            python3 scripts/issue_license.py --priv "$RUNNER_TEMP/lic_priv.pem" --exp-days 7 > dist/demo_card.txt
+            rm -f "$RUNNER_TEMP/lic_priv.pem"
+            echo "DEMO_CARD_READY=true" >> "$GITHUB_ENV"
+          else
+            echo "::notice::未配置 secret LICENSE_PRIVATE_KEY：跳过真私钥端到端验证与演示卡密（负例仍全量执行）"
+          fi
+
+      - name: Verify license public key embedded in APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/check_apk_pubkey.py dist/app-arm64.apk | tee dist/license_pubkey_check.txt
+
       - name: Publish APK release
         shell: bash
         env:
@@ -249,8 +283,12 @@ jobs:
         run: |
           set -euo pipefail
           TAG="lansong-v${{ env.VERSION_CODE }}"
+          DEMO_NOTE=""
+          if [ "${DEMO_CARD_READY:-}" = "true" ] && [ -s dist/demo_card.txt ]; then
+            DEMO_NOTE=$'\\n离线授权测试卡密（7 天有效）：\\n```\\n'"$(cat dist/demo_card.txt)"'\\n```'
+          fi
           TITLE="LvMuZhibo · LanSong 导播台集成 v${{ env.VERSION_CODE }}"
-          NOTES="原生 App + 易创专业导播台（实景/绿幕/蓝幕/AI 四抠像、场景组背景、图层、清屏/裁剪/翻转、贴纸），底层 LanSong SDK 渲染。CI run ${{ github.run_number }}，arm64 签名包。签名证书：${{ env.CERT_LINE }}"
+          NOTES="原生 App + 易创专业导播台（实景/绿幕/蓝幕/AI 四抠像、场景组背景、图层、清屏/裁剪/翻转、贴纸），底层 LanSong SDK 渲染。CI run ${{ github.run_number }}，arm64 签名包。签名证书：${{ env.CERT_LINE }}${DEMO_NOTE:-}"
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" dist/app-arm64.apk --clobber
           else

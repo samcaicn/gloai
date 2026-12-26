@@ -55,6 +55,13 @@ object DeviceAuth {
         MessageDigest.getInstance("SHA-256").digest(input.toByteArray())
             .joinToString("") { "%02x".format(it) }
 
+    /** 供授权模块（LicenseGate）使用：本机稳定标识（固定盐摘要，原始值不出设备）。
+     *  AndroidKeyStore 持久种子优先，缺失时退回 SSAID 摘要。 */
+    fun deviceDigest(ctx: Context): String? {
+        val seed = keystoreSeed(ctx) ?: ssaid(ctx) ?: return null
+        return digest(seed)
+    }
+
     /** 分量摘要：固定盐 + SHA-256，确定性（同设备每次同值） */
     private fun digest(value: String): String = sha256Hex(DIGEST_SALT + value.trim())
 
