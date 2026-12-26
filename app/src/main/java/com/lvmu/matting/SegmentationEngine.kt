@@ -2,6 +2,9 @@ package com.lvmu.matting
 
 import android.content.Context
 import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.graphics.Paint
+import android.graphics.RectF
 import android.util.Log
 import org.tensorflow.lite.Interpreter
 import org.tensorflow.lite.gpu.GpuDelegate
@@ -29,6 +32,10 @@ class SegmentationEngine(
     private val size = 256
     private val pxBuf = IntArray(size * size)
     private val inFloats = FloatArray(size * size * 3)
+    private var outTmp = FloatArray(0)                 // 多类输出缓冲复用（避免每帧 ~1.5MB 分配）
+    private var smallBmp: Bitmap? = null                // 256x256 推理输入位图复用
+    private var drawCanvas: Canvas? = null
+    private val drawPaint = Paint(Paint.FILTER_BITMAP_FLAG)
     private val modelBytes: ByteArray
 
     private var interpreter: Interpreter
@@ -126,7 +133,11 @@ class SegmentationEngine(
         Log.i(TAG, "SegmentationEngine rebuilt on CPU")
     }
 
-    /** 对任意尺寸 RGBA 位图推理，返回 256x256 的前景概率（1=人，0=背景）。 */
+    /**
+     * 对任意尺寸 RGBA 位图推理，返回 256x256 的前景概率（1=人，0=背景）。
+     * 入口加锁：复用的输入位图/缓冲为实例级，预览（分析线程）与导出（主线程）可能并发调用，串行化避免互踩。
+     */
+    @Synchronized
     fun segment(src: Bitmap): FloatArray {
         runOnce(src)?.let { return it }
         if (!degraded.get()) {
@@ -140,7 +151,13 @@ class SegmentationEngine(
     private fun runOnce(src: Bitmap): FloatArray? {
         return try {
         val small = if (src.width == size && src.height == size) src
-                    else Bitmap.createScaledBitmap(src, size, size, true)
+                    else {
+                        // 复用上采样画布：Canvas 直接画缩放到固定 256x256 位图，避免每帧 createScaledBitmap 分配
+                        val b = smallBmp ?: Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888).also { smallBmp = it }
+                        val c = drawCanvas ?: Canvas(b).also { drawCanvas = it }
+                        c.drawBitmap(src, null, RectF(0f, 0f, size.toFloat(), size.toFloat()), drawPaint)
+                        b
+                    }
         small.getPixels(pxBuf, 0, size, 0, 0, size, size)
 
         var j = 0
@@ -162,7 +179,8 @@ class SegmentationEngine(
         if (!multiClass) {
             outputFB.get(out)
         } else {
-            val tmp = FloatArray(size * size * outChannels)
+            if (outTmp.size < size * size * outChannels) outTmp = FloatArray(size * size * outChannels)
+            val tmp = outTmp
             outputFB.get(tmp)
             for (i in 0 until size * size) out[i] = 1f - tmp[i * outChannels]
         }

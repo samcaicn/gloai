@@ -53,6 +53,11 @@ class MattingController(private val ctx: Context) {
     @Volatile private var lastRaw: Bitmap? = null
     private val mainHandler = Handler(Looper.getMainLooper())
     private var pxBufInt = IntArray(0)   // 采集通道重排用的复用缓冲
+    private var rawBmp: Bitmap? = null    // 采集目标位图复用（按尺寸重建）
+    private var rowBuf = ByteArray(0)     // 慢路径行缓冲复用
+    private var lineBuf = IntArray(0)    // 慢路径行像素复用
+    private val previewScratch = MattingScratch()  // 预览合成缓冲（分析线程）
+    private val exportScratch = MattingScratch()   // 导出合成缓冲（主线程，与预览隔离）
 
     private var frames = 0
     private var fpsStart = System.currentTimeMillis()
@@ -107,7 +112,7 @@ class MattingController(private val ctx: Context) {
         val raw = lastRaw ?: return null
         val eng = engine ?: return null
         val mask = eng.segment(raw)
-        val rgba = Matting.composite(raw, mask, BgMode.ALPHA, false)
+        val rgba = Matting.composite(raw, mask, BgMode.ALPHA, false, exportScratch)
         val dir = File(ctx.getExternalFilesDir(null), "out").apply { mkdirs() }
         val f = File(dir, "matting_${System.currentTimeMillis()}.png")
         FileOutputStream(f).use { rgba.compress(Bitmap.CompressFormat.PNG, 100, it) }
@@ -121,7 +126,9 @@ class MattingController(private val ctx: Context) {
             val w = image.width
             val h = image.height
             val plane = image.planes[0]
-            val bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+            // 采集目标位图按尺寸复用（后续 copyPixelsFromBuffer / setPixels 均整幅覆盖）
+            val bmp = rawBmp?.takeIf { it.width == w && it.height == h }
+                ?: Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888).also { rawBmp = it }
             val rowStride = plane.rowStride
             val pixStride = plane.pixelStride
             if (rowStride == w * pixStride && pixStride == 4) {
@@ -142,12 +149,14 @@ class MattingController(private val ctx: Context) {
                 bmp.setPixels(pxBufInt, 0, w, 0, 0, w, h)
             } else {
                 val buf = plane.buffer
-                val row = ByteArray(rowStride)
+                if (rowBuf.size < rowStride) rowBuf = ByteArray(rowStride)
+                if (lineBuf.size < w) lineBuf = IntArray(w)
+                val row = rowBuf
+                val line = lineBuf
                 for (y in 0 until h) {
                     buf.position(y * rowStride)
                     buf.get(row, 0, minOf(rowStride, w * pixStride))
                     // 逐行拷进临时数组再交给 Bitmap（像素跨距异常时退化为近邻采样）
-                    val line = IntArray(w)
                     for (x in 0 until w) {
                         val o = x * pixStride
                         val r = row[o].toInt() and 0xFF
@@ -165,7 +174,6 @@ class MattingController(private val ctx: Context) {
             if (rot != 0) m.postRotate(rot.toFloat())
             m.postScale(-1f, 1f, bmp.width / 2f, bmp.height / 2f)
             val fixed = Bitmap.createBitmap(bmp, 0, 0, bmp.width, bmp.height, m, false)
-            bmp.recycle()
 
             // 显示链路降采样到 480x360
             val disp = if (fixed.width == DISP_W && fixed.height == DISP_H) fixed
@@ -191,7 +199,7 @@ class MattingController(private val ctx: Context) {
                 return
             }
             val out = try {
-                Matting.composite(disp, mask, mode, false)
+                Matting.composite(disp, mask, mode, false, previewScratch)
             } catch (t: Throwable) {
                 Log.w(TAG, "composite failed, 该帧降级为原始画面: ${t.message}")
                 disp
