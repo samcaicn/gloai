@@ -1,0 +1,72 @@
+name: Brand Repackage (绿幕AI)
+
+# 输入：yichuang720.apk 分片（ci/brand-repackage/parts，原版 sha256 见下）
+# 流程：拼接 -> apktool -s 解码（保留原始 dex/加固壳）-> 文案换品牌 ->
+#       换 launcher 图标 -> apktool b --use-aapt2 -> apksigner 签名 ->
+#       发布为 GitHub Release 资产，可直接下载。
+# 触发：推送到本分支自动执行，或 Actions 页手动 dispatch。
+
+on:
+  push:
+    branches: [ brand-repackage ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: brand-repackage-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  repackage:
+    name: Rebrand yichuang 7.2 -> 绿幕AI
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: android-actions/setup-android@v4
+        with:
+          packages: "platform-tools build-tools;35.0.0"
+
+      - name: Fetch apktool
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 -o /tmp/apktool.jar \
+            https://github.com/iBotPeaches/Apktool/releases/download/v2.11.1/apktool_2.11.1.jar
+          echo "apktool bytes: $(stat -c%s /tmp/apktool.jar)"
+
+      - name: Decode, rebrand, rebuild, sign
+        shell: bash
+        # 源 APK 由 build.sh 优先从 GitHub/工蜂镜像经 git-lfs 匿名拉取并校验 sha256。
+        run: bash ci/brand-repackage/build.sh
+
+      - name: Verify signature
+        shell: bash
+        run: |
+          set -euo pipefail
+          APKSIGNER="$(ls -d "${ANDROID_HOME}"/build-tools/*/apksigner | sort -V | tail -1)"
+          "$APKSIGNER" verify --verbose ci/brand-repackage/dist/lvmu-greenai-7.2-green.apk | head -8
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: lvmu-greenai-7.2-green
+          path: ci/brand-repackage/dist/lvmu-greenai-7.2-green.apk
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Publish as release asset
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: brand-${{ github.run_id }}
+          name: "绿幕AI 7.2 repackage (run ${{ github.run_id }})"
+          body: "易创相机 v7.2 换品牌（绿幕AI）自动构建产物；原始 dex/加固壳/so/assets 原样保留，仅改资源文案与 launcher 图标。"
+          files: ci/brand-repackage/dist/lvmu-greenai-7.2-green.apk
