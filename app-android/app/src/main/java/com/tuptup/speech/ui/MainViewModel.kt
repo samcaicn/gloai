@@ -277,6 +277,13 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         tts.speak(text, null, 1.0f)
     }
 
+    /** 用服务端复刻音色（ali_voice_id）试听：走 kuai-zhibo.pages.dev/api/tts */
+    fun speakWithVoice(text: String, voiceId: String) {
+        tts.speed = settings.ttsSpeed
+        if (voiceId.isBlank()) { speakText(text); return }
+        tts.speakKzb(text, voiceId)
+    }
+
     // ---------- AI 陪播：麦克风 → ASR → 角色回复 → 播讲队列 ----------
 
     private var companionRunning = false

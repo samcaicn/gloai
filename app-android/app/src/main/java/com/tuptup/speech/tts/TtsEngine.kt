@@ -204,6 +204,41 @@ class TtsEngine private constructor(private val ctx: Context) {
         }
     }
 
+    /**
+     * 服务端复刻音色播讲（官方库 37 款 + 会员克隆，均存 ali_voice_id）：
+     * POST kuai-zhibo.pages.dev/api/tts（DeviceAuth token），返回 wav/mp3。
+     * 缓存 key 带 voiceId，换音色不会串音；失败自动降级默认引擎。
+     */
+    fun speakKzb(text: String, voiceId: String, onDone: (() -> Unit)? = null) {
+        val cacheKey = "kz|$voiceId|${"%.2f".format(speed)}|$text"
+        val cached = lookupCache(cacheKey)
+        if (cached != null) {
+            releasePlayer()
+            _engine.value = "复刻音色 · 播讲中（缓存）"
+            playFile(cached, "复刻音色", onDone)
+            return
+        }
+        releasePlayer()
+        _engine.value = "复刻音色合成中…"
+        scope.launch {
+            val out = File(ctx.cacheDir, "tts_kzb.bin")
+            val err = withContext(Dispatchers.IO) { doubao.kzbTts(text, voiceId, out) }
+            if (err == null) {
+                withContext(Dispatchers.Main) {
+                    try {
+                        out.copyTo(cacheFile(cacheKey), overwrite = true)
+                        synchronized(wavCache) { wavCache[cacheKey] = cacheFile(cacheKey) }
+                    } catch (_: Exception) {}
+                    _engine.value = "复刻音色 · 播讲中"
+                    playFile(out, "复刻音色", onDone)
+                }
+            } else {
+                Log.w(TAG, "kzb tts failed: $err -> default engine")
+                withContext(Dispatchers.Main) { speak(text, null, 1.0f, onDone) }
+            }
+        }
+    }
+
     /** 豆包云端播讲；失败自动降级百度在线 → 端侧音色包/系统 TTS */
     private fun speakDoubao(
         text: String, voice: android.speech.tts.Voice?, stylePitch: Float,

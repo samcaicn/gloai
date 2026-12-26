@@ -147,7 +147,7 @@ fun SoundLiveApp(vm: MainViewModel) {
                     onBack = { route = null }, onAdd = { route = "new_voice_clone" },
                     onEdit = { v -> editClone = v; route = "clone_edit" },
                     onRefresh = { refreshVoices() },
-                    onPreview = { v -> vm.speakText("大家好，欢迎来到我的直播间，我是${v.name}") },
+                    onPreview = { v -> vm.speakWithVoice("大家好，欢迎来到我的直播间，我是${v.name}", v.voice) },
                     onDelete = { id -> scope.launch {
                         if (SoundLiveApi.deleteClone(ctx, id)) {
                             refreshVoices(); Toast.makeText(ctx, "已删除", Toast.LENGTH_SHORT).show()
@@ -235,7 +235,7 @@ fun SoundLiveApp(vm: MainViewModel) {
                         official = officialVoices, clones = myClones,
                         onList = { route = "voice_clones" }, onAdd = { route = "new_voice_clone" },
                         onEdit = { v -> editClone = v; route = "clone_edit" },
-                        onPreview = { v -> vm.speakText("大家好，欢迎来到我的直播间，我是${v.name}") },
+                        onPreview = { v -> vm.speakWithVoice("大家好，欢迎来到我的直播间，我是${v.name}", v.voice) },
                     )
                     else -> SlUserPage(
                         accName = accName, balance = balance, expireDays = expireDays,
@@ -417,10 +417,10 @@ private fun SlSoundHomePage(
         } else clones.take(5).forEach { v ->
             SlCard(Modifier.padding(bottom = 8.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    SlAvatar(v.name.take(1)); Spacer(Modifier.width(10.dp))
+                    SlVoiceAvatar(v.avatar, v.name); Spacer(Modifier.width(10.dp))
                     Column(Modifier.weight(1f)) {
                         Text(v.name, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
-                        Text("${v.dialect} · 已就绪", fontSize = 11.sp, color = Ink3)
+                        Text("${v.dialect} · ${if (v.voice.isBlank()) "待复刻" else "已就绪"}", fontSize = 11.sp, color = Ink3)
                     }
                     Icon(Icons.Default.Edit, "编辑", tint = Accent,
                         modifier = Modifier.size(19.dp).clickable { onEdit(v) })
@@ -440,9 +440,8 @@ private fun SlSoundHomePage(
                                 .background(AccentSoft).clickable { onPreview(v) }.padding(vertical = 12.dp),
                             horizontalAlignment = Alignment.CenterHorizontally
                         ) {
-                            Text(v.name.take(1).ifBlank { "声" }, fontSize = 18.sp,
-                                fontWeight = FontWeight.Bold, color = AccentDeep)
-                            Spacer(Modifier.height(3.dp))
+                            SlVoiceAvatar(v.avatar, v.name, size = 44.dp)
+                            Spacer(Modifier.height(5.dp))
                             Text(v.name, fontSize = 10.sp, color = AccentDeep,
                                 maxLines = 1, overflow = TextOverflow.Ellipsis)
                         }
@@ -484,7 +483,7 @@ private fun SlVoiceClonesPage(
             items(clones, key = { "c${it.id}" }) { v ->
                 SlCard(Modifier.padding(bottom = 8.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        SlAvatar(v.name.take(1)); Spacer(Modifier.width(10.dp))
+                        SlVoiceAvatar(v.avatar, v.name); Spacer(Modifier.width(10.dp))
                         Column(Modifier.weight(1f)) {
                             Text(v.name.ifBlank { "我的克隆" }, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
                             Text("${v.dialect} · 已就绪", fontSize = 11.sp, color = Ink3,
@@ -504,7 +503,7 @@ private fun SlVoiceClonesPage(
             items(official, key = { "o${it.id}" }) { v ->
                 SlCard(Modifier.padding(bottom = 8.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        SlAvatar(v.name.take(1)); Spacer(Modifier.width(10.dp))
+                        SlVoiceAvatar(v.avatar, v.name); Spacer(Modifier.width(10.dp))
                         Column(Modifier.weight(1f)) {
                             Text(v.name.ifBlank { "官方音色" }, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
                             Text(v.dialect, fontSize = 11.sp, color = Ink3,

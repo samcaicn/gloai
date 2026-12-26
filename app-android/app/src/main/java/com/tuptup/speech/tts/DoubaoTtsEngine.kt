@@ -3,6 +3,7 @@ package com.tuptup.speech.tts
 import android.content.Context
 import android.util.Log
 import com.tuptup.speech.data.Settings
+import com.tuptup.speech.device.DeviceAuth
 import com.tuptup.speech.sso.SsoManager
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -15,13 +16,13 @@ import java.io.File
 import java.util.concurrent.TimeUnit
 
 /**
- * 豆包 TTS 客户端：本类不再持有任何厂商 Key。
+ * TTS 客户端：本类不再持有任何厂商 Key，全部请求发往 kuai-zhibo.pages.dev Worker。
  *
- * 全部请求发往独立 Worker（zhiboapp）：
- *   POST https://zhibo.tuptup.top/api/tts        -> mp3 字节
- *   POST https://zhibo.tuptup.top/api/tts/clone  -> speaker_id
- * Worker 侧保存 DOUBAO_API_KEY（Cloudflare secret），并用 SSO token 验签 + 音色白名单。
- * 客户端只持 SSO access_token（AndroidKeyStore 加密、短时效、可撤销）。
+ *   POST /api/tts         body {text, voice, speed}  -> 复刻音色（官方库/会员克隆，阿里 CosyVoice）或白名单内置音色
+ *   POST /api/tts/clone   （字节 voice_clone，需 DOUBAO_API_KEY；未配置时返回明确错误）
+ *
+ * 鉴权：DeviceAuth 设备账号 token（HMAC，与 ealive 兼容层同一套 member 体系）。
+ * Worker 侧密钥存 Pages secrets，客户端零密钥。
  */
 class DoubaoTtsEngine(private val ctx: Context) {
     private val settings = Settings(ctx.applicationContext)
@@ -34,7 +35,7 @@ class DoubaoTtsEngine(private val ctx: Context) {
 
     companion object {
         private const val TAG = "DoubaoTTS"
-        private const val WORKER_BASE = "https://zhibo.tuptup.top"
+        private const val WORKER_BASE = "https://kuai-zhibo.pages.dev"
 
         /** 5 款直播带货向音色 → 豆包 3.0 官方音色 ID（与 Worker 白名单一致） */
         data class Voice(val sid: Int, val name: String, val gender: String, val speaker: String, val voice3: String)
@@ -71,8 +72,8 @@ class DoubaoTtsEngine(private val ctx: Context) {
     /** 合成到 outFile：成功 null，失败错误信息 */
     suspend fun synthesize(text: String, sid: Int, outFile: File, useClone: Boolean = false): String? =
         withContext(Dispatchers.IO) {
-            val token = SsoManager.accessToken(ctx)
-                ?: return@withContext "未登录 SSO：请先在设置里登录"
+            val acc = DeviceAuth.ensureToken(ctx)
+                ?: return@withContext "设备账号未登录，请稍候重试"
             val vid = if (useClone) settings.doubaoCloneSpeaker else (voice(sid)?.voice3 ?: VOICES.first().voice3)
             if (useClone && vid.isBlank()) return@withContext "未配置克隆音色 ID"
 
@@ -88,7 +89,7 @@ class DoubaoTtsEngine(private val ctx: Context) {
             try {
                 val req = Request.Builder()
                     .url("$WORKER_BASE/api/tts")
-                    .header("Authorization", "Bearer $token")
+                    .header("Authorization", "Bearer ${acc.token}")
                     .header("Content-Type", "application/json; charset=utf-8")
                     .post(body.toRequestBody("application/json; charset=utf-8".toMediaType()))
                     .build()
@@ -109,9 +110,45 @@ class DoubaoTtsEngine(private val ctx: Context) {
             }
         }
 
-    /** 声音复刻：上传参考音频到 Worker，返回 speaker_id（S_xxx） */
+    /**
+     * 服务端复刻音色合成（官方库 37 款 / 会员克隆，传 ali_voice_id）：
+     * POST /api/tts {text, voice, speed}，写盘后返回 null；失败返回可读错误。
+     */
+    suspend fun kzbTts(text: String, voiceId: String, outFile: File): String? = withContext(Dispatchers.IO) {
+        val acc = DeviceAuth.ensureToken(ctx) ?: return@withContext "设备账号未登录，请稍候重试"
+        val body = JSONObject().apply {
+            put("text", text)
+            put("voice", voiceId)
+            put("speed", 1.08)
+        }.toString()
+        try {
+            val req = Request.Builder()
+                .url("$WORKER_BASE/api/tts")
+                .header("Authorization", "Bearer ${acc.token}")
+                .header("Content-Type", "application/json; charset=utf-8")
+                .post(body.toRequestBody("application/json; charset=utf-8".toMediaType()))
+                .build()
+            val resp = client.newCall(req).execute()
+            if (!resp.isSuccessful) {
+                val msg = resp.body?.string()?.take(160) ?: ""
+                Log.w(TAG, "kzb http=${resp.code} $msg")
+                return@withContext "音色合成失败 http=${resp.code} ${msg.take(80)}"
+            }
+            val bytes = resp.body?.bytes() ?: return@withContext "音色合成无响应体"
+            if (bytes.size < 100) return@withContext "音色合成音频为空"
+            outFile.writeBytes(bytes)
+            Log.d(TAG, "kzb OK bytes=${bytes.size} voice=$voiceId")
+            null
+        } catch (e: Exception) {
+            Log.w(TAG, "kzb failed: ${e.message}")
+            "音色合成异常 ${e.message?.take(60)}"
+        }
+    }
+
+    /** 声音复刻（字节 voice_clone）：需 Worker 配置 DOUBAO_API_KEY；返回 speaker_id（S_xxx）。
+     *  soundlive 的「我的克隆」已改走 ealive previewClone（阿里复刻），本方法仅作兼容保留。 */
     suspend fun cloneVoice(audioFile: File): String? = withContext(Dispatchers.IO) {
-        val token = SsoManager.accessToken(ctx) ?: return@withContext null
+        val acc = DeviceAuth.ensureToken(ctx) ?: return@withContext null
         val b64 = android.util.Base64.encodeToString(audioFile.readBytes(), android.util.Base64.NO_WRAP)
         val body = JSONObject().apply {
             put("audioBase64", b64)
@@ -120,7 +157,7 @@ class DoubaoTtsEngine(private val ctx: Context) {
         try {
             val req = Request.Builder()
                 .url("$WORKER_BASE/api/tts/clone")
-                .header("Authorization", "Bearer $token")
+                .header("Authorization", "Bearer ${acc.token}")
                 .header("Content-Type", "application/json; charset=utf-8")
                 .post(body.toRequestBody("application/json; charset=utf-8".toMediaType()))
                 .build()

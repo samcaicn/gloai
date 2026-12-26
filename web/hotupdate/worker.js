@@ -27,6 +27,7 @@
 
 import { handleMember } from './member.js';
 import { handleEalive, serveUpload } from './ealive.js';
+import { dashSynth } from './clone-tts.js';
 
 // 统一服务 kuai-zhibo.pages.dev：热更新 + 业务 API(TTS/话术) + 会员系统
 // 所有 Key 只在 Pages secrets，客户端零密钥；已彻底脱离 lvmuzhibo.top / SSO。
@@ -263,14 +264,19 @@ async function memberAuth(request, env, db) {
   }
 }
 
-/** 从音色库解析阿里复刻音色：voice 可传 ali_voice_id / 原App src_id / 音色名 */
-async function resolveAliVoice(db, v) {
+/** 从音色库解析阿里复刻音色：voice 可传 ali_voice_id / 原App src_id / 音色名；
+ *  官方库（kzb_voices）全员可见；会员克隆库（kzb_clone_voices）仅本人可用。 */
+async function resolveAliVoice(db, v, memberId = 0) {
   if (!db || !v) return null;
   const s = String(v).trim();
   if (!s) return null;
-  let row = await db.prepare('SELECT name, ali_voice_id, ali_model, dialect, demo_url FROM kzb_voices WHERE ali_voice_id = ? AND is_active = 1').bind(s).first();
-  if (!row && /^\d+$/.test(s)) row = await db.prepare('SELECT name, ali_voice_id, ali_model, dialect, demo_url FROM kzb_voices WHERE src_id = ? AND is_active = 1').bind(parseInt(s, 10)).first();
-  if (!row) row = await db.prepare('SELECT name, ali_voice_id, ali_model, dialect, demo_url FROM kzb_voices WHERE name = ? AND is_active = 1').bind(s).first();
+  const COLS = 'name, ali_voice_id, ali_model, dialect, demo_url';
+  let row = await db.prepare(`SELECT ${COLS} FROM kzb_voices WHERE ali_voice_id = ? AND is_active = 1`).bind(s).first();
+  if (!row && /^\d+$/.test(s)) row = await db.prepare(`SELECT ${COLS} FROM kzb_voices WHERE src_id = ? AND is_active = 1`).bind(parseInt(s, 10)).first();
+  if (!row) row = await db.prepare(`SELECT ${COLS} FROM kzb_voices WHERE name = ? AND is_active = 1`).bind(s).first();
+  if (!row && memberId > 0) {
+    row = await db.prepare(`SELECT ${COLS} FROM kzb_clone_voices WHERE ali_voice_id = ? AND member_id = ? AND is_active = 1`).bind(s, memberId).first();
+  }
   return row && row.ali_voice_id ? row : null;
 }
 
@@ -288,46 +294,13 @@ async function chargeQuota(db, member, chars, voiceId) {
   return null;
 }
 
-/** 阿里 CosyVoice 合成（复刻音色），返回 wav 音频流 */
+/** 阿里 CosyVoice 合成（复刻音色），返回 wav 音频流；实现见 clone-tts.js */
 async function aliTts(env, text, aliVoiceId, model, speed) {
-  if (!env.DASHSCOPE_API_KEY) throw Object.assign(new Error('服务端未配置 DASHSCOPE_API_KEY'), { code: 500 });
-  const payload = {
-    model: model || 'cosyvoice-v3-flash',
-    input: {
-      text, voice: aliVoiceId, format: 'wav', sample_rate: 24000, volume: 50,
-      speech_rate: Math.min(2, Math.max(0.5, Number(speed) || 1.0)),
-    },
-  };
-  const upstream = await fetch('https://dashscope.aliyuncs.com/api/v1/services/audio/tts/SpeechSynthesizer', {
-    method: 'POST',
-    headers: { Authorization: 'Bearer ' + env.DASHSCOPE_API_KEY, 'content-type': 'application/json; charset=utf-8' },
-    body: JSON.stringify(payload),
-    signal: AbortSignal.timeout(60000),
-  });
-  if (!upstream.ok) {
-    const detail = (await upstream.text()).slice(0, 300);
-    throw Object.assign(new Error(`CosyVoice 上游 ${upstream.status}: ${detail}`), { code: 502 });
-  }
-  const data = await upstream.json();
-  const b64 = data?.output?.audio?.data;
-  if (b64) {
-    const bytes = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
-    return new Response(bytes, { status: 200, headers: {
-      'content-type': 'audio/wav', 'cache-control': 'no-store',
-      'access-control-allow-origin': '*', 'x-tts-voice': aliVoiceId,
-    }});
-  }
-  const url = data?.output?.audio?.url;
-  if (url) {
-    // DashScope 有时只回临时下载 URL（不回 base64），服务端拉取后回传音频流
-    const dl = await fetch(url, { signal: AbortSignal.timeout(30000) });
-    if (!dl.ok || !dl.body) throw Object.assign(new Error(`音频下载失败 ${dl.status}`), { code: 502 });
-    return new Response(dl.body, { status: 200, headers: {
-      'content-type': 'audio/wav', 'cache-control': 'no-store',
-      'access-control-allow-origin': '*', 'x-tts-voice': aliVoiceId,
-    }});
-  }
-  throw Object.assign(new Error('CosyVoice 未返回音频'), { code: 502 });
+  const { bytes, contentType } = await dashSynth(env, { model, voice: aliVoiceId, text, speed });
+  return new Response(bytes, { status: 200, headers: {
+    'content-type': contentType || 'audio/wav', 'cache-control': 'no-store',
+    'access-control-allow-origin': '*', 'x-tts-voice': aliVoiceId,
+  }});
 }
 
 /** 豆包 3.0 流式合成 */
@@ -342,7 +315,7 @@ async function doTts(request, env, member) {
 
   // ① 音色库（阿里复刻音色）优先：voice 可传 ali_voice_id / 原App id / 音色名
   if (env.DB) {
-    const ali = await resolveAliVoice(env.DB, voice);
+    const ali = await resolveAliVoice(env.DB, voice, a.member.id);
     if (ali) {
       const charge = await chargeQuota(env.DB, member, text.length, ali.ali_voice_id);
       if (charge) return charge;

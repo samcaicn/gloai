@@ -19,6 +19,7 @@
  */
 
 import { verifyToken, hashPassword, verifyPassword, signToken } from './member.js';
+import { createCloneVoice, dashSynth, fetchAudioBytes } from './clone-tts.js';
 
 const TOKEN_TTL = 7 * 24 * 3600;
 
@@ -138,6 +139,25 @@ function userInfo(m, token) {
     expiretime,
     expires_in: expiretime > now ? expiretime - now : 0,
   };
+}
+
+/** 克隆试听音频落 kzb_uploads，返回可访问 URL（与 /api/common/upload 同构，限 4MB） */
+async function storeDemoAudio(db, origin, bytes, mime = 'audio/wav') {
+  if (!bytes || !bytes.byteLength) return '';
+  if (bytes.byteLength > 4 * 1024 * 1024) return '';
+  let b64 = '';
+  const CHUNK = 0x8000;
+  for (let i = 0; i < bytes.length; i += CHUNK) {
+    b64 += String.fromCharCode.apply(null, bytes.subarray(i, i + CHUNK));
+  }
+  const ins = await db.prepare('INSERT INTO kzb_uploads (filename, mime, size, data) VALUES (?, ?, ?, ?)')
+    .bind('clone_demo.wav', mime, bytes.byteLength, btoa(b64)).run();
+  return `${origin}/ealive/uploads/${ins.meta.last_row_id}`;
+}
+
+/** NetworkClonePreview 组装：{demo_url, trial_token, ref_voice_src, clone_type, dialect} */
+function clonePreview(demoUrl, trial, refUrl, dialect) {
+  return { demo_url: demoUrl, trial_token: trial, ref_voice_src: refUrl, clone_type: 'ali_cosyvoice', dialect };
 }
 
 /** 话术内容：客户端提交的是 content_lines 数组，需还原为多行文本（\n 分隔） */
@@ -390,9 +410,28 @@ async function handleAuthed(request, env, path, method, member, token) {
     return fa(items);
   }
 
-  // 我的克隆音色（Phase1：无独立克隆存储，返回空列表）
+  // 我的克隆音色（阿里复刻，会员私有）
   if (path === '/api/ealive.voice_character/getCloneVoices') {
-    return fa([]);
+    const rows = await db.prepare(`SELECT id, name, avatar, ali_voice_id, ali_model, dialect, ref_url, demo_url,
+      ref_text, status, is_active, created_at
+      FROM kzb_clone_voices WHERE member_id = ? AND is_active = 1 ORDER BY id DESC`).bind(member.id).all();
+    const defaultAvatar = new URL(request.url).origin + '/voice-icons/default.png?v=3';
+    const items = (rows.results || []).map((r) => ({
+      id: r.id,
+      name: r.name || '',
+      avatar: String(r.avatar || '').trim() || defaultAvatar,
+      voice: r.ali_voice_id || '',
+      model: r.ali_model || 'cosyvoice-v3-flash',
+      demo_url: r.demo_url || '',
+      ref_voice_src: r.ref_url || '',
+      ref_text: r.ref_text || '',
+      is_active: r.is_active ? 1 : 0,
+      createtime: r.created_at ? Math.floor(new Date(r.created_at).getTime() / 1000) : 0,
+      active_score: 0,
+      dialect_name: r.dialect || '普通话',
+      status: r.status || '',
+    }));
+    return fa(items);
   }
 
   if (path === '/api/ealive.voice_character/getCloneDialectOptions') {
@@ -406,9 +445,101 @@ async function handleAuthed(request, env, path, method, member, token) {
     return fa(items);
   }
 
-  // 克隆预览/保存/删除/改参考文本：Phase2 接阿里复刻，先返回明确错误
+  // ── 声音克隆（阿里 DashScope 复刻）────────────────────────────
+  // 预览=训练复刻+合成试听（返回 trial_token）；保存=按 trial_token 正式入库。
+  if (path === '/api/ealive.voice_character/previewCloneVoice' && method === 'POST') {
+    const body = await formOrJson(request);
+    const dialect = String(body.dialect || '普通话').slice(0, 20);
+    const refUrl = String(body.ref_voice_src || body.ref_url || '').trim();
+    const refText = String(body.ref_text || '').trim();
+    if (!refUrl) return faErr('请先上传参考音频');
+    if (!refText) return faErr('请填写参考文本');
+    try {
+      await fetchAudioBytes(refUrl); // 提前校验可达性，避免上游报晦涩错误
+      const voiceId = await createCloneVoice(env, refUrl, refText);
+      let demoUrl = '';
+      try {
+        const { bytes } = await dashSynth(env, { model: 'cosyvoice-v3-flash', voice: voiceId, text: refText.slice(0, 200), speed: 1.0 });
+        demoUrl = await storeDemoAudio(db, new URL(request.url).origin, bytes);
+      } catch (e) { /* 复刻已成功、试听合成失败：允许先保存，试听稍后重试 */ }
+      const trial = crypto.randomUUID();
+      await db.prepare(`INSERT INTO kzb_clone_voices
+        (member_id, name, ali_voice_id, ali_model, dialect, ref_url, demo_url, ref_text, status, is_active, trial_token)
+        VALUES (?, ?, ?, 'cosyvoice-v3-flash', ?, ?, ?, ?, 'trial', 1, ?)`)
+        .bind(member.id, '克隆音色-' + dialect, voiceId, dialect, refUrl, demoUrl, refText.slice(0, 500), trial).run();
+      return fa(clonePreview(demoUrl, trial, refUrl, dialect));
+    } catch (e) {
+      return faErr(`音色复刻失败：${String(e?.message || e).slice(0, 160)}`);
+    }
+  }
+
+  // 保存克隆：优先按 trial_token 激活预览记录；也支持按 id 改名/改文本
+  if (path === '/api/ealive.voice_character/saveCloneVoice' && method === 'POST') {
+    const body = await formOrJson(request);
+    const name = String(body.title || body.name || '').trim().slice(0, 40);
+    if (!name) return faErr('请填写音色名称');
+    const dialect = String(body.dialect || '普通话').slice(0, 20);
+    const refUrl = String(body.ref_voice_src || body.ref_url || '').trim();
+    const refText = String(body.ref_text || '').trim().slice(0, 500);
+    const id = parseInt(body.id ?? 0, 10) || 0;
+    const trial = String(body.trial_token || '').trim();
+    if (id > 0) {
+      const r = await db.prepare(`UPDATE kzb_clone_voices SET name = ?, dialect = ?, ref_text = ?,
+        status = 'ready', updated_at = datetime('now') WHERE id = ? AND member_id = ?`)
+        .bind(name, dialect, refText, id, member.id).run();
+      if (!r.meta?.changes) return faErr('音色不存在或已删除');
+      return fa({ id });
+    }
+    if (trial) {
+      const r = await db.prepare(`UPDATE kzb_clone_voices SET name = ?, dialect = ?, ref_text = ?, status = 'ready',
+        trial_token = '', updated_at = datetime('now') WHERE trial_token = ? AND member_id = ?`)
+        .bind(name, dialect, refText, trial, member.id).run();
+      if (!r.meta?.changes) return faErr('试听已过期，请重新克隆');
+      const row = await db.prepare('SELECT id FROM kzb_clone_voices WHERE member_id = ? ORDER BY id DESC LIMIT 1').bind(member.id).first();
+      return fa({ id: row?.id || 0 });
+    }
+    // 无 trial：直接保存外部已复刻好的 ali_voice_id
+    const voice = String(body.voice || '').trim();
+    if (!voice) return faErr('缺少复刻音色 ID');
+    const ins = await db.prepare(`INSERT INTO kzb_clone_voices
+      (member_id, name, ali_voice_id, ali_model, dialect, ref_url, ref_text, status, is_active)
+      VALUES (?, ?, ?, 'cosyvoice-v3-flash', ?, ?, ?, 'ready', 1)`)
+      .bind(member.id, name, voice, dialect, refUrl, refText).run();
+    return fa({ id: Number(ins.meta.last_row_id) });
+  }
+
+  // 修改参考文本：更新文本并用复刻音色重新合成试听
+  if (path === '/api/ealive.voice_character/updateRefText' && method === 'POST') {
+    const body = await formOrJson(request);
+    const id = parseInt(body.id ?? 0, 10) || 0;
+    const refText = String(body.ref_text || '').trim();
+    if (!id) return faErr('缺少音色 ID');
+    const row = await db.prepare('SELECT ali_voice_id FROM kzb_clone_voices WHERE id = ? AND member_id = ?').bind(id, member.id).first();
+    if (!row) return faErr('音色不存在或已删除');
+    await db.prepare("UPDATE kzb_clone_voices SET ref_text = ?, updated_at = datetime('now') WHERE id = ? AND member_id = ?")
+      .bind(refText.slice(0, 500), id, member.id).run();
+    let demoUrl = '';
+    if (row.ali_voice_id && refText) {
+      try {
+        const { bytes } = await dashSynth(env, { model: 'cosyvoice-v3-flash', voice: row.ali_voice_id, text: refText.slice(0, 200), speed: 1.0 });
+        demoUrl = await storeDemoAudio(db, new URL(request.url).origin, bytes);
+        await db.prepare('UPDATE kzb_clone_voices SET demo_url = ? WHERE id = ? AND member_id = ?').bind(demoUrl, id, member.id).run();
+      } catch (e) { /* 试听重合成失败不影响文本保存 */ }
+    }
+    return fa({ demo_url: demoUrl });
+  }
+
+  if (path === '/api/ealive.voice_character/deleteCloneVoice' && method === 'POST') {
+    const body = await formOrJson(request);
+    const id = parseInt(body.id ?? 0, 10) || 0;
+    if (!id) return faErr('缺少音色 ID');
+    await db.prepare('DELETE FROM kzb_clone_voices WHERE id = ? AND member_id = ?').bind(id, member.id).run();
+    return fa({});
+  }
+
+  // 其余克隆子路径：明确报错，避免静默丢请求
   if (path.startsWith('/api/ealive.voice_character/')) {
-    return faErr('音色克隆即将上线');
+    return faErr('不支持的克隆操作');
   }
 
   // ── 上传（克隆参考音频等，D1 兜底存储）───────────────────────

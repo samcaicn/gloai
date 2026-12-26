@@ -1,7 +1,10 @@
 package com.tuptup.speech.ui.soundlive
 
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.util.Log
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -16,12 +19,19 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.tuptup.speech.ui.theme.*
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import okhttp3.OkHttpClient
+import okhttp3.Request
+import java.util.concurrent.TimeUnit
 
 /** 快直播橙红视觉 token（品牌规范色板） */
 object SlColors {
@@ -109,6 +119,75 @@ fun SlChip(text: String, onClick: (() -> Unit)? = null, active: Boolean = false,
             .padding(horizontal = 10.dp, vertical = 5.dp),
         contentAlignment = Alignment.Center
     ) { Text(text, fontSize = 11.sp, color = fg, fontWeight = FontWeight.Medium) }
+}
+
+/** 音色头像网络图缓存：内存上限 64 张、单张解码限 192px，防列表滚动 OOM */
+object SlVoiceImageCache {
+    private val map = object : LinkedHashMap<String, Bitmap>(32, 0.75f, true) {
+        override fun removeEldestEntry(e: MutableMap.MutableEntry<String, Bitmap>?) = size > 64
+    }
+    private val loading = HashSet<String>()
+    private val client = OkHttpClient.Builder()
+        .connectTimeout(8, TimeUnit.SECONDS).readTimeout(15, TimeUnit.SECONDS).build()
+
+    fun get(url: String): Bitmap? = synchronized(map) { map[url] }
+
+    /** 异步步进：成功后回调（主线程协程上下文），失败静默回退首字符 */
+    suspend fun load(url: String, onLoaded: (Bitmap?) -> Unit) {
+        get(url)?.let { onLoaded(it); return }
+        if (!synchronized(loading) { loading.add(url) }) return
+        try {
+            val bmp = withContext(Dispatchers.IO) {
+                runCatching {
+                    val resp = client.newCall(Request.Builder().url(url).build()).execute()
+                    if (!resp.isSuccessful) return@runCatching null
+                    val bytes = resp.body?.bytes() ?: return@runCatching null
+                    decodeSampled(bytes, 192)
+                }.getOrNull()
+            }
+            if (bmp != null) synchronized(map) { map[url] = bmp }
+            onLoaded(bmp)
+        } catch (e: Exception) {
+            Log.w("SlVoiceImageCache", "load failed: ${e.message}")
+            onLoaded(null)
+        } finally {
+            synchronized(loading) { loading.remove(url) }
+        }
+    }
+
+    private fun decodeSampled(bytes: ByteArray, maxPx: Int): Bitmap? {
+        val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        BitmapFactory.decodeByteArray(bytes, 0, bytes.size, bounds)
+        var sample = 1
+        while (bounds.outWidth / sample > maxPx * 2 || bounds.outHeight / sample > maxPx * 2) sample *= 2
+        return BitmapFactory.decodeByteArray(bytes, 0, bytes.size,
+            BitmapFactory.Options().apply { inSampleSize = sample })
+    }
+}
+
+/**
+ * 音色头像：优先网络图（服务端 avatar URL，无则显示默认图/首字符渐变底）。
+ * 数据契约与 ealive `/api/ealive.voice_character/index` 的 avatar 字段一致。
+ */
+@Composable
+fun SlVoiceAvatar(url: String, char: String, gold: Boolean = false, size: Dp = 44.dp) {
+    var bmp by remember(url) { mutableStateOf(SlVoiceImageCache.get(url)) }
+    LaunchedEffect(url) {
+        if (bmp == null && url.isNotBlank()) SlVoiceImageCache.load(url) { loaded -> bmp = loaded }
+    }
+    Box(modifier = Modifier.size(size).clip(RoundedCornerShape(size / 2))
+        .background(Brush.linearGradient(listOf(
+            if (gold) Color(0xFFFFB020) else SlColors.LogoStart,
+            if (gold) Color(0xFFFF7A4D) else SlColors.LogoEnd))),
+        contentAlignment = Alignment.Center) {
+        if (bmp != null) {
+            Image(bitmap = bmp!!.asImageBitmap(), contentDescription = null,
+                modifier = Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
+        } else {
+            Text(char.take(1).ifBlank { "声" }, color = Color.White,
+                fontSize = (size.value * 0.36f).sp, fontWeight = FontWeight.SemiBold)
+        }
+    }
 }
 
 @Composable

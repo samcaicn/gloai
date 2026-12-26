@@ -25,6 +25,7 @@ object SoundLiveApi {
         val voice: String = "",
         val demoUrl: String = "",
         val refText: String = "",
+        val avatar: String = "",
         val isActive: Int = 1,
     )
 
@@ -45,15 +46,15 @@ object SoundLiveApi {
         val popup: String = "",
     )
 
-    /** 统一 POST，返回 (成功, data)；失败原因在 msg */
-    suspend fun post(ctx: Context, path: String, body: JSONObject = JSONObject()): Triple<Boolean, String, Any?> =
+    /** 统一 POST，返回 (成功, data)；失败原因在 msg。timeoutMs 用于复刻等长耗时上游调用 */
+    suspend fun post(ctx: Context, path: String, body: JSONObject = JSONObject(), timeoutMs: Int = 25_000): Triple<Boolean, String, Any?> =
         withContext(Dispatchers.IO) {
             val acc = DeviceAuth.ensureToken(ctx) ?: return@withContext Triple(false, "设备登录中，请稍候", null)
             try {
                 val conn = URL(BASE + path).openConnection() as HttpURLConnection
                 conn.requestMethod = "POST"
                 conn.connectTimeout = 10_000
-                conn.readTimeout = 25_000
+                conn.readTimeout = timeoutMs
                 conn.setRequestProperty("token", acc.token)
                 conn.setRequestProperty("Content-Type", "application/json; charset=utf-8")
                 conn.doOutput = true
@@ -139,10 +140,10 @@ object SoundLiveApi {
         return if (ok) asArray(data).toVoices() else emptyList()
     }
 
-    /** 修改克隆音色的参考文本（服务端会用新文本重新合成试听） */
+    /** 修改克隆音色的参考文本（服务端会用新文本重新合成试听，耗时较长） */
     suspend fun updateCloneRefText(ctx: Context, id: Int, refText: String): Pair<Boolean, String> {
         val body = JSONObject().put("id", id).put("ref_text", refText)
-        val (ok, msg, _) = post(ctx, "/api/ealive.voice_character/updateRefText", body)
+        val (ok, msg, _) = post(ctx, "/api/ealive.voice_character/updateRefText", body, timeoutMs = 90_000)
         return ok to (msg.ifBlank { if (ok) "已更新" else "更新失败" })
     }
 
@@ -201,7 +202,8 @@ object SoundLiveApi {
             put("ref_voice_src", refUrl)
             put("ref_text", refText)
         }
-        val (ok, msg, data) = post(ctx, "/api/ealive.voice_character/previewCloneVoice", body)
+        // 复刻训练 + 试听合成，上游可达数十秒
+        val (ok, msg, data) = post(ctx, "/api/ealive.voice_character/previewCloneVoice", body, timeoutMs = 120_000)
         return Triple(ok, msg, data as? JSONObject)
     }
 
@@ -212,7 +214,7 @@ object SoundLiveApi {
             put("ref_voice_src", refUrl); put("ref_text", refText)
             put("trial_token", trialToken); put("voice", voice)
         }
-        val (ok, msg, _) = post(ctx, "/api/ealive.voice_character/saveCloneVoice", body)
+        val (ok, msg, _) = post(ctx, "/api/ealive.voice_character/saveCloneVoice", body, timeoutMs = 60_000)
         return ok to (if (ok) "已保存" else msg.ifBlank { "保存失败" })
     }
 
@@ -303,6 +305,7 @@ object SoundLiveApi {
             voice = o.optString("voice", o.optString("ali_voice_id")),
             demoUrl = o.optString("demo_url"),
             refText = o.optString("ref_text"),
+            avatar = o.optString("avatar").trim(),
             isActive = o.optInt("is_active", 1),
         )
     }
