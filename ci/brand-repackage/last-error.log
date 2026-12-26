@@ -1,0 +1,4 @@
+== fetch source apk: GitHub mirror ==
+error: pathspec 'reverse/apks/yichuang/yichuang_7.2.0.apk' did not match any file(s) known to git
+== fetch source apk: gongfeng mirror ==
+::error::no source apk available
