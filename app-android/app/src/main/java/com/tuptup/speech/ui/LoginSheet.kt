@@ -8,7 +8,9 @@ import android.webkit.WebResourceResponse
 import android.webkit.WebView
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
@@ -171,6 +173,30 @@ fun LoginSheet(settings: Settings, onClose: () -> Unit) {
                 }
                 Spacer(Modifier.height(10.dp))
 
+                // 平台切换：横向滚动的紧凑标签，替代原来的大网格
+                Row(
+                    Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Platforms.ALL.forEach { p ->
+                        val sel = selected == p.name
+                        Surface(
+                            color = if (sel) Accent else Card,
+                            shape = RoundedCornerShape(20.dp),
+                            modifier = Modifier.clip(RoundedCornerShape(20.dp))
+                                .clickable { selected = p.name },
+                            tonalElevation = 0.dp
+                        ) {
+                            Text(
+                                p.name,
+                                color = if (sel) Color.White else TextMain,
+                                fontSize = 12.sp,
+                                fontWeight = if (sel) FontWeight.Bold else FontWeight.Normal,
+                                modifier = Modifier.padding(horizontal = 14.dp, vertical = 7.dp)
+                            )
+                        }
+                    }
+                }
                 Spacer(Modifier.height(10.dp))
 
                 // ---- WebView：与 v177 完全一致的渲染配置 ----
