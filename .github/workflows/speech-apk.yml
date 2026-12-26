@@ -20,6 +20,9 @@ jobs:
     name: Build signed arm64 APK
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: app-android
     steps:
       - uses: actions/checkout@v7
         with:
@@ -148,7 +151,7 @@ jobs:
         with:
           name: ${{ github.ref_name == 'soundlive-ui' && 'soundlive-ui' || 'speech-apk' }}-${{ env.VERSION_CODE }}
           # 分支名含 feat/soundlive-ui 时产物名为 speech-apk-<versionCode>
-          path: dist/
+          path: app-android/dist/
           if-no-files-found: error
           retention-days: 30
           compression-level: 0
@@ -158,5 +161,5 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: speech-build-logs
-          path: build_release.log
+          path: app-android/build_release.log
           if-no-files-found: ignore
