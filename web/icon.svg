@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="112" fill="#0f1115"/>
-  <circle cx="256" cy="256" r="150" fill="none" stroke="#00d4a0" stroke-width="26"/>
-  <path d="M256 150v212M196 196v120M316 196v120" stroke="#00d4a0" stroke-width="22" stroke-linecap="round"/>
-  <circle cx="256" cy="256" r="34" fill="#00d4a0"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="512" height="512">
+  <!-- 橙红圆角底 -->
+  <path fill="#FF5A2C" d="M16,0h76c8.8,0 16,7.2 16,16v76c0,8.8 -7.2,16 -16,16h-76c-8.8,0 -16,-7.2 -16,-16v-76c0,-8.8 7.2,-16 16,-16z"/>
+  <!-- 白色闪电 -->
+  <path fill="#FFFFFF" d="M61,20 L34,59 h19 l-7,29 28,-41 h-19 l6,-27 z"/>
 </svg>

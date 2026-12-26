@@ -23,7 +23,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.tuptup.speech.ui.theme.*
 
-/** 快直播橙红视觉 token，与 reverse/apks/yingling/prototype/index.html 一致 */
+/** 快直播橙红视觉 token（品牌规范色板） */
 object SlColors {
     val BrandLine = Color(0xFFFFE1D5)
     val HeroStart = Color(0xFFFF7A4D)

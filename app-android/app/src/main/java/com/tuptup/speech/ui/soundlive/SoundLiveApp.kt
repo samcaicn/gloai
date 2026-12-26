@@ -31,6 +31,7 @@ import com.tuptup.speech.ui.LoginSheet
 import com.tuptup.speech.ui.MainViewModel
 import com.tuptup.speech.ui.UiState
 import com.tuptup.speech.ui.theme.*
+import com.tuptup.speech.update.HotUpdate
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -38,7 +39,7 @@ import kotlinx.coroutines.withContext
 
 /**
  * soundlive 快直播界面复刻（22 个 NavKey → 10 屏核心界面）。
- * 视觉基线：reverse/apks/yingling/prototype/index.html + apktool_out 配色与文案。
+ * 视觉基线：快直播品牌原型配色与文案。
  * 业务能力复用 MainViewModel / DeviceAuth / Worker ealive 兼容层。
  */
 @Composable
@@ -92,6 +93,19 @@ fun SoundLiveApp(vm: MainViewModel) {
         boot = false
         refreshAccount()
         refreshVoices()
+        // 后台自动更新（Q4：自动检查+自动下载、无横幅，下载完直接拉起系统安装界面；失败一律静默）
+        scope.launch {
+            runCatching {
+                val info = withContext(Dispatchers.IO) { HotUpdate.check(ctx) }
+                if (info != null) {
+                    val apk = withContext(Dispatchers.IO) { HotUpdate.downloadApk(ctx, info.downloadProxy) }
+                    withContext(Dispatchers.Main) {
+                        if (HotUpdate.canInstall(ctx)) HotUpdate.install(ctx, apk)
+                        else HotUpdate.openInstallPermSettings(ctx)
+                    }
+                }
+            }
+        }
     }
 
     if (boot) {
@@ -104,7 +118,7 @@ fun SoundLiveApp(vm: MainViewModel) {
         bottomBar = {
             if (route == null) NavigationBar(containerColor = Card, tonalElevation = 2.dp,
                 modifier = Modifier.border(0.5.dp, Line)) {
-                // 首位「直播」：对齐原版智享直播底部含「直播」主 tab 的结构（LiveTabNavKey）
+                // 首位「直播」：底部导航主 tab 结构（LiveTabNavKey）
                 val items = listOf(
                     Triple(0, "直播", Icons.Default.LiveTv),
                     Triple(1, "首页", Icons.Default.Home),

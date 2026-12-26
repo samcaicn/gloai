@@ -1,13 +1,705 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-CN">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>快直播更新服务</title></head>
-<body style="font-family:system-ui;padding:40px;color:#222">
-<h1>快直播 · 更新服务</h1>
-<p>这是 APK 热更新代理端点，供「快直播」App 自动检查新版本使用。</p>
-<ul>
-<li><code>/health</code> — 服务健康状态</li>
-<li><code>/api/update-android</code> — 最新构建版本信息</li>
-<li><code>/api/update-android/download</code> — 最新 APK 包下载</li>
-</ul>
+<head>
+  <link rel="icon" href="/site-assets/img/favicon.ico">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LvMuZhibo官网</title>
+  <meta name="description" content="LvMuZhibo是一款 AI 智能直播助手：整理商品资料、准备直播话术与专属声音，并在讲解间隙用 AI 副播辅助互动。">
+  <meta name="keywords" content="LvMuZhibo,Android,AI直播助手,直播话术,声音克隆,AI副播">
+  <link rel="canonical" href="https://kuai-zhibo.pages.dev/">
+  <meta property="og:title" content="LvMuZhibo官网">
+  <meta property="og:description" content="LvMuZhibo是一款 AI 智能直播助手：整理商品资料、准备直播话术与专属声音，并在讲解间隙用 AI 副播辅助互动。">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="LvMuZhibo">
+  <meta property="og:url" content="https://kuai-zhibo.pages.dev/">
+  <meta property="og:image" content="https://kuai-zhibo.pages.dev/site-assets/img/logo.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://kuai-zhibo.pages.dev/site-assets/img/logo.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://kuai-zhibo.pages.dev/#organization","@type":"Organization","logo":"https://kuai-zhibo.pages.dev/site-assets/img/logo.png","name":"LvMuZhibo","url":"https://kuai-zhibo.pages.dev/"},{"@id":"https://kuai-zhibo.pages.dev/#website","@type":"WebSite","name":"LvMuZhibo","publisher":{"@id":"https://kuai-zhibo.pages.dev/#organization"},"url":"https://kuai-zhibo.pages.dev/"},{"@type":"SoftwareApplication","applicationCategory":"BusinessApplication","description":"Android AI 直播助手，提供声音克隆、话术准备、内容编排和 AI 副播。","name":"LvMuZhibo","operatingSystem":"Android"}]}</script>
+  <link rel="icon" href="/site-assets/img/logo.png">
+  <link rel="stylesheet" href="/site-assets/css/site.css?v=744530281a7e6fba">
+  <style>[x-cloak]{display:none!important}</style>
+  
+  <script>
+    document.addEventListener('alpine:init', () => {
+            Alpine.store('contact', {
+        open: false,
+        // 不再锁定 html 滚动（overflow:hidden 异常残留会把整页滚死），弹窗自身 fixed 覆盖即可
+        show() { this.open = true },
+        hide() { this.open = false }
+      }))
+      Alpine.data('contactForm', (source) => ({
+        form: { name: '', contact: '', message: '', website: '', source: source || 'site' },
+        loading: false, done: false, error: '', active: false,
+        init() {
+          this.$watch('$store.contact.open', open => {
+            if (open) {
+              this.reset()
+              this.active = false
+              this.$nextTick(() => this.active = true)
+            } else {
+              this.active = false
+            }
+          })
+        },
+        reset() {
+          this.form.name = ''; this.form.contact = ''; this.form.message = ''; this.form.website = ''
+          this.done = false; this.error = ''; this.loading = false
+        },
+        async submit() {
+          if (!this.form.contact.trim()) { this.error = '请至少留下一种联系方式'; return }
+          this.loading = true; this.error = ''
+          try {
+            const r = await fetch('/api/site/leads', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(this.form)
+            })
+            const d = await r.json()
+            if (d.ok) { this.done = true } else { this.error = d.msg || '提交失败，请稍后重试' }
+          } catch (e) { this.error = '网络异常，请稍后重试' }
+          finally { this.loading = false }
+        }
+      }))
+    })
+  </script>
+  <script defer src="/site-assets/js/alpine.min.js"></script>
+</head>
+<body class="bg-bg text-text font-sans antialiased site-home">
+
+  
+  <header
+    x-data="{ open: false }"
+    class="absolute top-0 inset-x-0 z-50">
+    <nav class="mx-auto max-w-6xl px-5 h-20 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-2.5">
+        <img src="/site-assets/img/logo.png" alt="LvMuZhibo" class="w-10 h-10 rounded-lg object-cover shadow-sm">
+        
+        <span class="text-lg font-black tracking-tight leading-none text-text">LvMuZhibo<br><span class="text-[10px] font-semibold tracking-[0.2em] text-text-tertiary">KUAIZHIBO LIVE</span></span>
+      </a>
+
+      <div class="nav-links is-light hidden lg:flex items-center gap-5 text-sm font-medium">
+        <a href="/">首页</a>
+        <a href="/#features">功能</a>
+        <a href="/cases">案例库</a>
+        <a href="/industries">行业方案</a>
+        <a href="/pricing">价格</a>
+        <a href="/download">下载</a>
+        <a href="/help">帮助中心</a>
+        <a href="/after-sales">售后支持</a>
+        <a href="/#contact" @click.prevent="$store.contact.show()">联系我们</a>
+      </div>
+
+      
+      <button @click="open = !open" class="lg:hidden grid place-items-center w-10 h-10 rounded-lg text-text" aria-label="菜单">
+        <svg x-show="!open" viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <svg x-show="open" viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M6 18L18 6"/></svg>
+      </button>
+    </nav>
+
+    
+    <div x-cloak x-show="open" x-transition class="lg:hidden glass border-t border-border">
+      <div class="px-5 py-4 grid grid-cols-2 gap-1 text-sm">
+        <a @click="open=false" href="/" class="py-2.5 text-text-secondary">首页</a>
+        <a @click="open=false" href="/#features" class="py-2.5 text-text-secondary">功能</a>
+        <a @click="open=false" href="/cases" class="py-2.5 text-text-secondary">案例库</a>
+        <a @click="open=false" href="/industries" class="py-2.5 text-text-secondary">行业方案</a>
+        <a @click="open=false" href="/pricing" class="py-2.5 text-text-secondary">价格与开通</a>
+        <a @click="open=false" href="/download" class="py-2.5 text-text-secondary">下载</a>
+        <a @click="open=false" href="/help" class="py-2.5 text-text-secondary">帮助中心</a>
+        <a @click="open=false" href="/after-sales" class="py-2.5 text-text-secondary">售后支持</a>
+        <a @click.prevent="open=false; $store.contact.show()" href="/#contact" class="py-2.5 text-text-secondary">联系我们</a>
+      </div>
+    </div>
+  </header>
+
+  
+<section class="home-shape relative overflow-hidden pb-32 md:pb-40">
+  <div class="mx-auto max-w-6xl px-5">
+
+    
+    <div class="pt-24 md:pt-28 grid md:grid-cols-12 gap-6 items-center">
+      
+      <div class="md:col-span-5 order-2 md:order-1">
+        <div class="max-w-[380px] mx-auto md:mx-0 text-center md:text-left">
+          <h1 class="text-3xl md:text-[42px] leading-[1.1] font-bold text-text tracking-tight">
+            LvMuZhibo，让好内容一直有声
+          </h1>
+          <div class="mt-6 space-y-1 text-sm text-text-secondary leading-[2]">
+            <p>LvMuZhibo是一款 Android AI 直播助手。用专属声音播报话术，在讲解间隙让 AI 副播辅助互动。</p>
+            <p>从整理商品资料，到安排播报和问答，在手机上准备并管理直播助手。</p>
+          </div>
+          
+          <div class="mt-8 flex flex-wrap gap-3 justify-center md:justify-start">
+            <button type="button" onclick="Alpine.store('contact').show()"
+                    class="rounded-md bg-primary px-6 py-3 text-sm font-semibold text-white hover:bg-primary-hover transition-colors shadow-lg">免费预约演示</button>
+            <a href="/download"
+               class="inline-flex items-center gap-2 rounded-md border border-border px-6 py-3 text-sm font-semibold text-text hover:bg-white/70 transition-colors">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>
+              下载 App
+            </a>
+          </div>
+        </div>
+      </div>
+      
+      <div class="md:col-span-7 order-1 md:order-2 flex justify-center">
+        <img src="/site-assets/img/hero-phones.png" alt="LvMuZhibo App 手机宣传图" width="1448" height="1086" fetchpriority="high" decoding="async"
+             class="w-full max-w-[400px] md:max-w-[560px]">
+      </div>
+    </div>
+
+    
+    <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
+      
+      <div class="rounded-md bg-white p-8 text-left" style="box-shadow:0 -20px 47px rgba(180,182,196,0.22)">
+        <div class="inline-flex items-center relative">
+          <span class="text-[17px] font-bold text-silver tracking-wide">AI 智能开播</span>
+          <span class="ml-4 w-[50px] h-px bg-silver/50"></span>
+        </div>
+        <p class="mt-5 max-w-[250px] text-[13px] leading-[2] text-silver/80">AI 语音自动讲解商品、答谢互动，帮主播减负增效。</p>
+        <img src="/site-assets/img/icon-4.svg" alt="" class="mt-9 w-10 h-10">
+      </div>
+      
+      <div class="rounded-md bg-white p-8 text-left" style="box-shadow:0 -20px 47px rgba(180,182,196,0.22)">
+        <div class="inline-flex items-center relative">
+          <span class="text-[17px] font-bold text-silver tracking-wide">声音克隆</span>
+          <span class="ml-4 w-[50px] h-px bg-silver/50"></span>
+        </div>
+        <p class="mt-5 max-w-[250px] text-[13px] leading-[2] text-silver/80">提供参考音频，生成可试听的播报声音。</p>
+        <img src="/site-assets/img/icon-2.svg" alt="" class="mt-9 w-10 h-10">
+      </div>
+      
+      <div class="rounded-md bg-white p-8 text-left" style="box-shadow:0 -20px 47px rgba(180,182,196,0.22)">
+        <div class="inline-flex items-center relative">
+          <span class="text-[17px] font-bold text-silver tracking-wide">智能互动</span>
+          <span class="ml-4 w-[50px] h-px bg-silver/50"></span>
+        </div>
+        <p class="mt-5 max-w-[250px] text-[13px] leading-[2] text-silver/80">基于知识库实时回答观众问题，减少人工成本。</p>
+        <img src="/site-assets/img/icon-1.svg" alt="" class="mt-9 w-10 h-10">
+      </div>
+      
+      <div class="rounded-md bg-white p-8 text-left" style="box-shadow:0 -20px 47px rgba(180,182,196,0.22)">
+        <div class="inline-flex items-center relative">
+          <span class="text-[17px] font-bold text-silver tracking-wide">直播间管理</span>
+          <span class="ml-4 w-[50px] h-px bg-silver/50"></span>
+        </div>
+        <p class="mt-5 max-w-[250px] text-[13px] leading-[2] text-silver/80">配置直播间与讲解内容，通过悬浮控制台管理运行。</p>
+        <img src="/site-assets/img/icon-3.svg" alt="" class="mt-9 w-10 h-10">
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="features" class="bg-bg pt-20 md:pt-28 pb-16 md:pb-24">
+  <div class="mx-auto max-w-6xl px-5">
+
+    
+    <div class="text-center mb-14 md:mb-16">
+      <h2 class="text-2xl md:text-[32px] font-bold text-text">LvMuZhibo应用功能</h2>
+      <p class="mt-4 text-text-secondary">在 Android 手机上准备声音、话术和互动内容。</p>
+    </div>
+
+    
+    <div class="flex flex-col items-center gap-6 lg:gap-0">
+      
+      <div class="flex flex-wrap justify-center gap-6 lg:gap-x-[112px] lg:gap-y-0">
+        <div class="feat-card" style="background:#ff5a2c">
+          <div class="fc-body">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg>
+            <h3>声音克隆</h3>
+            <p>复刻你的专属声音，句句带情感</p>
+          </div>
+        </div>
+        <div class="feat-card" style="background:#6E92A6">
+          <div class="fc-body">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M17 18a4 4 0 0 0 .5-7.97 6 6 0 0 0-11.6 1.5A3.5 3.5 0 0 0 6 18h11z"/></svg>
+            <h3>云端语音</h3>
+            <p>为直播话术准备合适的播报声音</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="flex flex-wrap justify-center gap-6 lg:gap-x-[112px] lg:gap-y-0">
+        <div class="feat-card" style="background:#ffb020">
+          <div class="fc-body">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2"/><path d="M9 13l-3-1 6-6c3-3 6-3 7-3 0 1 0 4-3 7l-6 6-1-3z"/><circle cx="14.5" cy="8.5" r="1.2"/></svg>
+            <h3>AI 话术生成</h3>
+            <p>根据商品资料起草并调整话术</p>
+          </div>
+        </div>
+        <div class="feat-card" style="background:#7C9885">
+          <div class="fc-body">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3 21l1.9-5.7A8.5 8.5 0 1 1 21 11.5z"/></svg>
+            <h3>智能问答互动</h3>
+            <p>参考直播资料辅助回答常见提问</p>
+          </div>
+        </div>
+        <div class="feat-card" style="background:#A17A9C">
+          <div class="fc-body">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13v-1a8 8 0 0 1 16 0v1"/><rect x="2" y="13" width="5" height="7" rx="2"/><rect x="17" y="13" width="5" height="7" rx="2"/><path d="M20 20a4 4 0 0 1-4 3h-2"/></svg>
+            <h3>AI 助播</h3>
+            <p>欢迎、报时、语音回复公屏</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="flex flex-wrap justify-center gap-6 lg:gap-x-[112px] lg:gap-y-0">
+        <div class="feat-card" style="background:#ff8a60">
+          <div class="fc-body">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M21 3l-7 7M8 21H3v-5M3 21l7-7M16 21h5v-5M15 15l6 6M8 3H3v5M3 3l7 7"/></svg>
+            <h3>内容编排</h3>
+            <p>安排讲解顺序与副播插入时机</p>
+          </div>
+        </div>
+        <div class="feat-card" style="background:#8A9A6B">
+          <div class="fc-body">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4"/></svg>
+            <h3>互动提示词</h3>
+            <p>按商品和场景调整辅助回复方式</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="analysis" class="bg-bg pb-24 md:pb-32">
+  <div class="mx-auto max-w-6xl px-5 grid md:grid-cols-2 gap-10 md:gap-16 items-center">
+    
+    <div class="max-w-md mx-auto md:mx-0 text-center md:text-left">
+      <h2 class="text-2xl md:text-[32px] font-bold text-text">市场分析</h2>
+      <p class="mt-5 text-text-secondary leading-[2]">
+        直播间需要反复介绍商品、回答问题并维持讲解节奏。零售、门店和工厂可以按自己的品类准备内容，再决定哪些环节适合由 AI 辅助。
+      </p>
+    </div>
+    
+    <div class="rounded-2xl bg-surface border border-border p-8 md:p-10" style="box-shadow:0 20px 50px -20px rgba(60,40,30,.18)">
+      <ul class="space-y-7">
+        <li class="flex gap-4">
+          <img src="/site-assets/img/icon-market-scale.svg" class="shrink-0 w-10 h-10" alt="">
+          <div>
+            <div class="font-bold text-text">受众与需求</div>
+            <p class="mt-1.5 text-sm text-text-secondary leading-relaxed">直播电商受众与需求已突破 5 亿，接近网民整体的一半，并保持稳步增长。</p>
+          </div>
+        </li>
+        <li class="flex gap-4">
+          <img src="/site-assets/img/icon-market-content.svg" class="shrink-0 w-10 h-10" alt="">
+          <div>
+            <div class="font-bold text-text">商品讲解</div>
+            <p class="mt-1.5 text-sm text-text-secondary leading-relaxed">把高频介绍整理成可以复用的话术，开播前逐条核对。</p>
+          </div>
+        </li>
+        <li class="flex gap-4">
+          <img src="/site-assets/img/icon-market-trend.svg" class="shrink-0 w-10 h-10" alt="">
+          <div>
+            <div class="font-bold text-text">发展趋势</div>
+            <p class="mt-1.5 text-sm text-text-secondary leading-relaxed">把准备、播报和互动拆成可以检查的步骤，再按每场反馈调整。</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="why" class="bg-bg-secondary py-20 md:py-28">
+  <div class="mx-auto max-w-6xl px-5">
+    
+    <div class="text-center mb-14 md:mb-16">
+      <h2 class="text-2xl md:text-[32px] font-bold text-text">为什么选择我们？</h2>
+      <p class="mt-4 text-text-secondary">从声音、话术到直播间互动</p>
+    </div>
+
+    
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      
+      <div class="rounded-2xl bg-surface border border-border p-8 md:p-10 text-center" style="box-shadow:0 20px 50px -20px rgba(60,40,30,.12)">
+        <img src="/site-assets/img/icon-why-team.svg" class="w-14 h-14 mx-auto" alt="">
+        <h3 class="mt-6 text-lg font-bold text-text">集中准备</h3>
+        <p class="mt-4 text-sm text-text-secondary leading-[1.9]">
+          在 App 中整理声音、话术与直播间设置。
+        </p>
+      </div>
+      
+      <div class="rounded-2xl bg-surface border border-border p-8 md:p-10 text-center" style="box-shadow:0 20px 50px -20px rgba(60,40,30,.12)">
+        <img src="/site-assets/img/icon-why-custom.svg" class="w-14 h-14 mx-auto" alt="">
+        <h3 class="mt-6 text-lg font-bold text-text">专属声音</h3>
+        <p class="mt-4 text-sm text-text-secondary leading-[1.9]">
+          录制或上传参考音频，试听后保存为自己的播报声音。
+        </p>
+      </div>
+      
+      <div class="rounded-2xl bg-surface border border-border p-8 md:p-10 text-center" style="box-shadow:0 20px 50px -20px rgba(60,40,30,.12)">
+        <img src="/site-assets/img/icon-why-service.svg" class="w-14 h-14 mx-auto" alt="">
+        <h3 class="mt-6 text-lg font-bold text-text">控制直播节奏</h3>
+        <p class="mt-4 text-sm text-text-secondary leading-[1.9]">
+          通过悬浮控制台管理播放，查看本场运行与互动记录。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="models" class="bg-bg py-24 md:py-32">
+  <div class="mx-auto max-w-6xl px-5">
+    <div class="grid md:grid-cols-2 gap-12 md:gap-16 items-center">
+      
+      <div class="max-w-md">
+        <h2 class="text-2xl md:text-[32px] font-bold text-text">个性化直播配置</h2>
+        <div class="mt-6 space-y-4 text-text-secondary leading-[1.9]">
+          <p>从商品资料和常见问答出发，准备适合本场的讲解话术。</p>
+          <p>在 App 内管理声音和话术，为不同商品安排讲解顺序。</p>
+          <p>配置直播间和副播，开播前先试听并检查播放设置。右图为当前开发版模拟器截图。</p>
+        </div>
+      </div>
+
+      
+      <div class="relative h-[520px] md:h-[760px]">
+        
+        <div class="absolute top-[4%] left-[0%] md:left-[2%] w-[58%] md:w-[56%] z-10 transition-transform duration-300 hover:-translate-y-2" style="transform: rotate(-3deg);">
+          <div class="rounded-[28px] md:rounded-[36px] bg-[#1a1a1c] p-[6px] md:p-[7px] shadow-2xl" style="box-shadow: 0 30px 80px -20px rgba(0,0,0,0.5);">
+            <div class="rounded-[22px] md:rounded-[28px] overflow-hidden aspect-[9/19.5] bg-black">
+              <img src="/site-assets/img/home.png" alt="LvMuZhibo首页" loading="lazy" class="w-full h-full object-cover object-top">
+            </div>
+          </div>
+        </div>
+
+        
+        <div class="absolute top-[0%] right-[0%] md:right-[2%] w-[52%] md:w-[48%] z-20 transition-transform duration-300 hover:-translate-y-2" style="transform: rotate(4deg);">
+          <div class="rounded-[28px] md:rounded-[36px] bg-[#1a1a1c] p-[6px] md:p-[7px] shadow-2xl" style="box-shadow: 0 30px 80px -20px rgba(0,0,0,0.5);">
+            <div class="rounded-[22px] md:rounded-[28px] overflow-hidden aspect-[9/19.5] bg-black">
+              <img src="/site-assets/img/scripts.png" alt="LvMuZhibo开发版话术列表" loading="lazy" class="w-full h-full object-cover object-top">
+            </div>
+          </div>
+        </div>
+
+        
+        <div class="absolute bottom-[0%] right-[4%] md:right-[8%] w-[50%] md:w-[46%] z-30 transition-transform duration-300 hover:-translate-y-2" style="transform: rotate(2deg);">
+          <div class="rounded-[28px] md:rounded-[36px] bg-[#1a1a1c] p-[6px] md:p-[7px] shadow-2xl" style="box-shadow: 0 30px 80px -20px rgba(0,0,0,0.5);">
+            <div class="rounded-[22px] md:rounded-[28px] overflow-hidden aspect-[9/19.5] bg-black">
+              <img src="/site-assets/img/rooms.png" alt="LvMuZhibo开发版直播间列表" loading="lazy" class="w-full h-full object-cover object-top">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="voice" class="overflow-hidden bg-white py-16 md:py-24">
+  <div class="mx-auto max-w-6xl px-5">
+    <div class="grid items-center gap-12 md:grid-cols-2 md:gap-6">
+      <div class="relative isolate flex min-h-[360px] items-center justify-center md:min-h-[600px] md:justify-start">
+        <img src="/site-assets/img/bean.svg" alt="" loading="lazy"
+             class="absolute left-1/2 top-1/2 -z-10 h-full w-full -translate-x-1/2 -translate-y-1/2 object-fill md:h-[125%] md:w-[110%]">
+        <div class="w-full max-w-[400px] px-[16%] text-white md:px-14">
+          <h2 class="text-2xl font-bold leading-tight md:text-[34px]">声音克隆</h2>
+          <div class="mt-5 space-y-4 text-sm leading-[1.9] text-white/95 md:mt-6 md:text-[15px]">
+            <p>跟着示例录一段 5–15 秒的声音，也可以上传音频，生成专属音色。</p>
+            <p>试听满意后保存，就能用自己的声音播报直播话术。</p>
+          </div>
+        </div>
+      </div>
+      <div class="relative isolate flex justify-center">
+        <img src="/site-assets/img/voice-champagne-ring.png" alt="" loading="lazy" decoding="async"
+             class="absolute inset-0 -z-10 h-full w-full object-contain">
+        <div class="w-full max-w-[260px] rounded-[30px] border border-white/25 bg-[#1a1a1c] p-[6px] shadow-xl md:max-w-[320px] md:rounded-[36px]">
+          <img src="/site-assets/img/voice-recording.png" alt="LvMuZhibo创建声音界面，包含现场录音、上传音频、试听效果和保存声音"
+               width="1080" height="2400" loading="lazy" decoding="async" class="w-full rounded-[24px] md:rounded-[30px]">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="cases" class="bg-bg-secondary py-20 md:py-28 overflow-hidden">
+  <div class="mx-auto max-w-6xl px-5 text-center mb-12 md:mb-14">
+    <h2 class="text-2xl md:text-[32px] font-bold text-text">直播间的应用场景</h2>
+    <p class="mt-4 text-text-secondary">商品讲解、门店经营与工厂直供。图片为通用场景参考。</p>
+    <a href="/cases" class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-primary-hover transition-colors">查看直播场景库 <span aria-hidden="true">→</span></a>
+  </div>
+
+  <div class="marquee-container gradient-mask space-y-6">
+    
+    <div class="overflow-hidden">
+      <div class="marquee-track">
+        <div class="shrink-0 w-[180px] md:w-[220px] bg-surface p-1.5 rounded-[28px] border border-border transition-transform duration-300 hover:-translate-y-1.5" style="box-shadow:0 20px 50px -15px rgba(60,40,30,.18)"><img src="/site-assets/img/cases/case-01.jpg" alt="直播场景参考图" loading="lazy" class="w-full aspect-[9/18] object-cover rounded-[22px]"></div>
+        <div class="shrink-0 w-[180px] md:w-[220px] bg-surface p-1.5 rounded-[28px] border border-border transition-transform duration-300 hover:-translate-y-1.5" style="box-shadow:0 20px 50px -15px rgba(60,40,30,.18)"><img src="/site-assets/img/cases/case-02.jpg" alt="直播场景参考图" loading="lazy" class="w-full aspect-[9/18] object-cover rounded-[22px]"></div>
+        <div class="shrink-0 w-[180px] md:w-[220px] bg-surface p-1.5 rounded-[28px] border border-border transition-transform duration-300 hover:-translate-y-1.5" style="box-shadow:0 20px 50px -15px rgba(60,40,30,.18)"><img src="/site-assets/img/cases/case-03.jpg" alt="直播场景参考图" loading="lazy" class="w-full aspect-[9/18] object-cover rounded-[22px]"></div>
+        <div class="shrink-0 w-[180px] md:w-[220px] bg-surface p-1.5 rounded-[28px] border border-border transition-transform duration-300 hover:-translate-y-1.5" style="box-shadow:0 20px 50px -15px rgba(60,40,30,.18)"><img src="/site-assets/img/cases/case-04.jpg" alt="直播场景参考图" loading="lazy" class="w-full aspect-[9/18] object-cover rounded-[22px]"></div>
+        <div class="shrink-0 w-[180px] md:w-[220px] bg-surface p-1.5 rounded-[28px] border border-border transition-transform duration-300 hover:-translate-y-1.5" style="box-shadow:0 20px 50px -15px rgba(60,40,30,.18)"><img src="/site-assets/img/cases/case-05.jpg" alt="直播场景参考图" loading="lazy" class="w-full aspect-[9/18] object-cover rounded-[22px]"></div>
+        <div class="shrink-0 w-[180px] md:w-[220px] bg-surface p-1.5 rounded-[28px] border border-border transition-transform duration-300 hover:-translate-y-1.5" style="box-shadow:0 20px 50px -15px rgba(60,40,30,.18)"><img src="/site-assets/img/cases/case-06.jpg" alt="直播场景参考图" loading="lazy" class="w-full aspect-[9/18] object-cover rounded-[22px]"></div>
+        
+        <div class="shrink-0 w-[180px] md:w-[220px] bg-surface p-1.5 rounded-[28px] border border-border transition-transform duration-300 hover:-translate-y-1.5" style="box-shadow:0 20px 50px -15px rgba(60,40,30,.18)"><img src="/site-assets/img/cases/case-01.jpg" alt="直播场景参考图" loading="lazy" class="w-full aspect-[9/18] object-cover rounded-[22px]"></div>
+        <div class="shrink-0 w-[180px] md:w-[220px] bg-surface p-1.5 rounded-[28px] border border-border transition-transform duration-300 hover:-translate-y-1.5" style="box-shadow:0 20px 50px -15px rgba(60,40,30,.18)"><img src="/site-assets/img/cases/case-02.jpg" alt="直播场景参考图" loading="lazy" class="w-full aspect-[9/18] object-cover rounded-[22px]"></div>
+        <div class="shrink-0 w-[180px] md:w-[220px] bg-surface p-1.5 rounded-[28px] border border-border transition-transform duration-300 hover:-translate-y-1.5" style="box-shadow:0 20px 50px -15px rgba(60,40,30,.18)"><img src="/site-assets/img/cases/case-03.jpg" alt="直播场景参考图" loading="lazy" class="w-full aspect-[9/18] object-cover rounded-[22px]"></div>
+        <div class="shrink-0 w-[180px] md:w-[220px] bg-surface p-1.5 rounded-[28px] border border-border transition-transform duration-300 hover:-translate-y-1.5" style="box-shadow:0 20px 50px -15px rgba(60,40,30,.18)"><img src="/site-assets/img/cases/case-04.jpg" alt="直播场景参考图" loading="lazy" class="w-full aspect-[9/18] object-cover rounded-[22px]"></div>
+        <div class="shrink-0 w-[180px] md:w-[220px] bg-surface p-1.5 rounded-[28px] border border-border transition-transform duration-300 hover:-translate-y-1.5" style="box-shadow:0 20px 50px -15px rgba(60,40,30,.18)"><img src="/site-assets/img/cases/case-05.jpg" alt="直播场景参考图" loading="lazy" class="w-full aspect-[9/18] object-cover rounded-[22px]"></div>
+        <div class="shrink-0 w-[180px] md:w-[220px] bg-surface p-1.5 rounded-[28px] border border-border transition-transform duration-300 hover:-translate-y-1.5" style="box-shadow:0 20px 50px -15px rgba(60,40,30,.18)"><img src="/site-assets/img/cases/case-06.jpg" alt="直播场景参考图" loading="lazy" class="w-full aspect-[9/18] object-cover rounded-[22px]"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="testimonials" class="bg-bg py-20 md:py-28 overflow-hidden">
+  <div class="mx-auto max-w-5xl px-5" x-data="{ current: 0, total: 5, next() { this.current = (this.current + 1) % this.total }, prev() { this.current = (this.current - 1 + this.total) % this.total }, go(i) { this.current = i }, auto() { if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => this.next(), 6000) } }" x-init="auto()">
+
+    <div class="text-center mb-14 md:mb-16">
+      <h2 class="text-2xl md:text-[32px] font-bold text-text">直播场景问答</h2>
+      <p class="mt-4 text-text-secondary">从五个常见问题了解使用方式</p>
+    </div>
+
+    <div class="relative">
+      
+      <div class="overflow-hidden">
+        <div class="flex transition-transform duration-500 ease-in-out"
+             :style="`transform: translateX(-${current * 100}%)`">
+
+          
+          <div class="w-full flex-shrink-0 text-center px-12 md:px-20">
+            <p class="text-[clamp(1.5rem,4vw,2.5rem)] font-bold text-text leading-tight mb-10">可以用自己的声音吗？</p>
+            <div class="flex items-center justify-center gap-4">
+              <img src="/site-assets/img/logo.png" alt="" loading="lazy" class="w-16 h-16 rounded-full object-cover">
+              <div class="text-left"><p class="font-bold text-text">声音克隆</p><p class="text-text-secondary text-sm">录制或上传参考音频，试听满意后保存。</p></div>
+            </div>
+          </div>
+
+          
+          <div class="w-full flex-shrink-0 text-center px-12 md:px-20">
+            <p class="text-[clamp(1.5rem,4vw,2.5rem)] font-bold text-text leading-tight mb-10">准备话术需要什么？</p>
+            <div class="flex items-center justify-center gap-4">
+              <img src="/site-assets/img/logo.png" alt="" loading="lazy" class="w-16 h-16 rounded-full object-cover">
+              <div class="text-left"><p class="font-bold text-text">话术准备</p><p class="text-text-secondary text-sm">可以先整理商品卖点、规格和常见问题，再生成并编辑草稿。</p></div>
+            </div>
+          </div>
+
+          
+          <div class="w-full flex-shrink-0 text-center px-12 md:px-20">
+            <p class="text-[clamp(1.5rem,4vw,2.5rem)] font-bold text-text leading-tight mb-10">主讲与副播怎么配合？</p>
+            <div class="flex items-center justify-center gap-4">
+              <img src="/site-assets/img/logo.png" alt="" loading="lazy" class="w-16 h-16 rounded-full object-cover">
+              <div class="text-left"><p class="font-bold text-text">互动副播</p><p class="text-text-secondary text-sm">主讲按安排播报，AI 副播在讲解间隙辅助回应。</p></div>
+            </div>
+          </div>
+
+          
+          <div class="w-full flex-shrink-0 text-center px-12 md:px-20">
+            <p class="text-[clamp(1.5rem,4vw,2.5rem)] font-bold text-text leading-tight mb-10">目前支持什么设备？</p>
+            <div class="flex items-center justify-center gap-4">
+              <img src="/site-assets/img/logo.png" alt="" loading="lazy" class="w-16 h-16 rounded-full object-cover">
+              <div class="text-left"><p class="font-bold text-text">设备支持</p><p class="text-text-secondary text-sm">目前提供 Android 客户端。</p></div>
+            </div>
+          </div>
+
+          
+          <div class="w-full flex-shrink-0 text-center px-12 md:px-20">
+            <p class="text-[clamp(1.5rem,4vw,2.5rem)] font-bold text-text leading-tight mb-10">开播前怎么检查？</p>
+            <div class="flex items-center justify-center gap-4">
+              <img src="/site-assets/img/logo.png" alt="" loading="lazy" class="w-16 h-16 rounded-full object-cover">
+              <div class="text-left"><p class="font-bold text-text">开播准备</p><p class="text-text-secondary text-sm">先试听声音，核对直播间与商品资料，再确认播放设置。</p></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      
+      <button @click="prev()" class="absolute left-0 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-surface border border-border text-text flex items-center justify-center hover:bg-surface-hover transition-colors" aria-label="上一条">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+      </button>
+      <button @click="next()" class="absolute right-0 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-surface border border-border text-text flex items-center justify-center hover:bg-surface-hover transition-colors" aria-label="下一条">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+
+    
+    <div class="flex justify-center gap-2.5 mt-10">
+      <template x-for="i in total" :key="i">
+        <button @click="go(i - 1)"
+                class="w-3 h-3 rounded-full transition-colors"
+                :class="current === i - 1 ? 'bg-primary' : 'bg-primary/30'"
+                :aria-label="`第 ${i} 条`"></button>
+      </template>
+    </div>
+
+  </div>
+</section>
+
+<section id="help" class="bg-bg-secondary py-20 md:py-28">
+  <div class="mx-auto max-w-3xl px-6 lg:px-8">
+    <div class="text-center mb-10 md:mb-12">
+      <h2 class="font-serif text-3xl md:text-[42px] font-bold text-text tracking-tight">帮助中心</h2>
+      <p class="mt-4 masthead-sub italic text-lg text-text-secondary">常见问题与使用技巧，助你快速上手</p>
+    </div>
+
+    
+    <a href="/help/prepare-your-first-live" class="post-preview group">
+      <h3 class="post-title">第一次使用LvMuZhibo需要准备什么？</h3>
+      <p class="post-subtitle line-clamp-2">从商品资料、话术和常见问题开始，准备第一场直播。</p>
+      <p class="post-meta">
+        快速上手<span class="dot">·</span>更新于 2026 年 11 月<span class="dot">·</span>约 1 分钟
+      </p>
+    </a>
+    
+
+    <div class="flex justify-center mt-12">
+      <a href="/help" class="inline-flex items-center gap-2 rounded-md bg-primary px-6 py-3 text-sm font-semibold text-white hover:bg-primary-hover transition-colors">
+        查看全部帮助
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="bg-bg py-20 md:py-28">
+  <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-x-16 gap-y-12 px-5 md:flex-row md:items-stretch lg:gap-x-20 lg:px-8">
+
+    
+    <div class="order-1 w-full md:order-none md:w-1/2 md:self-center">
+      <h2 class="text-3xl md:text-[36px] font-bold tracking-tight text-text leading-tight">准备好让 AI 帮你开播了吗？</h2>
+      <p class="mt-5 text-base md:text-lg text-text-secondary leading-relaxed">无需复杂设备，一台手机即可开始。留下任意一种联系方式，我们安排专人一对一演示——不打扰、不群发。</p>
+      <ul class="mt-8 space-y-3 text-sm text-text-secondary">
+        <li class="flex items-center gap-2.5">
+          <svg class="w-5 h-5 text-primary shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          手机、微信、邮箱，填一个就行
+        </li>
+        <li class="flex items-center gap-2.5">
+          <svg class="w-5 h-5 text-primary shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          一对一演示，按你的品类和场景讲
+        </li>
+      </ul>
+    </div>
+
+    
+    <div class="w-full md:w-1/2">
+      <div class="contact-card" x-data="contactForm('home-contact')">
+        
+        <div x-show="done" x-cloak class="contact-success">
+          <div class="contact-success-icon">
+            <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
+          </div>
+          <h3 class="mt-5 text-lg font-bold text-[#181a1f]">提交成功！</h3>
+          <p class="mt-1.5 text-sm text-[#6b6862]">我们已收到你的信息，会尽快与你联系。</p>
+        </div>
+
+        
+        <div x-show="!done">
+          <h2 class="contact-headline">预约一次专属演示</h2>
+          <p class="contact-subhead">告诉我们你的需求，让专业顾问为你定制 AI 直播开播方案。</p>
+
+          <form class="contact-form" @submit.prevent="submit()">
+            <input x-model="form.name" class="contact-field" type="text" placeholder="怎么称呼你？（选填）">
+            <input x-model="form.contact" class="contact-field" type="text" placeholder="手机 / 微信 / 邮箱，填一个就行 *" required>
+            <textarea x-model="form.message" class="contact-field" placeholder="想了解什么？（选填）"></textarea>
+            <div class="hidden" aria-hidden="true"><input x-model="form.website" type="text" tabindex="-1" autocomplete="off"></div>
+            <p x-show="error" x-cloak x-text="error" class="mb-3 text-sm text-[#e8431a]"></p>
+            <button type="submit" :disabled="loading" class="contact-submit">
+              <span x-show="!loading">提交，预约演示</span>
+              <span x-show="loading" x-cloak>提交中…</span>
+            </button>
+          </form>
+          <p class="mt-4 text-center text-xs text-[#93908a]">我们仅用于与你联系演示，不会对外泄露或群发骚扰。</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+  
+  
+  <button type="button" onclick="Alpine.store('contact').show()"
+    class="fixed bottom-6 right-6 z-40 flex items-center gap-2 rounded-full bg-primary px-5 py-3.5 text-sm font-semibold text-white hover:bg-primary-hover transition-colors"
+    style="box-shadow:0 12px 30px -8px rgba(176,82,47,.55)" aria-label="免费咨询">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M21 12a8 8 0 01-11.5 7.2L3 21l1.8-6.5A8 8 0 1121 12z"/></svg>
+    <span class="hidden sm:inline">免费咨询</span>
+  </button>
+  
+
+  
+  <div x-data="contactForm('panel')"
+       x-show="$store.contact.open"
+       x-cloak
+       class="contact-overlay"
+       :class="active ? 'active' : ''"
+       @keydown.escape.window="$store.contact.hide()">
+    <div class="contact-modal" @click.outside="$store.contact.hide()">
+      <button type="button" @click="$store.contact.hide()" class="contact-close" aria-label="关闭">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+
+      
+      <div x-show="done" x-cloak class="contact-success">
+        <div class="contact-success-icon">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
+        </div>
+        <h3 class="mt-5 text-lg font-bold text-[#181a1f]">提交成功！</h3>
+        <p class="mt-1.5 text-sm text-[#6b6862]">我们已收到你的信息，会尽快联系你。</p>
+      </div>
+
+      
+      <div x-show="!done">
+        <div class="contact-kicker">联系我们</div>
+        <h2 class="contact-headline">预约一次<br>专属演示</h2>
+        <p class="contact-subhead">告诉我们你的需求，让专业顾问为你定制 AI 直播开播方案。</p>
+
+        <form class="contact-form" @submit.prevent="submit()">
+          <input x-model="form.name" class="contact-field" type="text" placeholder="怎么称呼你？（选填）">
+          <input x-model="form.contact" class="contact-field" type="text" placeholder="手机 / 微信 / 邮箱，填一个就行 *" required>
+          <textarea x-model="form.message" class="contact-field" placeholder="想了解什么？（选填）"></textarea>
+          <div class="hidden" aria-hidden="true"><input x-model="form.website" type="text" tabindex="-1" autocomplete="off"></div>
+          <p x-show="error" x-cloak x-text="error" class="mb-3 text-sm text-[#e8431a]"></p>
+          <button type="submit" :disabled="loading" class="contact-submit">
+            <span x-show="!loading">提交，预约演示</span>
+            <span x-show="loading" x-cloak>提交中…</span>
+          </button>
+        </form>
+
+        
+      </div>
+    </div>
+  </div>
+
+  
+  <footer class="border-t border-border bg-surface">
+    <div class="mx-auto max-w-6xl px-5 py-14">
+      <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-10">
+        <div class="max-w-xs">
+          <div class="flex items-center gap-2">
+            <img src="/site-assets/img/logo.png" alt="LvMuZhibo" class="w-9 h-9 rounded-lg object-cover">
+            <span class="text-lg font-bold tracking-tight">LvMuZhibo</span>
+          </div>
+          <p class="mt-4 text-sm text-text-secondary leading-relaxed">AI 智能直播助手 —— 声音克隆、话术准备、内容编排与 AI 副播。</p>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-10 text-sm">
+          <div>
+            <div class="font-semibold mb-3">产品</div>
+            <ul class="space-y-2.5 text-text-secondary">
+              <li><a href="/#features" class="hover:text-text">核心功能</a></li>
+              <li><a href="/pricing" class="hover:text-text">价格与开通</a></li>
+              <li><a href="/cases" class="hover:text-text">直播场景库</a></li>
+              <li><a href="/industries" class="hover:text-text">行业知识库</a></li>
+            </ul>
+          </div>
+          <div>
+            <div class="font-semibold mb-3">支持</div>
+            <ul class="space-y-2.5 text-text-secondary">
+              <li><a href="/help" class="hover:text-text">帮助中心</a></li>
+              <li><a href="/after-sales" class="hover:text-text">售后支持 FAQ</a></li>
+              <li><a href="#" onclick="event.preventDefault(); Alpine.store('contact').show()" class="hover:text-text">联系我们</a></li>
+            </ul>
+          </div>
+          
+        </div>
+      </div>
+      <div class="mt-12 pt-6 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-text-tertiary">
+        <span>© 2026 LvMuZhibo · 版权所有</span>
+      </div>
+    </div>
+  </footer>
+
 </body>
 </html>

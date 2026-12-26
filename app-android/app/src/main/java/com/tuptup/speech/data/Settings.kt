@@ -30,8 +30,8 @@ class Settings(ctx: Context) {
         set(v) = sp.edit().putString("city", v).apply()
 
     companion object {
-        /** 热更新代理（独立 Pages Worker，大陆可达；token 只在服务端） */
-        const val HOT_UPDATE_BASE = "https://kuaizhibo-update.pages.dev"
+        /** 热更新代理（kuai-zhibo.pages.dev 统一服务，大陆可达；token 只在服务端） */
+        const val HOT_UPDATE_BASE = "https://kuai-zhibo.pages.dev"
         // 话术网关 aiapi.tuptup.top 的 Key 只存 zhiboapp Worker secret（AI_API_KEY），
         // 客户端不再内置 Key、也不提供接口/模型配置；话术一律走 Worker /api/script。
     }

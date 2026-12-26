@@ -1,6 +1,26 @@
-# 快直播热更新代理（独立 Pages 项目，与 WeAuto 的 worker 完全隔离）
-# 部署：cd web/hotupdate && wrangler pages deploy . --project-name kuaizhibo-update -c wrangler.pages.toml
-# secret：wrangler pages secret put GITHUB_TOKEN --project-name kuaizhibo-update
-name = "kuaizhibo-update"
+# kuai-zhibo 统一服务（官网 + 热更新 + 业务 API + 会员系统）
+# 域名：https://kuai-zhibo.pages.dev
+# 部署：cd web/hotupdate && npx wrangler pages deploy . --project-name kuai-zhibo
+# Secrets（全部放同一个 Pages 项目）：
+#   npx wrangler pages secret put GITHUB_TOKEN    --project-name kuai-zhibo
+#   npx wrangler pages secret put DOUBAO_API_KEY  --project-name kuai-zhibo
+#   npx wrangler pages secret put ADMIN_SECRET    --project-name kuai-zhibo
+# D1：复用现有 aiapi-gw-db，会员表用 kzb_ 前缀隔离（免费账户 D1 已达 10 库上限）
+
+name = "kuai-zhibo"
 pages_build_output_dir = "public"
-compatibility_date = "2024-09-23"
+compatibility_date = "2025-06-01"
+compatibility_flags = ["nodejs_compat"]
+
+# 会员系统数据库（复用 aiapi-gw-db）
+[[d1_databases]]
+binding = "DB"
+database_name = "aiapi-gw-db"
+database_id = "5b3b11d2-ee73-4017-86c1-666f10659181"
+
+[vars]
+# 服务端 AI 默认模型（App 直连 worker，无需自带 key；App 可传 model 覆盖）
+AI_MODEL = "qwen-plus"
+# soundlive 壳热更新源（GitHub Release 资产直链；发新版时改这两项即可）
+SOUNDLIVE_VERSION_CODE = "316"
+SOUNDLIVE_DOWNLOAD_URL = "https://github.com/samcaicn/gloai/releases/download/soundlive-v316/soundlive-316.apk"

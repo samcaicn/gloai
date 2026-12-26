@@ -206,10 +206,9 @@ class PanWebView @JvmOverloads constructor(
     }
 
     /**
-     * 原版智享直播（T2/q.a）在页面加载完成后注入的桌面反检测脚本：
-     * 把 navigator.userAgent / platform / userAgentData / maxTouchPoints 全改成 Windows Chrome，
-     * 并插入 viewport width=1280。这是原版各平台网页能正常加载、不跳「请在电脑上登录」的关键。
-     * 直接照搬原版逻辑。
+     * 桌面反检测注入：页面加载完成后把 navigator.userAgent / platform / userAgentData /
+     * maxTouchPoints 全改成 Windows Chrome，并插入 viewport width=1280。
+     * 这是各平台网页能正常加载、不跳「请在电脑上登录」的关键。
      */
     fun injectDesktopSpoof() {
         val spoof = "(function() {\n" +

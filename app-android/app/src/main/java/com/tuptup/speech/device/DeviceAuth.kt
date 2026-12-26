@@ -273,7 +273,7 @@ object DeviceAuth {
     }
 
     /**
-     * ealive 兼容层接口（萤瓴 fastadmin 风格）：请求头用 `token`（不是 Bearer）。
+     * ealive 兼容层接口：请求头用 `token`（不是 Bearer）。
      * 响应 {code:1/0, msg, time, data}，取 data 返回。
      */
     private suspend fun ealivePost(ctx: Context, path: String, body: JSONObject = JSONObject()): org.json.JSONArray? =

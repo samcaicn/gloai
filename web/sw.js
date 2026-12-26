@@ -1,5 +1,5 @@
 /* Service Worker：静态资源缓存优先，API/模型 请求走网络（模型由浏览器 Cache API 缓存）*/
-var CACHE = 'tuptup-mobile-v3';
+var CACHE = 'kuaizhibo-mobile-v4';
 var ASSETS = ['./', './index.html', './style.css', './app.js', './manifest.json', './icon.svg',
   './js/store.js', './js/context.js', './js/jev.js', './js/api_llm.js', './js/tts.js',
   './workers/jev.worker.js', './workers/tts.worker.js'];

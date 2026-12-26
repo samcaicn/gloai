@@ -77,7 +77,7 @@ jobs:
           else
             gh release create "$MODEL_TAG" --repo "$GITHUB_REPOSITORY" \
               --title "ASR models (SenseVoice int8)" \
-              --notes "端侧语音识别模型。四层源 manifest 由 kuaizhibo-update Worker 动态生成。"
+              --notes "端侧语音识别模型。四层源 manifest 由 kuai-zhibo 统一服务动态生成。"
           fi
 
       - name: Upload assets (--clobber overwrite in place)
@@ -97,5 +97,5 @@ jobs:
         shell: bash
         continue-on-error: true
         run: |
-          curl -fsSL --max-time 20 "https://kuaizhibo-update.pages.dev/model-manifest.json" \
+          curl -fsSL --max-time 20 "https://kuai-zhibo.pages.dev/model-manifest.json" \
             | python3 -m json.tool | head -40 || echo "manifest endpoint not deployed yet (expected before first Worker deploy)"

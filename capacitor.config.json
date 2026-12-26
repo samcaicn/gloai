@@ -1,6 +1,6 @@
 {
   "appId": "top.tuptup.speech",
-  "appName": "话术助手",
+  "appName": "快直播",
   "webDir": "web",
   "server": {
     "androidScheme": "http",

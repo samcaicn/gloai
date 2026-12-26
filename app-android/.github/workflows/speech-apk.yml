@@ -136,7 +136,7 @@ jobs:
           "$APKSIGNER" verify --verbose --print-certs dist/app-arm64.apk | tee apk_verify.log
           "$APKSIGNER" verify dist/app-arm64.apk > /dev/null 2>&1 \
             || { echo "::error::APK 签名校验失败"; exit 1; }
-          # 导出资源 ID 表：预置 dex 里的 R.* 常量是原易创包写死的 ID，
+          # 导出资源 ID 表：预置 dex 里的 R.* 常量按旧资源表写死，
           # 必须按本次构建的资源表重映射，否则运行时会 inflate 到错误布局。
           AAPT2=$(ls -d "$ANDROID_HOME"/build-tools/*/aapt2 2>/dev/null | sort -V | tail -1)
           "$AAPT2" dump resources dist/app-arm64.apk > dist/res_ids.txt

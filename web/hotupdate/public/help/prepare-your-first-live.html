@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <link rel="icon" href="/site-assets/img/favicon.ico">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第一次使用LvMuZhibo需要准备什么？ — 帮助中心 — LvMuZhibo</title>
+  <meta name="description" content="从商品资料、话术和常见问题开始，准备第一场直播。">
+  <meta name="keywords" content="第一次使用LvMuZhibo需要准备什么？,LvMuZhibo,AI直播助手,帮助中心">
+  <link rel="canonical" href="https://kuai-zhibo.pages.dev/help/prepare-your-first-live">
+  <meta property="og:title" content="第一次使用LvMuZhibo需要准备什么？ — 帮助中心 — LvMuZhibo">
+  <meta property="og:description" content="从商品资料、话术和常见问题开始，准备第一场直播。">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="LvMuZhibo">
+  <meta property="og:url" content="https://kuai-zhibo.pages.dev/help/prepare-your-first-live">
+  <meta property="og:image" content="https://kuai-zhibo.pages.dev/site-assets/img/logo.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://kuai-zhibo.pages.dev/site-assets/img/logo.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","dateModified":"2026-11-14T07:33:56+00:00","datePublished":"2026-11-14T07:33:56+00:00","description":"从商品资料、话术和常见问题开始，准备第一场直播。","headline":"第一次使用LvMuZhibo需要准备什么？","url":"https://kuai-zhibo.pages.dev/help/prepare-your-first-live"}</script>
+  <link rel="icon" href="/site-assets/img/logo.png">
+  <link rel="stylesheet" href="/site-assets/css/site.css?v=744530281a7e6fba">
+  <style>[x-cloak]{display:none!important}</style>
+  
+  <script>
+    document.addEventListener('alpine:init', () => {
+            Alpine.store('contact', {
+        open: false,
+        // 不再锁定 html 滚动（overflow:hidden 异常残留会把整页滚死），弹窗自身 fixed 覆盖即可
+        show() { this.open = true },
+        hide() { this.open = false }
+      }))
+      Alpine.data('contactForm', (source) => ({
+        form: { name: '', contact: '', message: '', website: '', source: source || 'site' },
+        loading: false, done: false, error: '', active: false,
+        init() {
+          this.$watch('$store.contact.open', open => {
+            if (open) {
+              this.reset()
+              this.active = false
+              this.$nextTick(() => this.active = true)
+            } else {
+              this.active = false
+            }
+          })
+        },
+        reset() {
+          this.form.name = ''; this.form.contact = ''; this.form.message = ''; this.form.website = ''
+          this.done = false; this.error = ''; this.loading = false
+        },
+        async submit() {
+          if (!this.form.contact.trim()) { this.error = '请至少留下一种联系方式'; return }
+          this.loading = true; this.error = ''
+          try {
+            const r = await fetch('/api/site/leads', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(this.form)
+            })
+            const d = await r.json()
+            if (d.ok) { this.done = true } else { this.error = d.msg || '提交失败，请稍后重试' }
+          } catch (e) { this.error = '网络异常，请稍后重试' }
+          finally { this.loading = false }
+        }
+      }))
+    })
+  </script>
+  <script defer src="/site-assets/js/alpine.min.js"></script>
+</head>
+<body class="bg-bg text-text font-sans antialiased">
+
+  
+  <header
+    x-data="{ open: false }"
+    class="absolute top-0 inset-x-0 z-50">
+    <nav class="mx-auto max-w-6xl px-5 h-20 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-2.5">
+        <img src="/site-assets/img/logo.png" alt="LvMuZhibo" class="w-10 h-10 rounded-lg object-cover shadow-sm">
+        
+        <span class="text-lg font-black tracking-tight leading-none text-white">LvMuZhibo<br><span class="text-[10px] font-semibold tracking-[0.2em] text-white/70">KUAIZHIBO LIVE</span></span>
+      </a>
+
+      <div class="nav-links  hidden lg:flex items-center gap-5 text-sm font-medium">
+        <a href="/">首页</a>
+        <a href="/#features">功能</a>
+        <a href="/cases">案例库</a>
+        <a href="/industries">行业方案</a>
+        <a href="/pricing">价格</a>
+        <a href="/download">下载</a>
+        <a href="/help">帮助中心</a>
+        <a href="/after-sales">售后支持</a>
+        <a href="/#contact" @click.prevent="$store.contact.show()">联系我们</a>
+      </div>
+
+      
+      <button @click="open = !open" class="lg:hidden grid place-items-center w-10 h-10 rounded-lg text-white" aria-label="菜单">
+        <svg x-show="!open" viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <svg x-show="open" viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M6 18L18 6"/></svg>
+      </button>
+    </nav>
+
+    
+    <div x-cloak x-show="open" x-transition class="lg:hidden glass border-t border-border">
+      <div class="px-5 py-4 grid grid-cols-2 gap-1 text-sm">
+        <a @click="open=false" href="/" class="py-2.5 text-text-secondary">首页</a>
+        <a @click="open=false" href="/#features" class="py-2.5 text-text-secondary">功能</a>
+        <a @click="open=false" href="/cases" class="py-2.5 text-text-secondary">案例库</a>
+        <a @click="open=false" href="/industries" class="py-2.5 text-text-secondary">行业方案</a>
+        <a @click="open=false" href="/pricing" class="py-2.5 text-text-secondary">价格与开通</a>
+        <a @click="open=false" href="/download" class="py-2.5 text-text-secondary">下载</a>
+        <a @click="open=false" href="/help" class="py-2.5 text-text-secondary">帮助中心</a>
+        <a @click="open=false" href="/after-sales" class="py-2.5 text-text-secondary">售后支持</a>
+        <a @click.prevent="open=false; $store.contact.show()" href="/#contact" class="py-2.5 text-text-secondary">联系我们</a>
+      </div>
+    </div>
+  </header>
+
+  
+
+<header class="masthead masthead-brand">
+  <div class="mx-auto max-w-3xl px-6 pt-36 md:pt-48 pb-20 md:pb-28">
+    
+    <div class="mb-4 text-sm font-semibold uppercase tracking-[0.15em] text-white/80">快速上手</div>
+    
+    <h1 class="font-serif text-3xl md:text-5xl font-bold leading-tight">第一次使用LvMuZhibo需要准备什么？</h1>
+    
+    <p class="mt-5 masthead-sub text-lg md:text-xl text-white/90 leading-relaxed">从商品资料、话术和常见问题开始，准备第一场直播。</p>
+    
+    <p class="mt-6 masthead-sub text-white/75">
+      更新于 2026 年 11 月 14 日<span class="mx-2">·</span>阅读约 1 分钟
+    </p>
+  </div>
+</header>
+
+<section class="bg-bg pb-16 md:pb-24">
+  <div class="mx-auto max-w-3xl px-6">
+
+    
+    <div class="pt-8 md:pt-10">
+      <a href="/help" class="inline-flex items-center gap-1.5 text-sm font-semibold text-text-secondary hover:text-primary transition-colors">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+        返回帮助中心
+      </a>
+    </div>
+
+    
+    <article class="article-body mt-6 md:mt-8">
+      <p>先准备商品介绍、你希望讲解的内容和常见问题。</p><h2>准备讲解内容</h2><p>整理商品卖点，再在 App 里起草并调整话术。</p><h2>准备声音与直播间</h2><p>如需使用个人声音，请准备清晰的参考录音。正式使用前，先试听并检查直播间配置。</p>
+    </article>
+
+    
+    
+
+    
+    <div class="mt-10 rounded-xl border border-border bg-surface px-6 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <p class="text-sm text-text-secondary">没有解决你的问题？我们安排专人一对一为你解答。</p>
+      <button type="button" onclick="Alpine.store('contact').show()" class="shrink-0 inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:text-primary-hover transition-colors">
+        联系我们
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+
+  
+  
+  <button type="button" onclick="Alpine.store('contact').show()"
+    class="fixed bottom-6 right-6 z-40 flex items-center gap-2 rounded-full bg-primary px-5 py-3.5 text-sm font-semibold text-white hover:bg-primary-hover transition-colors"
+    style="box-shadow:0 12px 30px -8px rgba(176,82,47,.55)" aria-label="免费咨询">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M21 12a8 8 0 01-11.5 7.2L3 21l1.8-6.5A8 8 0 1121 12z"/></svg>
+    <span class="hidden sm:inline">免费咨询</span>
+  </button>
+  
+
+  
+  <div x-data="contactForm('panel')"
+       x-show="$store.contact.open"
+       x-cloak
+       class="contact-overlay"
+       :class="active ? 'active' : ''"
+       @keydown.escape.window="$store.contact.hide()">
+    <div class="contact-modal" @click.outside="$store.contact.hide()">
+      <button type="button" @click="$store.contact.hide()" class="contact-close" aria-label="关闭">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+
+      
+      <div x-show="done" x-cloak class="contact-success">
+        <div class="contact-success-icon">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
+        </div>
+        <h3 class="mt-5 text-lg font-bold text-[#181a1f]">提交成功！</h3>
+        <p class="mt-1.5 text-sm text-[#6b6862]">我们已收到你的信息，会尽快联系你。</p>
+      </div>
+
+      
+      <div x-show="!done">
+        <div class="contact-kicker">联系我们</div>
+        <h2 class="contact-headline">预约一次<br>专属演示</h2>
+        <p class="contact-subhead">告诉我们你的需求，让专业顾问为你定制 AI 直播开播方案。</p>
+
+        <form class="contact-form" @submit.prevent="submit()">
+          <input x-model="form.name" class="contact-field" type="text" placeholder="怎么称呼你？（选填）">
+          <input x-model="form.contact" class="contact-field" type="text" placeholder="手机 / 微信 / 邮箱，填一个就行 *" required>
+          <textarea x-model="form.message" class="contact-field" placeholder="想了解什么？（选填）"></textarea>
+          <div class="hidden" aria-hidden="true"><input x-model="form.website" type="text" tabindex="-1" autocomplete="off"></div>
+          <p x-show="error" x-cloak x-text="error" class="mb-3 text-sm text-[#e8431a]"></p>
+          <button type="submit" :disabled="loading" class="contact-submit">
+            <span x-show="!loading">提交，预约演示</span>
+            <span x-show="loading" x-cloak>提交中…</span>
+          </button>
+        </form>
+
+        
+      </div>
+    </div>
+  </div>
+
+  
+  <footer class="border-t border-border bg-surface">
+    <div class="mx-auto max-w-6xl px-5 py-14">
+      <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-10">
+        <div class="max-w-xs">
+          <div class="flex items-center gap-2">
+            <img src="/site-assets/img/logo.png" alt="LvMuZhibo" class="w-9 h-9 rounded-lg object-cover">
+            <span class="text-lg font-bold tracking-tight">LvMuZhibo</span>
+          </div>
+          <p class="mt-4 text-sm text-text-secondary leading-relaxed">AI 智能直播助手 —— 声音克隆、话术准备、内容编排与 AI 副播。</p>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-10 text-sm">
+          <div>
+            <div class="font-semibold mb-3">产品</div>
+            <ul class="space-y-2.5 text-text-secondary">
+              <li><a href="/#features" class="hover:text-text">核心功能</a></li>
+              <li><a href="/pricing" class="hover:text-text">价格与开通</a></li>
+              <li><a href="/cases" class="hover:text-text">直播场景库</a></li>
+              <li><a href="/industries" class="hover:text-text">行业知识库</a></li>
+            </ul>
+          </div>
+          <div>
+            <div class="font-semibold mb-3">支持</div>
+            <ul class="space-y-2.5 text-text-secondary">
+              <li><a href="/help" class="hover:text-text">帮助中心</a></li>
+              <li><a href="/after-sales" class="hover:text-text">售后支持 FAQ</a></li>
+              <li><a href="#" onclick="event.preventDefault(); Alpine.store('contact').show()" class="hover:text-text">联系我们</a></li>
+            </ul>
+          </div>
+          
+        </div>
+      </div>
+      <div class="mt-12 pt-6 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-text-tertiary">
+        <span>© 2026 LvMuZhibo · 版权所有</span>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

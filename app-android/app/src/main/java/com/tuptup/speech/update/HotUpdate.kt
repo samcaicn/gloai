@@ -14,7 +14,7 @@ import java.util.concurrent.TimeUnit
 import java.util.zip.ZipFile
 
 /**
- * 快直播 APK 热更新（照搬 WeAuto 模式，服务端为独立 Pages Worker kuaizhibo-update）。
+ * 快直播 APK 热更新（照搬 WeAuto 模式，服务端为 kuai-zhibo.pages.dev 统一服务的 /update 路由）。
  *
  * 服务端用只读 GITHUB_TOKEN 查 samcaicn/gloai 的 speech-apk-* artifact 并流式回包 zip，
  * 客户端零密钥。版本口径 = artifact 名尾号 = CI 注入的 versionCode（100 + run_number）。
@@ -25,7 +25,12 @@ object HotUpdate {
     private const val TAG = "HotUpdate"
     private const val CHECK_INTERVAL_MS = 6 * 3600_000L
 
-    data class Info(val versionCode: Int, val sizeBytes: Long, val artifact: String)
+    data class Info(
+        val versionCode: Int,
+        val sizeBytes: Long,
+        val artifact: String,
+        val downloadProxy: String = "",
+    )
 
     private val client = OkHttpClient.Builder()
         .connectTimeout(15, TimeUnit.SECONDS)
@@ -44,14 +49,15 @@ object HotUpdate {
         return try {
             val cur = context.packageManager.getPackageInfo(context.packageName, 0).versionCode
             val base = Settings.HOT_UPDATE_BASE.trimEnd('/')
-            val req = Request.Builder().url("$base/api/update-android").build()
+            val req = Request.Builder().url("$base/update").build()
             val resp = client.newCall(req).execute().use { it.body?.string() ?: "" }
             val json = JSONObject(resp)
             if (!json.optBoolean("ok")) return null
             val info = Info(
                 versionCode = json.optInt("version_code", 0),
                 sizeBytes = json.optLong("size_in_bytes", 0),
-                artifact = json.optString("artifact", "")
+                artifact = json.optString("artifact", ""),
+                downloadProxy = json.optString("download_proxy", ""),
             )
             if (info.versionCode <= 0 || info.versionCode <= cur) {
                 Log.i(TAG, "up to date: cur=$cur latest=${info.versionCode}")
@@ -71,12 +77,14 @@ object HotUpdate {
      *  逐轮下载并把「实际字节数 + 能否解出 APK」当作成功判据（不依赖
      *  content-length，Cloudflare chunked / gzip 时它不可靠），失败重试。 */
     @Throws(Exception::class)
-    fun downloadApk(context: Context): File {
+    fun downloadApk(context: Context, proxy: String = ""): File {
         val dir = File(context.filesDir, "updates").apply { mkdirs() }
         val zip = File(dir, "update.zip")
         val apk = File(dir, "app-arm64.apk")
         val base = Settings.HOT_UPDATE_BASE.trimEnd('/')
-        val req = Request.Builder().url("$base/api/update-android/download").build()
+        // 优先用 check 返回的服务端下发地址（download_proxy）；缺省兜底统一服务 /update/download
+        val url = proxy.ifBlank { "$base/update/download" }
+        val req = Request.Builder().url(url).build()
         var lastError: Exception? = null
         for (attempt in 1..3) {
             try {

@@ -27,7 +27,7 @@ object ModelCatalog {
     private const val TAG = "ModelCatalog"
 
     /** 在线 manifest：GitHub Action 生成后推到 R2/ Pages；客户端启动拉一次 */
-    const val MANIFEST_URL = "https://kuaizhibo-update.pages.dev/model-manifest.json"
+    const val MANIFEST_URL = "https://kuai-zhibo.pages.dev/model-manifest.json"
     private const val MANIFEST_FILE = "model-manifest.json"
 
     // ── 各源 base（内置兜底；manifest 可覆盖）────────────────────────

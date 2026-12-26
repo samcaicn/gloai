@@ -1,4 +1,4 @@
-# tuptup 原生安卓工程
+# 快直播原生安卓工程
 
 Kotlin + Jetpack Compose。**当前主线是 soundlive「快直播」的原生复刻**（见下文），同时保留端侧 Jev 决策 / TTS 播讲能力。
 
