@@ -14,6 +14,8 @@ REPO = os.environ["GITHUB_REPOSITORY"]
 TOKEN = os.environ["GH_TOKEN"]
 # 保留的 release tag：优先 BRAND_KEEP_TAG（稳定名），否则回退到本次 run 的临时 tag
 KEEP = os.environ.get("BRAND_KEEP_TAG") or ("brand-" + os.environ.get("GITHUB_RUN_ID", ""))
+# BRAND_CLEANUP_ALL=1 时删除仓库内除 KEEP 之外的全部 release（不限 brand- 前缀）
+ALL = os.environ.get("BRAND_CLEANUP_ALL") == "1"
 
 
 def api(path, method="GET"):
@@ -31,8 +33,10 @@ def api(path, method="GET"):
 
 def main():
     rels = json.load(api("/repos/%s/releases?per_page=100" % REPO))
-    # 旧 release 都以 brand- 开头；稳定名 lvmu-greenai-7.2 一律保留
-    targets = [r for r in rels if r["tag_name"].startswith("brand-") and r["tag_name"] != KEEP]
+    if ALL:
+        targets = [r for r in rels if r["tag_name"] != KEEP]
+    else:
+        targets = [r for r in rels if r["tag_name"].startswith("brand-") and r["tag_name"] != KEEP]
     print("current:", KEEP, "| to delete:", [r["tag_name"] for r in targets])
     for r in targets:
         t = r["tag_name"]

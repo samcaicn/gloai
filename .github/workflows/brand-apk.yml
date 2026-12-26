@@ -144,4 +144,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           BRAND_KEEP_TAG: lvmu-greenai-7.2
+          BRAND_CLEANUP_ALL: "1"
         run: python3 ci/brand-repackage/cleanup_old_releases.py
