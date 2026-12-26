@@ -84,19 +84,28 @@ done
 echo "== rebuild =="
 java -jar "$APKTOOL" b yc720 -o unsigned.apk --use-aapt2
 
-echo "== signing key (fresh self-signed, CI-local) =="
-keytool -genkeypair -keystore lvmu-release.jks -storetype PKCS12 -alias lvmu \
-  -keyalg RSA -keysize 2048 -validity 10000 \
-  -storepass 'lvmu@2026' -keypass 'lvmu@2026' \
-  -dname 'CN=LvMuZhibo, OU=Mobile, O=LvMu, L=HZ, ST=ZJ, C=CN'
+echo "== signing =="
+if [ -n "${BRAND_KS:-}" ]; then
+  # 固定证书（与 lansong 系列同源 secrets），跨版本覆盖安装不冲突
+  KS="$BRAND_KS"; ALIAS="${BRAND_ALIAS:-lvmu}"
+  KS_PASS="${BRAND_STORE_PASS:-}"; KEY_PASS="${BRAND_KEY_PASS:-}"
+  echo "using fixed signing keystore: alias=$ALIAS"
+else
+  keytool -genkeypair -keystore lvmu-release.jks -storetype PKCS12 -alias lvmu \
+    -keyalg RSA -keysize 2048 -validity 10000 \
+    -storepass 'lvmu@2026' -keypass 'lvmu@2026' \
+    -dname 'CN=LvMuZhibo, OU=Mobile, O=LvMu, L=HZ, ST=ZJ, C=CN'
+  KS=lvmu-release.jks; ALIAS=lvmu; KS_PASS='lvmu@2026'; KEY_PASS='lvmu@2026'
+  echo "using fresh self-signed keystore (no SIGNING_* secrets)"
+fi
 
 APKSIGNER="$(ls -d "${ANDROID_HOME}"/build-tools/*/apksigner 2>/dev/null | sort -V | tail -1)"
 [ -n "$APKSIGNER" ] || { echo "::error::apksigner not found"; exit 1; }
 
 mkdir -p dist
 "$APKSIGNER" sign \
-  --ks lvmu-release.jks --ks-pass pass:lvmu@2026 --key-pass pass:lvmu@2026 \
-  --ks-key-alias lvmu \
+  --ks "$KS" --ks-pass "pass:$KS_PASS" --key-pass "pass:$KEY_PASS" \
+  --ks-key-alias "$ALIAS" \
   --out dist/lvmu-greenai-7.2-green.apk unsigned.apk
 
 echo "== verify =="

@@ -43,8 +43,40 @@ jobs:
             https://github.com/iBotPeaches/Apktool/releases/download/v2.11.1/apktool_2.11.1.jar
           echo "apktool bytes: $(stat -c%s /tmp/apktool.jar)"
 
+      - name: Decode and validate signing keystore (fixed cert, same as lansong series)
+        shell: bash
+        env:
+          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
+          SIGNING_KEY_ALIAS: ${{ secrets.SIGNING_KEY_ALIAS }}
+          SIGNING_KEY_PASSWORD: ${{ secrets.SIGNING_KEY_PASSWORD }}
+          SIGNING_STORE_PASSWORD: ${{ secrets.SIGNING_STORE_PASSWORD }}
+        run: |
+          if [ -n "${SIGNING_KEY:-}" ] && [ -n "${SIGNING_KEY_ALIAS:-}" ] && \
+             [ -n "${SIGNING_KEY_PASSWORD:-}" ] && [ -n "${SIGNING_STORE_PASSWORD:-}" ]; then
+            KS="$RUNNER_TEMP/brand-signing.p12"
+            printf '%s' "$SIGNING_KEY" | base64 -d > "$KS"
+            [ -s "$KS" ] || { echo "::error::SIGNING_KEY 解码为空"; exit 1; }
+            keytool -list -keystore "$KS" -storetype PKCS12 \
+              -storepass "$SIGNING_STORE_PASSWORD" -alias "$SIGNING_KEY_ALIAS" >/dev/null 2>&1 \
+              || { echo "::error::签名 keystore 校验失败"; exit 1; }
+            {
+              echo "BRAND_KS=$KS"
+              echo "BRAND_ALIAS=$SIGNING_KEY_ALIAS"
+              echo "BRAND_KEY_PASS=$SIGNING_KEY_PASSWORD"
+              echo "BRAND_STORE_PASS=$SIGNING_STORE_PASSWORD"
+            } >> "$GITHUB_ENV"
+            echo "fixed signing enabled: alias=$SIGNING_KEY_ALIAS"
+          else
+            echo "no SIGNING_* secrets -> build.sh will create a fresh self-signed keystore"
+          fi
+
       - name: Decode, rebrand, rebuild, sign
         shell: bash
+        env:
+          BRAND_KS: ${{ env.BRAND_KS }}
+          BRAND_ALIAS: ${{ env.BRAND_ALIAS }}
+          BRAND_KEY_PASS: ${{ env.BRAND_KEY_PASS }}
+          BRAND_STORE_PASS: ${{ env.BRAND_STORE_PASS }}
         # 源 APK 由 build.sh 优先从 GitHub/工蜂镜像经 git-lfs 匿名拉取并校验 sha256。
         run: bash ci/brand-repackage/build.sh
 
