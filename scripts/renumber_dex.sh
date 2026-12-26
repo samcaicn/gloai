@@ -33,8 +33,16 @@ cp "$SRC" "$WORK/in.apk"
 IN="$WORK/in.apk"
 
 echo "[1/6] 解出 dex ..."
-unzip -o -q "$IN" 'classes*.dex' -d "$WORK"
-# 预置 jar 的 dex 带 Unix 0644/0444 属性时 unzip 可能解出不可写文件, 统一放开写权限
+# 用 python zipfile 提取: unzip 会按 entry 的 Unix mode 设文件权限(预置 jar 的 dex 常为
+# 0444/0644), 解出的只读文件会让后续 dexpatch 覆写时报 Permission denied。
+python3 - "$IN" "$WORK" <<'PY'
+import re, sys, zipfile
+z = zipfile.ZipFile(sys.argv[1])
+for n in z.namelist():
+    if re.fullmatch(r'classes\d*\.dex', n.split('/')[-1]):
+        with open(sys.argv[2] + '/' + n.split('/')[-1], 'wb') as f:
+            f.write(z.read(n))
+PY
 chmod -R u+w "$WORK"/classes*.dex 2>/dev/null || true
 mapfile -t DEXES < <(ls "$WORK"/classes*.dex | sort -V)
 echo "      共 $((${#DEXES[@]})) 个 dex"
