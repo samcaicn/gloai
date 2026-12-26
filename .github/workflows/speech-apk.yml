@@ -114,6 +114,15 @@ jobs:
             echo "merged values.xml 不存在，无法诊断"
           fi
 
+      - name: Fix double-encoded asset entry names (set UTF-8 flag)
+        shell: bash
+        run: |
+          set -euo pipefail
+          APK=$(find app/build/outputs/apk/release -maxdepth 1 -name '*.apk' -type f | head -1)
+          [ -n "$APK" ] || { echo "::error::没有找到 release APK"; exit 1; }
+          python3 scripts/patch_asset_names.py "$APK" "$RUNNER_TEMP/app-namefix.apk"
+          mv "$RUNNER_TEMP/app-namefix.apk" "$APK"
+
       - name: Remap resource IDs + renumber injected pre-dex
         shell: bash
         env:
@@ -206,7 +215,7 @@ jobs:
         run: |
           set -euo pipefail
           TAG="lansong-v${{ env.VERSION_CODE }}"
-          TITLE="绿幕AI · LanSong 导播台集成 v${{ env.VERSION_CODE }}"
+          TITLE="LvMuZhibo · LanSong 导播台集成 v${{ env.VERSION_CODE }}"
           NOTES="原生 App + 易创专业导播台（实景/绿幕/蓝幕/AI 四抠像、场景组背景、图层、清屏/裁剪/翻转、贴纸），底层 LanSong SDK 渲染。CI run ${{ github.run_number }}，arm64 签名包。"
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" dist/app-arm64.apk --clobber
