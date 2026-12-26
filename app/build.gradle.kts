@@ -66,7 +66,12 @@ android {
     buildFeatures { compose = true }
     packaging {
         resources { excludes += "/META-INF/{AL2.0,LGPL2.1}" }
-        jniLibs { pickFirsts += listOf("**/libonnxruntime.so") }
+        jniLibs {
+            pickFirsts += listOf("**/libonnxruntime.so")
+            // 与易创原版一致：so 压缩存储（原版 arm64 so 压后仅 43.5MB）。
+            // AGP8 默认不压缩（page-aligned stored），会把 APK 凭空撑大 ~80MB。
+            useLegacyPackaging = true
+        }
     }
 }
 
