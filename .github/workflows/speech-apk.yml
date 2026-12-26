@@ -184,13 +184,19 @@ jobs:
         with:
           script: |
             const fs = require('fs');
-            let body = 'no trace file';
-            try { body = fs.readFileSync('dist/renum.trace', 'utf8'); } catch (e) {}
+            let body = '';
+            for (const f of ['build_release.log', 'dist/renum.trace']) {
+              try {
+                const t = fs.readFileSync(f, 'utf8');
+                body += '\n===== ' + f + ' =====\n' +
+                  t.split('\n').filter(l => /error|Error|ERROR|e: |failed|FAILED|Exception|Manifest|manifest/i.test(l)).slice(-200).join('\n');
+              } catch (e) {}
+            }
             await github.rest.issues.create({
               owner: context.repo.owner,
               repo: context.repo.repo,
               title: 'ci trace run ' + context.runNumber,
-              body: body.slice(0, 60000),
+              body: (body || 'no log').slice(0, 60000),
             });
 
       - name: Collect and verify APK
