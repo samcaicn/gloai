@@ -130,10 +130,10 @@ fun MattingScreen() {
                     .clip(RoundedCornerShape(14.dp))
                     .background(Color(0x33000000)),
             ) {
-                ModeTab("实景", BgMode.ORIGINAL, mode) { mode = it }
-                ModeTab("绿幕", BgMode.GREEN, mode) { mode = it }
-                ModeTab("蓝幕", BgMode.BLUE, mode) { mode = it }
-                ModeTab("AI", BgMode.BLACK, mode) { mode = it }
+                ModeTab("实景", BgMode.ORIGINAL, mode, Modifier.weight(1f)) { mode = it }
+                ModeTab("绿幕", BgMode.GREEN, mode, Modifier.weight(1f)) { mode = it }
+                ModeTab("蓝幕", BgMode.BLUE, mode, Modifier.weight(1f)) { mode = it }
+                ModeTab("AI", BgMode.BLACK, mode, Modifier.weight(1f)) { mode = it }
             }
         }
 
@@ -206,11 +206,10 @@ fun MattingScreen() {
 }
 
 @Composable
-private fun ModeTab(label: String, value: BgMode, current: BgMode, onClick: (BgMode) -> Unit) {
+private fun ModeTab(label: String, value: BgMode, current: BgMode, modifier: Modifier = Modifier, onClick: (BgMode) -> Unit) {
     val selected = value == current
     Box(
-        modifier = Modifier
-            .weight(1f)
+        modifier = modifier
             .fillMaxSize()
             .padding(vertical = 3.dp)
             .clip(RoundedCornerShape(11.dp))

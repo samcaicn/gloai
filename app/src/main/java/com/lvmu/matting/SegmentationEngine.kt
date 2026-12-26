@@ -21,7 +21,7 @@ import java.util.concurrent.atomic.AtomicBoolean
 class SegmentationEngine(
     context: Context,
     modelAsset: String = "selfie_multiclass_256x256.tflite",
-    threadCount: Int = 4,
+    private val threadCount: Int = 4,
 ) {
     companion object { private const val TAG = "MattingDemo" }
 
