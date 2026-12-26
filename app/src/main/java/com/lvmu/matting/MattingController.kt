@@ -21,32 +21,25 @@ import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
 
 /**
- * 相机 + 推理 + 合成 的控制器（与 Compose 解耦，状态通过回调上抛）。
+ * 相机 + 推理 + 合成 的控制器（与 Compose 解耦，画面经 onPreview 每帧上抛）。
  *
- * 帧管线刻意保持精简：分析线程只做「取像素 → 缩放推理 → 合成」，
- * 旋转/镜像不在此做位图变换（交给显示层 ImageView 的 rotation/scaleX），
- * 导出 PNG 时才补做方向变换。
+ * 方向处理：在帧内用 Matrix 完成「传感器旋转 + 前置镜像」（唯一经过验证的方向方案）。
+ * 显示分辨率限制到 [DISP_W]x[DISP_H]，导出 PNG 仍走全尺寸 [lastRaw]。
  */
 class MattingController(private val ctx: Context) {
 
     companion object {
         private const val TAG = "MattingDemo"
-        private const val MODEL = "selfie_multiclass_256x256.tflite"
+        private const val MODEL = "selfie_segmenter.tflite"
+        private const val DISP_W = 480
+        private const val DISP_H = 360
     }
 
     /** 每帧回调（已切主线程）：最新合成画面，供预览直接刷新。 */
     var onPreview: ((Bitmap) -> Unit)? = null
-    /** 每秒回调一次：帧率 + 当前推理后端标签。 */
-    var onFps: ((Float, String) -> Unit)? = null
     var onError: ((String) -> Unit)? = null
-    /** 传感器方向变化时回调（度）。显示层据此设置 ImageView rotation。 */
-    var onRotationChanged: ((Int) -> Unit)? = null
 
-    @Volatile var running: Boolean = true
     @Volatile var mode: BgMode = BgMode.GREEN
-    @Volatile var invert: Boolean = false
-    @Volatile var displayRotation: Int = 0
-        private set
 
     private var engine: SegmentationEngine? = null
     private var provider: ProcessCameraProvider? = null
@@ -62,8 +55,9 @@ class MattingController(private val ctx: Context) {
         try {
             if (engine == null) {
                 val eng = SegmentationEngine(ctx, MODEL)
-                eng.onDegraded = { msg -> mainHandler.post { onError?.invoke(msg) } }
+                eng.onDegraded = { msg -> Log.w(TAG, msg); mainHandler.post { onError?.invoke(msg) } }
                 engine = eng
+                Log.i(TAG, "backend=${eng.backend}")
             }
         } catch (t: Throwable) {
             Log.e(TAG, "engine init failed", t)
@@ -74,7 +68,7 @@ class MattingController(private val ctx: Context) {
             try {
                 val p = ProcessCameraProvider.getInstance(ctx).get()
                 provider = p
-                // 限制分析分辨率：推理只吃 256x256，超大帧纯属浪费
+                // 采集上限：推理固定吃 256x256，这里只需覆盖显示分辨率
                 val rs = ResolutionSelector.Builder()
                     .setResolutionStrategy(
                         ResolutionStrategy(Size(640, 480), ResolutionStrategy.FALLBACK_RULE_CLOSEST_LOWER_THEN_HIGHER)
@@ -101,25 +95,12 @@ class MattingController(private val ctx: Context) {
 
     fun snapshot(): Bitmap? = latest
 
-    /** 当前推理后端标签（GPU / NNAPI / CPU），用于界面展示。 */
-    fun backendLabel(): String = (engine?.backend ?: "初始化…").uppercase()
-
-    /**
-     * 导出带 alpha 的 PNG（透明背景），返回文件绝对路径。
-     * 用原始帧按当前显示方向（旋转+前置镜像）变换后再推理合成，保证方向正确。
-     */
+    /** 导出带 alpha 的 PNG（透明背景），返回文件绝对路径。用原始全尺寸帧推理，避免导出换过背景的画面。 */
     fun savePng(): String? = try {
         val raw = lastRaw ?: return null
         val eng = engine ?: return null
-        val rot = displayRotation
-        val m = Matrix().apply {
-            if (rot != 0) postRotate(rot.toFloat())
-            postScale(-1f, 1f, raw.width / 2f, raw.height / 2f)
-        }
-        val src = if (m.isIdentity) raw
-                   else Bitmap.createBitmap(raw, 0, 0, raw.width, raw.height, m, false)
-        val mask = eng.segment(src)
-        val rgba = Matting.composite(src, mask, BgMode.ALPHA, invert)
+        val mask = eng.segment(raw)
+        val rgba = Matting.composite(raw, mask, BgMode.ALPHA, false)
         val dir = File(ctx.getExternalFilesDir(null), "out").apply { mkdirs() }
         val f = File(dir, "matting_${System.currentTimeMillis()}.png")
         FileOutputStream(f).use { rgba.compress(Bitmap.CompressFormat.PNG, 100, it) }
@@ -130,7 +111,7 @@ class MattingController(private val ctx: Context) {
 
     private fun analyze(image: ImageProxy) {
         try {
-            if (!running || engine == null) return
+            val eng = engine ?: return
             val w = image.width
             val h = image.height
             val plane = image.planes[0]
@@ -158,21 +139,23 @@ class MattingController(private val ctx: Context) {
                 }
             }
 
+            // 旋转 + 前置镜像（一次性矩阵变换，方向语义与常规 CameraX 预览一致）
             val rot = image.imageInfo.rotationDegrees
-            if (rot != displayRotation) {
-                displayRotation = rot
-                mainHandler.post { onRotationChanged?.invoke(rot) }
-            }
+            val m = Matrix()
+            if (rot != 0) m.postRotate(rot.toFloat())
+            m.postScale(-1f, 1f, bmp.width / 2f, bmp.height / 2f)
+            val fixed = Bitmap.createBitmap(bmp, 0, 0, bmp.width, bmp.height, m, false)
+            bmp.recycle()
 
-            // 不做旋转/镜像位图变换：推理与合成都在传感器坐标系进行，
-            // 预览方向由显示层（ImageView rotation + scaleX=-1）统一负责。
-            val eng = engine ?: return
-            val mask = eng.segment(bmp)
-            val out = Matting.composite(bmp, mask, mode, invert)
+            // 显示链路降采样到 480x360：合成/编码成本约为全尺寸的 44%
+            val disp = if (fixed.width == DISP_W && fixed.height == DISP_H) fixed
+                       else Bitmap.createScaledBitmap(fixed, DISP_W, DISP_H, true)
+
+            val mask = eng.segment(disp)
+            val out = Matting.composite(disp, mask, mode, false)
             latest = out
-            lastRaw = bmp
+            lastRaw = fixed
 
-            // 预览每帧直推（不再被 fps 节流卡成 1Hz）
             mainHandler.post { onPreview?.invoke(out) }
 
             frames++
@@ -181,8 +164,7 @@ class MattingController(private val ctx: Context) {
                 val fps = frames * 1000f / (now - fpsStart)
                 frames = 0
                 fpsStart = now
-                val label = backendLabel()
-                mainHandler.post { onFps?.invoke(fps, label) }
+                Log.i(TAG, "fps=$fps backend=${eng.backend}")
             }
         } catch (t: Throwable) {
             Log.w(TAG, "analyze skipped: ${t.message}")

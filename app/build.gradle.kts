@@ -40,7 +40,7 @@ android {
         minSdk = 26
         targetSdk = 35
         versionCode = (project.findProperty("ciRun") as? String)?.toIntOrNull() ?: 1
-        versionName = "1.2"
+        versionName = "1.3"
         ndk { abiFilters += listOf("arm64-v8a") }
     }
 
