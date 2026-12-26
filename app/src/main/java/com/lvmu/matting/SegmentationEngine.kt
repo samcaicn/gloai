@@ -137,7 +137,8 @@ class SegmentationEngine(
         throw IllegalStateException("segmentation failed on all backends")
     }
 
-    private fun runOnce(src: Bitmap): FloatArray? = try {
+    private fun runOnce(src: Bitmap): FloatArray? {
+        return try {
         val small = if (src.width == size && src.height == size) src
                     else Bitmap.createScaledBitmap(src, size, size, true)
         small.getPixels(pxBuf, 0, size, 0, 0, size, size)
@@ -176,9 +177,10 @@ class SegmentationEngine(
             Log.w(TAG, "runOnce: 输出全 0，视为无效 ($backend)")
             null
         } else out
-    } catch (t: Throwable) {
-        Log.w(TAG, "runOnce failed (${backend}): ${t.message}")
-        null
+        } catch (t: Throwable) {
+            Log.w(TAG, "runOnce failed (${backend}): ${t.message}")
+            null
+        }
     }
 
     fun close() {
