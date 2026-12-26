@@ -91,7 +91,7 @@ jobs:
           head -8 /tmp/verify.log
           "$APKSIGNER" verify --print-certs "$APK" > /tmp/certs.log 2>&1 \
             || { cat /tmp/certs.log; exit 1; }
-          grep -E 'Signer #1 certificate (DN|SHA-256)' /tmp/certs.log > /tmp/cert-lines.txt || true
+          grep -E '(Signer #1|V[0-9.]+ Signer): certificate (DN|SHA-256)' /tmp/certs.log > /tmp/cert-lines.txt || true
           {
             echo "绿幕AI 7.2 repackage（run ${{ github.run_id }}）"
             echo
