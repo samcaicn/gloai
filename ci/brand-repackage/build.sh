@@ -25,7 +25,7 @@ try_fetch() { # $1 = git url, $2 = branch, $3 = in-repo path
   command -v git-lfs >/dev/null 2>&1 || return 1
   tmp="$(mktemp -d)"
   git clone --depth 1 --branch "$br" --no-checkout "$url" "$tmp/r" >/dev/null 2>&1 || { rm -rf "$tmp"; return 1; }
-  git -C "$tmp/r" checkout -- "$rel" || { rm -rf "$tmp"; return 1; }
+  git -C "$tmp/r" checkout HEAD -- "$rel" || { rm -rf "$tmp"; return 1; }
   git -C "$tmp/r" lfs pull -I "$rel" >/dev/null 2>&1 || true
   if [ -s "$tmp/r/$rel" ] && [ "$(stat -c%s "$tmp/r/$rel")" -gt 100000000 ]; then
     cp "$tmp/r/$rel" "$SRC"; rm -rf "$tmp"; return 0
