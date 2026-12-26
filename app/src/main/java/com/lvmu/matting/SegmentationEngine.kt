@@ -12,8 +12,8 @@ import java.util.concurrent.atomic.AtomicBoolean
 /**
  * 端侧 AI 抠图推理（TensorFlow Lite 直推 MediaPipe selfie_multiclass 模型）。
  *
- * 模型：selfie_segmenter.tflite（MediaPipe 官方 float16），输入 [1,256,256,3] float32
- * （mean=0,std=255），输出 [1,256,256,N]：N=1 时直接是前景概率；N>1 时假设 ch0 为背景，
+ * 模型：selfie_multiclass_256x256.tflite（MediaPipe selfie_multiclass），输入 [1,256,256,3]
+ * float32（mean=0,std=255），输出 [1,256,256,N]：N=1 时直接是前景概率；N>1 时假设 ch0 为背景，
  * 前景 = 1 - ch0（可由 composite 的 invert 兜底）。
  *
  * 后端优先级：GPU delegate（GpuDelegate）→ NNAPI（NPU/DSP/GPU）→ CPU 多线程。
@@ -21,7 +21,7 @@ import java.util.concurrent.atomic.AtomicBoolean
  */
 class SegmentationEngine(
     context: Context,
-    modelAsset: String = "selfie_segmenter.tflite",
+    modelAsset: String = "selfie_multiclass_256x256.tflite",
     private val threadCount: Int = 4,
 ) {
     companion object { private const val TAG = "MattingDemo" }

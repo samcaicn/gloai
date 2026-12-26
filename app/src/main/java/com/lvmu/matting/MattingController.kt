@@ -23,14 +23,18 @@ import java.util.concurrent.Executors
 /**
  * 相机 + 推理 + 合成 的控制器（与 Compose 解耦，画面经 onPreview 每帧上抛）。
  *
- * 方向处理：在帧内用 Matrix 完成「传感器旋转 + 前置镜像」（唯一经过验证的方向方案）。
+ * 健壮性设计：任何一环失败都不黑屏——
+ *  - 引擎初始化失败：照常绑定相机，分析线程仅做「原始帧直显」；
+ *  - 单帧推理/合成失败：该帧直接显示原始画面。
+ *
+ * 方向处理：在帧内用 Matrix 完成「传感器旋转 + 前置镜像」（经过真机验证的方案）。
  * 显示分辨率限制到 [DISP_W]x[DISP_H]，导出 PNG 仍走全尺寸 [lastRaw]。
  */
 class MattingController(private val ctx: Context) {
 
     companion object {
         private const val TAG = "MattingDemo"
-        private const val MODEL = "selfie_segmenter.tflite"
+        private const val MODEL = "selfie_multiclass_256x256.tflite"
         private const val DISP_W = 480
         private const val DISP_H = 360
     }
@@ -52,23 +56,24 @@ class MattingController(private val ctx: Context) {
     private var fpsStart = System.currentTimeMillis()
 
     fun start(owner: LifecycleOwner) {
-        try {
-            if (engine == null) {
+        // 引擎初始化失败不阻断相机启动（宁可无抠像，也不能黑屏）
+        if (engine == null) {
+            try {
                 val eng = SegmentationEngine(ctx, MODEL)
                 eng.onDegraded = { msg -> Log.w(TAG, msg); mainHandler.post { onError?.invoke(msg) } }
                 engine = eng
                 Log.i(TAG, "backend=${eng.backend}")
+            } catch (t: Throwable) {
+                engine = null
+                Log.e(TAG, "engine init failed, 降级为原始帧预览", t)
+                mainHandler.post { onError?.invoke("模型加载失败，正在以原始画面上屏") }
             }
-        } catch (t: Throwable) {
-            Log.e(TAG, "engine init failed", t)
-            onError?.invoke("模型加载失败: ${t.message}")
-            return
         }
         ProcessCameraProvider.getInstance(ctx).addListener({
             try {
                 val p = ProcessCameraProvider.getInstance(ctx).get()
                 provider = p
-                // 采集上限：推理固定吃 256x256，这里只需覆盖显示分辨率
+                // 采集上限：推理只吃 256x256，这里只需覆盖显示分辨率
                 val rs = ResolutionSelector.Builder()
                     .setResolutionStrategy(
                         ResolutionStrategy(Size(640, 480), ResolutionStrategy.FALLBACK_RULE_CLOSEST_LOWER_THEN_HIGHER)
@@ -84,7 +89,7 @@ class MattingController(private val ctx: Context) {
                 p.bindToLifecycle(owner, CameraSelector.DEFAULT_FRONT_CAMERA, analysis)
             } catch (t: Throwable) {
                 Log.e(TAG, "camera bind failed", t)
-                onError?.invoke("相机启动失败: ${t.message}")
+                mainHandler.post { onError?.invoke("相机启动失败: ${t.message}") }
             }
         }, ContextCompat.getMainExecutor(ctx))
     }
@@ -111,7 +116,6 @@ class MattingController(private val ctx: Context) {
 
     private fun analyze(image: ImageProxy) {
         try {
-            val eng = engine ?: return
             val w = image.width
             val h = image.height
             val plane = image.planes[0]
@@ -139,7 +143,7 @@ class MattingController(private val ctx: Context) {
                 }
             }
 
-            // 旋转 + 前置镜像（一次性矩阵变换，方向语义与常规 CameraX 预览一致）
+            // 旋转 + 前置镜像（一次性矩阵变换）
             val rot = image.imageInfo.rotationDegrees
             val m = Matrix()
             if (rot != 0) m.postRotate(rot.toFloat())
@@ -147,12 +151,35 @@ class MattingController(private val ctx: Context) {
             val fixed = Bitmap.createBitmap(bmp, 0, 0, bmp.width, bmp.height, m, false)
             bmp.recycle()
 
-            // 显示链路降采样到 480x360：合成/编码成本约为全尺寸的 44%
+            // 显示链路降采样到 480x360
             val disp = if (fixed.width == DISP_W && fixed.height == DISP_H) fixed
                        else Bitmap.createScaledBitmap(fixed, DISP_W, DISP_H, true)
 
-            val mask = eng.segment(disp)
-            val out = Matting.composite(disp, mask, mode, false)
+            val eng = engine
+            if (eng == null) {
+                // 引擎不可用：原始帧直显，保证画面不黑
+                lastRaw = fixed
+                mainHandler.post { onPreview?.invoke(disp) }
+                return
+            }
+            val mask = try {
+                eng.segment(disp)
+            } catch (t: Throwable) {
+                Log.w(TAG, "segment failed, 该帧降级为原始画面: ${t.message}")
+                null
+            }
+            if (mask == null) {
+                latest = disp
+                lastRaw = fixed
+                mainHandler.post { onPreview?.invoke(disp) }
+                return
+            }
+            val out = try {
+                Matting.composite(disp, mask, mode, false)
+            } catch (t: Throwable) {
+                Log.w(TAG, "composite failed, 该帧降级为原始画面: ${t.message}")
+                disp
+            }
             latest = out
             lastRaw = fixed
 

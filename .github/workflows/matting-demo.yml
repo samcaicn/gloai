@@ -86,13 +86,13 @@ jobs:
           unzip -t "$OUT" > /tmp/ziptest.log 2>&1 \
             || { tail -5 /tmp/ziptest.log; echo "::error::zip CRC 校验失败"; exit 1; }
           ZIPSUM="$(tail -1 /tmp/ziptest.log)"
-          TFLITE_OK="$(unzip -l "$OUT" assets/selfie_segmenter.tflite | grep -c 249537)"
+          TFLITE_OK="$(unzip -l "$OUT" assets/selfie_multiclass_256x256.tflite | grep -c 16371837)"
           SO_LIST="$(unzip -l "$OUT" | grep -oE 'lib/arm64-v8a/[a-zA-Z0-9_]+\.so' | xargs -r -n1 basename | tr '\n' ' ')"
           {
-            echo "绿幕AI · AI抠图 Demo v1.3（run ${{ github.run_id }}）"
+            echo "绿幕AI · AI抠图 Demo v1.4（run ${{ github.run_id }}）"
             echo
-            echo "CameraX 实时预览 + MediaPipe selfie_segmenter float16（GPU delegate → NNAPI → CPU 自动降级）"
-            echo "界面仿易创导播台：仅保留顶部实景/绿幕/蓝幕/AI 模式条。"
+            echo "CameraX 实时预览 + MediaPipe selfie_multiclass（GPU delegate → NNAPI → CPU 自动降级）"
+            echo "方向修正 + mask 双线性去锯齿 + 极简界面（仅顶部四按钮）+ 推理失败保底原始帧不黑屏。"
             echo
             echo "签名证书："
             cat /tmp/cert-lines.txt
@@ -100,7 +100,7 @@ jobs:
             echo "sha256: $(sha256sum "$OUT" | cut -d' ' -f1)"
             echo "size: $(stat -c%s "$OUT")"
             echo "zip: $ZIPSUM"
-            echo "assets selfie_segmenter.tflite(249537B) ok: $TFLITE_OK"
+            echo "assets multiclass tflite(16371837B) ok: $TFLITE_OK"
             echo "arm64 so: $SO_LIST"
           } > release-body.md
           head -30 /tmp/certs.log > cert-info.txt
