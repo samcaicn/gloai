@@ -103,7 +103,12 @@ jobs:
         run: |
           set -uo pipefail
           cd "$GITHUB_WORKSPACE"
-          tail -n 200 build.log > ci-debug-last-error.log 2>/dev/null || echo "(no build.log)" > ci-debug-last-error.log
+          if [ -f build.log ]; then
+            grep -E "^e: |error: |FAILURE: " build.log | head -60 > ci-debug-last-error.log || true
+            [ -s ci-debug-last-error.log ] || tail -n 80 build.log > ci-debug-last-error.log
+          else
+            echo "(no build.log)" > ci-debug-last-error.log
+          fi
           git config user.name 'github-actions[bot]'
           git config user.email 'github-actions[bot]@users.noreply.github.com'
           git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/samcaicn/gloai.git"
