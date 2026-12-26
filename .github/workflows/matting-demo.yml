@@ -89,9 +89,11 @@ jobs:
           TFLITE_OK="$(unzip -l "$OUT" assets/selfie_multiclass_256x256.tflite | grep -c 16371837)"
           SO_LIST="$(unzip -l "$OUT" | grep -oE 'lib/arm64-v8a/[a-zA-Z0-9_]+\.so' | xargs -r -n1 basename | tr '\n' ' ')"
           {
-            echo "绿幕AI · AI抠图 Demo v1.4（run ${{ github.run_id }}）"
+            echo "绿幕AI · AI抠图 Demo v1.5（run ${{ github.run_id }}）"
             echo
             echo "CameraX 实时预览 + MediaPipe selfie_multiclass（GPU delegate → NNAPI → CPU 自动降级）"
+            echo "修复采集通道序：CameraX RGBA_8888(R,G,B,A) 与 Bitmap ARGB_8888(B,G,R,A) 字节序对齐——"
+            echo "绿幕恢复真绿、蓝幕恢复真蓝，分割模型输入色彩恢复正常（人像轮廓不再失真）。"
             echo "方向修正 + mask 双线性去锯齿 + 极简界面（仅顶部四按钮）+ 推理失败保底原始帧不黑屏。"
             echo
             echo "签名证书："

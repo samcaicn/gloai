@@ -17,6 +17,7 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.LifecycleOwner
 import java.io.File
 import java.io.FileOutputStream
+import java.nio.ByteOrder
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
 
@@ -51,6 +52,7 @@ class MattingController(private val ctx: Context) {
     @Volatile private var latest: Bitmap? = null
     @Volatile private var lastRaw: Bitmap? = null
     private val mainHandler = Handler(Looper.getMainLooper())
+    private var pxBufInt = IntArray(0)   // 采集通道重排用的复用缓冲
 
     private var frames = 0
     private var fpsStart = System.currentTimeMillis()
@@ -123,7 +125,21 @@ class MattingController(private val ctx: Context) {
             val rowStride = plane.rowStride
             val pixStride = plane.pixelStride
             if (rowStride == w * pixStride && pixStride == 4) {
-                bmp.copyPixelsFromBuffer(plane.buffer)
+                // CameraX RGBA_8888 平面的字节序是 R,G,B,A；而 Bitmap ARGB_8888 原生内存的字节序是 B,G,R,A。
+                // 直接 copyPixelsFromBuffer 会让整帧 R/B 互换：绿幕背景显示发黄、蓝幕显示发红，
+                // 且喂给分割模型的 RGB 也是反的（色相反常导致 mask 错乱、人像失真）。
+                // 这里按小端 int 逐像素读出并交换 R/B，统一成标准 0xAARRGGBB 再写入位图。
+                if (pxBufInt.size < w * h) pxBufInt = IntArray(w * h)
+                plane.buffer.duplicate().order(ByteOrder.LITTLE_ENDIAN).asIntBuffer()
+                    .get(pxBufInt, 0, w * h)
+                for (i in 0 until w * h) {
+                    val p = pxBufInt[i]
+                    pxBufInt[i] = (p and -0x1000000) or          // A 不动
+                            ((p and 0x000000FF) shl 16) or        // R: 低8位 -> 16-23位
+                            (p and 0x0000FF00) or                // G 不动
+                            ((p and 0x00FF0000) shr 16)         // B: 16-23位 -> 低8位
+                }
+                bmp.setPixels(pxBufInt, 0, w, 0, 0, w, h)
             } else {
                 val buf = plane.buffer
                 val row = ByteArray(rowStride)
