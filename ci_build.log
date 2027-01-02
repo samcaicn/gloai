@@ -1,0 +1,286 @@
+gpu-1.32.0-cp311-cp311-win_amd64.whl.metadata (6.2 kB)
+Collecting flatbuffers (from onnxruntime-gpu==1.32.0)
+  Downloading flatbuffers-26.12.11-py3-none-any.whl.metadata (937 bytes)
+Collecting numpy>=1.21.6 (from onnxruntime-gpu==1.32.0)
+  Downloading numpy-2.4.6-cp311-cp311-win_amd64.whl.metadata (6.6 kB)
+Requirement already satisfied: packaging in C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages (from onnxruntime-gpu==1.32.0) (26.4)
+Collecting protobuf>=4.25.8 (from onnxruntime-gpu==1.32.0)
+  Downloading protobuf-7.37.1-cp310-abi3-win_amd64.whl.metadata (587 bytes)
+Downloading onnxruntime_gpu-1.32.0-cp311-cp311-win_amd64.whl (157.8 MB)
+   ---------------------------------------- 157.8/157.8 MB 56.3 MB/s  0:00:02
+Downloading numpy-2.4.6-cp311-cp311-win_amd64.whl (12.6 MB)
+   ---------------------------------------- 12.6/12.6 MB 132.8 MB/s  0:00:00
+Downloading protobuf-7.37.1-cp310-abi3-win_amd64.whl (473 kB)
+Downloading flatbuffers-26.12.11-py3-none-any.whl (30 kB)
+Installing collected packages: flatbuffers, protobuf, numpy, onnxruntime-gpu
+
+Successfully installed flatbuffers-26.12.11 numpy-2.4.6 onnxruntime-gpu-1.32.0 protobuf-7.37.1
+Collecting opencv-python
+  Downloading opencv_python-5.1.0.95-cp37-abi3-win_amd64.whl.metadata (21 kB)
+Requirement already satisfied: numpy in C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages (2.4.6)
+Collecting pillow
+  Downloading pillow-13.1.0-cp311-cp311-win_amd64.whl.metadata (8.5 kB)
+Collecting imageio
+  Downloading imageio-2.39.0-py3-none-any.whl.metadata (10.0 kB)
+Collecting imageio-ffmpeg
+  Downloading imageio_ffmpeg-0.8.2-py3-none-win_amd64.whl.metadata (1.5 kB)
+Requirement already satisfied: packaging in C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages (from imageio) (26.4)
+Downloading opencv_python-5.1.0.95-cp37-abi3-win_amd64.whl (48.0 MB)
+   ---------------------------------------- 48.0/48.0 MB 76.3 MB/s  0:00:00
+Downloading pillow-13.1.0-cp311-cp311-win_amd64.whl (7.5 MB)
+   ---------------------------------------- 7.5/7.5 MB 116.7 MB/s  0:00:00
+Downloading imageio-2.39.0-py3-none-any.whl (328 kB)
+Downloading imageio_ffmpeg-0.8.2-py3-none-win_amd64.whl (38.9 MB)
+   ---------------------------------------- 38.9/38.9 MB 44.2 MB/s  0:00:00
+Installing collected packages: pillow, opencv-python, imageio-ffmpeg, imageio
+
+Successfully installed imageio-2.39.0 imageio-ffmpeg-0.8.2 opencv-python-5.1.0.95 pillow-13.1.0
+built D:\a\gloai\gloai\deb\dist\wmremover_1.0.2_all.deb (0.1 MB, hand-rolled ar (no dpkg-deb on PATH))
+verify with:
+  dpkg-deb --info D:\a\gloai\gloai\deb\dist\wmremover_1.0.2_all.deb
+  dpkg-deb --contents D:\a\gloai\gloai\deb\dist\wmremover_1.0.2_all.deb
+WMRemover test runner -- 25 test file(s), python=C:\hostedtoolcache\windows\Python\3.11.9\x64\python.exe
+================================================================
+================================================================
+  [PASS] _m2_equivalence_test.py                1.4s  (rc=0)
+  [PASS] deb/deb_test.py                        0.4s  (rc=0)
+  [PASS] updater_test.py                        1.5s  (rc=0)
+  [PASS] wm_audio_test.py                       0.8s  (rc=0)
+  [PASS] wm_bench_test.py                       0.6s  (rc=0)
+  [PASS] wm_bundle_test.py                      0.1s  (rc=0)
+  [PASS] wm_core_test.py                       10.5s  (rc=0)
+  [PASS] wm_docs_test.py                        0.5s  (rc=0)
+  [PASS] wm_download_test.py                    8.9s  (rc=0)
+  [PASS] wm_exception_test.py                   0.2s  (rc=0)
+  [PASS] wm_guard_test.py                       0.2s  (rc=0)
+  [PASS] wm_hardening_test.py                   0.3s  (rc=0)
+  [PASS] wm_hotswap_test.py                     4.2s  (rc=0)
+  [PASS] wm_interrupt_test.py                 236.7s  (rc=0)
+  [PASS] wm_launch_test.py                      0.8s  (rc=0)
+  [PASS] wm_offline_test.py                     0.4s  (rc=0)
+  [PASS] wm_perf_test.py                        0.6s  (rc=0)
+  [PASS] wm_product_test.py                     0.4s  (rc=0)
+  [PASS] wm_sam_contract_test.py                0.2s  (rc=0)
+  [PASS] wm_temporal_test.py                    0.3s  (rc=0)
+  [PASS] wm_tfill_test.py                       9.2s  (rc=0)
+  [PASS] wm_tooling_test.py                     0.9s  (rc=0)
+  [PASS] wm_tui_test.py                         1.2s  (rc=0)
+  [PASS] worker/pages_test.mjs                 10.8s  (rc=0)
+  [PASS] worker/worker_test.mjs                 0.2s  (rc=0)
+----------------------------------------------------------------
+  25/25 passed
+  slowest: wm_interrupt_test.py  236.7s
+  slowest: worker/pages_test.mjs  10.8s
+  slowest: wm_core_test.py  10.5s
+== healthz / CORS ==
+  [PASS] healthz ok 
+  [PASS] CORS header 
+  [PASS] preflight 204 
+== manifest.json ==
+  [PASS] newest artifact wins (got 1.0.0)
+  [PASS] expired artifact skipped 
+  [PASS] download path relative 
+  [PASS] size from listing 
+  [PASS] sha256 merged from manifest artifact 
+  [PASS] exe_sha256 merged 
+  [PASS] notes/mandatory fields present 
+== listing cache ==
+  [PASS] second manifest served from cache (api calls 1 -> 1)
+== artifact streaming ==
+  [PASS] artifact 200 
+  [PASS] content-disposition 
+  [PASS] content-length passed through 
+  [PASS] bytes streamed 
+  [PASS] case-insensitive name ok 
+  [PASS] expired artifact 404 
+  [PASS] traversal name 403 
+  [PASS] bad-format name 403 
+  [PASS] well-formed but absent 404 
+== failure modes ==
+  [PASS] github down -> 502 json 
+
+ALL PASS
+  [PASS] healthz ok + channel 
+  [PASS] manifest version 
+  [PASS] manifest download is a pages.dev relative path 
+  [PASS] manifest keeps zip sha256 for client verification 
+  [PASS] manifest only calls the releases API (one metadata hop) 
+  [PASS] manifest ignores other projects' releases 
+  [PASS] marker-less release falls back to manifest.json asset 
+  [PASS] broken newest release does not poison the feed 
+  [PASS] artifact streams exact upstream bytes 
+  [PASS] artifact content-type is zip 
+  [PASS] redirect=1 gives a 302 to the release asset 
+  [PASS] non-package artifact rejected 
+  [PASS] path traversal rejected 
+  [PASS] unknown version -> 404 
+  [PASS] dead upstream falls back to a 302 instead of a broken 200 
+  [PASS] no releases -> artifact list still reports the current version 
+  [PASS] artifact fallback never fabricates a download url or sha256 
+  [PASS] both sources empty -> honest 404 
+  [PASS] fresh manifest is written to the edge cache 
+  [PASS] GitHub 403 -> stale cache keeps 检查更新 alive 
+  [PASS] no live source and no cache -> honest 404 
+  [PASS] mirror streams nightly.link bytes via pages.dev 
+  [PASS] mirror rejects a foreign repo 
+  [PASS] mirror rejects a non-numeric run id 
+  [PASS] mirror rejects an unknown artifact name 
+  [PASS] dead mirror upstream -> 502 
+  [PASS] upstream 404 is preserved so the client can fall back 
+  [PASS] mirror HEAD answers locally without pulling 131 MB upstream 
+  [PASS] mirror exposes content-length + filename 
+  [PASS] api pass-through works 
+  [PASS] api pass-through is locked to our repo 
+  [PASS] successful artifact list is cached for rate-limit fallback 
+  [PASS] GitHub 403 -> cached artifact list keeps 升级 alive 
+  [PASS] 403 with no cache stays an honest 403 
+  [PASS] write methods rejected 
+  [PASS] OPTIONS preflight allowed 
+  [PASS] unknown route -> 404 
+  [PASS] catch-all serves the landing page at / 
+  [PASS] marker parser tolerates junk 
+  [PASS] package name regex pins the WMRemover-v prefix 
+
+PASS: Cloudflare Pages update feed (all checks)
+175 INFO: PyInstaller: 6.22.3, contrib hooks: 2026.11
+175 INFO: Python: 3.11.9
+185 INFO: Platform: Windows-10-10.0.26100-SP0
+185 INFO: Python environment: C:\hostedtoolcache\windows\Python\3.11.9\x64
+197 INFO: Module search paths (PYTHONPATH):
+['C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\wm_stage_x52ysnjm',
+ 'C:\\hostedtoolcache\\windows\\Python\\3.11.9\\x64\\python311.zip',
+ 'C:\\hostedtoolcache\\windows\\Python\\3.11.9\\x64\\DLLs',
+ 'C:\\hostedtoolcache\\windows\\Python\\3.11.9\\x64\\Lib',
+ 'C:\\hostedtoolcache\\windows\\Python\\3.11.9\\x64',
+ 'C:\\hostedtoolcache\\windows\\Python\\3.11.9\\x64\\Lib\\site-packages',
+ 'C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\wm_stage_x52ysnjm']
+493 INFO: Appending 'binaries' from .spec
+495 INFO: Appending 'datas' from .spec
+495 INFO: checking Analysis
+495 INFO: Building Analysis because Analysis-00.toc is non existent
+495 INFO: Looking for Python shared library...
+495 INFO: Using Python shared library: C:\hostedtoolcache\windows\Python\3.11.9\x64\python311.dll
+495 INFO: Running Analysis Analysis-00.toc
+495 INFO: Target bytecode optimization level: 0
+495 INFO: Initializing module dependency graph...
+499 INFO: Initializing module graph hook caches...
+519 INFO: Analyzing modules for base_library.zip ...
+1356 INFO: Processing standard module hook 'hook-heapq.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.11.9\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+1693 INFO: Processing standard module hook 'hook-encodings.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.11.9\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+2377 INFO: Processing standard module hook 'hook-math.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.11.9\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+3202 INFO: Processing standard module hook 'hook-pickle.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.11.9\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+4662 INFO: Caching module dependency graph...
+4700 INFO: Analyzing C:\Users\RUNNER~1\AppData\Local\Temp\wm_stage_x52ysnjm\wm_main.py
+4718 INFO: Processing standard module hook 'hook-_ctypes.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.11.9\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+5316 INFO: Processing standard module hook 'hook-numpy.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.11.9\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+5660 INFO: Processing pre-safe-import-module hook 'hook-typing_extensions.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.11.9\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+5661 INFO: SetuptoolsInfo: initializing cached setuptools info...
+7120 INFO: Processing standard module hook 'hook-difflib.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.11.9\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+7463 INFO: Processing standard module hook 'hook-multiprocessing.util.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.11.9\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+7544 INFO: Processing standard module hook 'hook-xml.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.11.9\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+8622 INFO: Processing standard module hook 'hook-sysconfig.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.11.9\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+8710 INFO: Processing standard module hook 'hook-platform.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.11.9\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+9196 INFO: Processing standard module hook 'hook-webbrowser.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.11.9\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+10270 INFO: Processing standard module hook 'hook-cv2.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.11.9\\x64\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+10649 INFO: Processing standard module hook 'hook-PIL.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.11.9\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+10740 INFO: Processing standard module hook 'hook-PIL.Image.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.11.9\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+11053 INFO: Processing standard module hook 'hook-xml.etree.cElementTree.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.11.9\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+11231 INFO: Processing standard module hook 'hook-PIL.ImageFilter.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.11.9\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+11533 INFO: Processing standard module hook 'hook-onnxruntime.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.11.9\\x64\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+11649 INFO: Processing standard module hook 'hook-imageio_ffmpeg.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.11.9\\x64\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+11702 INFO: Processing standard module hook 'hook-imageio.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.11.9\\x64\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+12412 INFO: Processing module hooks (post-graph stage)...
+12812 INFO: Processing pre-safe-import-module hook 'hook-backports.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.11.9\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+12816 INFO: Processing pre-find-module-path hook 'hook-tkinter.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.11.9\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\pre_find_module_path'
+12816 INFO: TclTkInfo: initializing cached Tcl/Tk info...
+14155 INFO: Processing standard module hook 'hook-_tkinter.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.11.9\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+14350 INFO: Processing pre-safe-import-module hook 'hook-packaging.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.11.9\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+14765 INFO: Processing standard module hook 'hook-PIL.SpiderImagePlugin.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.11.9\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+14856 INFO: Processing standard module hook 'hook-_tkinter.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.11.9\\x64\\Lib\\site-packages\\PyInstaller\\hooks'
+14870 INFO: Performing binary vs. data reclassification (946 entries)
+15506 INFO: Looking for ctypes DLLs
+15664 INFO: Analyzing run-time hooks ...
+15668 INFO: Including run-time hook 'pyi_rth_inspect.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.11.9\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+15670 INFO: Including run-time hook 'pyi_rth_pkgutil.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.11.9\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+15672 INFO: Including run-time hook 'pyi_rth_multiprocessing.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.11.9\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+15674 INFO: Including run-time hook 'pyi_rth__tkinter.py' from 'C:\\hostedtoolcache\\windows\\Python\\3.11.9\\x64\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+16078 INFO: Looking for dynamic libraries
+16575 INFO: Extra DLL search directories (AddDllDirectory): ['C:\\hostedtoolcache\\windows\\Python\\3.11.9\\x64\\Lib\\site-packages\\numpy.libs', 'C:\\hostedtoolcache\\windows\\Python\\3.11.9\\x64\\Lib\\site-packages\\cv2\\../../x64/vc17/bin']
+16575 INFO: Extra DLL search directories (PATH): ['C:\\hostedtoolcache\\windows\\Python\\3.11.9\\x64\\Lib\\site-packages\\cv2\\../../x64/vc17/bin']
+18049 WARNING: Library not found: could not resolve 'cublasLt64_13.dll', dependency of 'C:\\hostedtoolcache\\windows\\Python\\3.11.9\\x64\\Lib\\site-packages\\onnxruntime\\capi\\onnxruntime_providers_cuda.dll'.
+18049 WARNING: Library not found: could not resolve 'cublas64_13.dll', dependency of 'C:\\hostedtoolcache\\windows\\Python\\3.11.9\\x64\\Lib\\site-packages\\onnxruntime\\capi\\onnxruntime_providers_cuda.dll'.
+18051 WARNING: Library not found: could not resolve 'nvonnxparser_10.dll', dependency of 'C:\\hostedtoolcache\\windows\\Python\\3.11.9\\x64\\Lib\\site-packages\\onnxruntime\\capi\\onnxruntime_providers_tensorrt.dll'.
+18051 WARNING: Library not found: could not resolve 'nvinfer_10.dll', dependency of 'C:\\hostedtoolcache\\windows\\Python\\3.11.9\\x64\\Lib\\site-packages\\onnxruntime\\capi\\onnxruntime_providers_tensorrt.dll'.
+18051 WARNING: Library not found: could not resolve 'cublas64_13.dll', dependency of 'C:\\hostedtoolcache\\windows\\Python\\3.11.9\\x64\\Lib\\site-packages\\onnxruntime\\capi\\onnxruntime_providers_tensorrt.dll'.
+18051 WARNING: Library not found: could not resolve 'cudnn64_9.dll', dependency of 'C:\\hostedtoolcache\\windows\\Python\\3.11.9\\x64\\Lib\\site-packages\\onnxruntime\\capi\\onnxruntime_providers_tensorrt.dll'.
+18122 INFO: Warnings written to D:\a\gloai\gloai\build_pyi\WMRemover\warn-WMRemover.txt
+18181 INFO: Graph cross-reference written to D:\a\gloai\gloai\build_pyi\WMRemover\xref-WMRemover.html
+18363 INFO: checking PYZ
+18363 INFO: Building PYZ because PYZ-00.toc is non existent
+18363 INFO: Building PYZ (ZlibArchive) D:\a\gloai\gloai\build_pyi\WMRemover\PYZ-00.pyz
+18363 INFO: Building PYZ (ZlibArchive) D:\a\gloai\gloai\build_pyi\WMRemover\PYZ-00.pyz completed successfully.
+18375 INFO: checking PKG
+18375 INFO: Building PKG because PKG-00.toc is non existent
+18375 INFO: Building PKG (CArchive) WMRemover.pkg
+18391 INFO: Building PKG (CArchive) WMRemover.pkg completed successfully.
+18391 INFO: Bootloader C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\PyInstaller\bootloader\Windows-64bit-intel\run.exe
+18391 INFO: checking EXE
+18391 INFO: Building EXE because EXE-00.toc is non existent
+18391 INFO: Building EXE from EXE-00.toc
+18391 INFO: Copying bootloader EXE to D:\a\gloai\gloai\build_pyi\WMRemover\WMRemover.exe
+18395 INFO: Copying icon to EXE
+18397 INFO: Copying 0 resources to EXE
+18397 INFO: Embedding manifest in EXE
+18397 INFO: Appending PKG archive to EXE
+18399 INFO: Fixing EXE headers
+18466 INFO: Building EXE from EXE-00.toc completed successfully.
+18480 INFO: checking COLLECT
+18480 INFO: Building COLLECT because COLLECT-00.toc is non existent
+18480 INFO: Building COLLECT COLLECT-00.toc
+19912 INFO: Building COLLECT COLLECT-00.toc completed successfully.
+19951 INFO: Build complete! The results are available in: D:\a\gloai\gloai\dist
+[build] version -> 1.0.2 (_build_version.py)
+[build] obfuscated 8 core modules in staging
+[build] wrote wm_vault.pkg (550400 bytes, 8 modules, unbound)
+[build] wrote wm_guard_data.py (8 fingerprints)
+[build] ORT capi: C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\site-packages\onnxruntime\capi
+[build] PyInstaller (cwd=stage): C:\Users\RUNNER~1\AppData\Local\Temp\wm_stage_x52ysnjm mode=onedir
+[build] dist -> D:\a\gloai\gloai\dist
+[build] stripped 8 readable core module file(s) from D:\a\gloai\gloai\dist\WMRemover
+[build] encrypted package bound to launcher (550400 bytes)
+[build] built: D:\a\gloai\gloai\dist\WMRemover\WMRemover.exe 404375 bytes
+== 1. encrypted package / no readable core bytecode ==
+  ok   launcher exists
+  ok   encrypted package exists
+  ok   package is non-trivial
+  ok   no core .py/.pyc on disk
+== 2. HMAC, exe binding, module set, fingerprints ==
+  ok   package HMAC valid with real launcher
+  ok   package is exe-bound
+  ok   package holds exactly the core modules
+  ok   every module has a fingerprint
+  ok   wrong launcher rejected
+== 3. blob carries no plaintext source ==
+  ok   no plaintext b'def process_video'
+  ok   no plaintext b'def run_tui'
+  ok   no plaintext b'SAM + LaMa / ONNX'
+  ok   no plaintext b'import onnxruntime'
+== 3b. obfuscated TUI keeps nested-class protocol ==
+  ok   encrypted wm_tui keeps stdout wrapper class
+  ok   wrapper keeps __init__/write/flush/isatty
+== 3c. GPU provider bundled, CUDA runtime NOT bundled ==
+  ok   bundled onnxruntime_providers_cuda.dll
+  ok   no CUDA runtime DLLs bundled
+== 4. exe starts, UI help is jargon-free ==
+  ok   exe --help exits 0
+  ok   help has usage
+  ok   help exposes no engine jargon
+== 5. tamper actually blocks startup ==
+  ok   tampered package -> exe refuses to start
+  ok   package restored byte-identical
+  ok   restored exe starts again
+
+HARDENING GATE: PASS (8 encrypted modules, 550400-byte package)
+artifact: WMRemover-manifest.zip  0 MB
+artifact: WMRemover-v1.0.2.zip  266.3 MB
+zip sha256: b0a9e5ef3f1a1a0f67e727099f939bc64e178705bb8d3fde8b6c5e6a9c7b02b8

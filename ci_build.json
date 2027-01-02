@@ -1,0 +1,13 @@
+{
+  "commit": "704d2631dcb3f2e6060e995b596e2f3b9950d354",
+  "version": "1.0.2",
+  "tag": "v1.0.2",
+  "status": "success",
+  "failed_step": "unknown",
+  "built_at": "2027-01-02T11:06:44Z",
+  "run_id": "53287970246",
+  "exe_sha256": "2135b5a59f71561f714609fec9fa023ce4b960fb5afb2d210c0b1ea0925c4070",
+  "zip_sha256": "b0a9e5ef3f1a1a0f67e727099f939bc64e178705bb8d3fde8b6c5e6a9c7b02b8",
+  "artifact": "WMRemover-v1.0.2.zip",
+  "repo": "samcaicn/gloai"
+}
