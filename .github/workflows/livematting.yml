@@ -76,11 +76,11 @@ jobs:
 
           # lint 门禁先跑一次，失败即止
           ./gradlew :app:lintRelease --stacktrace > build-lint.log 2>&1 \
-            || { tail -40 build-lint.log; exit 1; }
+            || { tail -n 120 build-lint.log; exit 1; }
 
           ./gradlew :app:assembleRelease -PciRun=$RUN --stacktrace > build-release.log 2>&1
           rc=$?
-          tail -n 80 build-release.log
+          tail -n 120 build-release.log
           exit $rc
 
       - name: Verify signature & fingerprint
@@ -134,15 +134,12 @@ jobs:
           set -uo pipefail
           cd "$GITHUB_WORKSPACE"
           for log in build-lint.log build-release.log; do
-            [ -f "$log" ] || continue
-            grep -E "^e: |error: |FAILURE: " "$log" | head -40 > ci-debug-last-error.log || true
-            [ -s ci-debug-last-error.log ] && break
+            [ -f "$log" ] && tail -n 300 "$log" > "ci-${log}"
           done
-          [ -f ci-debug-last-error.log ] || echo "(no build log)" > ci-debug-last-error.log
           git config user.name 'github-actions[bot]'
           git config user.email 'github-actions[bot]@users.noreply.github.com'
           git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/samcaicn/gloai.git"
-          git add ci-debug-last-error.log
+          git add ci-build-lint.log ci-build-release.log
           git commit -m "ci: failure report for run ${{ github.run_id }} [skip ci]" || true
           git push origin HEAD:refs/heads/livematting || true
 
