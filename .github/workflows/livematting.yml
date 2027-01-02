@@ -152,7 +152,7 @@ jobs:
           retention-days: 30
 
       - name: Publish as release asset
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3.1.1
         with:
           tag_name: livematting-v1
           name: "无幕直播 · AI 实时去背景 v1"

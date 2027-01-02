@@ -10,3 +10,4 @@ keystore.properties
 
 # 本机 SDK 路径，不入库
 local.properties
+.shots/
