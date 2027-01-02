@@ -1,0 +1,165 @@
+name: LiveMatting APK (无幕直播)
+
+# livematting：CameraX 实时画面 + MediaPipe selfie_multiclass 分割（人像=保留区）
+#   + 时域背景重建（videocut WMRemover「紧邻帧补齐」原理的反向操作），GLSL 合成去背景。
+#   触发：推送到 livematting 分支，或 Actions 页手动 dispatch。
+
+on:
+  push:
+    branches: [ livematting ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: livematting-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build & sign APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: android-actions/setup-android@v4
+        with:
+          packages: "platform-tools platforms;android-35 build-tools;35.0.0"
+
+      - name: Decode signing keystore (fixed cert, same as v1/v2/speech-apk series)
+        shell: bash
+        env:
+          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
+          SIGNING_KEY_ALIAS: ${{ secrets.SIGNING_KEY_ALIAS }}
+          SIGNING_KEY_PASSWORD: ${{ secrets.SIGNING_KEY_PASSWORD }}
+          SIGNING_STORE_PASSWORD: ${{ secrets.SIGNING_STORE_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [ -z "${SIGNING_KEY:-}" ] || [ -z "${SIGNING_KEY_ALIAS:-}" ] || \
+             [ -z "${SIGNING_KEY_PASSWORD:-}" ] || [ -z "${SIGNING_STORE_PASSWORD:-}" ]; then
+            echo "::error::SIGNING_* secrets 缺失，拒绝出未签名包"
+            exit 1
+          fi
+          KS="$RUNNER_TEMP/livematting-signing.p12"
+          printf '%s' "$SIGNING_KEY" | base64 -d > "$KS"
+          [ -s "$KS" ] || { echo "::error::SIGNING_KEY 解码为空"; exit 1; }
+          keytool -list -v -keystore "$KS" -storetype PKCS12 \
+            -storepass "$SIGNING_STORE_PASSWORD" -alias "$SIGNING_KEY_ALIAS" > /tmp/kt.log 2>&1 \
+            || { cat /tmp/kt.log; echo "::error::签名 keystore 校验失败"; exit 1; }
+
+          # 证书口径硬校验：必须是系列固定证书 CN=AI Chat Assistant
+          KT_SHA256="$(grep -oE 'SHA256: ?[0-9A-Fa-f:]+' /tmp/kt.log | head -1)"
+          grep -qi 'Owner:.*CN=AI Chat Assistant' /tmp/kt.log \
+            || { echo "::error::keystore 证书 DN 不是预期的 CN=AI Chat Assistant"; grep -i 'owner:' /tmp/kt.log; exit 1; }
+          echo "keystore cert: $KT_SHA256"
+
+          {
+            echo "SIGNING_STORE_FILE=$KS"
+            echo "SIGNING_KEY_ALIAS=$SIGNING_KEY_ALIAS"
+            echo "SIGNING_KEY_PASSWORD=$SIGNING_KEY_PASSWORD"
+            echo "SIGNING_STORE_PASSWORD=$SIGNING_STORE_PASSWORD"
+          } >> "$GITHUB_ENV"
+          echo "fixed signing enabled: alias=$SIGNING_KEY_ALIAS"
+
+      - name: Build release APK
+        shell: bash
+        run: |
+          set -uo pipefail
+          export RUN=${{ github.run_id }}
+
+          # lint 门禁先跑一次，失败即止
+          ./gradlew :app:lintRelease --stacktrace > build-lint.log 2>&1 \
+            || { tail -40 build-lint.log; exit 1; }
+
+          ./gradlew :app:assembleRelease -PciRun=$RUN --stacktrace > build-release.log 2>&1
+          rc=$?
+          tail -n 80 build-release.log
+          exit $rc
+
+      - name: Verify signature & fingerprint
+        shell: bash
+        run: |
+          set -euo pipefail
+          APK=app/build/outputs/apk/release/app-release.apk
+          APKSIGNER="$(ls -d "${ANDROID_HOME}"/build-tools/*/apksigner | sort -V | tail -1)"
+          "$APKSIGNER" verify --verbose "$APK" > /tmp/verify.log 2>&1 \
+            || { cat /tmp/verify.log; echo "::error::验签失败"; exit 1; }
+          head -6 /tmp/verify.log
+          "$APKSIGNER" verify --print-certs "$APK" > /tmp/certs.log 2>&1
+          # 硬校验：实际签名证书必须是系列固定证书
+          grep -q 'CN=AI Chat Assistant' /tmp/certs.log \
+            || { echo "::error::签名 DN 异常"; grep -E 'certificate DN|SHA-256' /tmp/certs.log; exit 1; }
+          OUT=livematting-v1.apk
+          cp "$APK" "$OUT"
+
+          # 产物内容复验：全 zip CRC + 关键条目
+          unzip -t "$OUT" > /tmp/ziptest.log 2>&1 \
+            || { tail -5 /tmp/ziptest.log; echo "::error::zip CRC 校验失败"; exit 1; }
+          ZIPSUM="$(tail -1 /tmp/ziptest.log)"
+          TFLITE_OK="$(unzip -l "$OUT" assets/selfie_multiclass_256x256.tflite | grep -c 16371837)"
+          [ "$TFLITE_OK" -ge 1 ] || { echo "::error::缺少 selfie_multiclass_256x256.tflite(16371837B)"; exit 1; }
+          SO_LIST="$(unzip -l "$OUT" | grep -oE 'lib/arm64-v8a/[a-zA-Z0-9_]+\.so' | xargs -r -n1 basename | tr '\n' ' ')"
+          grep -E '(Signer #1|V[0-9.]+ Signer): certificate (DN|SHA-256)' /tmp/certs.log > /tmp/cert-lines.txt || true
+          {
+            echo "无幕直播 · AI 实时去背景 v1.0（run ${{ github.run_id }}）"
+            echo
+            echo "参考 WMRemover「紧邻帧真实内容补齐遮挡」原理的反向操作：MediaPipe selfie_multiclass 识别**人像=保留区**，"
+            echo "其余区域由 24 帧时域窗内真实露出的背景内容取中值重建（灰度行/列投影平移对齐，链式 ±8px、累计 >40px 自动重置窗口；每 12 帧刷新）。"
+            echo "渲染四档：原景 / 透明（质检棋盘格）/ 纯色 / 虚化；AE/AWB 锁定保持背景板统计基准稳定。"
+            echo
+            echo "签名证书："
+            cat /tmp/cert-lines.txt
+            echo
+            echo "sha256: $(sha256sum "$OUT" | cut -d' ' -f1)"
+            echo "size: $(stat -c%s "$OUT")"
+            echo "zip: $ZIPSUM"
+            echo "assets selfie_multiclass_256x256.tflite(16371837B) ok: $TFLITE_OK"
+            echo "arm64 so: $SO_LIST"
+          } > release-body.md
+          head -30 /tmp/certs.log > cert-info.txt
+
+      - name: Report failure back to branch (debug)
+        if: failure()
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -uo pipefail
+          cd "$GITHUB_WORKSPACE"
+          for log in build-lint.log build-release.log; do
+            [ -f "$log" ] || continue
+            grep -E "^e: |error: |FAILURE: " "$log" | head -40 > ci-debug-last-error.log || true
+            [ -s ci-debug-last-error.log ] && break
+          done
+          [ -f ci-debug-last-error.log ] || echo "(no build log)" > ci-debug-last-error.log
+          git config user.name 'github-actions[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/samcaicn/gloai.git"
+          git add ci-debug-last-error.log
+          git commit -m "ci: failure report for run ${{ github.run_id }} [skip ci]" || true
+          git push origin HEAD:refs/heads/livematting || true
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: livematting-v1
+          path: livematting-v1.apk
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Publish as release asset
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: livematting-v1
+          name: "无幕直播 · AI 实时去背景 v1"
+          body_path: release-body.md
+          files: |
+            livematting-v1.apk
+            cert-info.txt

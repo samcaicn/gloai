@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 桌面图标名由 app/build.gradle.kts 的 resValue(app_label) 生成 -->
+</resources>

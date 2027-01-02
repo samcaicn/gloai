@@ -1,0 +1,12 @@
+*.iml
+.gradle/
+.idea/
+build/
+captures/
+.kotlin/
+keystore.properties
+*.jks
+*.apk
+
+# 本机 SDK 路径，不入库
+local.properties
