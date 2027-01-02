@@ -1,0 +1,129 @@
+Requirement already satisfied: pip in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (26.3.1)
+Collecting opencv-python-headless
+  Downloading opencv_python_headless-5.1.0.95-cp37-abi3-manylinux_2_28_x86_64.whl.metadata (20 kB)
+Collecting numpy
+  Downloading numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+Collecting pillow
+  Downloading pillow-13.1.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (8.3 kB)
+Collecting imageio
+  Downloading imageio-2.39.0-py3-none-any.whl.metadata (10.0 kB)
+Collecting imageio-ffmpeg
+  Downloading imageio_ffmpeg-0.8.2-py3-none-manylinux_2_28_x86_64.whl.metadata (1.5 kB)
+Collecting packaging (from imageio)
+  Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Downloading opencv_python_headless-5.1.0.95-cp37-abi3-manylinux_2_28_x86_64.whl (63.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 63.7/63.7 MB 300.5 MB/s  0:00:00
+Downloading numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.9/16.9 MB 217.8 MB/s  0:00:00
+Downloading pillow-13.1.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.7/7.7 MB 283.0 MB/s  0:00:00
+Downloading imageio-2.39.0-py3-none-any.whl (328 kB)
+Downloading imageio_ffmpeg-0.8.2-py3-none-manylinux_2_28_x86_64.whl (68.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 68.0/68.0 MB 304.3 MB/s  0:00:00
+Downloading packaging-26.4-py3-none-any.whl (140 kB)
+Installing collected packages: pillow, packaging, numpy, imageio-ffmpeg, opencv-python-headless, imageio
+
+Successfully installed imageio-2.39.0 imageio-ffmpeg-0.8.2 numpy-2.4.6 opencv-python-headless-5.1.0.95 packaging-26.4 pillow-13.1.0
+Collecting onnxruntime
+  Downloading onnxruntime-1.32.0-cp311-cp311-manylinux_2_28_x86_64.whl.metadata (5.8 kB)
+Collecting flatbuffers (from onnxruntime)
+  Downloading flatbuffers-26.12.11-py3-none-any.whl.metadata (937 bytes)
+Requirement already satisfied: numpy>=1.21.6 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from onnxruntime) (2.4.6)
+Requirement already satisfied: packaging in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from onnxruntime) (26.4)
+Collecting protobuf>=4.25.8 (from onnxruntime)
+  Downloading protobuf-7.37.1-cp310-abi3-manylinux2014_x86_64.whl.metadata (587 bytes)
+Downloading onnxruntime-1.32.0-cp311-cp311-manylinux_2_28_x86_64.whl (27.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 27.8/27.8 MB 191.4 MB/s  0:00:00
+Downloading protobuf-7.37.1-cp310-abi3-manylinux2014_x86_64.whl (360 kB)
+Downloading flatbuffers-26.12.11-py3-none-any.whl (30 kB)
+Installing collected packages: flatbuffers, protobuf, onnxruntime
+
+Successfully installed flatbuffers-26.12.11 onnxruntime-1.32.0 protobuf-7.37.1
+built /home/runner/work/gloai/gloai/deb/dist/wmremover_1.0.2_all.deb (0.1 MB, hand-rolled ar (no dpkg-deb on PATH))
+verify with:
+  dpkg-deb --info /home/runner/work/gloai/gloai/deb/dist/wmremover_1.0.2_all.deb
+  dpkg-deb --contents /home/runner/work/gloai/gloai/deb/dist/wmremover_1.0.2_all.deb
+[run_tests] POSIX: skipping Windows-only suites wm_hotswap_test.py
+WMRemover test runner -- 24 test file(s), python=/opt/hostedtoolcache/Python/3.11.18/x64/bin/python
+================================================================
+================================================================
+  [PASS] _m2_equivalence_test.py                0.6s  (rc=0)
+  [PASS] deb/deb_test.py                        0.3s  (rc=0)
+  [PASS] updater_test.py                        1.2s  (rc=0)
+  [PASS] wm_audio_test.py                       0.1s  (rc=0)
+  [PASS] wm_bench_test.py                       0.3s  (rc=0)
+  [PASS] wm_bundle_test.py                      0.1s  (rc=0)
+  [PASS] wm_core_test.py                        9.6s  (rc=0)
+  [PASS] wm_docs_test.py                        0.5s  (rc=0)
+  [PASS] wm_download_test.py                    6.9s  (rc=0)
+  [PASS] wm_exception_test.py                   0.2s  (rc=0)
+  [PASS] wm_guard_test.py                       0.1s  (rc=0)
+  [PASS] wm_hardening_test.py                   0.2s  (rc=0)
+  [PASS] wm_interrupt_test.py                 236.4s  (rc=0)
+  [PASS] wm_launch_test.py                      0.6s  (rc=0)
+  [PASS] wm_offline_test.py                     0.2s  (rc=0)
+  [PASS] wm_perf_test.py                        0.4s  (rc=0)
+  [PASS] wm_product_test.py                     0.2s  (rc=0)
+  [PASS] wm_sam_contract_test.py                0.2s  (rc=0)
+  [PASS] wm_temporal_test.py                    0.2s  (rc=0)
+  [PASS] wm_tfill_test.py                       6.6s  (rc=0)
+  [PASS] wm_tooling_test.py                     0.6s  (rc=0)
+  [PASS] wm_tui_test.py                         0.6s  (rc=0)
+  [PASS] worker/pages_test.mjs                  0.2s  (rc=0)
+  [PASS] worker/worker_test.mjs                 0.1s  (rc=0)
+----------------------------------------------------------------
+  24/24 passed
+  slowest: wm_interrupt_test.py  236.4s
+  slowest: wm_core_test.py  9.6s
+  slowest: wm_download_test.py  6.9s
+[0;93m2027-01-02 11:05:01.597464359 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+== python 3.11.18 on linux ==
+
+== 1. --check-models (public sources, sha256 verified) ==
+  (0.2s, exit 0)
+    | [wm_remove] 已确认使用条款（版本 2026-10-20）。请仅对您拥有著作权或已获授权的素材使用。
+  ok   --accept-terms exits 0
+  (0.6s, exit 0)
+    | [wm_remove] note: using models.sha256 (name-aware check)
+    | [wm_remove] all models present and verified (3 file(s) matched models.sha256)
+  ok   --check-models passes on Linux
+
+== 2. SAM onnxruntime on Linux (CPU) ==
+  ok   models resolved
+[wm_remove] using CPUExecutionProvider
+  ok   predictor created
+[SAM] sample f0: object bbox=(42.0, 46.0, 160.0, 24.0) center=(122,58) px=2134
+[wm_remove] SAM auto-detect: NONE (sam 1 frames, 65.3s, no watermark-like region); mask coverage avg 0.00% of frame
+  ok   sam_watermark_mask returns (B,H,W) float in [0,1]
+     mask coverage=0.00% static=False
+
+== 3. LaMa inpaint (CPU) ==
+  ok   inpaint_crop shape/range
+  ok   pixels outside the mask untouched
+  ok   pixels inside the mask rewritten
+
+== 4. CLI end-to-end (--roi-only, LaMa only) ==
+  ok   synthetic clip written
+  (53.5s, exit 0)
+    | 单帧成本        4.221 s/帧
+    | 阶段耗时        图像修复 50.5s · 编码写盘 0.1s
+    | 内存峰值        4662 MB
+    | 
+    | 备注
+    |       运行方式    处理器模式（未启用显卡加速）；    预期速度    标准档 · 长视频可能需要数小时，建议先做预览；    主机配置    4 核 / 15.6GB 内存；    建议档位    标准
+    | 
+    | 合规提醒        请仅对您拥有著作权或已获授权的视频素材使用本工具。
+    | 
+    | [0;93m2027-01-02 11:06:13.527253893 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+    | [vost#0:0/libx264 @ 0x5618960d65c0] Multiple -pix_fmt options specified for stream 0, only the last option '-pix_fmt yuv420p' will be used.
+    | [vost#0:0/libx264 @ 0x55752a9e75c0] Multiple -pix_fmt options specified for stream 0, only the last option '-pix_fmt yuv420p' will be used.
+  ok   wm_remove exits 0
+  ok   output video written
+  ok   output keeps the frame count (12)
+
+== 5. TUI in a real pty (POSIX termios/select) ==
+  ok   TUI rendered its settings screen
+  ok   TUI exits cleanly on Q
+  ok   no traceback in TUI output
+
+LINUX SMOKE PASSED
